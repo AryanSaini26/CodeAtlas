@@ -178,7 +178,7 @@ class HaskellParser(BaseParser):
                 )
             case "data_type":
                 self._handle_data_type(node, source, file_path, symbols)
-            case "type_synomym":
+            case "type_synomym" | "type_synonym":
                 self._handle_type_synonym(node, source, file_path, symbols)
             case "newtype":
                 self._handle_newtype(node, source, file_path, symbols)

@@ -40,7 +40,7 @@ def _get_xml_doc_comment(node: Node, source: bytes) -> str | None:
     """Extract preceding /// XML doc comments and return the <summary> text."""
     lines: list[str] = []
     prev = node.prev_sibling
-    while prev and prev.type == "comment":
+    while prev and prev.type in {"comment", "documentation_comment"}:
         text = _node_text(prev, source).strip()
         if text.startswith("///"):
             lines.insert(0, text[3:].strip())
