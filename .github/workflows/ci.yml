@@ -32,6 +32,19 @@ jobs:
             frontend/package-lock.json
             vscode-extension/package-lock.json
 
+      - name: Smoke test local distribution outside the checkout
+        if: matrix.python-version == '3.11'
+        run: |
+          python -m venv "$RUNNER_TEMP/atlas-smoke"
+          "$RUNNER_TEMP/atlas-smoke/bin/python" -m pip install .
+          cd "$RUNNER_TEMP"
+          atlas-smoke/bin/codeatlas --help
+          mkdir atlas-sample
+          printf 'def example_function():\n    return 42\n' > atlas-sample/example.py
+          atlas-smoke/bin/codeatlas index atlas-sample
+          atlas-smoke/bin/codeatlas stats
+          atlas-smoke/bin/codeatlas query example_function
+
       - name: Install dependencies
         run: pip install -e ".[mcp,api,webhook,hosted,dev]" faiss-cpu
 
