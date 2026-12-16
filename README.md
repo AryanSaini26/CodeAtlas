@@ -1,6 +1,6 @@
 # Stratum · CodeAtlas
 
-**Find the code behind a change.** CodeAtlas indexes a repository into a searchable graph of symbols and dependencies. Stratum gives teams a shared interface to that graph. Developers and coding agents can use the same index from the CLI, web UI, HTTP API or Model Context Protocol (MCP).
+**Which callers could break if a function changes?** CodeAtlas uses Tree-sitter and SQLite to turn a repository into a searchable graph. Stratum lets developers and coding agents query that graph through a web UI, CLI, HTTP API and **30 MCP tools**.
 
 [Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)
 
@@ -8,7 +8,7 @@
 
 ## Follow a change
 
-In the demo repository, a change to `verify_token` can affect both `create_invoice` and `admin_overview`. The diff view connects the changed function to its callers so a reviewer can decide which tests to run.
+In the [demo repository](examples/demo-monorepo), [`create_invoice`](examples/demo-monorepo/billing/invoice.py) calls [`verify_token`](examples/demo-monorepo/auth/session.py) directly. [`admin_overview`](examples/demo-monorepo/admin/dashboard.py) calls it indirectly through billing. A change to authentication could affect both paths. The diff view shows a reviewer where to look first.
 
 ![Comparing two revisions and inspecting affected callers](docs/assets/screenshots/06-diff.png)
 
