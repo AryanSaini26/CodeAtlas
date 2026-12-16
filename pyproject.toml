@@ -61,7 +61,7 @@ Repository = "https://github.com/AryanSaini26/CodeAtlas"
 Issues = "https://github.com/AryanSaini26/CodeAtlas/issues"
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.0.0"]
+mcp = ["mcp>=1.0.0,<2"]
 search = ["faiss-cpu>=1.7.0", "sentence-transformers>=2.0.0"]
 webhook = ["starlette>=0.27.0", "uvicorn>=0.20.0"]
 api = ["fastapi>=0.110.0", "uvicorn>=0.20.0", "httpx>=0.27.0", "prometheus-client>=0.20.0"]

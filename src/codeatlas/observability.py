@@ -15,7 +15,9 @@ from typing import Any
 @contextmanager
 def trace_span(name: str, attributes: dict[str, Any] | None = None) -> Iterator[None]:
     try:
-        from opentelemetry import trace  # type: ignore[import-not-found]
+        from importlib import import_module
+
+        trace = import_module("opentelemetry.trace")
     except ImportError:
         yield
         return

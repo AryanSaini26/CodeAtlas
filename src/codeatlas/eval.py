@@ -6,7 +6,7 @@ import json
 import math
 import time
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Any, Literal
 
 from codeatlas.agent_context import VALID_CONTEXT_MODES, ContextMode, build_context_pack
 from codeatlas.graph.store import GraphStore
@@ -139,7 +139,7 @@ def _context_mode(mode: EvalMode) -> ContextMode:
         return "pagerank"
     if mode == "bm25":
         return "fts"
-    return cast(ContextMode, mode)
+    return mode
 
 
 def _precision(hits: list[str], expected: list[str], *, file_mode: bool = False) -> float:
