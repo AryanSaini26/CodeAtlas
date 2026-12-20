@@ -29,6 +29,8 @@ jobs:
       - run: python benchmarks/transfer/measure.py
       - name: Repeat local retrieval and reranker comparison
         run: |
+          codeatlas bench . --profile --json --output /tmp/index.json
+          head -28 /tmp/index.json
           codeatlas index .
           codeatlas eval --suite benchmarks/eval-suite.json --db .codeatlas/graph.db --out /tmp/compare --compare --with-rerank --build-semantic --require-semantic
           head -40 /tmp/compare/report.md

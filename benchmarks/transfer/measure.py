@@ -1,4 +1,5 @@
 """Evaluate pinned trees without importing or executing the third-party packages."""
+import ast
 import base64
 import hashlib
 import json
@@ -46,7 +47,30 @@ def sources():
     return specs, tasks
 
 
-def measure(store, index, task, variant, world):
+def declared_names(tree, prefix=""):
+    for child in ast.iter_child_nodes(tree):
+        if isinstance(child, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            key = prefix + child.name
+            yield key
+            yield from declared_names(child, key + ".")
+        else:
+            yield from declared_names(child, prefix)
+
+
+def bind_gold(root, task):
+    # Check the labels against the pinned tree. The Click methods are inherited.
+    expected = task["expected_symbols"]
+    if task["id"] == "click-deps-013":
+        expected = ["Parameter.handle_parse_result", "Parameter.shell_complete"]
+    files = {p: set(declared_names(ast.parse((root / p).read_text())))
+             for p in task["expected_files"]}
+    pairs = {name: [p for p in files if name in files[p]] for name in expected}
+    if not all(pairs.values()):
+        raise ValueError(f"Unresolved labels in {task['id']}: {pairs}")
+    return pairs
+
+
+def measure(store, index, task, variant, world, gold):
     mode = "fts" if variant == "fts" else "hybrid"
     start = time.perf_counter()
     pack = build_context_pack(store, task["query"], budget_tokens=2000, limit=task["k"],
@@ -56,13 +80,14 @@ def measure(store, index, task, variant, world):
     if pack["mode_effective"] != mode:
         raise RuntimeError(f"Expected {mode}, received {pack['mode_effective']}")
     hits = [h["symbol"] for h in pack["results"]]
-    gold = task["expected_symbols"]
-    matches = []
-    for name in gold:
-        matches.append(any(h["qualified_name"].lower() == name.lower() and h["kind"] != "import"
-                           and any(h["file"].endswith("/" + path) for path in task["expected_files"])
-                           for h in hits))
-    return dict(id=task["id"], group=world, variant=variant, effective=mode,
+    if pack["estimated_tokens"] > 2000:
+        raise RuntimeError("Context exceeded the comparison budget")
+    matches = [
+        any(h["qualified_name"] == name and h["kind"] != "import"
+            and any(h["file"].endswith("/" + p) for p in paths) for h in hits)
+        for name, paths in gold.items()
+    ]
+    return dict(id=task["id"], group=world, variant=variant, effective=mode, gold=gold,
                 recall=round(sum(matches)/len(matches), 6), ms=round(ms, 3),
                 tokens=pack["estimated_tokens"],
                 hits=[[h["qualified_name"],h["file"].split("/"+task["repo"]+"/",1)[-1],h["kind"]]
@@ -87,9 +112,10 @@ def main():
                 for i,task in enumerate(t for t in tasks if t["repo"] == name):
                     group = ("unseen" if name in EXTRA else
                              "lookup" if task["task_type"]=="symbol_lookup" else "complex")
+                    gold = bind_gold(path, task)
                     variants = ["fts","hybrid","definitions","graph"]
                     for m in variants[i%4:]+variants[:i%4]:
-                        rows.append(measure(store,idx,task,m,group))
+                        rows.append(measure(store,idx,task,m,group,gold))
             finally:
                 store.close()
     assert len(rows) == 260
