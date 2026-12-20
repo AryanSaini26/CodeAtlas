@@ -44,17 +44,13 @@ flowchart TD
 
 ## What the benchmarks show
 
-[![Hybrid versus reranked search on 30 local tasks](docs/assets/stratum-results.svg)](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#graph-view)
+On **27 harder queries** in Requests, Click and Rich, prioritizing definitions raised mean symbol recall from **23.8% to 52.2%**. Median retrieval time rose from 39 to 53 ms. The policy improved 15 queries and regressed on 3. It preserved 18/18 direct lookups and found 17/20 targets on Flask and Jinja, up from 16. An extra graph hop added no recall.
 
-Each row links to a separate experiment. Local timings depend on the machine and workload.
+[Inspect a query](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#results) · [Reproduce the five-repository test](benchmarks/transfer) · [Raw hits, timings and token counts](benchmarks/transfer/observations.json)
 
-| Experiment | Recorded result |
-|---|---|
-| [Indexing](benchmarks/perf/report.md) | 481 files, 11,077 symbols and 33,036 relationships in 2.281 seconds. Almost all symbols came from CodeAtlas itself. |
-| [Ranking on 30 local tasks](benchmarks/rerank-report.md) | Hybrid search averaged 426 ms with 68.5% context savings. Reranking averaged 1,918 ms with 88.5% savings, while MRR fell from 0.983 to 0.933. Reranking stays optional. |
-| [45 tasks across Requests, Click and Rich](benchmarks/oss/report.md) | Full-text search recorded 0.778 file recall@k and 0.476 symbol recall@k. The semantic and hybrid modes used fallbacks in this run. |
+The [CI run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50660543068/job/156322096032) rejected silent semantic fallbacks and enforced the same 2,000-token budget for every policy. Exact scoring distinguishes `Session` from `session` and ignores imports. The vector lookup now uses symbol IDs so qualified methods survive the database lookup.
 
-The local suite contains many short symbol queries. The external results show why the local scores alone are a poor estimate of performance on an unfamiliar repository. These tests measure retrieval. Coding-task completion requires a separate evaluation.
+On a separate 30-query local suite, hybrid search and the cross-encoder both achieved 96.7% symbol recall. The cross-encoder increased context savings from 71.9% to 88.3%, but mean latency rose from 156 to 1,107 ms. This is a different policy from the definition ranking above. [Earlier experiments](benchmarks/oss/report.md) used fallback modes and a different scoring rule.
 
 ### Reproduce the ranking comparison
 
