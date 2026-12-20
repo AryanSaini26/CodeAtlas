@@ -33,3 +33,27 @@ def test_definition_retrieval(tmp_path: Path) -> None:
         assert small["estimated_tokens"] <= 128
     finally:
         store.close()
+
+
+def test_vector_lookup_uses_qualified_identity(tmp_path: Path) -> None:
+    from unittest.mock import patch
+
+    import numpy as np
+
+    from codeatlas.search.embeddings import SemanticIndex
+
+    (tmp_path / "payment.py").write_text("class Bill:\n    def pay(self):\n        pass\n")
+    store = GraphStore()
+    try:
+        RepoIndexer(CodeAtlasConfig.find_and_load(tmp_path), store).index_full()
+        index = SemanticIndex()
+        with patch.object(index, "_encode", side_effect=lambda xs: np.ones((len(xs), 2), "f")):
+            index.build_from_store(store)
+            matches = index.search("pay", store)
+            assert any(s.qualified_name == "Bill.pay" for s, _ in matches)
+        index.save(tmp_path)
+        (tmp_path / "codeatlas_ids.txt").write_text("missing")
+        assert not index.load(tmp_path)
+        assert index.size == 0
+    finally:
+        store.close()

@@ -90,14 +90,11 @@ class SemanticIndex:
             if idx == -1:
                 continue
             symbol_id = self._symbol_ids[idx]
-            symbols = store.find_symbols_by_name(
-                symbol_id.split("::")[-1] if "::" in symbol_id else symbol_id
-            )
-            # Find exact match by ID
-            for sym in symbols:
-                if sym.id == symbol_id:
-                    results.append((sym, float(score)))
-                    break
+            # A vector points at a qualified ID, not a short name. Looking up
+            # "Class.method" in the name column silently drops method hits.
+            sym = store.get_symbol_by_id(symbol_id)
+            if sym is not None:
+                results.append((sym, float(score)))
 
         return results
 
@@ -117,9 +114,13 @@ class SemanticIndex:
             return False
 
         loaded_index = faiss.read_index(str(index_path))
-        self._index = loaded_index
         ids_text = ids_path.read_text().strip()
         self._symbol_ids = ids_text.split("\n") if ids_text else []
+        if len(self._symbol_ids) != loaded_index.ntotal:
+            self._index = None
+            self._symbol_ids = []
+            return False
+        self._index = loaded_index
         self._dimension = int(loaded_index.d)
         return True
 

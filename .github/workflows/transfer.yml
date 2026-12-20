@@ -27,6 +27,11 @@ jobs:
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install '.[search]'
       - run: python benchmarks/transfer/measure.py
+      - name: Repeat local retrieval and reranker comparison
+        run: |
+          codeatlas index .
+          codeatlas eval --suite benchmarks/eval-suite.json --db .codeatlas/graph.db --out /tmp/compare --compare --with-rerank --build-semantic --require-semantic
+          head -40 /tmp/compare/report.md
       - uses: actions/upload-artifact@v4
         with:
           name: retrieval-transfer
