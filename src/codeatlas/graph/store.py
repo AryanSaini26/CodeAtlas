@@ -2,9 +2,11 @@
 
 import re
 import sqlite3
+import weakref
 from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
+from types import TracebackType
 from typing import Any
 
 from codeatlas.models import FileInfo, ParseResult, Relationship, Symbol
@@ -26,8 +28,25 @@ class GraphStore:
     def __init__(self, db_path: str | Path = ":memory:") -> None:
         self._db_path = str(db_path)
         self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
-        self._conn.row_factory = sqlite3.Row
-        self._setup()
+        # Capture the connection, never self. Explicit cleanup stays the primary path.
+        self._cleanup = weakref.finalize(self, self._conn.close)
+        try:
+            self._conn.row_factory = sqlite3.Row
+            self._setup()
+        except BaseException:
+            self.close()
+            raise
+
+    def __enter__(self) -> "GraphStore":
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        self.close()
 
     def _setup(self) -> None:
         conn = self._conn
@@ -1238,7 +1257,10 @@ class GraphStore:
         return results
 
     def close(self) -> None:
-        self._conn.close()
+        """Release this store's connection once, including after setup failures."""
+        if self._cleanup.alive:
+            self._conn.close()
+            self._cleanup.detach()
 
     # --- Private helpers ---
 

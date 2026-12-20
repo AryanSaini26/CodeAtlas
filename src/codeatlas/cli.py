@@ -1204,53 +1204,49 @@ def query(
 
     if prose and (semantic or hybrid):
         raise click.UsageError("--prose cannot be combined with --semantic or --hybrid")
-    store = _get_store(Path(db))
+    with _get_store(Path(db)) as store:
+        # Parse comma-separated kinds
+        kind_filter: str | list[str] | None = None
+        if kind:
+            parts = [k.strip() for k in kind.split(",") if k.strip()]
+            kind_filter = parts[0] if len(parts) == 1 else parts
 
-    # Parse comma-separated kinds
-    kind_filter: str | list[str] | None = None
-    if kind:
-        parts = [k.strip() for k in kind.split(",") if k.strip()]
-        kind_filter = parts[0] if len(parts) == 1 else parts
+        if prose:
+            from codeatlas.search.prose import search_prose
 
-    if prose:
-        from codeatlas.search.prose import search_prose
+            results = search_prose(store, query, limit=limit, kind_filter=kind_filter)
+        elif semantic or hybrid:
+            try:
+                from codeatlas.search.embeddings import SemanticIndex
+            except ImportError:
+                console.print(
+                    "[red]Semantic search requires extra dependencies.[/red]\n"
+                    "Install with: [cyan]pip install codeatlas[search][/cyan]"
+                )
+                return
 
-        results = search_prose(store, query, limit=limit, kind_filter=kind_filter)
-    elif semantic or hybrid:
-        try:
-            from codeatlas.search.embeddings import SemanticIndex
-        except ImportError:
-            store.close()
-            console.print(
-                "[red]Semantic search requires extra dependencies.[/red]\n"
-                "Install with: [cyan]pip install codeatlas[search][/cyan]"
-            )
-            return
+            sem_index = SemanticIndex()
+            data_dir = Path(db).parent
+            if not sem_index.load(data_dir):
+                console.print("[yellow]Building semantic index...[/yellow]")
+                count = sem_index.build_from_store(store)
+                sem_index.save(data_dir)
+                console.print(f"[green]Indexed {count} symbols[/green]")
 
-        sem_index = SemanticIndex()
-        data_dir = Path(db).parent
-        if not sem_index.load(data_dir):
-            console.print("[yellow]Building semantic index...[/yellow]")
-            count = sem_index.build_from_store(store)
-            sem_index.save(data_dir)
-            console.print(f"[green]Indexed {count} symbols[/green]")
+            if hybrid:
+                from codeatlas.search.hybrid import HybridSearch
 
-        if hybrid:
-            from codeatlas.search.hybrid import HybridSearch
-
-            searcher = HybridSearch(store, sem_index)
-            results = searcher.search(query, limit=limit)
+                searcher = HybridSearch(store, sem_index)
+                results = searcher.search(query, limit=limit)
+            else:
+                raw = sem_index.search(query, store, limit=limit)
+                results = [sym for sym, _ in raw]
+            # Post-filter semantic/hybrid results by kind (no SQL path available)
+            if kind_filter:
+                kinds_set = {kind_filter} if isinstance(kind_filter, str) else set(kind_filter)
+                results = [s for s in results if s.kind.value in kinds_set]
         else:
-            raw = sem_index.search(query, store, limit=limit)
-            results = [sym for sym, _ in raw]
-        # Post-filter semantic/hybrid results by kind (no SQL path available)
-        if kind_filter:
-            kinds_set = {kind_filter} if isinstance(kind_filter, str) else set(kind_filter)
-            results = [s for s in results if s.kind.value in kinds_set]
-    else:
-        results = store.search(query, limit=limit, kind_filter=kind_filter)
-
-    store.close()
+            results = store.search(query, limit=limit, kind_filter=kind_filter)
 
     if as_json:
         console.print(
