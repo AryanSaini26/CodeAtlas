@@ -4,6 +4,10 @@
 
 [Explore a caller trace](https://aryansaini.dev/work/stratum/#graph-view) · [Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)
 
+[![Stratum shows why changes to verify_token affect create_invoice and admin_overview](docs/assets/walkthrough.gif)](https://aryansaini.dev/work/stratum/#graph-view)
+
+**Start here** · After the [search installation](#quick-start), run `python benchmarks/transfer/cookbook.py` with Git and network access. Expect 22 paired comparisons and `cookbook-results.json`. [The evaluator](benchmarks/transfer/cookbook.py) checks the target declarations and retrieval budget. On these general Python topics, hybrid won eight times and definition ranking won once. [Inspect the tradeoff](benchmarks/transfer#when-lexical-boosts-hurt).
+
 ![A dependency graph with nodes sized by PageRank and coloured by community](docs/assets/screenshots/03-graph.png)
 
 ## Performance snapshot
