@@ -2,7 +2,7 @@
 
 **Which callers could break if a function changes?** CodeAtlas uses Tree-sitter and SQLite to turn a repository into a searchable graph. Stratum lets developers and coding agents query that graph through a web UI, CLI, HTTP API and **30 MCP tools**.
 
-[Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)
+[Explore a caller trace](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#graph-view) · [Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)
 
 ![A dependency graph with nodes sized by PageRank and coloured by community](docs/assets/screenshots/03-graph.png)
 
@@ -43,6 +43,8 @@ flowchart TD
 ```
 
 ## What the benchmarks show
+
+[![Hybrid versus reranked search on 30 local tasks](docs/assets/stratum-results.svg)](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#graph-view)
 
 Each row links to a separate experiment. Local timings depend on the machine and workload.
 

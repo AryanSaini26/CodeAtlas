@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="450" viewBox="0 0 1120 450" role="img" aria-label="CodeAtlas results">
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1120" height="450" rx="18" fill="#0b1625"/>
+<rect x="42" y="34" width="11" height="11" rx="2" fill="#a9a2ff"/>
+<text x="65" y="46" font-size="16" fill="#a9a2ff" font-weight="700" text-anchor="start" letter-spacing="2">STRATUM    /    SEARCH EVALUATION</text>
+<text x="42" y="98" font-size="35" fill="#f3f7ff" font-weight="700" text-anchor="start" >Reranking saved tokens but slowed down search.</text>
+<text x="42" y="136" font-size="20" fill="#aec1d6" font-weight="500" text-anchor="start" >30 local queries   ·   Same repository and task set   ·   Lower latency and higher recall are better</text>
+<rect x="42" y="160" width="1036" height="1" rx="0" fill="#304053"/>
+<text x="42" y="198" font-size="16" fill="#aec1d6" font-weight="700" text-anchor="start" letter-spacing="1">SEARCH MODE</text>
+<text x="283" y="198" font-size="16" fill="#aec1d6" font-weight="700" text-anchor="start" letter-spacing="1">CONTEXT SAVED</text>
+<text x="583" y="198" font-size="16" fill="#aec1d6" font-weight="700" text-anchor="start" letter-spacing="1">MEAN LATENCY</text>
+<text x="852" y="198" font-size="16" fill="#aec1d6" font-weight="700" text-anchor="start" letter-spacing="1">SYMBOL RECALL@K</text>
+<text x="42" y="245" font-size="23" fill="#f3f7ff" font-weight="700" text-anchor="start" >Hybrid</text>
+<text x="283" y="244" font-size="23" fill="#f3f7ff" font-weight="500" text-anchor="start" >68.5%</text>
+<text x="583" y="244" font-size="23" fill="#f3f7ff" font-weight="500" text-anchor="start" >426 ms</text>
+<text x="852" y="244" font-size="23" fill="#f3f7ff" font-weight="500" text-anchor="start" >100%</text>
+<rect x="283" y="258" width="182" height="8" rx="3" fill="#24384e"/>
+<rect x="283" y="258" width="125" height="8" rx="3" fill="#a9a2ff"/>
+<rect x="583" y="258" width="182" height="8" rx="3" fill="#24384e"/>
+<rect x="583" y="258" width="39" height="8" rx="3" fill="#ffc06e"/>
+<rect x="852" y="258" width="182" height="8" rx="3" fill="#24384e"/>
+<rect x="852" y="258" width="182" height="8" rx="3" fill="#a9a2ff"/>
+<text x="42" y="315" font-size="23" fill="#f3f7ff" font-weight="700" text-anchor="start" >With reranker</text>
+<text x="283" y="314" font-size="23" fill="#f3f7ff" font-weight="500" text-anchor="start" >88.5%</text>
+<text x="583" y="314" font-size="23" fill="#f3f7ff" font-weight="500" text-anchor="start" >1,918 ms</text>
+<text x="852" y="314" font-size="23" fill="#f3f7ff" font-weight="500" text-anchor="start" >96.7%</text>
+<rect x="283" y="328" width="182" height="8" rx="3" fill="#24384e"/>
+<rect x="283" y="328" width="161" height="8" rx="3" fill="#a9a2ff"/>
+<rect x="583" y="328" width="182" height="8" rx="3" fill="#24384e"/>
+<rect x="583" y="328" width="175" height="8" rx="3" fill="#ffc06e"/>
+<rect x="852" y="328" width="182" height="8" rx="3" fill="#24384e"/>
+<rect x="852" y="328" width="176" height="8" rx="3" fill="#a9a2ff"/>
+<rect x="42" y="365" width="1036" height="1" rx="0" fill="#304053"/>
+<text x="42" y="402" font-size="23" fill="#a9a2ff" font-weight="700" text-anchor="start" >Default choice: hybrid search</text>
+<text x="42" y="431" font-size="18" fill="#aec1d6" font-weight="500" text-anchor="start" >Reranking remains optional. The separate 45-task open-source evaluation used fallbacks.</text>
+</g>
+</svg>
+
