@@ -1,0 +1,2230 @@
+{
+  "manifest_sha256": "1ee05067263eea5830858c4e8735ad9be7d7ba063ce9494c6d39f74378c3d7d4",
+  "results": [
+    {
+      "id": "cookbook-1",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "getLogger": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 74.251,
+      "tokens": 1824,
+      "hits": [
+        [
+          "DictConfigurator",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "dictConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "import.logging.handlers",
+          "Lib/logging/config.py",
+          "import"
+        ],
+        [
+          "BytesIO",
+          "Lib/_pyio.py",
+          "class"
+        ],
+        [
+          "LoggerAdapter._log",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "RawIOBase.readall",
+          "Lib/_pyio.py",
+          "method"
+        ],
+        [
+          "LoggerAdapter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "import.logging",
+          "Lib/logging/handlers.py",
+          "import"
+        ],
+        [
+          "QueueHandler.__init__",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "import.logging",
+          "Lib/logging/config.py",
+          "import"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-1",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "getLogger": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 83.356,
+      "tokens": 1888,
+      "hits": [
+        [
+          "iter_modules",
+          "Lib/pkgutil.py",
+          "function"
+        ],
+        [
+          "iter_importer_modules",
+          "Lib/pkgutil.py",
+          "function"
+        ],
+        [
+          "iter_zipimport_modules",
+          "Lib/pkgutil.py",
+          "function"
+        ],
+        [
+          "_iter_file_finder_modules",
+          "Lib/pkgutil.py",
+          "function"
+        ],
+        [
+          "DEFAULT_LOGGING_CONFIG_PORT",
+          "Lib/logging/config.py",
+          "constant"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-3",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "Logger.addHandler": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 92.086,
+      "tokens": 1989,
+      "hits": [
+        [
+          "and_",
+          "Lib/operator.py",
+          "function"
+        ],
+        [
+          "_install_handlers",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "_create_formatters",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "Set.__and__",
+          "Lib/_collections_abc.py",
+          "method"
+        ],
+        [
+          "Flag.__and__",
+          "Lib/enum.py",
+          "method"
+        ],
+        [
+          "Integral.__and__",
+          "Lib/numbers.py",
+          "method"
+        ],
+        [
+          "LoggerAdapter.hasHandlers",
+          "Lib/logging/__init__.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-3",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "Logger.addHandler": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 77.518,
+      "tokens": 1973,
+      "hits": [
+        [
+          "_ProxyFile.readlines",
+          "Lib/mailbox.py",
+          "method"
+        ],
+        [
+          "Handler",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "RawIOBase.readall",
+          "Lib/_pyio.py",
+          "method"
+        ],
+        [
+          "Handler.format",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "encodebytes",
+          "Lib/base64.py",
+          "function"
+        ],
+        [
+          "HelpFormatter._format_action_invocation",
+          "Lib/argparse.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-4",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "Logger.addHandler": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 271.426,
+      "tokens": 1839,
+      "hits": [
+        [
+          "import.logging",
+          "Lib/hashlib.py",
+          "import"
+        ],
+        [
+          "import.logging",
+          "Lib/logging/config.py",
+          "import"
+        ],
+        [
+          "import.logging",
+          "Lib/logging/handlers.py",
+          "import"
+        ],
+        [
+          "import.logging.handlers",
+          "Lib/logging/config.py",
+          "import"
+        ],
+        [
+          "captureWarnings",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "LoggerAdapter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "SMTPHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "listen.ConfigSocketReceiver",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "DEFAULT_HTTP_LOGGING_PORT",
+          "Lib/logging/handlers.py",
+          "constant"
+        ],
+        [
+          "SocketHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-4",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "Logger.addHandler": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 92.45,
+      "tokens": 1949,
+      "hits": [
+        [
+          "_round_to_exponent",
+          "Lib/fractions.py",
+          "function"
+        ],
+        [
+          "Message._explain_to",
+          "Lib/mailbox.py",
+          "method"
+        ],
+        [
+          "MHMessage._explain_to",
+          "Lib/mailbox.py",
+          "method"
+        ],
+        [
+          "Mailbox._string_to_bytes",
+          "Lib/mailbox.py",
+          "method"
+        ],
+        [
+          "MaildirMessage._explain_to",
+          "Lib/mailbox.py",
+          "method"
+        ],
+        [
+          "DEFAULT_HTTP_LOGGING_PORT",
+          "Lib/logging/handlers.py",
+          "constant"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-5",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "Logger.setLevel": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 86.184,
+      "tokens": 1886,
+      "hits": [
+        [
+          "EndOfBlock",
+          "Lib/inspect.py",
+          "class"
+        ],
+        [
+          "BaseConfigurator.configure_custom",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "SysLogHandler.mapPriority",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "customize_compiler",
+          "Lib/_osx_support.py",
+          "function"
+        ],
+        [
+          "_checkLevel",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "addLevelName",
+          "Lib/logging/__init__.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-5",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "Logger.setLevel": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 71.438,
+      "tokens": 1920,
+      "hits": [
+        [
+          "SysLogHandler.mapPriority",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "customize_compiler",
+          "Lib/_osx_support.py",
+          "function"
+        ],
+        [
+          "_checkLevel",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "BaseConfigurator.configure_custom",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "addLevelName",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "LoggerAdapter.setLevel",
+          "Lib/logging/__init__.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-6",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "listen": [
+          "Lib/logging/config.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 71.92,
+      "tokens": 1995,
+      "hits": [
+        [
+          "DictConfigurator.configure",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "listen.ConfigStreamHandler",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "DictConfigurator",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "fileConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "ParsingError",
+          "Lib/configparser.py",
+          "class"
+        ],
+        [
+          "RawConfigParser.read_string",
+          "Lib/configparser.py",
+          "method"
+        ],
+        [
+          "_CONFIG_VARS",
+          "Lib/sysconfig.py",
+          "constant"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-6",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "listen": [
+          "Lib/logging/config.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 87.652,
+      "tokens": 1915,
+      "hits": [
+        [
+          "listen.Server",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "_Example",
+          "Lib/pickletools.py",
+          "class"
+        ],
+        [
+          "Example.__hash__",
+          "Lib/doctest.py",
+          "method"
+        ],
+        [
+          "Example.__eq__",
+          "Lib/doctest.py",
+          "method"
+        ],
+        [
+          "_Example.__init__",
+          "Lib/pickletools.py",
+          "method"
+        ],
+        [
+          "_start_server",
+          "Lib/pydoc.py",
+          "function"
+        ],
+        [
+          "_start_server.ServerThread",
+          "Lib/pydoc.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-7",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "QueueHandler": [
+          "Lib/logging/handlers.py"
+        ],
+        "QueueListener": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 91.088,
+      "tokens": 1990,
+      "hits": [
+        [
+          "_Unparser.block",
+          "Lib/ast.py",
+          "method"
+        ],
+        [
+          "_clearExistingHandlers",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "_install_handlers",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "BlockFinder",
+          "Lib/inspect.py",
+          "class"
+        ],
+        [
+          "Logger.callHandlers",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "Logger.hasHandlers",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "_GenericAlias.copy_with",
+          "Lib/typing.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-7",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "QueueHandler": [
+          "Lib/logging/handlers.py"
+        ],
+        "QueueListener": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 72.158,
+      "tokens": 1908,
+      "hits": [
+        [
+          "_clearExistingHandlers",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "Handler.handle",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "_ActionsContainer._get_handler",
+          "Lib/argparse.py",
+          "method"
+        ],
+        [
+          "BaseServer._handle_request_noblock",
+          "Lib/socketserver.py",
+          "method"
+        ],
+        [
+          "Handler.close",
+          "Lib/logging/__init__.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-8",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "SocketHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 67.934,
+      "tokens": 1911,
+      "hits": [
+        [
+          "MemoryHandler.flush",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "SMTPHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "enable",
+          "Lib/cgitb.py",
+          "function"
+        ],
+        [
+          "NTEventLogHandler.emit",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "SysLogHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "NTEventLogHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-8",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "SocketHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 88.938,
+      "tokens": 1929,
+      "hits": [
+        [
+          "and_",
+          "Lib/operator.py",
+          "function"
+        ],
+        [
+          "ip_network",
+          "Lib/ipaddress.py",
+          "function"
+        ],
+        [
+          "Set.__and__",
+          "Lib/_collections_abc.py",
+          "method"
+        ],
+        [
+          "Flag.__and__",
+          "Lib/enum.py",
+          "method"
+        ],
+        [
+          "Integral.__and__",
+          "Lib/numbers.py",
+          "method"
+        ],
+        [
+          "Decimal.logical_and",
+          "Lib/_pydecimal.py",
+          "method"
+        ],
+        [
+          "_value_and_type_iter",
+          "Lib/typing.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-9",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "LoggerAdapter": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 86.56,
+      "tokens": 1943,
+      "hits": [
+        [
+          "Helper.output",
+          "Lib/pydoc.py",
+          "method"
+        ],
+        [
+          "_read_output",
+          "Lib/_osx_support.py",
+          "function"
+        ],
+        [
+          "OutputChecker",
+          "Lib/doctest.py",
+          "class"
+        ],
+        [
+          "_read_cmd_output",
+          "Lib/_aix_support.py",
+          "function"
+        ],
+        [
+          "OutputChecker.output_difference",
+          "Lib/doctest.py",
+          "method"
+        ],
+        [
+          "DEFAULT_LOGGING_CONFIG_PORT",
+          "Lib/logging/config.py",
+          "constant"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-9",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "LoggerAdapter": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 74.281,
+      "tokens": 1924,
+      "hits": [
+        [
+          "LoggerAdapter.log",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "socket",
+          "Lib/socket.py",
+          "class"
+        ],
+        [
+          "LoggerAdapter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "_Unparser.require_parens",
+          "Lib/ast.py",
+          "method"
+        ],
+        [
+          "LoggerAdapter.process",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "Decimal.scaleb",
+          "Lib/_pydecimal.py",
+          "method"
+        ],
+        [
+          "_TemporaryFileCloser",
+          "Lib/tempfile.py",
+          "class"
+        ],
+        [
+          "import.logging.handlers",
+          "Lib/logging/config.py",
+          "import"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-11",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "Filter": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 72.62,
+      "tokens": 1985,
+      "hits": [
+        [
+          "Handler",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "_ActionsContainer._get_handler",
+          "Lib/argparse.py",
+          "method"
+        ],
+        [
+          "_clearExistingHandlers",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "getHandlerNames",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "Handler.handle",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "_addHandlerRef",
+          "Lib/logging/__init__.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-11",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "Filter": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 91.259,
+      "tokens": 1972,
+      "hits": [
+        [
+          "_install_handlers",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "_clearExistingHandlers",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "Logger.hasHandlers",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "Logger.callHandlers",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "ForkingMixIn",
+          "Lib/socketserver.py",
+          "class"
+        ],
+        [
+          "ThreadingMixIn",
+          "Lib/socketserver.py",
+          "class"
+        ],
+        [
+          "DictConfigurator.add_handlers",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "InvalidContext.handle",
+          "Lib/_pydecimal.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-12",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "QueueHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 88.426,
+      "tokens": 1906,
+      "hits": [
+        [
+          "TimedRotatingFileHandler.getFilesToDelete",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "FileHandler",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "fileConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "_unlock_file",
+          "Lib/mailbox.py",
+          "function"
+        ],
+        [
+          "RotatingFileHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "_is_single_bit",
+          "Lib/enum.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-12",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "QueueHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 71.496,
+      "tokens": 1976,
+      "hits": [
+        [
+          "import.logging.handlers",
+          "Lib/logging/config.py",
+          "import"
+        ],
+        [
+          "import.logging",
+          "Lib/hashlib.py",
+          "import"
+        ],
+        [
+          "import.logging",
+          "Lib/logging/config.py",
+          "import"
+        ],
+        [
+          "import.logging",
+          "Lib/logging/handlers.py",
+          "import"
+        ],
+        [
+          "FileHandler",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "listen.ConfigStreamHandler",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "FileHandler.__init__",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "RotatingFileHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "StreamHandler",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "LoggerAdapter",
+          "Lib/logging/__init__.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-13",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "RotatingFileHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 73.737,
+      "tokens": 1930,
+      "hits": [
+        [
+          "_unlock_file",
+          "Lib/mailbox.py",
+          "function"
+        ],
+        [
+          "_lock_file",
+          "Lib/mailbox.py",
+          "function"
+        ],
+        [
+          "dictConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "RotatingFileHandler.shouldRollover",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "BytesIO",
+          "Lib/_pyio.py",
+          "class"
+        ],
+        [
+          "BaseRotatingHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-13",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "RotatingFileHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 88.22,
+      "tokens": 1974,
+      "hits": [
+        [
+          "_unlock_file",
+          "Lib/mailbox.py",
+          "function"
+        ],
+        [
+          "_lock_file",
+          "Lib/mailbox.py",
+          "function"
+        ],
+        [
+          "_ProxyFile",
+          "Lib/mailbox.py",
+          "class"
+        ],
+        [
+          "_PartialFile",
+          "Lib/mailbox.py",
+          "class"
+        ],
+        [
+          "fileConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "FileIO",
+          "Lib/_pyio.py",
+          "class"
+        ],
+        [
+          "RotatingFileHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-14",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "Formatter": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 81.404,
+      "tokens": 1965,
+      "hits": [
+        [
+          "_STYLES",
+          "Lib/logging/__init__.py",
+          "constant"
+        ],
+        [
+          "_can_use",
+          "Lib/selectors.py",
+          "function"
+        ],
+        [
+          "socket._sendfile_use_sendfile",
+          "Lib/socket.py",
+          "method"
+        ],
+        [
+          "_use_posix_spawn",
+          "Lib/subprocess.py",
+          "function"
+        ],
+        [
+          "socket._sendfile_use_send",
+          "Lib/socket.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-14",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "Formatter": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 69.401,
+      "tokens": 1943,
+      "hits": [
+        [
+          "Handler.format",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "PercentStyle.usesTime",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "Formatter",
+          "Lib/string.py",
+          "class"
+        ],
+        [
+          "StringTemplateStyle.usesTime",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "StringTemplateStyle._format",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "USER",
+          "Lib/imaplib.py",
+          "constant"
+        ],
+        [
+          "Formatter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "POP3.user",
+          "Lib/poplib.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-15",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "setLogRecordFactory": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 68.277,
+      "tokens": 1893,
+      "hits": [
+        [
+          "LogRecord.__init__",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "LogRecord.__repr__",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "Logger._log",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "Logger.makeRecord",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "setLogRecordFactory",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "makeLogRecord",
+          "Lib/logging/__init__.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-15",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "setLogRecordFactory": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 82.306,
+      "tokens": 1893,
+      "hits": [
+        [
+          "LogRecord",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "LogRecord.__init__",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "LogRecord.__repr__",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "makeLogRecord",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "setLogRecordFactory",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "HTTPHandler.mapLogRecord",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "getLogRecordFactory",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "LogRecord.getMessage",
+          "Lib/logging/__init__.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-18",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "dictConfig": [
+          "Lib/logging/config.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 94.063,
+      "tokens": 1975,
+      "hits": [
+        [
+          "_Example",
+          "Lib/pickletools.py",
+          "class"
+        ],
+        [
+          "Example.__hash__",
+          "Lib/doctest.py",
+          "method"
+        ],
+        [
+          "Example.__eq__",
+          "Lib/doctest.py",
+          "method"
+        ],
+        [
+          "_Example.__init__",
+          "Lib/pickletools.py",
+          "method"
+        ],
+        [
+          "WeakKeyDictionary.__or__",
+          "Lib/weakref.py",
+          "method"
+        ],
+        [
+          "_Unpickler.load_empty_dictionary",
+          "Lib/pickle.py",
+          "method"
+        ],
+        [
+          "DocTestParser._parse_example",
+          "Lib/doctest.py",
+          "method"
+        ],
+        [
+          "any",
+          "Lib/tokenize.py",
+          "function"
+        ],
+        [
+          "Parameter.annotation",
+          "Lib/inspect.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-18",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "dictConfig": [
+          "Lib/logging/config.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 78.105,
+      "tokens": 1929,
+      "hits": [
+        [
+          "any",
+          "Lib/tokenize.py",
+          "function"
+        ],
+        [
+          "parse_config_h",
+          "Lib/sysconfig.py",
+          "function"
+        ],
+        [
+          "Parameter.annotation",
+          "Lib/inspect.py",
+          "method"
+        ],
+        [
+          "DictConfigurator.configure",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "_AnyMeta",
+          "Lib/typing.py",
+          "class"
+        ],
+        [
+          "config_dict",
+          "Lib/turtle.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-19",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "BaseRotatingHandler.rotate": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 73.156,
+      "tokens": 1995,
+      "hits": [
+        [
+          "DictConfigurator",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "dictConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "BaseRotatingHandler.rotation_filename",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "BytesIO",
+          "Lib/_pyio.py",
+          "class"
+        ],
+        [
+          "BaseRotatingHandler.rotate",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "RawIOBase.readall",
+          "Lib/_pyio.py",
+          "method"
+        ],
+        [
+          "BaseRotatingHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-19",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "BaseRotatingHandler.rotate": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 90.898,
+      "tokens": 1964,
+      "hits": [
+        [
+          "log",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "Logger.log",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "LoggerAdapter.log",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "and_",
+          "Lib/operator.py",
+          "function"
+        ],
+        [
+          "customize_compiler",
+          "Lib/_osx_support.py",
+          "function"
+        ],
+        [
+          "Set.__and__",
+          "Lib/_collections_abc.py",
+          "method"
+        ],
+        [
+          "Integral.__and__",
+          "Lib/numbers.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-23",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "DictConfigurator.configure_handler": [
+          "Lib/logging/config.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 91.699,
+      "tokens": 1868,
+      "hits": [
+        [
+          "dictConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "config_dict",
+          "Lib/turtle.py",
+          "function"
+        ],
+        [
+          "DictConfigurator.add_handlers",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "RawConfigParser.read_dict",
+          "Lib/configparser.py",
+          "method"
+        ],
+        [
+          "DICT",
+          "Lib/pickle.py",
+          "constant"
+        ],
+        [
+          "DictConfigurator",
+          "Lib/logging/config.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-23",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "DictConfigurator.configure_handler": [
+          "Lib/logging/config.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 70.124,
+      "tokens": 1990,
+      "hits": [
+        [
+          "DictConfigurator.configure_handler",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "DictConfigurator.add_handlers",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "DictConfigurator.configure",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "dictConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "DictConfigurator",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "DictConfigurator.configure_filter",
+          "Lib/logging/config.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-25",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "DictConfigurator.configure_filter": [
+          "Lib/logging/config.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 69.692,
+      "tokens": 1969,
+      "hits": [
+        [
+          "_handle_existing_loggers",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "DictConfigurator.configure_filter",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "DictConfigurator.add_filters",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "DictConfigurator.configure",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "dictConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "import.itertools.filterfalse",
+          "Lib/filecmp.py",
+          "import"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-25",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "DictConfigurator.configure_filter": [
+          "Lib/logging/config.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 93.052,
+      "tokens": 1960,
+      "hits": [
+        [
+          "dictConfig",
+          "Lib/logging/config.py",
+          "function"
+        ],
+        [
+          "config_dict",
+          "Lib/turtle.py",
+          "function"
+        ],
+        [
+          "DictConfigurator.add_filters",
+          "Lib/logging/config.py",
+          "method"
+        ],
+        [
+          "RawConfigParser.read_dict",
+          "Lib/configparser.py",
+          "method"
+        ],
+        [
+          "DICT",
+          "Lib/pickle.py",
+          "constant"
+        ],
+        [
+          "_filters_mutated",
+          "Lib/warnings.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-26",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "Formatter.formatException": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 85.789,
+      "tokens": 1991,
+      "hits": [
+        [
+          "exception",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "Logger.exception",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "LoggerAdapter.exception",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "format_exception",
+          "Lib/traceback.py",
+          "function"
+        ],
+        [
+          "TracebackException",
+          "Lib/traceback.py",
+          "class"
+        ],
+        [
+          "SMTPResponseException",
+          "Lib/smtplib.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-26",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "Formatter.formatException": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 71.494,
+      "tokens": 1975,
+      "hits": [
+        [
+          "Parameter.replace",
+          "Lib/inspect.py",
+          "method"
+        ],
+        [
+          "Formatter.formatException",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "Signature.replace",
+          "Lib/inspect.py",
+          "method"
+        ],
+        [
+          "format_exception_only",
+          "Lib/traceback.py",
+          "function"
+        ],
+        [
+          "format_exception",
+          "Lib/traceback.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-28",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "MemoryHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 75.771,
+      "tokens": 1954,
+      "hits": [
+        [
+          "BufferingHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "TextIO.line_buffering",
+          "Lib/typing.py",
+          "method"
+        ],
+        [
+          "BufferingFormatter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "BufferingHandler.emit",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "BufferingHandler.shouldFlush",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "TextIOWrapper.line_buffering",
+          "Lib/_pyio.py",
+          "method"
+        ],
+        [
+          "captureWarnings",
+          "Lib/logging/__init__.py",
+          "function"
+        ],
+        [
+          "StreamHandler",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "LoggerAdapter",
+          "Lib/logging/__init__.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-28",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "MemoryHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 94.893,
+      "tokens": 1983,
+      "hits": [
+        [
+          "and_",
+          "Lib/operator.py",
+          "function"
+        ],
+        [
+          "BufferingHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "BufferingFormatter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "Set.__and__",
+          "Lib/_collections_abc.py",
+          "method"
+        ],
+        [
+          "Flag.__and__",
+          "Lib/enum.py",
+          "method"
+        ],
+        [
+          "Integral.__and__",
+          "Lib/numbers.py",
+          "method"
+        ],
+        [
+          "BufferingHandler.emit",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "TextIO.line_buffering",
+          "Lib/typing.py",
+          "method"
+        ],
+        [
+          "BufferingFormatter.__init__",
+          "Lib/logging/__init__.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-29",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "SMTPHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 83.962,
+      "tokens": 1955,
+      "hits": [
+        [
+          "BufferingHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "BufferingFormatter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "BufferingHandler.emit",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "IPv4Interface.with_prefixlen",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv4Interface.with_netmask",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv4Interface.with_hostmask",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv6Interface.with_prefixlen",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv6Interface.with_netmask",
+          "Lib/ipaddress.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-29",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "SMTPHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 72.607,
+      "tokens": 1989,
+      "hits": [
+        [
+          "SMTP.sendmail",
+          "Lib/smtplib.py",
+          "method"
+        ],
+        [
+          "MemoryHandler.flush",
+          "Lib/logging/handlers.py",
+          "method"
+        ],
+        [
+          "SMTPHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "_singlefileMailbox._post_message_hook",
+          "Lib/mailbox.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-30",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "Formatter.formatTime": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 74.94,
+      "tokens": 1908,
+      "hits": [
+        [
+          "Formatter.__init__",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "plain",
+          "Lib/pydoc.py",
+          "function"
+        ],
+        [
+          "datetime.utctimetuple",
+          "Lib/_pydatetime.py",
+          "method"
+        ],
+        [
+          "BufferingFormatter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "datetime.isoformat",
+          "Lib/_pydatetime.py",
+          "method"
+        ],
+        [
+          "format",
+          "Lib/calendar.py",
+          "function"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-30",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "Formatter.formatTime": [
+          "Lib/logging/__init__.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 95.315,
+      "tokens": 1952,
+      "hits": [
+        [
+          "UTC",
+          "Lib/_pydatetime.py",
+          "constant"
+        ],
+        [
+          "_check_utc_offset",
+          "Lib/_pydatetime.py",
+          "function"
+        ],
+        [
+          "Formatter.__init__",
+          "Lib/logging/__init__.py",
+          "method"
+        ],
+        [
+          "plain",
+          "Lib/pydoc.py",
+          "function"
+        ],
+        [
+          "datetime.utctimetuple",
+          "Lib/_pydatetime.py",
+          "method"
+        ],
+        [
+          "BufferingFormatter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "Calendar",
+          "Lib/calendar.py",
+          "class"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-34",
+      "group": "cookbook",
+      "variant": "definitions",
+      "effective": "hybrid",
+      "gold": {
+        "SysLogHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 0.0,
+      "ms": 275.395,
+      "tokens": 1904,
+      "hits": [
+        [
+          "IPv4Interface.with_prefixlen",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv4Interface.with_netmask",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv4Interface.with_hostmask",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv6Interface.with_prefixlen",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv6Interface.with_netmask",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "IPv6Interface.with_hostmask",
+          "Lib/ipaddress.py",
+          "method"
+        ],
+        [
+          "_Unparser.visit_With",
+          "Lib/ast.py",
+          "method"
+        ]
+      ]
+    },
+    {
+      "id": "cookbook-34",
+      "group": "cookbook",
+      "variant": "hybrid",
+      "effective": "hybrid",
+      "gold": {
+        "SysLogHandler": [
+          "Lib/logging/handlers.py"
+        ]
+      },
+      "recall": 1.0,
+      "ms": 71.315,
+      "tokens": 1828,
+      "hits": [
+        [
+          "import.logging.handlers",
+          "Lib/logging/config.py",
+          "import"
+        ],
+        [
+          "import.logging",
+          "Lib/hashlib.py",
+          "import"
+        ],
+        [
+          "import.logging",
+          "Lib/logging/config.py",
+          "import"
+        ],
+        [
+          "import.logging",
+          "Lib/logging/handlers.py",
+          "import"
+        ],
+        [
+          "listen.ConfigStreamHandler",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "SMTPHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ],
+        [
+          "listen.ConfigSocketReceiver",
+          "Lib/logging/config.py",
+          "class"
+        ],
+        [
+          "LoggerAdapter",
+          "Lib/logging/__init__.py",
+          "class"
+        ],
+        [
+          "DEFAULT_UDP_LOGGING_PORT",
+          "Lib/logging/handlers.py",
+          "constant"
+        ],
+        [
+          "SysLogHandler",
+          "Lib/logging/handlers.py",
+          "class"
+        ]
+      ]
+    }
+  ]
+}
