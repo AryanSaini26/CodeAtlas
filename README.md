@@ -2,9 +2,13 @@
 
 **Which callers could break if a function changes?** CodeAtlas uses Tree-sitter and SQLite to turn a repository into a searchable graph. Stratum lets developers and coding agents query that graph through a web UI, CLI, HTTP API and **30 MCP tools**.
 
-[Explore a caller trace](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#graph-view) · [Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)
+[Explore a caller trace](https://aryansaini.dev/work/stratum/#graph-view) · [Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)
 
 ![A dependency graph with nodes sized by PageRank and coloured by community](docs/assets/screenshots/03-graph.png)
+
+## Performance snapshot
+
+The [indexing run](https://github.com/AryanSaini26/CodeAtlas/blob/ae5893b24a55efe52a2fc588f3d00077a6ec8342/benchmarks/perf/report.md) indexed **481 files · 11,077 symbols · 33,036 edges in 2.28 s**. The corpus was mostly CodeAtlas itself. In a [separate retrieval study](benchmarks/transfer), fixing symbol IDs and prioritizing definitions raised mean recall from **23.8% to 52.2%** on 27 complex queries. Median latency rose from 39 to 53 ms.
 
 ## Follow a change
 
@@ -46,7 +50,7 @@ flowchart TD
 
 On **27 harder queries** in Requests, Click and Rich, prioritizing definitions raised mean symbol recall from **23.8% to 52.2%**. Median retrieval time rose from 39 to 53 ms. The policy improved 15 queries and regressed on 3. It preserved 18/18 direct lookups and found 17/20 targets on Flask and Jinja, up from 16. An extra graph hop added no recall.
 
-[Inspect a query](https://aryansaini.aryansaini2626.chatgpt.site/work/stratum/#results) · [Reproduce the five-repository test](benchmarks/transfer) · [Raw hits, timings and token counts](benchmarks/transfer/observations.json)
+[Inspect a query](https://aryansaini.dev/work/stratum/#results) · [Reproduce the five-repository test](benchmarks/transfer) · [Raw hits, timings and token counts](benchmarks/transfer/observations.json)
 
 The [CI run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50660543068/job/156322096032) rejected silent semantic fallbacks and enforced the same 2,000-token budget for every policy. Exact scoring distinguishes `Session` from `session` and ignores imports. The vector lookup now uses symbol IDs so qualified methods survive the database lookup.
 
