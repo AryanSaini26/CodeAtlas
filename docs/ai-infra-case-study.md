@@ -5,10 +5,25 @@ repository into a persistent graph, then serves that graph through a CLI, HTTP
 API, React UI, and MCP server so agents can retrieve the right context before
 editing code.
 
-The project is designed to answer one hiring-relevant question:
+## When should search prioritize definitions?
 
-> Can a local system measurably improve code-agent context retrieval without a
-> paid LLM dependency?
+A developer tracing a call needs the implementation. Someone asking how to use
+a library may learn more from an example. We can measure the cost of treating
+both questions alike by giving two rankings the same 2,000-token budget.
+
+| Evaluation | Hybrid recall | Definitions first | Interpretation |
+|---|---:|---:|---|
+| 27 complex questions on Requests, Click and Rich | 23.8% | 52.2% | The boost improved 15, tied on 9 and hurt 3. |
+| 22 Python logging cookbook topics | 40.9% | 9.1% | Hybrid won 8, tied on 13 and lost 1. |
+
+In the [logging context example](https://aryansaini.dev/work/stratum/?case=cookbook-9#results),
+hybrid retrieval returned `LoggerAdapter`. Promoting definitions displaced it.
+For that reason, the boost remains optional. The first study also had a latency
+cost. Median retrieval time rose from 39 to 53 ms, then from 30 to 43 ms on a
+rerun. Both studies use small, author-labelled sets.
+
+[Review the protocol and recorded cases](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/transfer)
+or [inspect the ranking code](https://github.com/AryanSaini26/CodeAtlas/blob/main/src/codeatlas/search/definitions.py).
 
 ## System Shape
 
@@ -26,16 +41,16 @@ The architecture has five layers:
 5. **Surfaces**: the same graph backs CLI commands, FastAPI endpoints, MCP tools,
    MCP resources, MCP prompts, SARIF export, and a React visualization.
 
-## Measured Proof
+## Measuring search quality
 
-The flagship artifact is `benchmarks/report.md`, generated from:
+Generate the local report and machine-readable results with these commands.
 
 ```bash
 codeatlas bench . --profile --eval-suite benchmarks/eval-suite.json --output benchmarks/report.md
 codeatlas bench . --profile --eval-suite benchmarks/eval-suite.json --json --output benchmarks/results.json
 ```
 
-The real-repo proof path is:
+Run the pinned open-source comparison with semantic search required.
 
 ```bash
 codeatlas bench-suite \
@@ -66,13 +81,12 @@ use `--build-semantic --require-semantic` before publishing vector-search claims
 
 The committed suite intentionally runs against the local repository so CI can
 reproduce it without network access. `benchmarks/oss-eval-suite.json` is the
-manual or scheduled proof suite for pinned OSS repos where cloning commits is
+manual or scheduled suite for pinned OSS repos where cloning commits is
 acceptable.
 
 ## Agent Outcome Evaluation
 
-Retrieval metrics prove that CodeAtlas can find relevant symbols and files. The
-next layer is outcome proof: can an agent complete the task more reliably when
+Finding the target symbol is one step. Does an agent complete more tasks when
 it receives a CodeAtlas context pack?
 
 `codeatlas agent-eval` adds that A/B harness without making CI depend on a paid
@@ -107,7 +121,7 @@ per-variant JSONL traces. Adapters are explicit (`shell`, `codex`, `claude`,
 `aider`, `mock`) and reports carry safety labels such as `dry_run`,
 `mock_agent`, `live_agent_unsandboxed`, and `live_agent_sandboxed`.
 
-The committed local proof artifact is:
+Reproduce the local mock-agent run with this command.
 
 ```bash
 codeatlas agent-eval \
@@ -129,9 +143,8 @@ codeatlas agent-eval \
 - `hybrid`: reciprocal-rank fusion between FTS and semantic candidates, with a
   deterministic PageRank fallback when semantic dependencies are absent.
 
-This gives recruiters and reviewers a concrete comparison story: the project
-does not simply claim "graph search"; it measures graph-aware retrieval against
-naive keyword search.
+Compare the graph ranking against keyword search on the same queries. Check
+the effective mode in each report before comparing results.
 
 Retrieval V2 adds hard-negative-aware suite fields and reports precision@k,
 nDCG@k, edit-localization recall, useful context density, and failure classes.
@@ -140,7 +153,7 @@ graph-neighborhood, and context-pack rows. Semantic and hybrid rows remain
 honest about fallback behavior unless generated with `--build-semantic
 --require-semantic`.
 
-## Scale And Systems Proof
+## Scale and runtime
 
 `codeatlas perf-report` renders a single scale artifact from pinned or local
 repos:
@@ -222,7 +235,7 @@ codeatlas lineage-impact raw_orders --repo examples/data-pipeline --json
 
 ## What Changed After Profiling
 
-The benchmark/eval path pushed the project toward proof over breadth:
+Profiling led to several changes in the reporting tools.
 
 - `codeatlas eval --compare` now reports retrieval quality by mode.
 - `codeatlas bench --profile --eval-suite` emits one publishable Markdown/JSON
@@ -236,15 +249,15 @@ The benchmark/eval path pushed the project toward proof over breadth:
   semantic dependencies auditable.
 - README now points to one reproduction command instead of unsupported claims.
 
-## Recruiter Narrative
+## How to test a new repository
 
-CodeAtlas demonstrates:
-
-- Systems engineering: parsers, persistence, APIs, CI, packaging, and local-first
-  deployment.
-- AI infrastructure: MCP, agent context packs, retrieval evals, and prompt
-  templates.
-- Search and graphs: FTS, semantic search, hybrid search, PageRank, impact
-  analysis, and graph traversal.
-- Production instincts: SARIF export, OpenTelemetry hooks, reproducible
-  benchmarks, deterministic tests, and no mandatory paid services.
+1. Ask a maintainer to pick a public revision, five real tasks and acceptable
+   target definitions before running either search. Reserve this set for evaluation.
+2. Index that revision once. Compare hybrid context with and without
+   `--definitions-first`. Keep `--require-semantic`, the model, the query and the
+   token budget identical. Alternate the order of the two modes.
+3. Record the commit, effective mode, qualified symbol names, elapsed time
+   and tokens for every result. Count an import as a miss when a definition
+   was requested. Keep ties and regressions in the report.
+4. Separately record whether the maintainer found the code needed for their
+   task. A gain in recall alone says little about time saved.
