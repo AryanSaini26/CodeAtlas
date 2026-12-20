@@ -168,6 +168,8 @@ def build_context_pack(
     mode: ContextMode = "pagerank",
     semantic_index: Any | None = None,
     policy: Any | None = None,
+    definitions_first: bool = False,
+    expand_graph: bool = False,
 ) -> dict[str, Any]:
     """Build a deterministic, token-budgeted context pack for an agent.
 
@@ -189,6 +191,10 @@ def build_context_pack(
         limit=limit,
         semantic_index=semantic_index,
     )
+    if definitions_first or expand_graph:
+        from codeatlas.search.definitions import definitions
+
+        ranked = definitions(store, query, ranked, expand=expand_graph)
     pagerank = store.compute_pagerank()
     include_pagerank = mode in {"pagerank", "hybrid"}
 
@@ -230,7 +236,8 @@ def build_context_pack(
         baseline_tokens += entry_tokens
         if len(selected) >= limit:
             continue
-        if selected and estimated_tokens + entry_tokens > budget_tokens:
+        strict_budget = bool(selected) or definitions_first or expand_graph
+        if strict_budget and estimated_tokens + entry_tokens > budget_tokens:
             continue
         selected.append(entry)
         selected_files.add(sym.file_path)

@@ -1,0 +1,26 @@
+{
+  "flask": [
+    ["send static file from application directory", "app", "Flask.send_static_file"],
+    ["dispatch the matched request to a view", "app", "Flask.dispatch_request"],
+    ["handle user exception in request", "app", "Flask.handle_user_exception"],
+    ["create jinja environment with options", "app", "Flask.create_jinja_environment"],
+    ["open instance resource from disk", "app", "Flask.open_instance_resource"],
+    ["match request routes in application context", "ctx", "AppContext.match_request"],
+    ["preserve current request context across a function", "ctx", "copy_current_request_context"],
+    ["open a session transaction in the test client", "testing", "FlaskClient.session_transaction"],
+    ["stream a template with context", "templating", "stream_template"],
+    ["generate url for endpoint", "helpers", "url_for"]
+  ],
+  "jinja": [
+    ["load source from file system loader", "loaders", "FileSystemLoader.get_source"],
+    ["list available templates from file system", "loaders", "FileSystemLoader.list_templates"],
+    ["lexer token stream next if matching", "lexer", "TokenStream.next_if"],
+    ["expect a particular token in stream", "lexer", "TokenStream.expect"],
+    ["parse macro definition in parser", "parser", "Parser.parse_macro"],
+    ["parse a template for loop", "parser", "Parser.parse_for"],
+    ["compile standalone expression to callable", "environment", "Environment.compile_expression"],
+    ["select first template that exists", "environment", "Environment.select_template"],
+    ["resolve variable or missing in execution context", "runtime", "Context.resolve_or_missing"],
+    ["render a template into output text", "environment", "Template.render"]
+  ]
+}

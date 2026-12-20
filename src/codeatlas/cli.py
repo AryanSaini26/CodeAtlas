@@ -1305,6 +1305,8 @@ def query(
     help="Fail if semantic/hybrid modes cannot use a real semantic index",
 )
 @click.option("--json", "as_json", is_flag=True, help="Output full context pack as JSON")
+@click.option("--definitions-first", is_flag=True, help="Prefer declarations over imports")
+@click.option("--expand-graph", is_flag=True, help="Also search one hop from top declarations")
 def context_cmd(
     query_text: str,
     db: str,
@@ -1314,6 +1316,8 @@ def context_cmd(
     build_semantic: bool,
     require_semantic: bool,
     as_json: bool,
+    definitions_first: bool,
+    expand_graph: bool,
 ) -> None:
     """Build a token-budgeted context pack for an AI coding agent."""
     import json as json_mod
@@ -1337,6 +1341,8 @@ def context_cmd(
             limit=limit,
             mode=mode,  # type: ignore[arg-type]
             semantic_index=semantic_index,
+            definitions_first=definitions_first,
+            expand_graph=expand_graph,
         )
     finally:
         store.close()
