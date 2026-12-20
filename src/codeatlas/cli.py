@@ -1182,6 +1182,7 @@ def stats(db: str, as_json: bool) -> None:
 @click.option("--limit", default=20, show_default=True)
 @click.option("--semantic", is_flag=True, help="Use semantic (vector) search")
 @click.option("--hybrid", is_flag=True, help="Use hybrid (FTS + semantic) search")
+@click.option("--prose", is_flag=True, help="Match a description with local SQLite term ranking")
 @click.option(
     "--kind",
     default=None,
@@ -1189,11 +1190,20 @@ def stats(db: str, as_json: bool) -> None:
 )
 @click.option("--json", "as_json", is_flag=True, help="Output as JSON")
 def query(
-    query: str, db: str, limit: int, semantic: bool, hybrid: bool, kind: str | None, as_json: bool
+    query: str,
+    db: str,
+    limit: int,
+    semantic: bool,
+    hybrid: bool,
+    prose: bool,
+    kind: str | None,
+    as_json: bool,
 ) -> None:
     """Search for symbols by name or docstring."""
     import json as json_mod
 
+    if prose and (semantic or hybrid):
+        raise click.UsageError("--prose cannot be combined with --semantic or --hybrid")
     store = _get_store(Path(db))
 
     # Parse comma-separated kinds
@@ -1202,7 +1212,11 @@ def query(
         parts = [k.strip() for k in kind.split(",") if k.strip()]
         kind_filter = parts[0] if len(parts) == 1 else parts
 
-    if semantic or hybrid:
+    if prose:
+        from codeatlas.search.prose import search_prose
+
+        results = search_prose(store, query, limit=limit, kind_filter=kind_filter)
+    elif semantic or hybrid:
         try:
             from codeatlas.search.embeddings import SemanticIndex
         except ImportError:

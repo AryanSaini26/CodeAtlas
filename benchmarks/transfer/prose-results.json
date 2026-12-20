@@ -1,0 +1,1483 @@
+{
+  "sqlite": "3.55.0",
+  "libraries": {
+    "pytoolz/toolz": {
+      "commit": "07f30a9c75e07a4b7095d0ec93ba4e963504f259",
+      "indexed": 69,
+      "questions": 62,
+      "scores": {
+        "literal": {
+          "top1": 8,
+          "top10": 17,
+          "mrr10": 0.18369
+        },
+        "definitions": {
+          "top1": 6,
+          "top10": 26,
+          "mrr10": 0.19328
+        },
+        "prose": {
+          "top1": 15,
+          "top10": 35,
+          "mrr10": 0.3509
+        }
+      },
+      "unique_only": {
+        "questions": 56,
+        "top10": {
+          "literal": 15,
+          "definitions": 24,
+          "prose": 33
+        }
+      },
+      "ranks": [
+        {
+          "target": "toolz/dicttoolz.py::merge",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "toolz/dicttoolz.py::merge_with",
+          "ambiguous": false,
+          "literal": 3,
+          "definitions": 4,
+          "prose": 1
+        },
+        {
+          "target": "toolz/dicttoolz.py::valmap",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/dicttoolz.py::keymap",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/dicttoolz.py::itemmap",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/dicttoolz.py::valfilter",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/dicttoolz.py::keyfilter",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/dicttoolz.py::itemfilter",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 9,
+          "prose": 2
+        },
+        {
+          "target": "toolz/dicttoolz.py::assoc",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "toolz/dicttoolz.py::dissoc",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 3
+        },
+        {
+          "target": "toolz/dicttoolz.py::assoc_in",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/dicttoolz.py::update_in",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "toolz/dicttoolz.py::get_in",
+          "ambiguous": false,
+          "literal": 9,
+          "definitions": 9,
+          "prose": 1
+        },
+        {
+          "target": "toolz/functoolz.py::identity",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/functoolz.py::apply",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/functoolz.py::thread_first",
+          "ambiguous": true,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 2
+        },
+        {
+          "target": "toolz/functoolz.py::thread_last",
+          "ambiguous": true,
+          "literal": 2,
+          "definitions": 2,
+          "prose": 3
+        },
+        {
+          "target": "toolz/functoolz.py::instanceproperty",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 8,
+          "prose": 1
+        },
+        {
+          "target": "toolz/functoolz.py::memoize",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "toolz/functoolz.py::compose",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 4,
+          "prose": 1
+        },
+        {
+          "target": "toolz/functoolz.py::compose_left",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 2,
+          "prose": 2
+        },
+        {
+          "target": "toolz/functoolz.py::pipe",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "toolz/functoolz.py::complement",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 8,
+          "prose": 8
+        },
+        {
+          "target": "toolz/functoolz.py::do",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 6
+        },
+        {
+          "target": "toolz/functoolz.py::flip",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 10,
+          "prose": 4
+        },
+        {
+          "target": "toolz/functoolz.py::is_arity",
+          "ambiguous": false,
+          "literal": 3,
+          "definitions": 3,
+          "prose": 2
+        },
+        {
+          "target": "toolz/itertoolz.py::remove",
+          "ambiguous": false,
+          "literal": 9,
+          "definitions": null,
+          "prose": 2
+        },
+        {
+          "target": "toolz/itertoolz.py::accumulate",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::groupby",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::merge_sorted",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "toolz/itertoolz.py::interleave",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "toolz/itertoolz.py::unique",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::isiterable",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 5,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::isdistinct",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::take",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::tail",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::drop",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::take_nth",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 2
+        },
+        {
+          "target": "toolz/itertoolz.py::first",
+          "ambiguous": true,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::second",
+          "ambiguous": true,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::nth",
+          "ambiguous": true,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::last",
+          "ambiguous": true,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::get",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::concat",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 3
+        },
+        {
+          "target": "toolz/itertoolz.py::concatv",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::mapcat",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 8
+        },
+        {
+          "target": "toolz/itertoolz.py::cons",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 3
+        },
+        {
+          "target": "toolz/itertoolz.py::interpose",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::frequencies",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::reduceby",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 2
+        },
+        {
+          "target": "toolz/itertoolz.py::iterate",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::sliding_window",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::partition",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 10,
+          "prose": 1
+        },
+        {
+          "target": "toolz/itertoolz.py::partition_all",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "toolz/itertoolz.py::count",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "toolz/itertoolz.py::pluck",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 6,
+          "prose": 1
+        },
+        {
+          "target": "toolz/itertoolz.py::join",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 9,
+          "prose": 9
+        },
+        {
+          "target": "toolz/itertoolz.py::diff",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 9
+        },
+        {
+          "target": "toolz/itertoolz.py::topk",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 3
+        },
+        {
+          "target": "toolz/itertoolz.py::peek",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "toolz/itertoolz.py::peekn",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 2,
+          "prose": 2
+        },
+        {
+          "target": "toolz/itertoolz.py::random_sample",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 5
+        }
+      ]
+    },
+    "more-itertools/more-itertools": {
+      "commit": "4998a257373f36e91edef7324572ed8df10f39d1",
+      "indexed": 141,
+      "questions": 140,
+      "scores": {
+        "literal": {
+          "top1": 9,
+          "top10": 27,
+          "mrr10": 0.10459
+        },
+        "definitions": {
+          "top1": 25,
+          "top10": 72,
+          "mrr10": 0.27907
+        },
+        "prose": {
+          "top1": 60,
+          "top10": 100,
+          "mrr10": 0.51766
+        }
+      },
+      "unique_only": {
+        "questions": 136,
+        "top10": {
+          "literal": 26,
+          "definitions": 70,
+          "prose": 99
+        }
+      },
+      "ranks": [
+        {
+          "target": "more_itertools/more.py::chunked",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 5
+        },
+        {
+          "target": "more_itertools/more.py::first",
+          "ambiguous": true,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::last",
+          "ambiguous": true,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::nth_or_last",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::consumer",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 5,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::ilen",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::iterate",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::with_iter",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 3
+        },
+        {
+          "target": "more_itertools/more.py::one",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::strictly_n",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 3,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::distinct_permutations",
+          "ambiguous": false,
+          "literal": 10,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::intersperse",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 9
+        },
+        {
+          "target": "more_itertools/more.py::unique_to_each",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::windowed",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 8
+        },
+        {
+          "target": "more_itertools/more.py::substrings",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::substrings_indexes",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::spy",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::interleave",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::interleave_longest",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::interleave_evenly",
+          "ambiguous": false,
+          "literal": 3,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::collapse",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 10,
+          "prose": 4
+        },
+        {
+          "target": "more_itertools/more.py::side_effect",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::sliced",
+          "ambiguous": false,
+          "literal": 3,
+          "definitions": 8,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::split_at",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::split_before",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 3,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::split_after",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::split_when",
+          "ambiguous": false,
+          "literal": 4,
+          "definitions": 5,
+          "prose": 7
+        },
+        {
+          "target": "more_itertools/more.py::split_into",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::padded",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::repeat_each",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::repeat_last",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 5,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::distribute",
+          "ambiguous": false,
+          "literal": 6,
+          "definitions": 10,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::stagger",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::zip_equal",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 2,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::zip_offset",
+          "ambiguous": false,
+          "literal": 3,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::sort_together",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 4,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::unzip",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::divide",
+          "ambiguous": false,
+          "literal": 5,
+          "definitions": 10,
+          "prose": 3
+        },
+        {
+          "target": "more_itertools/more.py::always_iterable",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 3,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::adjacent",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::groupby_transform",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::count_cycle",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::mark_ends",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::locate",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 6
+        },
+        {
+          "target": "more_itertools/more.py::longest_common_prefix",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::lstrip",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::rstrip",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 6
+        },
+        {
+          "target": "more_itertools/more.py::strip",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::always_reversible",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::consecutive_groups",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::difference",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::exactly_n",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::circular_shifts",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::make_decorator",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::map_reduce",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::rlocate",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::replace",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::partitions",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::set_partitions",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::only",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::ichunked",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 5
+        },
+        {
+          "target": "more_itertools/more.py::iequals",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::distinct_combinations",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::filter_except",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::map_except",
+          "ambiguous": false,
+          "literal": 5,
+          "definitions": null,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::map_if",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 7,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::sample",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::is_sorted",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::windowed_complete",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::all_unique",
+          "ambiguous": false,
+          "literal": 6,
+          "definitions": 3,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::nth_product",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 3,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::nth_permutation",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 5
+        },
+        {
+          "target": "more_itertools/more.py::nth_combination_with_replacement",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 3,
+          "prose": 3
+        },
+        {
+          "target": "more_itertools/more.py::value_chain",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::product_index",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::combination_index",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::combination_with_replacement_index",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::permutation_index",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::chunked_even",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 6
+        },
+        {
+          "target": "more_itertools/more.py::zip_broadcast",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::unique_in_window",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 6,
+          "prose": 7
+        },
+        {
+          "target": "more_itertools/more.py::duplicates_everseen",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::duplicates_justseen",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::classify_unique",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::minmax",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::constrained_batches",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::gray_product",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 8,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::partial_product",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::takewhile_inclusive",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::outer_product",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/more.py::iter_suppress",
+          "ambiguous": false,
+          "literal": 7,
+          "definitions": null,
+          "prose": 6
+        },
+        {
+          "target": "more_itertools/more.py::filter_map",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::powerset_of_sets",
+          "ambiguous": true,
+          "literal": null,
+          "definitions": 5,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/more.py::join_mappings",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 4
+        },
+        {
+          "target": "more_itertools/more.py::dft",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 5,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::idft",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 7,
+          "prose": 2
+        },
+        {
+          "target": "more_itertools/more.py::doublestarmap",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 10,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::take",
+          "ambiguous": false,
+          "literal": 6,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::tabulate",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::tail",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::consume",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::nth",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::all_equal",
+          "ambiguous": false,
+          "literal": 4,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::quantify",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::pad_none",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::ncycles",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::dotproduct",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::flatten",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 4
+        },
+        {
+          "target": "more_itertools/recipes.py::repeatfunc",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 3
+        },
+        {
+          "target": "more_itertools/recipes.py::grouper",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 9,
+          "prose": 6
+        },
+        {
+          "target": "more_itertools/recipes.py::roundrobin",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::partition",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::powerset",
+          "ambiguous": true,
+          "literal": 1,
+          "definitions": 6,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::unique_everseen",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 5,
+          "prose": 10
+        },
+        {
+          "target": "more_itertools/recipes.py::unique_justseen",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::unique",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 7,
+          "prose": 4
+        },
+        {
+          "target": "more_itertools/recipes.py::iter_except",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 6,
+          "prose": 3
+        },
+        {
+          "target": "more_itertools/recipes.py::first_true",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::random_product",
+          "ambiguous": false,
+          "literal": 1,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::random_permutation",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::random_combination",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 3,
+          "prose": 4
+        },
+        {
+          "target": "more_itertools/recipes.py::random_combination_with_replacement",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 9,
+          "prose": 6
+        },
+        {
+          "target": "more_itertools/recipes.py::nth_combination",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 6
+        },
+        {
+          "target": "more_itertools/recipes.py::prepend",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::convolve",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::before_and_after",
+          "ambiguous": false,
+          "literal": 2,
+          "definitions": 7,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::triplewise",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::sliding_window",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::subslices",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::polynomial_from_roots",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::iter_index",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 5,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::sieve",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::transpose",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 7,
+          "prose": 3
+        },
+        {
+          "target": "more_itertools/recipes.py::reshape",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::matmul",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::factor",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        },
+        {
+          "target": "more_itertools/recipes.py::polynomial_eval",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 3
+        },
+        {
+          "target": "more_itertools/recipes.py::sum_of_squares",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 1,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::polynomial_derivative",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": 2,
+          "prose": 1
+        },
+        {
+          "target": "more_itertools/recipes.py::totient",
+          "ambiguous": false,
+          "literal": null,
+          "definitions": null,
+          "prose": null
+        }
+      ]
+    }
+  }
+}
