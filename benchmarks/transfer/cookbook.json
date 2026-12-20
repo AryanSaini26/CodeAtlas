@@ -1,0 +1,160 @@
+{
+  "commit": "2dc476bcb9142cd25d7e1d52392b73a3dcdf1756",
+  "queries": [
+    {
+      "section": 1,
+      "query": "Using logging in multiple modules",
+      "targets": [
+        "getLogger"
+      ]
+    },
+    {
+      "section": 3,
+      "query": "Multiple handlers and formatters",
+      "targets": [
+        "Logger.addHandler"
+      ]
+    },
+    {
+      "section": 4,
+      "query": "Logging to multiple destinations",
+      "targets": [
+        "Logger.addHandler"
+      ]
+    },
+    {
+      "section": 5,
+      "query": "Custom handling of levels",
+      "targets": [
+        "Logger.setLevel"
+      ]
+    },
+    {
+      "section": 6,
+      "query": "Configuration server example",
+      "targets": [
+        "config.listen"
+      ]
+    },
+    {
+      "section": 7,
+      "query": "Dealing with handlers that block",
+      "targets": [
+        "handlers.QueueHandler",
+        "handlers.QueueListener"
+      ]
+    },
+    {
+      "section": 8,
+      "query": "Sending and receiving logging events across a network",
+      "targets": [
+        "handlers.SocketHandler"
+      ]
+    },
+    {
+      "section": 9,
+      "query": "Adding contextual information to your logging output",
+      "targets": [
+        "LoggerAdapter"
+      ]
+    },
+    {
+      "section": 11,
+      "query": "Imparting contextual information in handlers",
+      "targets": [
+        "Filter"
+      ]
+    },
+    {
+      "section": 12,
+      "query": "Logging to a single file from multiple processes",
+      "targets": [
+        "handlers.QueueHandler"
+      ]
+    },
+    {
+      "section": 13,
+      "query": "Using file rotation",
+      "targets": [
+        "handlers.RotatingFileHandler"
+      ]
+    },
+    {
+      "section": 14,
+      "query": "Use of alternative formatting styles",
+      "targets": [
+        "Formatter"
+      ]
+    },
+    {
+      "section": 15,
+      "query": "Customizing LogRecord",
+      "targets": [
+        "setLogRecordFactory"
+      ]
+    },
+    {
+      "section": 18,
+      "query": "An example dictionary-based configuration",
+      "targets": [
+        "config.dictConfig"
+      ]
+    },
+    {
+      "section": 19,
+      "query": "Using a rotator and namer to customize log rotation processing",
+      "targets": [
+        "handlers.BaseRotatingHandler.rotate"
+      ]
+    },
+    {
+      "section": 23,
+      "query": "Customizing handlers with dictConfig",
+      "targets": [
+        "config.DictConfigurator.configure_handler"
+      ]
+    },
+    {
+      "section": 25,
+      "query": "Configuring filters with dictConfig",
+      "targets": [
+        "config.DictConfigurator.configure_filter"
+      ]
+    },
+    {
+      "section": 26,
+      "query": "Customized exception formatting",
+      "targets": [
+        "Formatter.formatException"
+      ]
+    },
+    {
+      "section": 28,
+      "query": "Buffering logging messages and outputting them conditionally",
+      "targets": [
+        "handlers.MemoryHandler"
+      ]
+    },
+    {
+      "section": 29,
+      "query": "Sending logging messages to email, with buffering",
+      "targets": [
+        "handlers.SMTPHandler"
+      ]
+    },
+    {
+      "section": 30,
+      "query": "Formatting times using UTC (GMT) via configuration",
+      "targets": [
+        "Formatter.formatTime"
+      ]
+    },
+    {
+      "section": 34,
+      "query": "Logging to syslog with RFC5424 support",
+      "targets": [
+        "handlers.SysLogHandler"
+      ]
+    }
+  ]
+}
