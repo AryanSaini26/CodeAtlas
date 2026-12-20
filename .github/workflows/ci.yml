@@ -93,9 +93,29 @@ jobs:
           npm audit --audit-level=moderate
           npm run compile
 
-      - name: Upload coverage to Codecov
+      - name: Preserve coverage with this CI run
         if: matrix.python-version == '3.13'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-python-3.13
+          path: coverage.xml
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Check for optional Codecov integration
+        if: matrix.python-version == '3.13'
+        id: coverage
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: |
+          if [ -n "$CODECOV_TOKEN" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload coverage to Codecov
+        if: steps.coverage.outputs.configured == 'true'
         uses: codecov/codecov-action@v4
         with:
-          file: ./coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml
           fail_ci_if_error: false
