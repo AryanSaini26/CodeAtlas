@@ -31,3 +31,38 @@ def test_only_committed_files(tmp_path: Path) -> None:
 def test_definition_beats_incidental_comment() -> None:
     docs = [("a.py", b"# memo load_refund here"), ("b.py", b"def load_refund(): pass")]
     assert rank_source(docs, "load_refund")[0] == "b.py"
+
+
+def test_reproduce_package_search(tmp_path: Path) -> None:
+    import json
+
+    from click.testing import CliRunner
+
+    from codeatlas.cli import cli
+
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], check=True, cwd=tmp_path)
+
+    git("init", "-q")
+    names = [
+        "standalone.py",
+        "lib/test_name.py",
+        "lib/tests/h.py",
+        "lib/testing/h.py",
+        "test/port.py",
+        "docs/demo.py",
+        "lib/services.py",
+        "lib/testimony.py",
+    ]
+    for name in names:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("def replay_ledger(): pass\n")
+    git("add", ".")
+    git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "base")
+    runner = CliRunner()
+    opts = ["locate-source", "replay_ledger", "--root", str(tmp_path), "--limit", "20", "--json"]
+    for extra, expected in [([], names), (["--source-only"], names[-2:])]:
+        result = runner.invoke(cli, opts + extra)
+        assert result.exit_code == 0, result.output
+        assert sorted(json.loads(result.output)) == sorted(expected)

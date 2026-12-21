@@ -1,0 +1,1025 @@
+{
+  "run": 50739068962,
+  "rows": [
+    {
+      "instance": "astropy__astropy-13033",
+      "default_ms": 773,
+      "default": [
+        "astropy/timeseries/sampled.py",
+        "astropy/timeseries/tests/test_sampled.py",
+        "astropy/timeseries/tests/test_common.py",
+        "astropy/timeseries/tests/test_binned.py",
+        "astropy/timeseries/core.py"
+      ],
+      "filtered_ms": 501,
+      "filtered": [
+        "astropy/timeseries/sampled.py",
+        "astropy/timeseries/core.py",
+        "astropy/timeseries/binned.py",
+        "astropy/timeseries/io/kepler.py",
+        "astropy/timeseries/periodograms/base.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-13236",
+      "default_ms": 620,
+      "default": [
+        "astropy/table/__init__.py",
+        "astropy/table/tests/test_mixin.py",
+        "astropy/io/misc/asdf/tags/table/tests/test_table.py",
+        "astropy/table/ndarray_mixin.py",
+        "astropy/table/tests/test_groups.py"
+      ],
+      "filtered_ms": 495,
+      "filtered": [
+        "astropy/table/__init__.py",
+        "astropy/table/ndarray_mixin.py",
+        "astropy/table/serialize.py",
+        "astropy/table/table.py",
+        "astropy/table/pprint.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-13398",
+      "default_ms": 661,
+      "default": [
+        "astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/coordinates/tests/test_intermediate_transformations.py",
+        "astropy/coordinates/tests/test_celestial_transformations.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/tests/test_regression.py"
+      ],
+      "filtered_ms": 486,
+      "filtered": [
+        "astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/builtin_frames/icrs_observed_transforms.py",
+        "astropy/coordinates/earth.py",
+        "astropy/coordinates/builtin_frames/itrs.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-13453",
+      "default_ms": 631,
+      "default": [
+        "astropy/io/ascii/ui.py",
+        "astropy/table/connect.py",
+        "astropy/io/ascii/tests/test_write.py",
+        "astropy/io/ascii/docs.py",
+        "astropy/io/ascii/core.py"
+      ],
+      "filtered_ms": 513,
+      "filtered": [
+        "astropy/io/ascii/ui.py",
+        "astropy/table/connect.py",
+        "astropy/io/ascii/docs.py",
+        "astropy/io/ascii/core.py",
+        "astropy/io/ascii/basic.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-13579",
+      "default_ms": 626,
+      "default": [
+        "astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py",
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+        "astropy/visualization/wcsaxes/wcsapi.py",
+        "astropy/visualization/wcsaxes/tests/test_wcsapi.py",
+        "astropy/wcs/wcsapi/fitswcs.py"
+      ],
+      "filtered_ms": 494,
+      "filtered": [
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+        "astropy/visualization/wcsaxes/wcsapi.py",
+        "astropy/wcs/wcsapi/fitswcs.py",
+        "astropy/wcs/wcsapi/low_level_api.py",
+        "astropy/wcs/wcsapi/conftest.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-13977",
+      "default_ms": 636,
+      "default": [
+        "astropy/units/quantity.py",
+        "astropy/units/function/core.py",
+        "astropy/utils/masked/core.py",
+        "astropy/units/structured.py",
+        "astropy/cosmology/funcs/comparison.py"
+      ],
+      "filtered_ms": 501,
+      "filtered": [
+        "astropy/units/quantity.py",
+        "astropy/units/function/core.py",
+        "astropy/utils/masked/core.py",
+        "astropy/units/structured.py",
+        "astropy/cosmology/funcs/comparison.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-14096",
+      "default_ms": 687,
+      "default": [
+        "astropy/table/tests/test_info.py",
+        "astropy/coordinates/sky_coordinate_parsers.py",
+        "astropy/coordinates/tests/test_sky_coord.py",
+        "astropy/coordinates/tests/accuracy/test_altaz_icrs.py",
+        "astropy/coordinates/baseframe.py"
+      ],
+      "filtered_ms": 491,
+      "filtered": [
+        "astropy/coordinates/sky_coordinate_parsers.py",
+        "astropy/coordinates/orbital_elements.py",
+        "astropy/io/ascii/mrt.py",
+        "astropy/coordinates/attributes.py",
+        "astropy/coordinates/baseframe.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-14309",
+      "default_ms": 633,
+      "default": [
+        "astropy/io/registry/tests/test_registries.py",
+        "astropy/io/registry/base.py",
+        "astropy/io/registry/compat.py",
+        "astropy/io/votable/connect.py",
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py"
+      ],
+      "filtered_ms": 490,
+      "filtered": [
+        "astropy/io/registry/base.py",
+        "astropy/io/registry/compat.py",
+        "astropy/io/votable/connect.py",
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+        "astropy/io/fits/hdu/hdulist.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-14369",
+      "default_ms": 644,
+      "default": [
+        "astropy/io/ascii/cds.py",
+        "astropy/io/ascii/tests/test_cds.py",
+        "astropy/io/ascii/mrt.py",
+        "astropy/io/ascii/tests/test_cds_header_from_readme.py",
+        "astropy/io/ascii/tests/test_read.py"
+      ],
+      "filtered_ms": 515,
+      "filtered": [
+        "astropy/io/ascii/cds.py",
+        "astropy/io/ascii/mrt.py",
+        "astropy/io/ascii/__init__.py",
+        "astropy/io/ascii/ui.py",
+        "astropy/units/format/cds.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "astropy__astropy-14508",
+      "default_ms": 640,
+      "default": [
+        "astropy/io/fits/hdu/compressed.py",
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/hdu/base.py",
+        "astropy/io/fits/header.py",
+        "astropy/io/fits/hdu/table.py"
+      ],
+      "filtered_ms": 511,
+      "filtered": [
+        "astropy/io/fits/hdu/compressed.py",
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/hdu/base.py",
+        "astropy/io/fits/header.py",
+        "examples/io/skip_create-large-fits.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-10097",
+      "default_ms": 743,
+      "default": [
+        "tests/validators/tests.py",
+        "django/core/validators.py",
+        "tests/auth_tests/test_validators.py",
+        "django/contrib/auth/forms.py",
+        "tests/auth_tests/test_forms.py"
+      ],
+      "filtered_ms": 494,
+      "filtered": [
+        "django/core/validators.py",
+        "django/contrib/auth/forms.py",
+        "django/contrib/auth/base_user.py",
+        "django/contrib/auth/backends.py",
+        "django/contrib/auth/management/commands/changepassword.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-10554",
+      "default_ms": 706,
+      "default": [
+        "tests/gis_tests/relatedapp/tests.py",
+        "tests/queries/test_qs_combinators.py",
+        "tests/queries/test_explain.py",
+        "tests/admin_ordering/tests.py",
+        "tests/proxy_models/models.py"
+      ],
+      "filtered_ms": 478,
+      "filtered": [
+        "django/db/models/query.py",
+        "django/views/generic/list.py",
+        "django/contrib/admin/views/main.py",
+        "django/views/generic/dates.py",
+        "django/db/models/sql/query.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-10880",
+      "default_ms": 727,
+      "default": [
+        "tests/filtered_relation/tests.py",
+        "django/db/models/aggregates.py",
+        "tests/queries/tests.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/sql/compiler.py"
+      ],
+      "filtered_ms": 494,
+      "filtered": [
+        "django/db/models/aggregates.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/sql/compiler.py",
+        "django/contrib/admin/views/main.py",
+        "django/db/models/constraints.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-10973",
+      "default_ms": 697,
+      "default": [
+        "tests/postgres_tests/test_integration.py",
+        "tests/dbshell/test_oracle.py",
+        "tests/dbshell/test_postgresql.py",
+        "tests/runtests.py",
+        "django/db/backends/sqlite3/client.py"
+      ],
+      "filtered_ms": 487,
+      "filtered": [
+        "django/db/backends/sqlite3/client.py",
+        "django/db/backends/oracle/client.py",
+        "django/db/backends/mysql/client.py",
+        "django/db/backends/postgresql/client.py",
+        "django/utils/autoreload.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-10999",
+      "default_ms": 740,
+      "default": [
+        "tests/utils_tests/test_dateparse.py",
+        "tests/utils_tests/test_duration.py",
+        "django/utils/dateparse.py",
+        "tests/invalid_models_tests/test_ordinary_fields.py",
+        "django/db/models/fields/__init__.py"
+      ],
+      "filtered_ms": 509,
+      "filtered": [
+        "django/utils/dateparse.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/backends/sqlite3/operations.py",
+        "django/forms/fields.py",
+        "django/utils/duration.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-11066",
+      "default_ms": 711,
+      "default": [
+        "django/contrib/contenttypes/management/__init__.py",
+        "tests/contenttypes_tests/test_operations.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/db/migrations/questioner.py",
+        "django/contrib/sessions/backends/file.py"
+      ],
+      "filtered_ms": 500,
+      "filtered": [
+        "django/contrib/contenttypes/management/__init__.py",
+        "django/contrib/sessions/backends/file.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/db/migrations/questioner.py",
+        "django/db/backends/sqlite3/features.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-11087",
+      "default_ms": 703,
+      "default": [
+        "tests/migrations/test_optimizer.py",
+        "django/db/migrations/autodetector.py",
+        "django/core/management/commands/squashmigrations.py",
+        "django/contrib/auth/models.py",
+        "django/db/models/sql/subqueries.py"
+      ],
+      "filtered_ms": 478,
+      "filtered": [
+        "django/db/migrations/autodetector.py",
+        "django/core/management/commands/squashmigrations.py",
+        "django/forms/formsets.py",
+        "django/contrib/auth/models.py",
+        "django/db/models/sql/subqueries.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-11095",
+      "default_ms": 732,
+      "default": [
+        "tests/admin_views/admin.py",
+        "django/contrib/admin/options.py",
+        "tests/generic_inline_admin/tests.py",
+        "tests/modeladmin/tests.py",
+        "tests/admin_inlines/admin.py"
+      ],
+      "filtered_ms": 508,
+      "filtered": [
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/sites.py",
+        "django/contrib/admin/views/autocomplete.py",
+        "django/contrib/admin/actions.py",
+        "django/contrib/auth/admin.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-11119",
+      "default_ms": 764,
+      "default": [
+        "tests/template_tests/syntax_tests/test_autoescape.py",
+        "tests/template_tests/filter_tests/test_chaining.py",
+        "tests/template_tests/filter_tests/test_join.py",
+        "tests/template_tests/filter_tests/test_autoescape.py",
+        "tests/template_tests/syntax_tests/test_filter_syntax.py"
+      ],
+      "filtered_ms": 501,
+      "filtered": [
+        "django/template/engine.py",
+        "django/template/loader.py",
+        "django/template/backends/django.py",
+        "django/template/base.py",
+        "django/contrib/gis/shortcuts.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "django__django-11138",
+      "default_ms": 752,
+      "default": [
+        "django/db/models/functions/text.py",
+        "django/db/models/functions/comparison.py",
+        "tests/gis_tests/inspectapp/tests.py",
+        "tests/timezones/tests.py",
+        "django/utils/timezone.py"
+      ],
+      "filtered_ms": 500,
+      "filtered": [
+        "django/db/models/functions/text.py",
+        "django/db/models/functions/comparison.py",
+        "django/db/backends/mysql/features.py",
+        "django/utils/timezone.py",
+        "django/db/backends/oracle/operations.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "mwaskom__seaborn-3069",
+      "default_ms": 305,
+      "default": [
+        "seaborn/_core/properties.py",
+        "seaborn/_core/plot.py",
+        "seaborn/_core/scales.py",
+        "tests/_core/test_properties.py",
+        "seaborn/_oldcore.py"
+      ],
+      "filtered_ms": 279,
+      "filtered": [
+        "seaborn/_core/properties.py",
+        "seaborn/_core/plot.py",
+        "seaborn/_core/scales.py",
+        "seaborn/_oldcore.py",
+        "seaborn/categorical.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "mwaskom__seaborn-3187",
+      "default_ms": 305,
+      "default": [
+        "seaborn/_core/properties.py",
+        "tests/_core/test_properties.py",
+        "seaborn/_core/rules.py",
+        "examples/large_distributions.py",
+        "seaborn/distributions.py"
+      ],
+      "filtered_ms": 283,
+      "filtered": [
+        "seaborn/_core/properties.py",
+        "examples/large_distributions.py",
+        "seaborn/_core/rules.py",
+        "seaborn/distributions.py",
+        "seaborn/categorical.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-4551",
+      "default_ms": 389,
+      "default": [
+        "pylint/extensions/bad_builtin.py",
+        "pylint/pyreverse/main.py",
+        "pylint/extensions/typing.py",
+        "pylint/pyreverse/writer.py",
+        "tests/functional/i/inconsistent/inconsistent_returns_noreturn.py"
+      ],
+      "filtered_ms": 317,
+      "filtered": [
+        "pylint/pyreverse/writer.py",
+        "pylint/pyreverse/main.py",
+        "pylint/extensions/bad_builtin.py",
+        "pylint/extensions/typing.py",
+        "pylint/constants.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-4604",
+      "default_ms": 390,
+      "default": [
+        "tests/functional/u/use/used_before_assignment_issue853.py",
+        "pylint/extensions/empty_comment.py",
+        "tests/functional/m/member/member_checks.py",
+        "pylint/checkers/variables.py",
+        "tests/functional/i/invalid/invalid_unary_operand_type.py"
+      ],
+      "filtered_ms": 308,
+      "filtered": [
+        "pylint/checkers/variables.py",
+        "pylint/checkers/spelling.py",
+        "pylint/utils/utils.py",
+        "pylint/extensions/empty_comment.py",
+        "pylint/checkers/strings.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-4661",
+      "default_ms": 374,
+      "default": [
+        "pylint/testutils/functional_test_file.py",
+        "doc/conf.py",
+        "tests/functional/n/no/no_self_use.py",
+        "pylint/config/__init__.py",
+        "pylint/utils/utils.py"
+      ],
+      "filtered_ms": 313,
+      "filtered": [
+        "doc/conf.py",
+        "pylint/testutils/functional_test_file.py",
+        "pylint/config/__init__.py",
+        "pylint/utils/utils.py",
+        "pylint/utils/pragma_parser.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-4970",
+      "default_ms": 377,
+      "default": [
+        "pylint/checkers/similar.py",
+        "tests/checkers/unittest_similar.py",
+        "tests/input/similar_lines_b.py",
+        "tests/input/similar_lines_a.py",
+        "tests/test_self.py"
+      ],
+      "filtered_ms": 312,
+      "filtered": [
+        "pylint/checkers/similar.py",
+        "pylint/checkers/base.py",
+        "pylint/checkers/refactoring/refactoring_checker.py",
+        "pylint/checkers/format.py",
+        "pylint/checkers/typecheck.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-6386",
+      "default_ms": 413,
+      "default": [
+        "pylint/config/utils.py",
+        "tests/config/test_config.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/config/option_manager_mixin.py",
+        "tests/regrtest_data/dummy_plugin/dummy_plugin.py"
+      ],
+      "filtered_ms": 337,
+      "filtered": [
+        "pylint/config/utils.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/config/option_manager_mixin.py",
+        "pylint/lint/base_options.py",
+        "pylint/testutils/lint_module_test.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-6528",
+      "default_ms": 429,
+      "default": [
+        "tests/checkers/unittest_utils.py",
+        "tests/functional/n/no/no_member_imports.py",
+        "tests/functional/d/disable_wrong_import_order.py",
+        "tests/test_self.py",
+        "tests/functional/u/unused/unused_private_member.py"
+      ],
+      "filtered_ms": 337,
+      "filtered": [
+        "pylint/lint/base_options.py",
+        "pylint/epylint.py",
+        "pylint/checkers/base/name_checker/checker.py",
+        "pylint/testutils/checker_test_case.py",
+        "pylint/pyreverse/main.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-6903",
+      "default_ms": 447,
+      "default": [
+        "tests/benchmark/test_baseline_benchmarks.py",
+        "pylint/lint/run.py",
+        "tests/test_check_parallel.py",
+        "tests/config/test_config.py",
+        "tests/functional/a/abstract/abstract_class_instantiated.py"
+      ],
+      "filtered_ms": 374,
+      "filtered": [
+        "pylint/lint/run.py",
+        "pylint/lint/parallel.py",
+        "pylint/checkers/raw_metrics.py",
+        "pylint/reporters/ureports/base_writer.py",
+        "pylint/lint/utils.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-7277",
+      "default_ms": 487,
+      "default": [
+        "pylint/lint/utils.py",
+        "tests/functional/r/recursion/recursion_regression_2960.py",
+        "tests/conftest.py",
+        "pylint/__init__.py",
+        "pylint/epylint.py"
+      ],
+      "filtered_ms": 376,
+      "filtered": [
+        "pylint/lint/utils.py",
+        "pylint/__init__.py",
+        "pylint/lint/parallel.py",
+        "pylint/epylint.py",
+        "pylint/testutils/_primer/primer_run_command.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pylint-dev__pylint-8898",
+      "default_ms": 497,
+      "default": [
+        "pylint/checkers/base/name_checker/checker.py",
+        "doc/data/messages/t/too-many-star-expressions/bad.py",
+        "doc/data/messages/t/too-many-boolean-expressions/bad.py",
+        "tests/functional/ext/no_self_use/no_self_use.py",
+        "pylint/checkers/base/name_checker/naming_style.py"
+      ],
+      "filtered_ms": 399,
+      "filtered": [
+        "pylint/checkers/base/name_checker/checker.py",
+        "pylint/checkers/design_analysis.py",
+        "pylint/checkers/base/name_checker/naming_style.py",
+        "doc/data/messages/t/too-many-star-expressions/bad.py",
+        "doc/data/messages/t/too-many-boolean-expressions/bad.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-2905",
+      "default_ms": 348,
+      "default": [
+        "xarray/core/indexing.py",
+        "xarray/core/utils.py",
+        "xarray/core/variable.py",
+        "xarray/coding/variables.py",
+        "xarray/core/coordinates.py"
+      ],
+      "filtered_ms": 303,
+      "filtered": [
+        "xarray/core/indexing.py",
+        "xarray/core/utils.py",
+        "xarray/coding/variables.py",
+        "xarray/core/coordinates.py",
+        "xarray/core/variable.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-3095",
+      "default_ms": 315,
+      "default": [
+        "xarray/tests/test_dataset.py",
+        "xarray/tests/test_variable.py",
+        "xarray/tests/test_conventions.py",
+        "xarray/tests/test_backends.py",
+        "xarray/tests/test_indexing.py"
+      ],
+      "filtered_ms": 289,
+      "filtered": [
+        "xarray/coding/strings.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataset.py",
+        "xarray/backends/zarr.py",
+        "xarray/core/groupby.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-3151",
+      "default_ms": 315,
+      "default": [
+        "xarray/tests/test_combine.py",
+        "xarray/core/combine.py",
+        "xarray/backends/api.py",
+        "xarray/tests/test_backends.py",
+        "xarray/tests/test_dataarray.py"
+      ],
+      "filtered_ms": 292,
+      "filtered": [
+        "xarray/core/combine.py",
+        "xarray/backends/api.py",
+        "xarray/core/merge.py",
+        "xarray/core/groupby.py",
+        "xarray/testing.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-3305",
+      "default_ms": 320,
+      "default": [
+        "xarray/core/groupby.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/tests/test_variable.py"
+      ],
+      "filtered_ms": 310,
+      "filtered": [
+        "xarray/core/groupby.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/options.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-3677",
+      "default_ms": 328,
+      "default": [
+        "xarray/core/combine.py",
+        "xarray/core/merge.py",
+        "xarray/core/indexing.py",
+        "xarray/tests/test_combine.py",
+        "xarray/core/computation.py"
+      ],
+      "filtered_ms": 297,
+      "filtered": [
+        "xarray/core/combine.py",
+        "xarray/core/merge.py",
+        "asv_bench/benchmarks/combine.py",
+        "xarray/core/indexing.py",
+        "xarray/core/alignment.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-3993",
+      "default_ms": 338,
+      "default": [
+        "xarray/tests/test_dataset.py",
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/computation.py",
+        "xarray/core/common.py"
+      ],
+      "filtered_ms": 307,
+      "filtered": [
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/computation.py",
+        "xarray/core/common.py",
+        "xarray/core/parallel.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-4075",
+      "default_ms": 329,
+      "default": [
+        "xarray/core/common.py",
+        "xarray/tests/test_weighted.py",
+        "xarray/core/weighted.py",
+        "xarray/core/dataarray.py",
+        "xarray/tests/test_dataarray.py"
+      ],
+      "filtered_ms": 296,
+      "filtered": [
+        "xarray/core/weighted.py",
+        "xarray/core/common.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/rolling_exp.py",
+        "xarray/core/dataset.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-4356",
+      "default_ms": 336,
+      "default": [
+        "xarray/core/nanops.py",
+        "xarray/core/rolling.py",
+        "xarray/core/ops.py",
+        "xarray/core/duck_array_ops.py",
+        "xarray/tests/test_duck_array_ops.py"
+      ],
+      "filtered_ms": 297,
+      "filtered": [
+        "xarray/core/nanops.py",
+        "xarray/core/rolling.py",
+        "xarray/core/ops.py",
+        "xarray/core/duck_array_ops.py",
+        "xarray/core/dask_array_ops.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-4629",
+      "default_ms": 348,
+      "default": [
+        "xarray/core/combine.py",
+        "xarray/core/concat.py",
+        "xarray/core/merge.py",
+        "xarray/tests/test_combine.py",
+        "xarray/tests/test_concat.py"
+      ],
+      "filtered_ms": 315,
+      "filtered": [
+        "xarray/core/combine.py",
+        "xarray/core/merge.py",
+        "xarray/core/concat.py",
+        "xarray/backends/api.py",
+        "xarray/core/computation.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "pydata__xarray-4687",
+      "default_ms": 360,
+      "default": [
+        "xarray/core/parallel.py",
+        "xarray/core/resample_cftime.py",
+        "xarray/core/indexes.py",
+        "xarray/core/indexing.py",
+        "xarray/core/rolling.py"
+      ],
+      "filtered_ms": 317,
+      "filtered": [
+        "xarray/core/parallel.py",
+        "xarray/core/resample_cftime.py",
+        "xarray/core/indexes.py",
+        "xarray/core/indexing.py",
+        "xarray/core/rolling.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-10844",
+      "default_ms": 477,
+      "default": [
+        "sklearn/metrics/cluster/tests/test_supervised.py",
+        "sklearn/metrics/cluster/supervised.py",
+        "sklearn/metrics/cluster/tests/test_common.py",
+        "sklearn/metrics/cluster/__init__.py",
+        "sklearn/metrics/__init__.py"
+      ],
+      "filtered_ms": 418,
+      "filtered": [
+        "sklearn/metrics/cluster/supervised.py",
+        "sklearn/metrics/cluster/__init__.py",
+        "sklearn/metrics/__init__.py",
+        "sklearn/metrics/scorer.py",
+        "sklearn/linear_model/omp.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-10908",
+      "default_ms": 476,
+      "default": [
+        "sklearn/feature_extraction/tests/test_text.py",
+        "sklearn/feature_extraction/text.py",
+        "sklearn/tests/test_pipeline.py",
+        "examples/applications/plot_topics_extraction_with_nmf_lda.py",
+        "sklearn/feature_extraction/dict_vectorizer.py"
+      ],
+      "filtered_ms": 423,
+      "filtered": [
+        "sklearn/feature_extraction/text.py",
+        "examples/applications/plot_topics_extraction_with_nmf_lda.py",
+        "sklearn/feature_extraction/dict_vectorizer.py",
+        "examples/text/plot_hashing_vs_dict_vectorizer.py",
+        "examples/model_selection/grid_search_text_feature_extraction.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-11310",
+      "default_ms": 478,
+      "default": [
+        "sklearn/grid_search.py",
+        "sklearn/model_selection/_search.py",
+        "sklearn/model_selection/tests/test_search.py",
+        "sklearn/tests/test_grid_search.py",
+        "examples/model_selection/plot_multi_metric_evaluation.py"
+      ],
+      "filtered_ms": 423,
+      "filtered": [
+        "sklearn/grid_search.py",
+        "sklearn/model_selection/_search.py",
+        "examples/model_selection/plot_multi_metric_evaluation.py",
+        "examples/applications/svm_gui.py",
+        "sklearn/naive_bayes.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-11578",
+      "default_ms": 484,
+      "default": [
+        "sklearn/linear_model/tests/test_logistic.py",
+        "sklearn/linear_model/logistic.py",
+        "examples/linear_model/plot_logistic_multinomial.py",
+        "benchmarks/bench_saga.py",
+        "sklearn/svm/classes.py"
+      ],
+      "filtered_ms": 424,
+      "filtered": [
+        "sklearn/linear_model/logistic.py",
+        "examples/linear_model/plot_logistic_multinomial.py",
+        "benchmarks/bench_saga.py",
+        "sklearn/svm/classes.py",
+        "examples/classification/plot_classification_probability.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-12585",
+      "default_ms": 506,
+      "default": [
+        "sklearn/feature_extraction/tests/test_text.py",
+        "sklearn/feature_selection/from_model.py",
+        "sklearn/ensemble/tests/test_bagging.py",
+        "sklearn/pipeline.py",
+        "sklearn/utils/estimator_checks.py"
+      ],
+      "filtered_ms": 434,
+      "filtered": [
+        "sklearn/feature_selection/from_model.py",
+        "sklearn/pipeline.py",
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/base.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-12682",
+      "default_ms": 491,
+      "default": [
+        "sklearn/decomposition/dict_learning.py",
+        "examples/decomposition/plot_sparse_coding.py",
+        "sklearn/decomposition/tests/test_dict_learning.py",
+        "sklearn/decomposition/__init__.py",
+        "sklearn/tests/test_multioutput.py"
+      ],
+      "filtered_ms": 422,
+      "filtered": [
+        "sklearn/decomposition/dict_learning.py",
+        "examples/decomposition/plot_sparse_coding.py",
+        "sklearn/decomposition/__init__.py",
+        "sklearn/linear_model/least_angle.py",
+        "examples/linear_model/plot_lasso_dense_vs_sparse_data.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-12973",
+      "default_ms": 496,
+      "default": [
+        "sklearn/linear_model/least_angle.py",
+        "sklearn/linear_model/tests/test_least_angle.py",
+        "examples/linear_model/plot_lasso_model_selection.py",
+        "sklearn/linear_model/__init__.py",
+        "sklearn/preprocessing/tests/test_imputation.py"
+      ],
+      "filtered_ms": 429,
+      "filtered": [
+        "sklearn/linear_model/least_angle.py",
+        "examples/linear_model/plot_lasso_model_selection.py",
+        "sklearn/linear_model/__init__.py",
+        "sklearn/utils/__init__.py",
+        "sklearn/linear_model/coordinate_descent.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-13124",
+      "default_ms": 502,
+      "default": [
+        "sklearn/model_selection/tests/test_split.py",
+        "examples/model_selection/plot_cv_indices.py",
+        "sklearn/model_selection/_split.py",
+        "sklearn/model_selection/__init__.py",
+        "examples/feature_selection/plot_rfe_with_cross_validation.py"
+      ],
+      "filtered_ms": 435,
+      "filtered": [
+        "examples/model_selection/plot_cv_indices.py",
+        "sklearn/model_selection/_split.py",
+        "sklearn/model_selection/__init__.py",
+        "examples/feature_selection/plot_rfe_with_cross_validation.py",
+        "examples/feature_selection/plot_permutation_test_for_classification.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-13135",
+      "default_ms": 519,
+      "default": [
+        "sklearn/preprocessing/_discretization.py",
+        "sklearn/preprocessing/tests/test_discretization.py",
+        "examples/preprocessing/plot_discretization.py",
+        "examples/preprocessing/plot_discretization_strategies.py",
+        "examples/preprocessing/plot_discretization_classification.py"
+      ],
+      "filtered_ms": 431,
+      "filtered": [
+        "sklearn/preprocessing/_discretization.py",
+        "examples/preprocessing/plot_discretization.py",
+        "examples/preprocessing/plot_discretization_strategies.py",
+        "examples/preprocessing/plot_discretization_classification.py",
+        "sklearn/preprocessing/__init__.py"
+      ],
+      "identical": true
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-13328",
+      "default_ms": 491,
+      "default": [
+        "sklearn/linear_model/huber.py",
+        "sklearn/linear_model/tests/test_huber.py",
+        "examples/linear_model/plot_robust_fit.py",
+        "examples/linear_model/plot_huber_vs_ridge.py",
+        "sklearn/linear_model/__init__.py"
+      ],
+      "filtered_ms": 435,
+      "filtered": [
+        "sklearn/linear_model/huber.py",
+        "examples/linear_model/plot_robust_fit.py",
+        "examples/linear_model/plot_huber_vs_ridge.py",
+        "sklearn/linear_model/__init__.py",
+        "sklearn/utils/validation.py"
+      ],
+      "identical": true
+    }
+  ]
+}

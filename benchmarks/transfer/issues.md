@@ -36,4 +36,14 @@ All | 51 | 21 / 38 | 23 / 40 | 25 / 42
 
 The two-hit top-five difference over full-text search is small. This sample does not establish a universal advantage. The original command still uses the persistent symbol index. The new command scans committed Python files in memory and trades startup time for coverage.
 
-Recompute the tables with `python benchmarks/transfer/check_issues.py`. For the network replay install the project and pyarrow, then run `python benchmarks/transfer/issues.py --verified`. Omit the flag for Lite. The live command also includes tracked tests and skips files above 2 MB. The reproduction uses the source-only corpus described above.
+Recompute the tables with `python benchmarks/transfer/check_issues.py`. For the network replay install the project and pyarrow, then run `python benchmarks/transfer/issues.py --verified`. Omit the flag for Lite. The default command also includes tracked tests and skips files above 2 MB.
+
+## Does the installed command reproduce the ranking?
+
+I ran both modes of the installed CLI on the same 51 issues. By default, a changed source file came first 10 times and reached the top five 34 times. With `--source-only` the counts were 25 and 42. All 51 filtered lists matched the original ordered paths exactly, including misses. This is a replay, not 51 new issues. The source-only target favors filtering out tests.
+
+Use the default for test failures and standalone scripts. Use the filter for implementation search in Python packages. It skips top-level files, test_*.py and the test, tests, testing and docs directories. Both modes read tracked regular Python files up to 2,000,000 bytes without importing them.
+
+Reproduce with `python benchmarks/transfer/cli_replay.py` after installation with pyarrow, Git and curl. It creates temporary Git repositories from the pre-fix Python files. Each query starts a new process and scans the snapshot. Default ran before filtered each time, so the timings do not isolate a speedup.
+
+[Raw lists and timings](cli-replay.json) · [Reproduction run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50739068962)
