@@ -70,6 +70,20 @@ def main():
                 )
             )
         lines.append("")
+    replay = json.loads((HERE / "cli-replay.json").read_text())
+    samples = replay["rows"]
+    assert len(samples) == 51
+    for case, original in zip(samples, rows, strict=True):
+        assert case["instance"] == original["instance"]
+        assert case["identical"] and case["filtered"] == original["enhanced"]
+        assert all(0 < case[k + "_ms"] for k in ("default", "filtered"))
+        case["targets"] = original["targets"]
+    assert [score(samples, k, n) for k in ["default", "filtered"] for n in (1, 5)] == [
+        10,
+        34,
+        25,
+        42,
+    ]
     lines += [
         "The two-hit top-five difference over full-text search is small. "
         "This sample does not establish a universal advantage. The original command "
@@ -79,8 +93,28 @@ def main():
         "Recompute the tables with `python benchmarks/transfer/check_issues.py`. "
         "For the network replay install the project and pyarrow, then run "
         "`python benchmarks/transfer/issues.py --verified`. Omit the flag for Lite. "
-        "The live command also includes tracked tests and skips files above 2 MB. "
-        "The reproduction uses the source-only corpus described above.",
+        "The default command also includes tracked tests and skips files above 2 MB.",
+        "",
+        "## Does the installed command reproduce the ranking?",
+        "",
+        "I ran both modes of the installed CLI on the same 51 issues. By default, "
+        "a changed source file came first 10 times and reached the top five 34 times. "
+        "With `--source-only` the counts were 25 and 42. All 51 filtered lists matched "
+        "the original ordered paths exactly, including misses. This is a replay, not "
+        "51 new issues. The source-only target favors filtering out tests.",
+        "",
+        "Use the default for test failures and standalone scripts. Use the filter "
+        "for implementation search in Python packages. It skips top-level files, "
+        "test_*.py and the test, tests, testing and docs directories. Both modes "
+        "read tracked regular Python files up to 2,000,000 bytes without importing them.",
+        "",
+        "Reproduce with `python benchmarks/transfer/cli_replay.py` after installation "
+        "with pyarrow, Git and curl. It creates temporary Git repositories from the "
+        "pre-fix Python files. Each query starts a new process and scans the snapshot. "
+        "Default ran before filtered each time, so the timings do not isolate a speedup.",
+        "",
+        "[Raw lists and timings](cli-replay.json) · "
+        "[Reproduction run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50739068962)",
         "",
     ]
     (HERE / "issues.md").write_text("\n".join(lines))

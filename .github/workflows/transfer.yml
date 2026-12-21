@@ -32,6 +32,7 @@ jobs:
       - run: python -m pip install '.[search]'
       - run: python benchmarks/transfer/prose.py > prose-fresh.json
       - run: python benchmarks/transfer/gate.py
+      - run: python benchmarks/transfer/check_issues.py && git diff --exit-code -- benchmarks/transfer/issues.md
       - run: python benchmarks/transfer/cookbook.py
       - run: python benchmarks/transfer/measure.py
       - name: Repeat local retrieval and reranker comparison
