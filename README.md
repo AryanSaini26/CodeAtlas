@@ -14,6 +14,10 @@
 
 ## Performance snapshot
 
+[Search at one million lines](benchmarks/transfer/scale.md) · 5,764 public functions, **5.6 ms p95** for 200 local prose queries at the largest checkpoint. Every temporary symbol appeared after editing and disappeared on restore. This isolates SQLite lexical retrieval. [Raw three-run results](benchmarks/transfer/scale-results.json).
+
+On the smaller 202-description corpus the target ranked **first 75 times**, up from 31. The new mode lost nine previous top-ten hits, so exact identifier lookup stays available.
+
 The [indexing run](https://github.com/AryanSaini26/CodeAtlas/blob/ae5893b24a55efe52a2fc588f3d00077a6ec8342/benchmarks/perf/report.md) indexed **481 files · 11,077 symbols · 33,036 edges in 2.28 s**. The corpus was mostly CodeAtlas itself. In a [separate retrieval study](benchmarks/transfer), fixing symbol IDs and prioritizing definitions raised mean recall from **23.8% to 52.2%** on 27 complex queries. Median latency rose from 39 to 53 ms.
 
 ## Follow a change

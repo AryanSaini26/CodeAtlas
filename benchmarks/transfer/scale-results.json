@@ -1,0 +1,413 @@
+[
+  {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "packages": {
+      "httpx": "0.28.1",
+      "fastapi": "0.141.1",
+      "pydantic": "2.13.4",
+      "openpyxl": "3.1.5",
+      "reportlab": "4.4.10",
+      "pypdf": "6.21.4",
+      "fonttools": "4.61.1",
+      "matplotlib": "3.10.8",
+      "pandas": "2.2.3",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0"
+    },
+    "results": [
+      {
+        "lines": 100775,
+        "files": 369,
+        "skipped": 11,
+        "corpus_sha256": "bda27e7bc85a2827f12f0d0b6b1fe4580c0cacca01aad53121f240aea957870e",
+        "symbols": 672,
+        "parse_and_index_s": 0.883,
+        "lookup_ms": {
+          "p50": 0.528,
+          "p95": 1.027,
+          "p99": 1.529
+        },
+        "single_file_ms": {
+          "p50": 0.729,
+          "p95": 7.629,
+          "p99": 7.709
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 82,
+        "top10": 153,
+        "peak_rss_kib": 43232
+      },
+      {
+        "lines": 500114,
+        "files": 1129,
+        "skipped": 21,
+        "corpus_sha256": "40d3f47072c5ba3cb46d741ab34b12df6ce45e7102f623253b67a956d205c047",
+        "symbols": 2730,
+        "parse_and_index_s": 4.769,
+        "lookup_ms": {
+          "p50": 0.663,
+          "p95": 1.415,
+          "p99": 1.748
+        },
+        "single_file_ms": {
+          "p50": 1.493,
+          "p95": 17.753,
+          "p99": 21.76
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 68,
+        "top10": 129,
+        "peak_rss_kib": 81264
+      },
+      {
+        "lines": 1000121,
+        "files": 1944,
+        "skipped": 46,
+        "corpus_sha256": "d030eff7049c4e00228e6d5b9e7872bbe67f3c9ff7abf780a196f089160715be",
+        "symbols": 5764,
+        "parse_and_index_s": 8.915,
+        "lookup_ms": {
+          "p50": 2.066,
+          "p95": 5.604,
+          "p99": 6.565
+        },
+        "single_file_ms": {
+          "p50": 1.85,
+          "p95": 23.039,
+          "p99": 31.482
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 78,
+        "top10": 140,
+        "peak_rss_kib": 109180
+      }
+    ],
+    "skipped": [
+      "pydantic/config.py",
+      "pydantic/deprecated/class_validators.py",
+      "pydantic/deprecated/decorator.py",
+      "pydantic/fields.py",
+      "pydantic/functional_serializers.py",
+      "pydantic/functional_validators.py",
+      "pydantic/main.py",
+      "pydantic/v1/class_validators.py",
+      "pydantic/v1/decorator.py",
+      "pydantic/v1/main.py",
+      "pydantic/validate_call_decorator.py",
+      "fontTools/merge/layout.py",
+      "fontTools/merge/tables.py",
+      "fontTools/subset/__init__.py",
+      "fontTools/ttLib/scaleUpem.py",
+      "fontTools/ttLib/tables/_n_a_m_e.py",
+      "fontTools/unicodedata/__init__.py",
+      "fontTools/varLib/featureVars.py",
+      "fontTools/varLib/merger.py",
+      "matplotlib/pyplot.py",
+      "pandas/compat/numpy/function.py",
+      "pandas/core/array_algos/take.py",
+      "pandas/core/arrays/datetimelike.py",
+      "pandas/core/arrays/datetimes.py",
+      "pandas/core/arrays/period.py",
+      "pandas/core/arrays/sparse/array.py",
+      "pandas/core/common.py",
+      "pandas/core/construction.py",
+      "pandas/core/dtypes/cast.py",
+      "pandas/core/dtypes/missing.py",
+      "pandas/core/methods/to_dict.py",
+      "pandas/core/missing.py",
+      "pandas/core/reshape/concat.py",
+      "pandas/core/tools/datetimes.py",
+      "pandas/core/tools/timedeltas.py",
+      "pandas/io/common.py",
+      "pandas/io/excel/_base.py",
+      "pandas/io/excel/_util.py",
+      "pandas/io/json/_json.py",
+      "pandas/io/parsers/readers.py",
+      "pandas/io/sas/sasreader.py",
+      "pandas/io/sql.py",
+      "pandas/util/_validators.py",
+      "scipy/_lib/array_api_compat/common/_helpers.py",
+      "scipy/_lib/array_api_extra/_lib/_funcs.py",
+      "scipy/_lib/array_api_extra/_lib/_lazy.py"
+    ]
+  },
+  {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "packages": {
+      "httpx": "0.28.1",
+      "fastapi": "0.141.1",
+      "pydantic": "2.13.4",
+      "openpyxl": "3.1.5",
+      "reportlab": "4.4.10",
+      "pypdf": "6.21.4",
+      "fonttools": "4.61.1",
+      "matplotlib": "3.10.8",
+      "pandas": "2.2.3",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0"
+    },
+    "results": [
+      {
+        "lines": 100775,
+        "files": 369,
+        "skipped": 11,
+        "corpus_sha256": "bda27e7bc85a2827f12f0d0b6b1fe4580c0cacca01aad53121f240aea957870e",
+        "symbols": 672,
+        "parse_and_index_s": 0.853,
+        "lookup_ms": {
+          "p50": 0.536,
+          "p95": 1.405,
+          "p99": 2.683
+        },
+        "single_file_ms": {
+          "p50": 1.11,
+          "p95": 7.985,
+          "p99": 8.581
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 82,
+        "top10": 153,
+        "peak_rss_kib": 43236
+      },
+      {
+        "lines": 500114,
+        "files": 1129,
+        "skipped": 21,
+        "corpus_sha256": "40d3f47072c5ba3cb46d741ab34b12df6ce45e7102f623253b67a956d205c047",
+        "symbols": 2730,
+        "parse_and_index_s": 4.681,
+        "lookup_ms": {
+          "p50": 0.741,
+          "p95": 1.559,
+          "p99": 2.043
+        },
+        "single_file_ms": {
+          "p50": 1.365,
+          "p95": 19.629,
+          "p99": 28.424
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 68,
+        "top10": 129,
+        "peak_rss_kib": 81496
+      },
+      {
+        "lines": 1000121,
+        "files": 1944,
+        "skipped": 46,
+        "corpus_sha256": "d030eff7049c4e00228e6d5b9e7872bbe67f3c9ff7abf780a196f089160715be",
+        "symbols": 5764,
+        "parse_and_index_s": 9.507,
+        "lookup_ms": {
+          "p50": 2.124,
+          "p95": 6.441,
+          "p99": 10.133
+        },
+        "single_file_ms": {
+          "p50": 1.238,
+          "p95": 25.033,
+          "p99": 29.691
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 78,
+        "top10": 140,
+        "peak_rss_kib": 109604
+      }
+    ],
+    "skipped": [
+      "pydantic/config.py",
+      "pydantic/deprecated/class_validators.py",
+      "pydantic/deprecated/decorator.py",
+      "pydantic/fields.py",
+      "pydantic/functional_serializers.py",
+      "pydantic/functional_validators.py",
+      "pydantic/main.py",
+      "pydantic/v1/class_validators.py",
+      "pydantic/v1/decorator.py",
+      "pydantic/v1/main.py",
+      "pydantic/validate_call_decorator.py",
+      "fontTools/merge/layout.py",
+      "fontTools/merge/tables.py",
+      "fontTools/subset/__init__.py",
+      "fontTools/ttLib/scaleUpem.py",
+      "fontTools/ttLib/tables/_n_a_m_e.py",
+      "fontTools/unicodedata/__init__.py",
+      "fontTools/varLib/featureVars.py",
+      "fontTools/varLib/merger.py",
+      "matplotlib/pyplot.py",
+      "pandas/compat/numpy/function.py",
+      "pandas/core/array_algos/take.py",
+      "pandas/core/arrays/datetimelike.py",
+      "pandas/core/arrays/datetimes.py",
+      "pandas/core/arrays/period.py",
+      "pandas/core/arrays/sparse/array.py",
+      "pandas/core/common.py",
+      "pandas/core/construction.py",
+      "pandas/core/dtypes/cast.py",
+      "pandas/core/dtypes/missing.py",
+      "pandas/core/methods/to_dict.py",
+      "pandas/core/missing.py",
+      "pandas/core/reshape/concat.py",
+      "pandas/core/tools/datetimes.py",
+      "pandas/core/tools/timedeltas.py",
+      "pandas/io/common.py",
+      "pandas/io/excel/_base.py",
+      "pandas/io/excel/_util.py",
+      "pandas/io/json/_json.py",
+      "pandas/io/parsers/readers.py",
+      "pandas/io/sas/sasreader.py",
+      "pandas/io/sql.py",
+      "pandas/util/_validators.py",
+      "scipy/_lib/array_api_compat/common/_helpers.py",
+      "scipy/_lib/array_api_extra/_lib/_funcs.py",
+      "scipy/_lib/array_api_extra/_lib/_lazy.py"
+    ]
+  },
+  {
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "packages": {
+      "httpx": "0.28.1",
+      "fastapi": "0.141.1",
+      "pydantic": "2.13.4",
+      "openpyxl": "3.1.5",
+      "reportlab": "4.4.10",
+      "pypdf": "6.21.4",
+      "fonttools": "4.61.1",
+      "matplotlib": "3.10.8",
+      "pandas": "2.2.3",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0"
+    },
+    "results": [
+      {
+        "lines": 100775,
+        "files": 369,
+        "skipped": 11,
+        "corpus_sha256": "bda27e7bc85a2827f12f0d0b6b1fe4580c0cacca01aad53121f240aea957870e",
+        "symbols": 672,
+        "parse_and_index_s": 0.824,
+        "lookup_ms": {
+          "p50": 0.519,
+          "p95": 0.962,
+          "p99": 1.334
+        },
+        "single_file_ms": {
+          "p50": 1.338,
+          "p95": 12.502,
+          "p99": 24.837
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 82,
+        "top10": 153,
+        "peak_rss_kib": 43232
+      },
+      {
+        "lines": 500114,
+        "files": 1129,
+        "skipped": 21,
+        "corpus_sha256": "40d3f47072c5ba3cb46d741ab34b12df6ce45e7102f623253b67a956d205c047",
+        "symbols": 2730,
+        "parse_and_index_s": 4.32,
+        "lookup_ms": {
+          "p50": 0.693,
+          "p95": 1.704,
+          "p99": 2.206
+        },
+        "single_file_ms": {
+          "p50": 1.407,
+          "p95": 18.531,
+          "p99": 26.333
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 68,
+        "top10": 129,
+        "peak_rss_kib": 81352
+      },
+      {
+        "lines": 1000121,
+        "files": 1944,
+        "skipped": 46,
+        "corpus_sha256": "d030eff7049c4e00228e6d5b9e7872bbe67f3c9ff7abf780a196f089160715be",
+        "symbols": 5764,
+        "parse_and_index_s": 7.766,
+        "lookup_ms": {
+          "p50": 1.588,
+          "p95": 4.075,
+          "p99": 5.455
+        },
+        "single_file_ms": {
+          "p50": 0.941,
+          "p95": 13.073,
+          "p99": 18.516
+        },
+        "restored": 30,
+        "queries": 200,
+        "top1": 78,
+        "top10": 140,
+        "peak_rss_kib": 109520
+      }
+    ],
+    "skipped": [
+      "pydantic/config.py",
+      "pydantic/deprecated/class_validators.py",
+      "pydantic/deprecated/decorator.py",
+      "pydantic/fields.py",
+      "pydantic/functional_serializers.py",
+      "pydantic/functional_validators.py",
+      "pydantic/main.py",
+      "pydantic/v1/class_validators.py",
+      "pydantic/v1/decorator.py",
+      "pydantic/v1/main.py",
+      "pydantic/validate_call_decorator.py",
+      "fontTools/merge/layout.py",
+      "fontTools/merge/tables.py",
+      "fontTools/subset/__init__.py",
+      "fontTools/ttLib/scaleUpem.py",
+      "fontTools/ttLib/tables/_n_a_m_e.py",
+      "fontTools/unicodedata/__init__.py",
+      "fontTools/varLib/featureVars.py",
+      "fontTools/varLib/merger.py",
+      "matplotlib/pyplot.py",
+      "pandas/compat/numpy/function.py",
+      "pandas/core/array_algos/take.py",
+      "pandas/core/arrays/datetimelike.py",
+      "pandas/core/arrays/datetimes.py",
+      "pandas/core/arrays/period.py",
+      "pandas/core/arrays/sparse/array.py",
+      "pandas/core/common.py",
+      "pandas/core/construction.py",
+      "pandas/core/dtypes/cast.py",
+      "pandas/core/dtypes/missing.py",
+      "pandas/core/methods/to_dict.py",
+      "pandas/core/missing.py",
+      "pandas/core/reshape/concat.py",
+      "pandas/core/tools/datetimes.py",
+      "pandas/core/tools/timedeltas.py",
+      "pandas/io/common.py",
+      "pandas/io/excel/_base.py",
+      "pandas/io/excel/_util.py",
+      "pandas/io/json/_json.py",
+      "pandas/io/parsers/readers.py",
+      "pandas/io/sas/sasreader.py",
+      "pandas/io/sql.py",
+      "pandas/util/_validators.py",
+      "scipy/_lib/array_api_compat/common/_helpers.py",
+      "scipy/_lib/array_api_extra/_lib/_funcs.py",
+      "scipy/_lib/array_api_extra/_lib/_lazy.py"
+    ]
+  }
+]

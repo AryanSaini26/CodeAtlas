@@ -100,6 +100,7 @@ class GraphStore:
             CREATE INDEX IF NOT EXISTS idx_symbols_name    ON symbols(name);
             CREATE INDEX IF NOT EXISTS idx_rels_source     ON relationships(source_id);
             CREATE INDEX IF NOT EXISTS idx_rels_target     ON relationships(target_id);
+            CREATE INDEX IF NOT EXISTS idx_rels_file      ON relationships(file_path);
             CREATE INDEX IF NOT EXISTS idx_rels_kind       ON relationships(kind);
             CREATE INDEX IF NOT EXISTS idx_symbols_is_test ON symbols(is_test);
 
@@ -337,7 +338,7 @@ class GraphStore:
         """Execute a raw FTS5 query with optional file/kind filters."""
         sql = """
             SELECT s.* FROM symbols s
-            JOIN symbols_fts fts ON s.id = fts.id
+            JOIN symbols_fts fts ON s.rowid = fts.rowid
             WHERE symbols_fts MATCH ?
         """
         params: list[Any] = [query]

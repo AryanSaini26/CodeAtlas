@@ -1,0 +1,12 @@
+httpx==0.28.1
+fastapi==0.141.1
+pydantic==2.13.4
+openpyxl==3.1.5
+reportlab==4.4.10
+pypdf==6.21.4
+fonttools==4.61.1
+matplotlib==3.10.8
+pandas==2.2.3
+numpy==2.3.5
+scipy==1.17.0
+sympy==1.14.0
