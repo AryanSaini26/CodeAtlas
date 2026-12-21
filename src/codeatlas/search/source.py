@@ -11,7 +11,18 @@ from pathlib import Path
 from codeatlas.search.prose import prose_query
 
 
-def source_files(root: Path) -> Iterable[tuple[str, bytes]]:
+def package_source(name: str) -> bool:
+    """The source-only study uses packages, excluding test and documentation trees."""
+    parts = name.split("/")
+    return (
+        name.endswith(".py")
+        and len(parts) > 1
+        and not {"tests", "test", "testing", "docs"} & set(parts)
+        and not parts[-1].startswith("test_")
+    )
+
+
+def source_files(root: Path, *, source_only: bool = False) -> Iterable[tuple[str, bytes]]:
     """Stream tracked regular files only. Never follow links or import the tree."""
     with subprocess.Popen(
         ["git", "archive", "--format=tar", "HEAD"], cwd=root, stdout=subprocess.PIPE
@@ -20,6 +31,8 @@ def source_files(root: Path) -> Iterable[tuple[str, bytes]]:
         with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
             for item in archive:
                 if not item.isfile() or not item.name.endswith(".py") or item.size > 2_000_000:
+                    continue
+                if source_only and not package_source(item.name):
                     continue
                 handle = archive.extractfile(item)
                 if handle is not None:
