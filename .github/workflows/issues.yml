@@ -1,0 +1,28 @@
+name: Held-out issue localization
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/issue-holdout]
+    paths: ["benchmarks/transfer/issues.py", ".github/workflows/issues.yml"]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pyarrow
+      - run: |
+          set -eo pipefail
+          python benchmarks/transfer/issues.py | tee issue-eval.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue-results
+          path: issue-eval.log
