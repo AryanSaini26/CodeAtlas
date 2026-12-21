@@ -41,3 +41,44 @@ def test_reads_and_duplicate_submissions_during_reindex(tmp_path: Path) -> None:
             assert work.result(timeout=5).status_code == 200
         assert client.get("/api/v1/stats").json()["files"] == 1
         assert client.post(path, params=params).status_code == 200
+
+
+def test_stats_stay_consistent_if_publication_lands_between_queries(tmp_path: Path) -> None:
+    from codeatlas.config import CodeAtlasConfig
+    from codeatlas.indexer import RepoIndexer
+
+    root = tmp_path / "repo"
+    root.mkdir()
+    db = tmp_path / "graph.db"
+    original = GraphStore.get_language_breakdown
+    with TestClient(create_app(db)) as client, GraphStore(db) as writer:
+
+        def publish_between_reads(reader: GraphStore) -> dict[str, int]:
+            (root / "first.py").write_text("def new_symbol(): pass\n")
+            RepoIndexer(CodeAtlasConfig(repo_root=root), writer).index_full()
+            return original(reader)
+
+        with patch.object(GraphStore, "get_language_breakdown", publish_between_reads):
+            before = client.get("/api/v1/stats").json()
+        after = client.get("/api/v1/stats").json()
+        assert before["files"] == 0 and before["symbols"] == 0
+        assert before["languages"] == {} and before["kinds"] == {}
+        assert after["files"] == 1 and after["symbols"] == 1
+        assert sum(after["languages"].values()) == 1
+        assert sum(after["kinds"].values()) == 1
+
+
+def test_snapshot_releases_on_error_and_preserves_outer_transaction() -> None:
+    import pytest
+
+    with GraphStore() as store:
+        with pytest.raises(ValueError, match="abort"):
+            with store.read_snapshot():
+                assert store._conn.in_transaction
+                raise ValueError("abort")
+        assert not store._conn.in_transaction
+        with store.index_revision():
+            with store.read_snapshot():
+                assert store.get_stats()["files"] == 0
+            assert store._conn.in_transaction
+        assert not store._conn.in_transaction

@@ -161,6 +161,18 @@ class GraphStore:
             raise
 
     @contextmanager
+    def read_snapshot(self) -> Generator[None, None, None]:
+        """Pin a revision for related SELECTs. Never suspend on this connection."""
+        if self._conn.in_transaction:
+            yield
+            return
+        try:
+            self._conn.execute("BEGIN DEFERRED")
+            yield
+        finally:
+            self._conn.rollback()
+
+    @contextmanager
     def index_revision(self) -> Generator[None, None, None]:
         """Use one writer connection, with separate WAL readers for snapshots."""
         with self._transaction() as conn:
