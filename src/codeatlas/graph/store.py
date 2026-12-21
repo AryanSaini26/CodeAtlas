@@ -87,6 +87,7 @@ class GraphStore:
                 id          INTEGER PRIMARY KEY AUTOINCREMENT,
                 source_id   TEXT NOT NULL,
                 target_id   TEXT NOT NULL,
+                original_target TEXT,
                 kind        TEXT NOT NULL,
                 file_path   TEXT NOT NULL REFERENCES files(path) ON DELETE CASCADE,
                 start_line  INTEGER,
@@ -135,6 +136,7 @@ class GraphStore:
 
         # Schema migrations for columns added after initial release
         for stmt in (
+            "ALTER TABLE relationships ADD COLUMN original_target TEXT",
             "ALTER TABLE symbols ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0",
             "ALTER TABLE files ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0",
             "ALTER TABLE relationships ADD COLUMN confidence TEXT NOT NULL DEFAULT 'extracted'",
@@ -148,12 +150,39 @@ class GraphStore:
     @contextmanager
     def _transaction(self) -> Generator[sqlite3.Connection, None, None]:
         conn = self._conn
+        if conn.in_transaction:
+            yield conn
+            return
         try:
             yield conn
             conn.commit()
         except Exception:
             conn.rollback()
             raise
+
+    @contextmanager
+    def index_revision(self) -> Generator[None, None, None]:
+        """Use one writer connection, with separate WAL readers for snapshots."""
+        with self._transaction() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            yield
+
+    def legacy_callers(self) -> set[str]:
+        """Refresh old resolved edges once to recover their original token."""
+        return {
+            row[0]
+            for row in self._conn.execute(
+                "SELECT DISTINCT file_path FROM relationships WHERE original_target IS NULL"
+            )
+        }
+
+    def reset_targets(self) -> None:
+        """Resolve unchanged callers again when the candidate set changes."""
+        with self._transaction() as conn:
+            conn.execute(
+                """UPDATE relationships SET target_id=original_target,confidence='extracted'
+                   WHERE original_target IS NOT NULL AND target_id<>original_target"""
+            )
 
     def upsert_parse_result(self, result: ParseResult) -> None:
         """Insert or replace all data from a ParseResult (file, symbols, relationships)."""
@@ -221,12 +250,13 @@ class GraphStore:
         if result.relationships:
             conn.executemany(
                 """INSERT INTO relationships
-                   (source_id, target_id, kind, file_path,
+                   (source_id, target_id, original_target, kind, file_path,
                     start_line, start_col, end_line, end_col, confidence)
-                   VALUES (?,?,?,?,?,?,?,?,?)""",
+                   VALUES (?,?,?,?,?,?,?,?,?,?)""",
                 [
                     (
                         rel.source_id,
+                        rel.target_id,
                         rel.target_id,
                         rel.kind.value,
                         rel.file_path,
@@ -489,11 +519,13 @@ class GraphStore:
         stats = {"resolved": 0, "unresolved": 0}
         conn = self._conn
 
+        nested = conn.in_transaction
+
         # Build symbol lookups (exclude import symbols themselves)
         name_to_symbols: dict[str, list[tuple[str, str]]] = {}  # name → [(id, file_path)]
         qname_to_id: dict[str, str] = {}  # qualified_name → id
         for row in conn.execute(
-            "SELECT id, name, qualified_name, file_path FROM symbols WHERE kind != 'import'"
+            "SELECT id, name, qualified_name, file_path FROM symbols WHERE kind != 'import' ORDER BY file_path, id"
         ).fetchall():
             name_to_symbols.setdefault(row["name"], []).append((row["id"], row["file_path"]))
             qname_to_id[row["qualified_name"]] = row["id"]
@@ -582,7 +614,8 @@ class GraphStore:
             else:
                 stats["unresolved"] += 1
 
-        conn.commit()
+        if not nested:
+            conn.commit()
         return stats
 
     def get_module_overview(self, directory: str) -> dict[str, object]:
