@@ -14,7 +14,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pyarrow.parquet as pq
-from issue_search import locate
+from issue_search import PATH, locate
 from workspace_search import build, package_source, search, snapshot
 
 DATA = "c104f840cc67f8b6eec6f759ebc8b2693d585d4a"
@@ -94,6 +94,7 @@ def shard(lane):
                     build(db,sha,snapshot(root,sha))
                     predictions = search(db,sha,row["title"])
                     body = row.pop("body")
+                    row["explicit_path"] = bool(PATH.search(body.strip()[:16384]))
                     predictions["fused"] = [x["path"] for x in locate(db,sha,body)]
                     predictions["body"] = search(db,sha,body)["source"]
                 del row["title"]
@@ -118,6 +119,12 @@ def score():
     for group in ("verified", "transfer"):
         cases = [r for r in rows if r["group"]==group]
         assert len(cases)==500 if group=="verified" else len(cases)>0
+        for explicit in (True, False):
+            subset = [r for r in cases if r["explicit_path"] == explicit]
+            for method in ("body", "fused"):
+                print("PATH", group, explicit, method, len(subset),
+                      *[sum(bool(set(r["gold"]).intersection(r[method][:cut]))
+                            for r in subset) for cut in (1, 5)])
         for k in fields:
             hits = [int(bool(set(r["gold"]).intersection(r[k]))) for r in cases]
             top = sum(bool(set(r["gold"]).intersection(r[k][:1])) for r in cases)
