@@ -4,6 +4,16 @@
 
 **[Try the caller demo](https://aryansaini.dev/#try-stratum)** · Select `verify_token` and then `admin_overview` to compare two affected callers with none. The example runs in your browser.
 
+## Measure it on your own project
+
+[Public history check](https://github.com/AryanSaini26/CodeAtlas/actions/workflows/field-check.yml) · [Share a result or miss](https://github.com/AryanSaini26/CodeAtlas/issues/new?template=reproduction.md)
+
+From this checkout with Git and Python 3.12, run `python -m pip install .` in a virtual environment and then `python tools/history_check.py --repo /path/to/project --limit 20`. Only committed data is read. Output contains commit IDs, ranks and counts. Commit IDs can still identify a project, so review results before sharing.
+
+The [checker](tools/history_check.py) uses each commit subject as a query against its parent. It scores the first five results against modified or removed Python package files, excluding tests, documentation and new files. A rank of zero means a miss. The comparison ranks files by how often they changed in the preceding 20 non-merge commits. Subjects can mention a filename or reveal the fix. These are retrospective checks with different labels from the issue benchmark below.
+
+To repeat the public comparison, fork this repository, enable Actions and run **Historical file ranking**. The job takes the first 20 eligible changes each from fixed revisions of Poetry, Celery and Django REST framework. The artifact includes misses and the number of inspected commits. No sampled package is installed or executed.
+
 **Start from a bug report.** On 51 SWE-bench Verified issues across six repositories, package source search placed a changed file in the first five suggestions **42 times**. The same queries gave 40 hits with plain full-text search and 38 with symbol search. [Inspect every ranking and miss](benchmarks/transfer/issues.md).
 
 ```bash

@@ -1,0 +1,59 @@
+name: Historical file ranking
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - name: Assess this PR against its base tree
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python tools/history_check.py --pr | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Replay pinned external histories
+        run: python tools/history_check.py --public | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-file-ranking
+          path: history.json
+  review:
+    name: Review this change with CodeTrials
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: AryanSaini26/CodeTrials
+          ref: 95f31856c51553734a9b10eec66ef0f57ce553f9
+          path: review
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Summarize test and workflow paths without executing the target
+        working-directory: review
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          uv run --frozen python tools/change_scope.py "$BASE" HEAD --repo ../project | tee scope.json
+          cat scope.json >> "$GITHUB_STEP_SUMMARY"
+
