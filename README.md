@@ -4,6 +4,8 @@
 
 **[Search Stratum’s source](https://aryansaini.dev/demo/stratum/?symbol=search%2Flocalize.py%3A28)** · Inspect `rank_files` and trace its caller across a snapshot of 172 Python functions. [Try the three-function example](https://aryansaini.dev/#try-stratum).
 
+**[Replay a commit between reads](https://aryansaini.dev/demo/stratum/#reliability)** · A reader could report zero files and one Python file when a writer committed between two queries. The file-backed API now uses one SQLite snapshot per response. [See the regression tests](tests/test_api/test_reindex_isolation.py) and [CI results](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337273/job/157098380393).
+
 ## Where should I look first?
 
 Stratum now explains its top five suggestions using the issue title, body, identifiers and traceback paths. Across **500 SWE-bench Verified issues** the combined ranker found a changed file in the top five **410 times** versus 394 using the issue text alone. First-place hits rose from 238 to 271. On 180 separate Lite issues the corresponding top-five counts were 140 and 133.
@@ -24,11 +26,13 @@ Use one writer per database and a separate connection for readers. Discovery and
 
 ## Will the index still be right after a rename?
 
-I replayed **1,000 historical file operations** in 100 batches from Poetry. The incremental graph matched a fresh rebuild at every checkpoint. Updating the index took **17.67 seconds** in total versus **44.09 seconds** for rebuilding. A separate WAL reader retained the previous revision until it ended its snapshot.
+I replayed **1,000 historical file operations** in 100 batches from Poetry. The incremental graph matched a fresh rebuild at every checkpoint. Updating the index took **18.046 seconds** in total versus **45.830 seconds** for rebuilding. A separate WAL reader retained the previous revision until it ended its snapshot. [Compare all 100 batches](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337208/job/157098380181).
+
+In a [separate scale test](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337208/job/157098380228), uncached queries over **5,019,009 lines** took **110.58 ms at p95**. The ranking study measures whether the right file appears, while this test measures lookup time.
 
 Using only the first issue line on the same 500 issues, an import-aware search put a changed file in the first five results 370 times. Weighted source search found 368, with four more first-place hits. The import boost stays optional.
 
-[View the run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50831366019) · [All 500 ranks](benchmarks/workspace/ranks.csv) · [Five-million-line profile and limitations](benchmarks/workspace/README.md)
+[Earlier import-ranking run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50831366019) · [All 500 ranks](benchmarks/workspace/ranks.csv) · [Five-million-line profile and limitations](benchmarks/workspace/README.md)
 
 To query two committed Python repositories, run this in the installed checkout. Use a new, private database outside the source trees. Results include both rankings and up to 100 cross-project import edges. Prefixes 0 and 1 identify repositories in argument order.
 
