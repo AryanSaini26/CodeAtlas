@@ -10,8 +10,10 @@ import asyncio
 import json
 import threading
 import time
+from collections.abc import Callable, Coroutine
+from functools import wraps
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, ParamSpec, TypeVar, cast
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from fastapi.concurrency import run_in_threadpool
@@ -22,6 +24,8 @@ from codeatlas.graph.export import ExportOptions, export_json
 from codeatlas.graph.store import GraphStore
 
 _MAX_LIMIT = 500
+_P = ParamSpec("_P")
+_R = TypeVar("_R")
 
 
 def _clamp_limit(limit: int, field: str = "limit") -> int:
@@ -51,8 +55,19 @@ def build_router(
     dependencies = [Depends(auth_dep)] if api_key is not None else []
     router = APIRouter(dependencies=dependencies)
 
+    def snapshot(read: Callable[_P, _R]) -> Callable[_P, Coroutine[Any, Any, _R]]:
+        # Keep the shared reader on its event loop. The wrapped function is
+        # synchronous so no other request can enter during its transaction.
+        @wraps(read)
+        async def endpoint(*args: _P.args, **kwargs: _P.kwargs) -> _R:
+            with store.read_snapshot():
+                return read(*args, **kwargs)
+
+        return endpoint
+
     @router.get("/stats", response_model=schemas.StatsResponse)
-    async def get_stats(_: None = None) -> schemas.StatsResponse:
+    @snapshot
+    def get_stats(_: None = None) -> schemas.StatsResponse:
         base = store.get_stats()
         return schemas.StatsResponse(
             files=base["files"],
@@ -63,7 +78,8 @@ def build_router(
         )
 
     @router.get("/graph", response_model=schemas.GraphResponse)
-    async def get_graph(
+    @snapshot
+    def get_graph(
         file_filter: str | None = Query(default=None),
         communities: bool = Query(default=False),
         include_externals: bool = Query(default=False),
@@ -90,7 +106,8 @@ def build_router(
         )
 
     @router.get("/symbols/{symbol_id}", response_model=schemas.SymbolDetails)
-    async def get_symbol(symbol_id: str) -> schemas.SymbolDetails:
+    @snapshot
+    def get_symbol(symbol_id: str) -> schemas.SymbolDetails:
         sym = store.get_symbol_by_id(symbol_id)
         if sym is None:
             raise HTTPException(status_code=404, detail={"error": f"symbol {symbol_id} not found"})
@@ -131,7 +148,8 @@ def build_router(
         )
 
     @router.get("/symbols/{symbol_id}/impact", response_model=schemas.ImpactResponse)
-    async def get_impact(
+    @snapshot
+    def get_impact(
         symbol_id: str,
         max_depth: int = Query(default=5, ge=1, le=10),
     ) -> schemas.ImpactResponse:
@@ -179,13 +197,15 @@ def build_router(
         )
 
     @router.get("/explain")
-    async def explain() -> dict[str, Any]:
+    @snapshot
+    def explain() -> dict[str, Any]:
         from codeatlas.repo_overview import build_repo_explainer
 
         return build_repo_explainer(store)
 
     @router.get("/search", response_model=schemas.SearchResponse)
-    async def search(
+    @snapshot
+    def search(
         q: str = Query(..., min_length=1),
         kind: str | None = None,
         file: str | None = None,
@@ -216,7 +236,8 @@ def build_router(
         )
 
     @router.get("/context", response_model=schemas.ContextResponse)
-    async def context(
+    @snapshot
+    def context(
         q: str = Query(..., min_length=1),
         budget: int = Query(default=2000, ge=128, le=50000),
         limit: int = Query(default=10, ge=1, le=100),
@@ -234,7 +255,8 @@ def build_router(
         return schemas.ContextResponse(**pack)
 
     @router.get("/pagerank", response_model=schemas.PageRankResponse)
-    async def pagerank(
+    @snapshot
+    def pagerank(
         limit: int = Query(default=20, ge=1, le=_MAX_LIMIT),
         kind: str | None = None,
     ) -> schemas.PageRankResponse:
@@ -245,7 +267,8 @@ def build_router(
         )
 
     @router.get("/hotspots", response_model=schemas.HotspotsResponse)
-    async def hotspots(
+    @snapshot
+    def hotspots(
         repo_path: str = Query(default="."),
         limit: int = Query(default=20, ge=1, le=_MAX_LIMIT),
     ) -> schemas.HotspotsResponse:
@@ -256,7 +279,8 @@ def build_router(
         )
 
     @router.get("/communities", response_model=schemas.CommunitiesResponse)
-    async def communities() -> schemas.CommunitiesResponse:
+    @snapshot
+    def communities() -> schemas.CommunitiesResponse:
         mapping = store.detect_communities()
         by_community: dict[str, list[str]] = {}
         for sym_id, comm in mapping.items():
@@ -370,7 +394,9 @@ def build_router(
             emitted = 0
             while True:
                 try:
-                    stats = store.get_stats()
+                    # Release before yielding or sleeping between events.
+                    with store.read_snapshot():
+                        stats = store.get_stats()
                 except Exception:
                     stats = {"files": 0, "symbols": 0, "relationships": 0}
                 if stats["symbols"] != last_symbols:
@@ -387,7 +413,8 @@ def build_router(
         return StreamingResponse(event_source(), media_type="text/event-stream")
 
     @router.get("/coverage-gaps", response_model=schemas.CoverageGapsResponse)
-    async def coverage_gaps(
+    @snapshot
+    def coverage_gaps(
         file_filter: str | None = None,
         limit: int = Query(default=100, ge=1, le=_MAX_LIMIT),
         offset: int = Query(default=0, ge=0),

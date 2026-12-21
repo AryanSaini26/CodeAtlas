@@ -18,7 +18,7 @@ python tools/workspace_search.py --explain "$(cat issue.txt)" /path/to/repo --db
 
 Full and incremental indexing publish file changes, removals and import resolution in one SQLite transaction. A separate WAL reader sees the prior revision until commit. [Crash tests](tests/test_index_publication.py) stop a writer after its first 50-file batch and check the previous symbols, search results and next rebuild. Reproduce with `pytest -o addopts="" -q tests/test_index_publication.py` after installing the development dependencies.
 
-The file-backed API [keeps reads available](tests/test_api/test_reindex_isolation.py) during a rebuild. It uses a dedicated writer connection in a worker thread. Overlapping reindex requests in the same app receive HTTP 409 with a retry interval. In-memory graphs still use the original connection.
+The file-backed API [keeps reads available](tests/test_api/test_reindex_isolation.py) during a rebuild. It uses a dedicated writer connection in a worker thread. Overlapping reindex requests in the same app receive HTTP 409 with a retry interval. Each graph response reads from one snapshot, even if the writer publishes between queries. Streaming statistics take a fresh snapshot per event. In-memory graphs still use the original connection.
 
 Use one writer per database and a separate connection for readers. Discovery and parsing hold the writer slot, so a long rebuild may delay other writers. Use a stable checkout for reproducible inputs. A scan cannot freeze concurrent edits on disk. Incremental hashing retains the previous version of a temporarily unreadable file. Explicit parser errors abort publication.
 
