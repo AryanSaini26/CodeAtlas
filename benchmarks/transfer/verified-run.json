@@ -1,0 +1,1557 @@
+{
+  "dataset": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+  "rows": [
+    {
+      "instance": "astropy__astropy-13033",
+      "revision": "298ccb478e6bf092953bca67a3d29dc6c35f6752",
+      "files": 497,
+      "issue_sha256": "0a2302fddecef0eb594d676aa6ef952885a1d387b3c1e77d7bbd8c3a55fa9378",
+      "targets": [
+        "astropy/timeseries/core.py"
+      ],
+      "lexical": [
+        "astropy/timeseries/sampled.py",
+        "astropy/timeseries/binned.py",
+        "astropy/timeseries/core.py",
+        "astropy/io/ascii/ecsv.py",
+        "astropy/timeseries/io/kepler.py"
+      ],
+      "symbols": [
+        "astropy/timeseries/core.py",
+        "astropy/timeseries/periodograms/base.py",
+        "astropy/timeseries/sampled.py",
+        "astropy/extern/configobj/validate.py",
+        "astropy/config/configuration.py"
+      ],
+      "enhanced": [
+        "astropy/timeseries/sampled.py",
+        "astropy/timeseries/core.py",
+        "astropy/timeseries/binned.py",
+        "astropy/timeseries/io/kepler.py",
+        "astropy/timeseries/periodograms/base.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-13236",
+      "revision": "6ed769d58d89380ebaa1ef52b300691eefda8928",
+      "files": 499,
+      "issue_sha256": "2577d1c442481220fae312ca5619ad5464e824b26b8cd9d969c013777f9a56d2",
+      "targets": [
+        "astropy/table/table.py"
+      ],
+      "lexical": [
+        "astropy/table/__init__.py",
+        "astropy/table/ndarray_mixin.py",
+        "astropy/table/table.py",
+        "astropy/table/serialize.py",
+        "astropy/table/pprint.py"
+      ],
+      "symbols": [
+        "astropy/table/ndarray_mixin.py",
+        "astropy/units/format/generic.py",
+        "astropy/table/column.py",
+        "astropy/io/misc/hdf5.py",
+        "astropy/units/quantity_helper/erfa.py"
+      ],
+      "enhanced": [
+        "astropy/table/__init__.py",
+        "astropy/table/ndarray_mixin.py",
+        "astropy/table/serialize.py",
+        "astropy/table/table.py",
+        "astropy/table/pprint.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-13398",
+      "revision": "6500928dc0e57be8f06d1162eacc3ba5e2eff692",
+      "files": 500,
+      "issue_sha256": "3764aa8192d8a5d6466754abd020b13ec0b6c76664478cde9a65139f8333807d",
+      "targets": [
+        "astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/builtin_frames/itrs.py"
+      ],
+      "lexical": [
+        "astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/coordinates/builtin_frames/icrs_observed_transforms.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/builtin_frames/utils.py",
+        "astropy/coordinates/builtin_frames/cirs_observed_transforms.py"
+      ],
+      "symbols": [
+        "astropy/io/fits/hdu/base.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/builtin_frames/cirs_observed_transforms.py",
+        "astropy/coordinates/builtin_frames/icrs_observed_transforms.py",
+        "astropy/coordinates/earth.py"
+      ],
+      "enhanced": [
+        "astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/builtin_frames/icrs_observed_transforms.py",
+        "astropy/coordinates/earth.py",
+        "astropy/coordinates/builtin_frames/itrs.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-13453",
+      "revision": "19cc80471739bcb67b7e8099246b391c355023ee",
+      "files": 500,
+      "issue_sha256": "4b63b833f27fd162910c694c6feca58f9d866eaf29cfd726d072abeedaf46505",
+      "targets": [
+        "astropy/io/ascii/html.py"
+      ],
+      "lexical": [
+        "astropy/io/ascii/ui.py",
+        "astropy/table/connect.py",
+        "astropy/io/ascii/core.py",
+        "astropy/io/ascii/docs.py",
+        "astropy/io/fits/convenience.py"
+      ],
+      "symbols": [
+        "astropy/io/fits/column.py",
+        "astropy/table/connect.py",
+        "astropy/io/fits/fitsrec.py",
+        "astropy/io/ascii/basic.py",
+        "astropy/io/ascii/html.py"
+      ],
+      "enhanced": [
+        "astropy/io/ascii/ui.py",
+        "astropy/table/connect.py",
+        "astropy/io/ascii/docs.py",
+        "astropy/io/ascii/core.py",
+        "astropy/io/ascii/basic.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-13579",
+      "revision": "0df94ff7097961e92fd7812036a24b145bc13ca8",
+      "files": 501,
+      "issue_sha256": "ec4b27140bf0a48a7acbbb7a7e04defdb106623f177bd80c550ca7ffa7fca8ec",
+      "targets": [
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py"
+      ],
+      "lexical": [
+        "astropy/visualization/wcsaxes/wcsapi.py",
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+        "astropy/wcs/wcsapi/fitswcs.py",
+        "astropy/wcs/wcsapi/low_level_api.py",
+        "astropy/wcs/docstrings.py"
+      ],
+      "symbols": [
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+        "astropy/wcs/wcsapi/high_level_api.py",
+        "astropy/wcs/wcsapi/conftest.py",
+        "astropy/wcs/wcsapi/fitswcs.py",
+        "astropy/wcs/wcsapi/wrappers/base.py"
+      ],
+      "enhanced": [
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+        "astropy/visualization/wcsaxes/wcsapi.py",
+        "astropy/wcs/wcsapi/fitswcs.py",
+        "astropy/wcs/wcsapi/low_level_api.py",
+        "astropy/wcs/wcsapi/conftest.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-13977",
+      "revision": "5250b2442501e6c671c6b380536f1edb352602d1",
+      "files": 502,
+      "issue_sha256": "2b9d4cfc3a8fd702869feefa9e724552e82ee7f8abee921351c41c9d11a451ab",
+      "targets": [
+        "astropy/units/quantity.py"
+      ],
+      "lexical": [
+        "astropy/units/quantity.py",
+        "astropy/units/function/core.py",
+        "astropy/utils/masked/core.py",
+        "astropy/cosmology/funcs/comparison.py",
+        "astropy/units/quantity_helper/converters.py"
+      ],
+      "symbols": [
+        "astropy/units/quantity.py",
+        "astropy/uncertainty/core.py",
+        "astropy/utils/masked/core.py",
+        "astropy/coordinates/spectral_quantity.py",
+        "astropy/units/function/core.py"
+      ],
+      "enhanced": [
+        "astropy/units/quantity.py",
+        "astropy/units/function/core.py",
+        "astropy/utils/masked/core.py",
+        "astropy/units/structured.py",
+        "astropy/cosmology/funcs/comparison.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-14096",
+      "revision": "1a4462d72eb03f30dc83a879b1dd57aac8b2c18b",
+      "files": 502,
+      "issue_sha256": "7f4531b801d1414fb1fd10862c5c37e77a2b61eade1cd2e641be78be3847540d",
+      "targets": [
+        "astropy/coordinates/sky_coordinate.py"
+      ],
+      "lexical": [
+        "astropy/coordinates/sky_coordinate_parsers.py",
+        "astropy/io/fits/scripts/fitsheader.py",
+        "astropy/coordinates/baseframe.py",
+        "astropy/coordinates/orbital_elements.py",
+        "astropy/utils/data_info.py"
+      ],
+      "symbols": [
+        "astropy/utils/decorators.py",
+        "astropy/coordinates/attributes.py",
+        "astropy/io/votable/exceptions.py",
+        "astropy/io/misc/asdf/tags/helpers.py",
+        "astropy/io/misc/yaml.py"
+      ],
+      "enhanced": [
+        "astropy/coordinates/sky_coordinate_parsers.py",
+        "astropy/coordinates/orbital_elements.py",
+        "astropy/io/ascii/mrt.py",
+        "astropy/coordinates/attributes.py",
+        "astropy/coordinates/baseframe.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-14309",
+      "revision": "cdb66059a2feb44ee49021874605ba90801f9986",
+      "files": 507,
+      "issue_sha256": "0000544c81fe6afc419e44db7600aec3ed299bebb3aeb42220ae482f96b8f515",
+      "targets": [
+        "astropy/io/fits/connect.py"
+      ],
+      "lexical": [
+        "astropy/io/ascii/html.py",
+        "astropy/io/votable/connect.py",
+        "astropy/io/registry/base.py",
+        "astropy/cosmology/io/ecsv.py",
+        "astropy/cosmology/io/html.py"
+      ],
+      "symbols": [
+        "astropy/io/ascii/connect.py",
+        "astropy/cosmology/io/mapping.py",
+        "astropy/cosmology/io/table.py",
+        "astropy/cosmology/io/row.py",
+        "astropy/cosmology/io/model.py"
+      ],
+      "enhanced": [
+        "astropy/io/registry/base.py",
+        "astropy/io/registry/compat.py",
+        "astropy/io/votable/connect.py",
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+        "astropy/io/fits/hdu/hdulist.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-14369",
+      "revision": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+      "files": 507,
+      "issue_sha256": "aebc0a7be56ca272f6c5c587ccbdedd12be5609b6d20f8e4ad009d80de7815e0",
+      "targets": [
+        "astropy/units/format/cds.py",
+        "astropy/units/format/cds_parsetab.py"
+      ],
+      "lexical": [
+        "astropy/io/ascii/cds.py",
+        "astropy/io/ascii/mrt.py",
+        "astropy/io/ascii/__init__.py",
+        "astropy/io/ascii/ui.py",
+        "astropy/utils/iers/iers.py"
+      ],
+      "symbols": [
+        "astropy/io/ascii/mrt.py",
+        "astropy/io/ascii/cds.py",
+        "astropy/io/registry/core.py",
+        "astropy/table/connect.py",
+        "astropy/io/ascii/html.py"
+      ],
+      "enhanced": [
+        "astropy/io/ascii/cds.py",
+        "astropy/io/ascii/mrt.py",
+        "astropy/io/ascii/__init__.py",
+        "astropy/io/ascii/ui.py",
+        "astropy/units/format/cds.py"
+      ]
+    },
+    {
+      "instance": "astropy__astropy-14508",
+      "revision": "a3f4ae6cd24d5ecdf49f213d77b3513dd509a06c",
+      "files": 507,
+      "issue_sha256": "1497ee37e3eb34a262f329b8601546a89afbb7f8d43a5820419ad74f4873dcb4",
+      "targets": [
+        "astropy/io/fits/card.py"
+      ],
+      "lexical": [
+        "astropy/io/fits/hdu/compressed.py",
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/hdu/base.py",
+        "examples/io/skip_create-large-fits.py",
+        "astropy/io/fits/header.py"
+      ],
+      "symbols": [
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/convenience.py",
+        "astropy/io/fits/header.py",
+        "astropy/io/votable/exceptions.py",
+        "astropy/table/soco.py"
+      ],
+      "enhanced": [
+        "astropy/io/fits/hdu/compressed.py",
+        "astropy/io/fits/card.py",
+        "astropy/io/fits/hdu/base.py",
+        "astropy/io/fits/header.py",
+        "examples/io/skip_create-large-fits.py"
+      ]
+    },
+    {
+      "instance": "django__django-10097",
+      "revision": "b9cf764be62e77b4777b3a75ec256f6209a57671",
+      "files": 821,
+      "issue_sha256": "2cef26b35f5a07240f11217a252fe6e82a501e81eced400fa1c33aeeb09c7b50",
+      "targets": [
+        "django/core/validators.py"
+      ],
+      "lexical": [
+        "django/contrib/auth/forms.py",
+        "django/contrib/auth/backends.py",
+        "django/contrib/auth/base_user.py",
+        "django/contrib/auth/management/commands/changepassword.py",
+        "django/contrib/auth/management/commands/createsuperuser.py"
+      ],
+      "symbols": [
+        "django/core/validators.py",
+        "django/contrib/auth/management/commands/createsuperuser.py",
+        "django/contrib/sessions/exceptions.py",
+        "django/middleware/csrf.py",
+        "django/views/decorators/csrf.py"
+      ],
+      "enhanced": [
+        "django/core/validators.py",
+        "django/contrib/auth/forms.py",
+        "django/contrib/auth/base_user.py",
+        "django/contrib/auth/backends.py",
+        "django/contrib/auth/management/commands/changepassword.py"
+      ]
+    },
+    {
+      "instance": "django__django-10554",
+      "revision": "14d026cccb144c6877294ba4cd4e03ebf0842498",
+      "files": 817,
+      "issue_sha256": "e2761dd2c94416234aaf7aa5fd1b7c1a33eb2964cbfca56fbf463d36562ebbee",
+      "targets": [
+        "django/db/models/sql/compiler.py",
+        "django/db/models/sql/query.py"
+      ],
+      "lexical": [
+        "django/db/models/query.py",
+        "django/views/generic/list.py",
+        "django/contrib/admin/views/main.py",
+        "django/views/generic/dates.py",
+        "django/db/models/sql/query.py"
+      ],
+      "symbols": [
+        "django/views/generic/list.py",
+        "django/contrib/gis/db/models/aggregates.py",
+        "django/contrib/gis/db/models/functions.py",
+        "django/core/files/locks.py",
+        "django/views/generic/dates.py"
+      ],
+      "enhanced": [
+        "django/db/models/query.py",
+        "django/views/generic/list.py",
+        "django/contrib/admin/views/main.py",
+        "django/views/generic/dates.py",
+        "django/db/models/sql/query.py"
+      ]
+    },
+    {
+      "instance": "django__django-10880",
+      "revision": "838e432e3e5519c5383d12018e6c78f8ec7833c1",
+      "files": 820,
+      "issue_sha256": "c7f085b2506094fdd4e777502562beb81959b466a0d68b58f92856129a761856",
+      "targets": [
+        "django/db/models/aggregates.py"
+      ],
+      "lexical": [
+        "django/db/models/aggregates.py",
+        "django/db/models/sql/query.py",
+        "django/contrib/admin/views/main.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/models/constraints.py"
+      ],
+      "symbols": [
+        "django/contrib/admin/utils.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/sql/compiler.py",
+        "django/db/backends/postgresql/operations.py",
+        "django/db/models/query.py"
+      ],
+      "enhanced": [
+        "django/db/models/aggregates.py",
+        "django/db/models/sql/query.py",
+        "django/db/models/sql/compiler.py",
+        "django/contrib/admin/views/main.py",
+        "django/db/models/constraints.py"
+      ]
+    },
+    {
+      "instance": "django__django-10973",
+      "revision": "ddb293685235fd09e932805771ae97f72e817181",
+      "files": 817,
+      "issue_sha256": "30585d2829dd43db7020a06f1d97b694469769e4bc3a0632e39731dad5569c47",
+      "targets": [
+        "django/db/backends/postgresql/client.py"
+      ],
+      "lexical": [
+        "django/db/backends/sqlite3/client.py",
+        "django/db/backends/oracle/client.py",
+        "django/db/backends/mysql/client.py",
+        "django/db/backends/postgresql/client.py",
+        "django/db/backends/postgresql/base.py"
+      ],
+      "symbols": [
+        "django/db/backends/base/client.py",
+        "django/utils/autoreload.py",
+        "django/contrib/postgres/fields/array.py",
+        "django/contrib/postgres/forms/array.py",
+        "django/core/management/base.py"
+      ],
+      "enhanced": [
+        "django/db/backends/sqlite3/client.py",
+        "django/db/backends/oracle/client.py",
+        "django/db/backends/mysql/client.py",
+        "django/db/backends/postgresql/client.py",
+        "django/utils/autoreload.py"
+      ]
+    },
+    {
+      "instance": "django__django-10999",
+      "revision": "36300ef336e3f130a0dadc1143163ff3d23dc843",
+      "files": 817,
+      "issue_sha256": "84639262ed5827cfe12f377e9d9f97e9aa1f24cedc0dadb48e43af3806ec53e8",
+      "targets": [
+        "django/utils/dateparse.py"
+      ],
+      "lexical": [
+        "django/utils/dateparse.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/backends/sqlite3/operations.py",
+        "django/utils/duration.py",
+        "django/utils/http.py"
+      ],
+      "symbols": [
+        "django/utils/dateparse.py",
+        "django/utils/duration.py",
+        "django/db/backends/base/operations.py",
+        "django/db/backends/sqlite3/operations.py",
+        "django/contrib/gis/db/backends/oracle/adapter.py"
+      ],
+      "enhanced": [
+        "django/utils/dateparse.py",
+        "django/db/models/fields/__init__.py",
+        "django/db/backends/sqlite3/operations.py",
+        "django/forms/fields.py",
+        "django/utils/duration.py"
+      ]
+    },
+    {
+      "instance": "django__django-11066",
+      "revision": "4b45b6c8e4d7c9701a332e80d3b1c84209dc36e2",
+      "files": 817,
+      "issue_sha256": "dc72bc5c3602735bbe17bd05af981ce69f60852b6d08864383f2135f7d974325",
+      "targets": [
+        "django/contrib/contenttypes/management/__init__.py"
+      ],
+      "lexical": [
+        "django/contrib/contenttypes/management/__init__.py",
+        "django/contrib/sessions/backends/file.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/db/models/fields/files.py",
+        "django/db/backends/base/features.py"
+      ],
+      "symbols": [
+        "django/db/backends/oracle/validation.py",
+        "django/contrib/contenttypes/management/__init__.py",
+        "django/contrib/sessions/backends/db.py",
+        "django/core/files/storage.py",
+        "django/db/models/fields/files.py"
+      ],
+      "enhanced": [
+        "django/contrib/contenttypes/management/__init__.py",
+        "django/contrib/sessions/backends/file.py",
+        "django/db/backends/sqlite3/schema.py",
+        "django/db/migrations/questioner.py",
+        "django/db/backends/sqlite3/features.py"
+      ]
+    },
+    {
+      "instance": "django__django-11087",
+      "revision": "8180ffba21bf10f4be905cb0d4890dc2bcff2788",
+      "files": 817,
+      "issue_sha256": "c460490635bf0db815be32cea828b6ec3edb274ad7cc012311829f182a0e9ccb",
+      "targets": [
+        "django/db/models/deletion.py"
+      ],
+      "lexical": [
+        "django/core/management/commands/squashmigrations.py",
+        "django/forms/formsets.py",
+        "django/db/migrations/autodetector.py",
+        "django/db/models/deletion.py",
+        "django/db/models/sql/subqueries.py"
+      ],
+      "symbols": [
+        "django/forms/widgets.py",
+        "django/db/migrations/autodetector.py",
+        "django/db/migrations/optimizer.py",
+        "django/db/backends/base/schema.py",
+        "django/contrib/sessions/backends/base.py"
+      ],
+      "enhanced": [
+        "django/db/migrations/autodetector.py",
+        "django/core/management/commands/squashmigrations.py",
+        "django/forms/formsets.py",
+        "django/contrib/auth/models.py",
+        "django/db/models/sql/subqueries.py"
+      ]
+    },
+    {
+      "instance": "django__django-11095",
+      "revision": "7d49ad76562e8c0597a0eb66046ab423b12888d8",
+      "files": 817,
+      "issue_sha256": "85525cdefb5798e681b52c2e54012e1b2d419991b29a29ec77bd507a0a5ca8be",
+      "targets": [
+        "django/contrib/admin/options.py"
+      ],
+      "lexical": [
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/sites.py",
+        "django/contrib/auth/admin.py",
+        "django/contrib/admin/views/autocomplete.py",
+        "django/contrib/admin/checks.py"
+      ],
+      "symbols": [
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/checks.py",
+        "django/contrib/admin/views/autocomplete.py",
+        "django/contrib/staticfiles/management/commands/collectstatic.py",
+        "django/db/models/sql/query.py"
+      ],
+      "enhanced": [
+        "django/contrib/admin/options.py",
+        "django/contrib/admin/sites.py",
+        "django/contrib/admin/views/autocomplete.py",
+        "django/contrib/admin/actions.py",
+        "django/contrib/auth/admin.py"
+      ]
+    },
+    {
+      "instance": "django__django-11119",
+      "revision": "d4df5e1b0b1c643fe0fc521add0236764ec8e92a",
+      "files": 817,
+      "issue_sha256": "957e0b546d014b9172821097e007c93bebd79e66b4d92a6231e5a792cc7668d6",
+      "targets": [
+        "django/template/engine.py"
+      ],
+      "lexical": [
+        "django/template/engine.py",
+        "django/template/base.py",
+        "django/template/backends/django.py",
+        "django/template/context.py",
+        "django/template/defaulttags.py"
+      ],
+      "symbols": [
+        "django/template/engine.py",
+        "django/forms/renderers.py",
+        "django/template/defaulttags.py",
+        "django/template/base.py",
+        "django/template/loader.py"
+      ],
+      "enhanced": [
+        "django/template/engine.py",
+        "django/template/loader.py",
+        "django/template/backends/django.py",
+        "django/template/base.py",
+        "django/contrib/gis/shortcuts.py"
+      ]
+    },
+    {
+      "instance": "django__django-11138",
+      "revision": "c84b91b7603e488f7171fdff8f08368ef3d6b856",
+      "files": 817,
+      "issue_sha256": "ef9621892e451486137190beb5f5200e508fef17aa90e33625baa8cb00dee5b0",
+      "targets": [
+        "django/db/backends/mysql/operations.py",
+        "django/db/backends/oracle/operations.py",
+        "django/db/backends/sqlite3/base.py",
+        "django/db/backends/sqlite3/operations.py"
+      ],
+      "lexical": [
+        "django/db/backends/oracle/operations.py",
+        "django/utils/timezone.py",
+        "django/forms/utils.py",
+        "django/db/backends/sqlite3/operations.py",
+        "django/templatetags/tz.py"
+      ],
+      "symbols": [
+        "django/forms/utils.py",
+        "django/utils/timezone.py",
+        "django/db/backends/base/base.py",
+        "django/templatetags/tz.py",
+        "django/views/generic/dates.py"
+      ],
+      "enhanced": [
+        "django/db/models/functions/text.py",
+        "django/db/models/functions/comparison.py",
+        "django/db/backends/mysql/features.py",
+        "django/utils/timezone.py",
+        "django/db/backends/oracle/operations.py"
+      ]
+    },
+    {
+      "instance": "mwaskom__seaborn-3069",
+      "revision": "54cab15bdacfaa05a88fbc5502a5b322d99f148e",
+      "files": 111,
+      "issue_sha256": "5e8174b5f4d9421f2764b7681e3dddc5b202d4a3d4dc796f4f974f1e8dcd384d",
+      "targets": [
+        "seaborn/_core/plot.py"
+      ],
+      "lexical": [
+        "seaborn/_core/properties.py",
+        "seaborn/_core/plot.py",
+        "seaborn/_core/scales.py",
+        "seaborn/_oldcore.py",
+        "seaborn/categorical.py"
+      ],
+      "symbols": [
+        "seaborn/_core/scales.py",
+        "seaborn/_core/properties.py",
+        "seaborn/_oldcore.py",
+        "seaborn/categorical.py",
+        "seaborn/_core/plot.py"
+      ],
+      "enhanced": [
+        "seaborn/_core/properties.py",
+        "seaborn/_core/plot.py",
+        "seaborn/_core/scales.py",
+        "seaborn/_oldcore.py",
+        "seaborn/categorical.py"
+      ]
+    },
+    {
+      "instance": "mwaskom__seaborn-3187",
+      "revision": "22cdfb0c93f8ec78492d87edb810f10cb7f57a31",
+      "files": 112,
+      "issue_sha256": "9b49a86d9d9edcf3b10c3feb6ccd8f184fdd1923575d4da3787582db6bd79c14",
+      "targets": [
+        "seaborn/_core/scales.py",
+        "seaborn/utils.py"
+      ],
+      "lexical": [
+        "seaborn/_core/properties.py",
+        "seaborn/_core/rules.py",
+        "examples/large_distributions.py",
+        "seaborn/distributions.py",
+        "seaborn/categorical.py"
+      ],
+      "symbols": [
+        "seaborn/axisgrid.py",
+        "seaborn/_marks/area.py",
+        "seaborn/_marks/line.py",
+        "seaborn/_core/plot.py",
+        "seaborn/_core/rules.py"
+      ],
+      "enhanced": [
+        "seaborn/_core/properties.py",
+        "examples/large_distributions.py",
+        "seaborn/_core/rules.py",
+        "seaborn/distributions.py",
+        "seaborn/categorical.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-4551",
+      "revision": "99589b08de8c5a2c6cc61e13a37420a868c80599",
+      "files": 118,
+      "issue_sha256": "f3ffffbc25df67a933d35e2633b5c03a3d362a275207784835958ff2a32615dd",
+      "targets": [
+        "pylint/pyreverse/diagrams.py",
+        "pylint/pyreverse/inspector.py",
+        "pylint/pyreverse/utils.py",
+        "pylint/pyreverse/writer.py"
+      ],
+      "lexical": [
+        "pylint/extensions/bad_builtin.py",
+        "pylint/pyreverse/writer.py",
+        "pylint/extensions/typing.py",
+        "pylint/pyreverse/main.py",
+        "pylint/constants.py"
+      ],
+      "symbols": [
+        "pylint/checkers/utils.py",
+        "pylint/extensions/typing.py",
+        "pylint/pyreverse/diadefslib.py",
+        "pylint/pyreverse/writer.py",
+        "pylint/testutils/functional_test_file.py"
+      ],
+      "enhanced": [
+        "pylint/pyreverse/writer.py",
+        "pylint/pyreverse/main.py",
+        "pylint/extensions/bad_builtin.py",
+        "pylint/extensions/typing.py",
+        "pylint/constants.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-4604",
+      "revision": "1e55ae64624d28c5fe8b63ad7979880ee2e6ef3f",
+      "files": 118,
+      "issue_sha256": "8b181fb689e667760b28d890375b9ad4aa3da2dbadc9e2e9eb564d47f57a48b5",
+      "targets": [
+        "pylint/checkers/variables.py",
+        "pylint/constants.py"
+      ],
+      "lexical": [
+        "pylint/checkers/variables.py",
+        "pylint/checkers/spelling.py",
+        "pylint/utils/utils.py",
+        "pylint/extensions/empty_comment.py",
+        "pylint/checkers/strings.py"
+      ],
+      "symbols": [
+        "pylint/checkers/variables.py",
+        "pylint/utils/utils.py",
+        "pylint/checkers/raw_metrics.py",
+        "pylint/extensions/empty_comment.py",
+        "pylint/pyreverse/inspector.py"
+      ],
+      "enhanced": [
+        "pylint/checkers/variables.py",
+        "pylint/checkers/spelling.py",
+        "pylint/utils/utils.py",
+        "pylint/extensions/empty_comment.py",
+        "pylint/checkers/strings.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-4661",
+      "revision": "1d1619ef913b99b06647d2030bddff4800abdf63",
+      "files": 118,
+      "issue_sha256": "bb536f9a4612a63f7772b019496a6fc6a887997d19bea08ba397f3e8eee5fb46",
+      "targets": [
+        "pylint/config/__init__.py"
+      ],
+      "lexical": [
+        "doc/conf.py",
+        "pylint/testutils/functional_test_file.py",
+        "pylint/config/__init__.py",
+        "pylint/utils/utils.py",
+        "pylint/utils/pragma_parser.py"
+      ],
+      "symbols": [
+        "pylint/utils/utils.py",
+        "pylint/lint/pylinter.py",
+        "pylint/epylint.py",
+        "pylint/__init__.py",
+        "pylint/testutils/functional_test_file.py"
+      ],
+      "enhanced": [
+        "doc/conf.py",
+        "pylint/testutils/functional_test_file.py",
+        "pylint/config/__init__.py",
+        "pylint/utils/utils.py",
+        "pylint/utils/pragma_parser.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-4970",
+      "revision": "40cc2ffd7887959157aaf469e09585ec2be7f528",
+      "files": 124,
+      "issue_sha256": "3116f84646068183eeb3e421a69bbb123e70119664c652609ea289323ea39e1c",
+      "targets": [
+        "pylint/checkers/similar.py"
+      ],
+      "lexical": [
+        "pylint/checkers/similar.py",
+        "pylint/checkers/base.py",
+        "pylint/checkers/refactoring/refactoring_checker.py",
+        "pylint/checkers/format.py",
+        "pylint/checkers/typecheck.py"
+      ],
+      "symbols": [
+        "pylint/checkers/similar.py",
+        "pylint/checkers/format.py",
+        "pylint/checkers/refactoring/refactoring_checker.py",
+        "pylint/extensions/_check_docs_utils.py",
+        "pylint/checkers/raw_metrics.py"
+      ],
+      "enhanced": [
+        "pylint/checkers/similar.py",
+        "pylint/checkers/base.py",
+        "pylint/checkers/refactoring/refactoring_checker.py",
+        "pylint/checkers/format.py",
+        "pylint/checkers/typecheck.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-6386",
+      "revision": "754b487f4d892e3d4872b6fc7468a71db4e31c13",
+      "files": 358,
+      "issue_sha256": "76188d266c5733fa9d524fcedd03c8d0bb7affbc58a449be63bd6c625863cc3e",
+      "targets": [
+        "pylint/config/argument.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/config/utils.py",
+        "pylint/lint/base_options.py"
+      ],
+      "lexical": [
+        "pylint/config/utils.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/config/option_manager_mixin.py",
+        "pylint/lint/base_options.py",
+        "pylint/testutils/lint_module_test.py"
+      ],
+      "symbols": [
+        "pylint/config/arguments_manager.py",
+        "pylint/config/utils.py",
+        "pylint/extensions/docparams.py",
+        "pylint/testutils/lint_module_test.py",
+        "pylint/reporters/base_reporter.py"
+      ],
+      "enhanced": [
+        "pylint/config/utils.py",
+        "pylint/config/arguments_manager.py",
+        "pylint/config/option_manager_mixin.py",
+        "pylint/lint/base_options.py",
+        "pylint/testutils/lint_module_test.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-6528",
+      "revision": "273a8b25620467c1e5686aa8d2a1dbb8c02c78d0",
+      "files": 406,
+      "issue_sha256": "facc12d2cba2496ebf23e3cd95e1e202f34ebaaccc1bda07078c666a9b2fe7bf",
+      "targets": [
+        "pylint/lint/expand_modules.py",
+        "pylint/lint/pylinter.py"
+      ],
+      "lexical": [
+        "pylint/lint/base_options.py",
+        "pylint/epylint.py",
+        "pylint/testutils/checker_test_case.py",
+        "pylint/checkers/base/name_checker/checker.py",
+        "pylint/pyreverse/main.py"
+      ],
+      "symbols": [
+        "pylint/checkers/utils.py",
+        "pylint/checkers/stdlib.py",
+        "pylint/checkers/base/name_checker/checker.py",
+        "pylint/checkers/typecheck.py",
+        "pylint/checkers/base/comparison_checker.py"
+      ],
+      "enhanced": [
+        "pylint/lint/base_options.py",
+        "pylint/epylint.py",
+        "pylint/checkers/base/name_checker/checker.py",
+        "pylint/testutils/checker_test_case.py",
+        "pylint/pyreverse/main.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-6903",
+      "revision": "ca80f03a43bc39e4cc2c67dc99817b3c9f13b8a6",
+      "files": 776,
+      "issue_sha256": "97ee23bad8a7202d38ca892a11c355312cc3fc4cc1d1c8a5b56b68e8482f7e87",
+      "targets": [
+        "pylint/lint/run.py"
+      ],
+      "lexical": [
+        "pylint/lint/run.py",
+        "pylint/lint/parallel.py",
+        "pylint/checkers/raw_metrics.py",
+        "pylint/reporters/ureports/base_writer.py",
+        "pylint/lint/utils.py"
+      ],
+      "symbols": [
+        "doc/data/messages/u/unexpected-keyword-arg/bad.py",
+        "doc/data/messages/u/unexpected-keyword-arg/good.py",
+        "pylint/testutils/_primer/package_to_lint.py",
+        "pylint/constants.py",
+        "doc/data/messages/s/signature-differs/bad.py"
+      ],
+      "enhanced": [
+        "pylint/lint/run.py",
+        "pylint/lint/parallel.py",
+        "pylint/checkers/raw_metrics.py",
+        "pylint/reporters/ureports/base_writer.py",
+        "pylint/lint/utils.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-7277",
+      "revision": "684a1d6aa0a6791e20078bc524f97c8906332390",
+      "files": 850,
+      "issue_sha256": "7bffb847f676795f86c81cc41afe684377b498fa0815efd2fbf7c67e2d87e8ff",
+      "targets": [
+        "pylint/__init__.py"
+      ],
+      "lexical": [
+        "pylint/lint/utils.py",
+        "pylint/__init__.py",
+        "pylint/lint/parallel.py",
+        "pylint/epylint.py",
+        "pylint/testutils/_primer/primer_run_command.py"
+      ],
+      "symbols": [
+        "pylint/testutils/utils.py",
+        "pylint/lint/utils.py",
+        "pylint/__init__.py",
+        "pylint/lint/caching.py",
+        "pylint/typing.py"
+      ],
+      "enhanced": [
+        "pylint/lint/utils.py",
+        "pylint/__init__.py",
+        "pylint/lint/parallel.py",
+        "pylint/epylint.py",
+        "pylint/testutils/_primer/primer_run_command.py"
+      ]
+    },
+    {
+      "instance": "pylint-dev__pylint-8898",
+      "revision": "1f8c4d9eb185c16a2c1d881c054f015e1c2eb334",
+      "files": 1010,
+      "issue_sha256": "8251ba6ea3421bc729632373c56d3adac599e0c84858c0e1a0fd8d39c0f9e467",
+      "targets": [
+        "pylint/config/argument.py",
+        "pylint/utils/__init__.py",
+        "pylint/utils/utils.py"
+      ],
+      "lexical": [
+        "pylint/checkers/base/name_checker/checker.py",
+        "pylint/checkers/base/name_checker/naming_style.py",
+        "pylint/checkers/design_analysis.py",
+        "doc/data/messages/t/too-many-boolean-expressions/bad.py",
+        "doc/data/messages/t/too-many-star-expressions/bad.py"
+      ],
+      "symbols": [
+        "pylint/utils/linterstats.py",
+        "pylint/config/argument.py",
+        "pylint/checkers/base/name_checker/naming_style.py",
+        "pylint/checkers/spelling.py",
+        "pylint/checkers/format.py"
+      ],
+      "enhanced": [
+        "pylint/checkers/base/name_checker/checker.py",
+        "pylint/checkers/design_analysis.py",
+        "pylint/checkers/base/name_checker/naming_style.py",
+        "doc/data/messages/t/too-many-star-expressions/bad.py",
+        "doc/data/messages/t/too-many-boolean-expressions/bad.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-2905",
+      "revision": "7c4e2ac83f7b4306296ff9b7b51aaf016e5ad614",
+      "files": 101,
+      "issue_sha256": "441380c336c15374d864142a65e1ef0d3b94f7b258153a0812d995ee2a16f4b5",
+      "targets": [
+        "xarray/core/variable.py"
+      ],
+      "lexical": [
+        "xarray/core/indexing.py",
+        "xarray/core/utils.py",
+        "xarray/core/variable.py",
+        "xarray/coding/variables.py",
+        "xarray/coding/strings.py"
+      ],
+      "symbols": [
+        "xarray/core/merge.py",
+        "xarray/core/variable.py",
+        "xarray/core/indexing.py",
+        "xarray/core/utils.py",
+        "xarray/core/arithmetic.py"
+      ],
+      "enhanced": [
+        "xarray/core/indexing.py",
+        "xarray/core/utils.py",
+        "xarray/coding/variables.py",
+        "xarray/core/coordinates.py",
+        "xarray/core/variable.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-3095",
+      "revision": "1757dffac2fa493d7b9a074b84cf8c830a706688",
+      "files": 90,
+      "issue_sha256": "3049703a648c1b47aa7bea661731ed532d85d6844831d6984acabc120c2d0dd5",
+      "targets": [
+        "xarray/core/indexing.py",
+        "xarray/core/variable.py"
+      ],
+      "lexical": [
+        "xarray/coding/strings.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataset.py",
+        "xarray/backends/zarr.py",
+        "xarray/core/groupby.py"
+      ],
+      "symbols": [
+        "xarray/core/variable.py",
+        "xarray/core/alignment.py",
+        "xarray/core/dataarray.py",
+        "xarray/coding/strings.py",
+        "xarray/core/dataset.py"
+      ],
+      "enhanced": [
+        "xarray/coding/strings.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataset.py",
+        "xarray/backends/zarr.py",
+        "xarray/core/groupby.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-3151",
+      "revision": "118f4d996e7711c9aced916e6049af9f28d5ec66",
+      "files": 90,
+      "issue_sha256": "4046af4eff547bbbee9dad48491c1048dbb769ace9028e146c5e3d35182adfea",
+      "targets": [
+        "xarray/core/combine.py"
+      ],
+      "lexical": [
+        "xarray/core/combine.py",
+        "xarray/core/merge.py",
+        "xarray/core/groupby.py",
+        "xarray/testing.py",
+        "xarray/coding/cftimeindex.py"
+      ],
+      "symbols": [
+        "xarray/core/combine.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py",
+        "xarray/core/merge.py",
+        "xarray/coding/cftimeindex.py"
+      ],
+      "enhanced": [
+        "xarray/core/combine.py",
+        "xarray/backends/api.py",
+        "xarray/core/merge.py",
+        "xarray/core/groupby.py",
+        "xarray/testing.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-3305",
+      "revision": "69c7e01e5167a3137c285cb50d1978252bb8bcbf",
+      "files": 91,
+      "issue_sha256": "c12855a506477380fb56d88659be87edfcc5cced3f2621506d0169397a2228ef",
+      "targets": [
+        "xarray/core/dataset.py",
+        "xarray/core/variable.py"
+      ],
+      "lexical": [
+        "xarray/core/groupby.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/computation.py"
+      ],
+      "symbols": [
+        "xarray/core/dataarray.py",
+        "xarray/core/options.py",
+        "xarray/core/dataset.py",
+        "xarray/core/groupby.py",
+        "xarray/core/computation.py"
+      ],
+      "enhanced": [
+        "xarray/core/groupby.py",
+        "xarray/core/variable.py",
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/options.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-3677",
+      "revision": "ef6e6a7b86f8479b9a1fecf15ad5b88a2326b31e",
+      "files": 95,
+      "issue_sha256": "021d4d02ad1ecc867ab6b3f9cc0cfd401a388c68ba2853c5d9e5f82b4dfd7a39",
+      "targets": [
+        "xarray/core/dataset.py"
+      ],
+      "lexical": [
+        "xarray/core/combine.py",
+        "xarray/core/merge.py",
+        "asv_bench/benchmarks/combine.py",
+        "xarray/core/indexing.py",
+        "xarray/core/alignment.py"
+      ],
+      "symbols": [
+        "xarray/core/dataarray.py",
+        "xarray/core/merge.py",
+        "xarray/core/dataset.py",
+        "xarray/core/alignment.py",
+        "xarray/core/resample.py"
+      ],
+      "enhanced": [
+        "xarray/core/combine.py",
+        "xarray/core/merge.py",
+        "asv_bench/benchmarks/combine.py",
+        "xarray/core/indexing.py",
+        "xarray/core/alignment.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-3993",
+      "revision": "8cc34cb412ba89ebca12fc84f76a9e452628f1bc",
+      "files": 100,
+      "issue_sha256": "b5c1036d4fba51f21ff6339d23a132e52926b2afe2ec9d5de6c59bfcb8375328",
+      "targets": [
+        "xarray/core/dataarray.py",
+        "xarray/core/dataset.py"
+      ],
+      "lexical": [
+        "xarray/core/computation.py",
+        "xarray/core/common.py",
+        "xarray/core/parallel.py",
+        "xarray/core/merge.py",
+        "xarray/core/rolling.py"
+      ],
+      "symbols": [
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/computation.py",
+        "xarray/core/concat.py",
+        "xarray/conventions.py"
+      ],
+      "enhanced": [
+        "xarray/core/dataset.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/computation.py",
+        "xarray/core/common.py",
+        "xarray/core/parallel.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-4075",
+      "revision": "19b088636eb7d3f65ab7a1046ac672e0689371d8",
+      "files": 94,
+      "issue_sha256": "0aac76b772c6bf5b596d1b02bf8f83c6c12bc5a1365ffe1dd0847e4995ec8044",
+      "targets": [
+        "xarray/core/weighted.py"
+      ],
+      "lexical": [
+        "xarray/core/weighted.py",
+        "xarray/core/common.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/rolling_exp.py",
+        "xarray/core/dataset.py"
+      ],
+      "symbols": [
+        "xarray/core/weighted.py",
+        "xarray/core/common.py",
+        "xarray/core/rolling_exp.py",
+        "xarray/core/duck_array_ops.py",
+        "xarray/core/utils.py"
+      ],
+      "enhanced": [
+        "xarray/core/weighted.py",
+        "xarray/core/common.py",
+        "xarray/core/dataarray.py",
+        "xarray/core/rolling_exp.py",
+        "xarray/core/dataset.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-4356",
+      "revision": "e05fddea852d08fc0845f954b79deb9e9f9ff883",
+      "files": 96,
+      "issue_sha256": "223e06b7d3435f2b57a038891ae2f063b618a721e8e915ba7adf57b120072342",
+      "targets": [
+        "xarray/core/nanops.py"
+      ],
+      "lexical": [
+        "xarray/core/nanops.py",
+        "xarray/core/rolling.py",
+        "xarray/core/ops.py",
+        "xarray/core/duck_array_ops.py",
+        "xarray/core/formatting.py"
+      ],
+      "symbols": [
+        "xarray/coding/frequencies.py",
+        "xarray/core/nanops.py",
+        "xarray/core/pdcompat.py",
+        "xarray/core/variable.py",
+        "xarray/core/dask_array_ops.py"
+      ],
+      "enhanced": [
+        "xarray/core/nanops.py",
+        "xarray/core/rolling.py",
+        "xarray/core/ops.py",
+        "xarray/core/duck_array_ops.py",
+        "xarray/core/dask_array_ops.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-4629",
+      "revision": "a41edc7bf5302f2ea327943c0c48c532b12009bc",
+      "files": 99,
+      "issue_sha256": "d145ebea7ff95c0227b850ef444bbe7e499d276328523f8aa1c8049100b31860",
+      "targets": [
+        "xarray/core/merge.py"
+      ],
+      "lexical": [
+        "xarray/core/combine.py",
+        "xarray/core/concat.py",
+        "xarray/core/merge.py",
+        "xarray/backends/api.py",
+        "xarray/core/computation.py"
+      ],
+      "symbols": [
+        "xarray/core/merge.py",
+        "xarray/core/combine.py",
+        "xarray/core/concat.py",
+        "xarray/conventions.py",
+        "xarray/backends/api.py"
+      ],
+      "enhanced": [
+        "xarray/core/combine.py",
+        "xarray/core/merge.py",
+        "xarray/core/concat.py",
+        "xarray/backends/api.py",
+        "xarray/core/computation.py"
+      ]
+    },
+    {
+      "instance": "pydata__xarray-4687",
+      "revision": "d3b6aa6d8b997df115a53c001d00222a0f92f63a",
+      "files": 110,
+      "issue_sha256": "a94d61e0157dafff76d7272a179bed33f8eedd775410f6252946076c42fe3d90",
+      "targets": [
+        "xarray/core/computation.py"
+      ],
+      "lexical": [
+        "xarray/core/parallel.py",
+        "xarray/core/resample_cftime.py",
+        "xarray/core/indexes.py",
+        "xarray/core/indexing.py",
+        "xarray/core/rolling.py"
+      ],
+      "symbols": [
+        "xarray/core/indexes.py",
+        "xarray/core/computation.py",
+        "xarray/core/indexing.py",
+        "xarray/backends/common.py",
+        "xarray/core/duck_array_ops.py"
+      ],
+      "enhanced": [
+        "xarray/core/parallel.py",
+        "xarray/core/resample_cftime.py",
+        "xarray/core/indexes.py",
+        "xarray/core/indexing.py",
+        "xarray/core/rolling.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-10844",
+      "revision": "97523985b39ecde369d83352d7c3baf403b60a22",
+      "files": 500,
+      "issue_sha256": "b0e63ce5bfce531d947272358411fd06b692cb0035eca8b9bc2e6e730be604f5",
+      "targets": [
+        "sklearn/metrics/cluster/supervised.py"
+      ],
+      "lexical": [
+        "sklearn/metrics/cluster/supervised.py",
+        "sklearn/metrics/cluster/__init__.py",
+        "sklearn/metrics/scorer.py",
+        "sklearn/metrics/__init__.py",
+        "sklearn/externals/joblib/_parallel_backends.py"
+      ],
+      "symbols": [
+        "sklearn/metrics/cluster/supervised.py",
+        "sklearn/externals/joblib/parallel.py",
+        "sklearn/decomposition/fastica_.py",
+        "sklearn/naive_bayes.py",
+        "sklearn/grid_search.py"
+      ],
+      "enhanced": [
+        "sklearn/metrics/cluster/supervised.py",
+        "sklearn/metrics/cluster/__init__.py",
+        "sklearn/metrics/__init__.py",
+        "sklearn/metrics/scorer.py",
+        "sklearn/linear_model/omp.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-10908",
+      "revision": "67d06b18c68ee4452768f8a1e868565dd4354abf",
+      "files": 500,
+      "issue_sha256": "7b9fb5f4a75d760575783269aecf80e91f458a34e87e9efa4da9e40be33eb8a6",
+      "targets": [
+        "sklearn/feature_extraction/text.py"
+      ],
+      "lexical": [
+        "sklearn/feature_extraction/text.py",
+        "sklearn/feature_extraction/dict_vectorizer.py",
+        "examples/applications/plot_topics_extraction_with_nmf_lda.py",
+        "examples/text/plot_document_clustering.py",
+        "examples/model_selection/grid_search_text_feature_extraction.py"
+      ],
+      "symbols": [
+        "sklearn/feature_extraction/dict_vectorizer.py",
+        "sklearn/exceptions.py",
+        "sklearn/pipeline.py",
+        "sklearn/feature_extraction/text.py",
+        "sklearn/preprocessing/data.py"
+      ],
+      "enhanced": [
+        "sklearn/feature_extraction/text.py",
+        "examples/applications/plot_topics_extraction_with_nmf_lda.py",
+        "sklearn/feature_extraction/dict_vectorizer.py",
+        "examples/text/plot_hashing_vs_dict_vectorizer.py",
+        "examples/model_selection/grid_search_text_feature_extraction.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-11310",
+      "revision": "553b5fb8f84ba05c8397f26dd079deece2b05029",
+      "files": 502,
+      "issue_sha256": "4c0fd1f03f15d7949d4c4a38a15c441d199fde3e7c5741d328c866b6600a3c47",
+      "targets": [
+        "sklearn/model_selection/_search.py"
+      ],
+      "lexical": [
+        "sklearn/model_selection/_search.py",
+        "sklearn/grid_search.py",
+        "examples/model_selection/plot_multi_metric_evaluation.py",
+        "examples/applications/svm_gui.py",
+        "sklearn/naive_bayes.py"
+      ],
+      "symbols": [
+        "sklearn/grid_search.py",
+        "sklearn/model_selection/_search.py",
+        "sklearn/multioutput.py",
+        "examples/applications/svm_gui.py",
+        "sklearn/model_selection/_validation.py"
+      ],
+      "enhanced": [
+        "sklearn/grid_search.py",
+        "sklearn/model_selection/_search.py",
+        "examples/model_selection/plot_multi_metric_evaluation.py",
+        "examples/applications/svm_gui.py",
+        "sklearn/naive_bayes.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-11578",
+      "revision": "dd69361a0d9c6ccde0d2353b00b86e0e7541a3e3",
+      "files": 506,
+      "issue_sha256": "5345d98004dc7b83ba199d20125789b6d695d98cfbd682de19b74e41860f32eb",
+      "targets": [
+        "sklearn/linear_model/logistic.py"
+      ],
+      "lexical": [
+        "sklearn/linear_model/logistic.py",
+        "examples/linear_model/plot_logistic_multinomial.py",
+        "benchmarks/bench_saga.py",
+        "sklearn/metrics/scorer.py",
+        "examples/multioutput/plot_classifier_chain_yeast.py"
+      ],
+      "symbols": [
+        "sklearn/linear_model/logistic.py",
+        "sklearn/ensemble/gradient_boosting.py",
+        "sklearn/svm/classes.py",
+        "sklearn/naive_bayes.py",
+        "sklearn/ensemble/weight_boosting.py"
+      ],
+      "enhanced": [
+        "sklearn/linear_model/logistic.py",
+        "examples/linear_model/plot_logistic_multinomial.py",
+        "benchmarks/bench_saga.py",
+        "sklearn/svm/classes.py",
+        "examples/classification/plot_classification_probability.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-12585",
+      "revision": "bfc4a566423e036fbdc9fb02765fd893e4860c85",
+      "files": 543,
+      "issue_sha256": "96b2f7e64b4d85a9326e07525b6919220cc39d704f2fe871c63f7982f6c40501",
+      "targets": [
+        "sklearn/base.py"
+      ],
+      "lexical": [
+        "sklearn/feature_selection/from_model.py",
+        "sklearn/pipeline.py",
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/base.py"
+      ],
+      "symbols": [
+        "sklearn/base.py",
+        "sklearn/gaussian_process/kernels.py",
+        "sklearn/pipeline.py",
+        "doc/tutorial/machine_learning_map/pyparsing.py",
+        "sklearn/datasets/openml.py"
+      ],
+      "enhanced": [
+        "sklearn/feature_selection/from_model.py",
+        "sklearn/pipeline.py",
+        "sklearn/utils/estimator_checks.py",
+        "sklearn/compose/_column_transformer.py",
+        "sklearn/base.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-12682",
+      "revision": "d360ffa7c5896a91ae498b3fb9cf464464ce8f34",
+      "files": 518,
+      "issue_sha256": "251c654e6f4f22ecd0ae8a9a836452af8e02af8e42829f8959e0f06eef11ff2a",
+      "targets": [
+        "examples/decomposition/plot_sparse_coding.py",
+        "sklearn/decomposition/dict_learning.py"
+      ],
+      "lexical": [
+        "sklearn/decomposition/dict_learning.py",
+        "examples/decomposition/plot_sparse_coding.py",
+        "sklearn/decomposition/__init__.py",
+        "sklearn/linear_model/least_angle.py",
+        "examples/linear_model/plot_lasso_dense_vs_sparse_data.py"
+      ],
+      "symbols": [
+        "sklearn/decomposition/dict_learning.py",
+        "sklearn/linear_model/least_angle.py",
+        "sklearn/feature_extraction/hashing.py",
+        "sklearn/neural_network/multilayer_perceptron.py",
+        "sklearn/linear_model/coordinate_descent.py"
+      ],
+      "enhanced": [
+        "sklearn/decomposition/dict_learning.py",
+        "examples/decomposition/plot_sparse_coding.py",
+        "sklearn/decomposition/__init__.py",
+        "sklearn/linear_model/least_angle.py",
+        "examples/linear_model/plot_lasso_dense_vs_sparse_data.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-12973",
+      "revision": "a7b8b9e9e16d4e15fabda5ae615086c2e1c47d8a",
+      "files": 544,
+      "issue_sha256": "4e1085d8837018aff4a6d5b589fc6244dde0456de3eadc670c9abdfe63907b1c",
+      "targets": [
+        "sklearn/linear_model/least_angle.py"
+      ],
+      "lexical": [
+        "examples/linear_model/plot_lasso_model_selection.py",
+        "sklearn/linear_model/__init__.py",
+        "examples/cluster/plot_kmeans_assumptions.py",
+        "sklearn/linear_model/least_angle.py",
+        "sklearn/_config.py"
+      ],
+      "symbols": [
+        "sklearn/utils/__init__.py",
+        "sklearn/linear_model/least_angle.py",
+        "sklearn/externals/joblib/_parallel_backends.py",
+        "sklearn/ensemble/iforest.py",
+        "sklearn/preprocessing/data.py"
+      ],
+      "enhanced": [
+        "sklearn/linear_model/least_angle.py",
+        "examples/linear_model/plot_lasso_model_selection.py",
+        "sklearn/linear_model/__init__.py",
+        "sklearn/utils/__init__.py",
+        "sklearn/linear_model/coordinate_descent.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-13124",
+      "revision": "9f0b959a8c9195d1b6e203f08b698e052b426ca9",
+      "files": 545,
+      "issue_sha256": "97d2805de1ef110b4146df9a584ba8a2d13bf57f8fc170d62b2ca8595fbefe0d",
+      "targets": [
+        "sklearn/model_selection/_split.py"
+      ],
+      "lexical": [
+        "sklearn/model_selection/_split.py",
+        "examples/model_selection/plot_cv_indices.py",
+        "sklearn/model_selection/_validation.py",
+        "examples/feature_selection/plot_rfe_with_cross_validation.py",
+        "sklearn/feature_selection/rfe.py"
+      ],
+      "symbols": [
+        "sklearn/utils/sparsefuncs.py",
+        "sklearn/model_selection/_split.py",
+        "sklearn/feature_selection/rfe.py",
+        "sklearn/externals/joblib/externals/cloudpickle/cloudpickle.py",
+        "sklearn/model_selection/_validation.py"
+      ],
+      "enhanced": [
+        "examples/model_selection/plot_cv_indices.py",
+        "sklearn/model_selection/_split.py",
+        "sklearn/model_selection/__init__.py",
+        "examples/feature_selection/plot_rfe_with_cross_validation.py",
+        "examples/feature_selection/plot_permutation_test_for_classification.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-13135",
+      "revision": "a061ada48efccf0845acae17009553e01764452b",
+      "files": 545,
+      "issue_sha256": "f27a5770c39621413cd315ce39c8a258f241295a82b079d62016597ded6dbaf2",
+      "targets": [
+        "sklearn/preprocessing/_discretization.py"
+      ],
+      "lexical": [
+        "sklearn/preprocessing/_discretization.py",
+        "examples/preprocessing/plot_discretization_strategies.py",
+        "examples/preprocessing/plot_discretization.py",
+        "examples/preprocessing/plot_discretization_classification.py",
+        "examples/cluster/plot_coin_segmentation.py"
+      ],
+      "symbols": [
+        "sklearn/preprocessing/_discretization.py",
+        "sklearn/externals/joblib/format_stack.py",
+        "sklearn/feature_extraction/image.py",
+        "sklearn/cluster/mean_shift_.py",
+        "sklearn/cluster/k_means_.py"
+      ],
+      "enhanced": [
+        "sklearn/preprocessing/_discretization.py",
+        "examples/preprocessing/plot_discretization.py",
+        "examples/preprocessing/plot_discretization_strategies.py",
+        "examples/preprocessing/plot_discretization_classification.py",
+        "sklearn/preprocessing/__init__.py"
+      ]
+    },
+    {
+      "instance": "scikit-learn__scikit-learn-13328",
+      "revision": "37b0e66c871e8fb032a9c7086b2a1d5419838154",
+      "files": 552,
+      "issue_sha256": "cd8768d5d839c8e996547fb148ccc155201e752186a99f12a2b3750f520b7bbd",
+      "targets": [
+        "sklearn/linear_model/huber.py"
+      ],
+      "lexical": [
+        "sklearn/linear_model/huber.py",
+        "examples/linear_model/plot_robust_fit.py",
+        "examples/linear_model/plot_huber_vs_ridge.py",
+        "sklearn/linear_model/__init__.py",
+        "sklearn/utils/validation.py"
+      ],
+      "symbols": [
+        "sklearn/utils/sparsefuncs.py",
+        "sklearn/linear_model/huber.py",
+        "sklearn/metrics/scorer.py",
+        "sklearn/linear_model/omp.py",
+        "sklearn/linear_model/coordinate_descent.py"
+      ],
+      "enhanced": [
+        "sklearn/linear_model/huber.py",
+        "examples/linear_model/plot_robust_fit.py",
+        "examples/linear_model/plot_huber_vs_ridge.py",
+        "sklearn/linear_model/__init__.py",
+        "sklearn/utils/validation.py"
+      ]
+    }
+  ]
+}
