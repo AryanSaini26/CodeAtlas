@@ -1,6 +1,8 @@
 """Repository indexer - walks a repo and builds the knowledge graph."""
 
 import hashlib
+import os
+import stat
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -43,48 +45,45 @@ class RepoIndexer:
         self._workers = max(1, workers)
 
     def index_full(self, resolve: bool = True) -> dict[str, int]:
-        """Full index: parse all supported files and upsert into the graph."""
-        files = self._discover_files()
-        stats = self._index_files(files, label="Full index")
-        if resolve:
-            res = self._store.resolve_imports()
-            console.print(
-                f"[blue]Import resolution:[/blue] "
-                f"{res['resolved']} resolved, {res['unresolved']} unresolved"
-            )
-        return stats
+        """Publish one complete graph, including removals and resolved imports."""
+        return self._publish(full=True, resolve=resolve)
 
     def index_incremental(self, resolve: bool = True) -> dict[str, int]:
-        """Incremental index: only re-parse files whose content hash has changed."""
-        files = self._discover_files()
+        """Refresh changed files and remove paths now outside the indexing policy."""
+        return self._publish(full=False, resolve=resolve)
+
+    def _publish(self, *, full: bool, resolve: bool) -> dict[str, int]:
         root = self._config.repo_root
         if not root.is_dir():
             raise FileNotFoundError(root)
-        tracked = {Path(file.path) for file in self._store.list_files()}
-        missing = [
-            path
-            for path in sorted(tracked.difference(files))
-            if path.is_relative_to(root) and not path.exists()
-        ]
-        legacy = self._store.legacy_callers() if resolve else set()
-        changed: list[Path] = []
-        for path in files:
-            try:
-                content_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-            except OSError:
-                continue
-            existing = self._store.get_file_info(str(path))
-            if existing is None or existing.content_hash != content_hash or str(path) in legacy:
-                changed.append(path)
+        # Acquire the writer before reading the inventory. A competing writer
+        # must not invalidate the diff between discovery and publication.
         with self._store.index_revision():
-            for path in missing:
+            files = self._discover_files()
+            tracked = {Path(f.path): f.content_hash for f in self._store.list_files()}
+            removed = [p for p in tracked.keys() - set(files) if p.is_relative_to(root)]
+            legacy = self._store.legacy_callers() if resolve and not full else set()
+            changed: list[Path] = []
+            for path in files:
+                if not full:
+                    try:
+                        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                    except OSError:
+                        # Keep the last indexed version of a temporarily unreadable file.
+                        continue
+                    if tracked.get(path) == digest and str(path) not in legacy:
+                        continue
+                changed.append(path)
+            for path in removed:
                 self._store.delete_file(str(path))
-            stats = self._index_files(changed, label="Incremental index")
-            if resolve and (changed or missing):
+            stats = self._index_files(changed, label="Full index" if full else "Incremental index")
+            if stats["errors"]:
+                raise RuntimeError(f"Index revision aborted after {stats['errors']} parse errors")
+            if resolve and (full or changed or removed):
                 self._store.reset_targets()
                 self._store.resolve_imports()
-        if missing:
-            stats["removed"] = len(missing)
+            if removed:
+                stats["removed"] = len(removed)
         return stats
 
     def _discover_files(self) -> list[Path]:
@@ -94,20 +93,25 @@ class RepoIndexer:
         extensions = set(self._config.parser.include_extensions)
         ignore = load_ignore_file(root)
 
+        def stop(error: OSError) -> None:
+            # A failed directory scan must never look like a mass deletion.
+            raise error
+
         result: list[Path] = []
-        for path in root.rglob("*"):
-            if not path.is_file():
-                continue
-            if any(part in exclude for part in path.parts):
-                continue
-            if path.suffix.lower() not in extensions:
-                continue
-            if path.stat().st_size > max_kb * 1024:
-                continue
-            rel = path.relative_to(root).as_posix()
-            if ignore.is_ignored(rel):
-                continue
-            result.append(path)
+        for parent, dirs, names in os.walk(root, onerror=stop):
+            dirs[:] = [d for d in dirs if d not in exclude]
+            for name in names:
+                path = Path(parent) / name
+                if path.suffix.lower() not in extensions or name in exclude:
+                    continue
+                if ignore.is_ignored(path.relative_to(root).as_posix()):
+                    continue
+                try:
+                    info = path.stat()
+                except FileNotFoundError:
+                    continue
+                if stat.S_ISREG(info.st_mode) and info.st_size <= max_kb * 1024:
+                    result.append(path)
         return sorted(result)
 
     def _index_files(self, files: list[Path], label: str, batch_size: int = 50) -> dict[str, int]:

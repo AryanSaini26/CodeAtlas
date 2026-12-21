@@ -156,7 +156,7 @@ class GraphStore:
         try:
             yield conn
             conn.commit()
-        except Exception:
+        except BaseException:
             conn.rollback()
             raise
 
