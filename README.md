@@ -4,6 +4,20 @@
 
 **[Try the caller demo](https://aryansaini.dev/#try-stratum)** · Select `verify_token` and then `admin_overview` to compare two affected callers with none. The example runs in your browser.
 
+## Will the index still be right after a rename?
+
+I replayed **1,000 historical file operations** in 100 batches from Poetry. The incremental graph matched a fresh rebuild at every checkpoint. Updating the index took **17.67 seconds** in total versus **44.09 seconds** for rebuilding. A separate WAL reader retained the previous revision until it ended its snapshot.
+
+Across **500 SWE-bench Verified issues**, an import-aware search put a changed file in the first five results 370 times. Weighted source search found 368, with four more first-place hits. The import boost stays optional.
+
+[View the run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50831366019) · [All 500 ranks](benchmarks/workspace/ranks.csv) · [Five-million-line profile and limitations](benchmarks/workspace/README.md)
+
+To query two committed Python repositories, run this in the installed checkout. Use a new, private database outside the source trees. Results include both rankings and up to 100 cross-project import edges. Prefixes 0 and 1 identify repositories in argument order.
+
+```bash
+python tools/workspace_search.py "retry failed payments" /path/to/service /path/to/library --db ~/.stratum-workspace.db
+```
+
 ## Measure it on your own project
 
 [Public history check](https://github.com/AryanSaini26/CodeAtlas/actions/workflows/field-check.yml) · [Share a result or miss](https://github.com/AryanSaini26/CodeAtlas/issues/new?template=reproduction.md)
