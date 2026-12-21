@@ -5,6 +5,7 @@ on:
     paths:
       - 'benchmarks/workspace/**'
       - 'tools/workspace_search.py'
+      - 'tools/issue_search.py'
       - 'src/codeatlas/**'
       - '.github/workflows/workspace.yml'
 permissions:
@@ -22,6 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pyarrow==20.0.0 pydantic
+      - run: python benchmarks/workspace/check_issue.py
       - run: python benchmarks/workspace/verified.py prepare
       - uses: actions/upload-artifact@v4
         with:
@@ -73,7 +75,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: issue-rankings
-          path: rankings.json
+          path: |
+            rankings.json
+            comparison.csv
           if-no-files-found: error
   index:
     runs-on: ubuntu-latest
