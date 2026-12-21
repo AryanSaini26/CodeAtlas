@@ -1201,6 +1201,28 @@ def locate(issue: str, db: str, limit: int, as_json: bool, prefer_identifiers: b
             click.echo(f"{row.file}:{row.line}  {row.symbol}  [{evidence}]")
 
 
+@cli.command("locate-batch")
+@click.option("--root", type=click.Path(exists=True, file_okay=False), default=".")
+@click.option("--limit", type=click.IntRange(1, 100), default=5, show_default=True)
+@click.option("--source-only", is_flag=True, help="Use the locate-source package filter.")
+def locate_batch(root: str, limit: int, source_only: bool) -> None:
+    """Read up to 256 issue titles from stdin, one per line. Emit ordered JSON arrays."""
+    from codeatlas.search.source import rank_sources, source_files
+
+    stream = click.get_text_stream("stdin")
+    issues: list[str] = []
+    while line := stream.readline(4098):
+        title = line.rstrip("\r\n")
+        if len(title) > 4096 or len(issues) >= 256:
+            raise click.UsageError("Expected at most 256 lines of up to 4096 characters each.")
+        issues.append(title)
+    try:
+        files = source_files(Path(root), source_only=source_only)
+        click.echo(_json.dumps(rank_sources(files, issues, limit)))
+    except (OSError, RuntimeError, tarfile.TarError) as exc:
+        raise click.ClickException(f"Cannot read committed source: {exc}") from exc
+
+
 @cli.command("locate-source")
 @click.argument("issue")
 @click.option("--root", type=click.Path(exists=True, file_okay=False), default=".")

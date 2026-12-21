@@ -1,0 +1,177 @@
+{
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "files": 339,
+  "lines": 100055,
+  "corpus_sha256": "8af934c0e69f6d6902e3d37566c851d9b4ac7d3474a39a6e222ca442992df630",
+  "queries": 22,
+  "nonempty": 22,
+  "identical_rankings": 88,
+  "milliseconds": {
+    "separate": [
+      2664.0,
+      2877.9,
+      2799.1,
+      3020.23
+    ],
+    "batch": [
+      125.78,
+      173.5,
+      175.23,
+      160.23
+    ]
+  },
+  "ratio_of_medians": 17.01,
+  "rankings": {
+    "Using logging in multiple modules": [
+      "fastapi/logger.py",
+      "pydantic/types.py",
+      "pydantic/_internal/_validators.py",
+      "fastapi/param_functions.py",
+      "pydantic/v1/typing.py"
+    ],
+    "Multiple handlers and formatters": [
+      "pydantic/plugin/_schema_validator.py",
+      "fastapi/exception_handlers.py",
+      "pydantic/annotated_handlers.py",
+      "pydantic/__init__.py",
+      "httpx/_decoders.py"
+    ],
+    "Logging to multiple destinations": [
+      "openpyxl/workbook/defined_name.py",
+      "fastapi/logger.py",
+      "pydantic/types.py",
+      "pydantic/experimental/pipeline.py",
+      "fastapi/params.py"
+    ],
+    "Custom handling of levels": [
+      "pydantic/_internal/_core_utils.py",
+      "fastapi/exceptions.py",
+      "openpyxl/packaging/custom.py",
+      "httpx/_client.py",
+      "pydantic/_internal/_discriminated_union.py"
+    ],
+    "Configuration server example": [
+      "fastapi/applications.py",
+      "fastapi/openapi/docs.py",
+      "fastapi/routing.py",
+      "fastapi/openapi/models.py",
+      "httpx/_transports/wsgi.py"
+    ],
+    "Dealing with handlers that block": [
+      "pydantic/plugin/_schema_validator.py",
+      "pydantic/main.py",
+      "pydantic/mypy.py",
+      "pydantic/_internal/_docs_extraction.py",
+      "fastapi/exception_handlers.py"
+    ],
+    "Sending and receiving logging events across a network": [
+      "httpx/_exceptions.py",
+      "httpx/_client.py",
+      "fastapi/logger.py",
+      "fastapi/sse.py",
+      "openpyxl/formula/translate.py"
+    ],
+    "Adding contextual information to your logging output": [
+      "fastapi/logger.py",
+      "pydantic/type_adapter.py",
+      "fastapi/openapi/utils.py",
+      "fastapi/applications.py",
+      "pydantic/main.py"
+    ],
+    "Imparting contextual information in handlers": [
+      "pydantic/plugin/_schema_validator.py",
+      "fastapi/exception_handlers.py",
+      "pydantic/annotated_handlers.py",
+      "pydantic/__init__.py",
+      "pydantic/functional_serializers.py"
+    ],
+    "Logging to a single file from multiple processes": [
+      "fastapi/param_functions.py",
+      "pydantic/types.py",
+      "fastapi/logger.py",
+      "fastapi/dependencies/utils.py",
+      "fastapi/security/oauth2.py"
+    ],
+    "Using file rotation": [
+      "openpyxl/styles/alignment.py",
+      "openpyxl/chart/surface_chart.py",
+      "openpyxl/chart/_3d.py",
+      "openpyxl/drawing/drawing.py",
+      "fastapi/datastructures.py"
+    ],
+    "Use of alternative formatting styles": [
+      "openpyxl/worksheet/_reader.py",
+      "openpyxl/styles/proxy.py",
+      "openpyxl/formatting/rule.py",
+      "openpyxl/worksheet/_writer.py",
+      "openpyxl/cell/text.py"
+    ],
+    "Customizing LogRecord": [
+      "pydantic/json_schema.py"
+    ],
+    "An example dictionary-based configuration": [
+      "fastapi/applications.py",
+      "httpx/_client.py",
+      "pydantic/config.py",
+      "fastapi/openapi/docs.py",
+      "pydantic/_internal/_dataclasses.py"
+    ],
+    "Using a rotator and namer to customize log rotation processing": [
+      "httpx/_status_codes.py",
+      "openpyxl/styles/alignment.py",
+      "openpyxl/chart/surface_chart.py",
+      "openpyxl/chart/_3d.py",
+      "fastapi/background.py"
+    ],
+    "Customizing handlers with dictConfig": [
+      "pydantic/plugin/_schema_validator.py",
+      "fastapi/exception_handlers.py",
+      "pydantic/annotated_handlers.py",
+      "pydantic/__init__.py",
+      "pydantic/main.py"
+    ],
+    "Configuring filters with dictConfig": [
+      "openpyxl/pivot/table.py",
+      "openpyxl/worksheet/_writer.py",
+      "openpyxl/worksheet/_reader.py",
+      "pydantic/config.py",
+      "pydantic/v1/fields.py"
+    ],
+    "Customized exception formatting": [
+      "openpyxl/formatting/formatting.py",
+      "openpyxl/worksheet/_reader.py",
+      "openpyxl/formatting/__init__.py",
+      "openpyxl/chart/chartspace.py",
+      "openpyxl/worksheet/_writer.py"
+    ],
+    "Buffering logging messages and outputting them conditionally": [
+      "fastapi/logger.py",
+      "pydantic/_internal/_mock_val_ser.py",
+      "pydantic/_internal/_model_construction.py",
+      "pydantic/v1/schema.py",
+      "pydantic/v1/datetime_parse.py"
+    ],
+    "Sending logging messages to email, with buffering": [
+      "httpx/_client.py",
+      "fastapi/logger.py",
+      "fastapi/security/oauth2.py",
+      "pydantic/v1/networks.py",
+      "pydantic/networks.py"
+    ],
+    "Formatting times using UTC (GMT) via configuration": [
+      "pydantic/functional_serializers.py",
+      "openpyxl/packaging/core.py",
+      "pydantic/v1/datetime_parse.py",
+      "fastapi/routing.py",
+      "fastapi/applications.py"
+    ],
+    "Logging to syslog with RFC5424 support": [
+      "fastapi/logger.py",
+      "httpx/_client.py",
+      "pydantic/_internal/_namespace_utils.py",
+      "openpyxl/reader/excel.py",
+      "openpyxl/reader/drawings.py"
+    ]
+  }
+}
