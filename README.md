@@ -2,6 +2,10 @@
 
 **Which callers could break if a function changes?** CodeAtlas uses Tree-sitter and SQLite to turn a repository into a searchable graph. Stratum lets developers and coding agents query that graph through a web UI, CLI, HTTP API and **30 MCP tools**.
 
+**[Try the caller demo](https://aryansaini.dev/#try-stratum)** · Select `verify_token` and then `admin_overview` to compare two affected callers with none. The example runs in your browser.
+
+**Where would you start debugging?** Given a fix title, `codeatlas locate` placed a changed file in the top five for 242 of 360 fixes across 18 Python repositories. [See why exact matching stayed optional](benchmarks/transfer/locations.md).
+
 [Explore a caller trace](https://aryansaini.dev/work/stratum/#graph-view) · [Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)
 
 [![Stratum shows why changes to verify_token affect create_invoice and admin_overview](docs/assets/walkthrough.gif)](https://aryansaini.dev/work/stratum/#graph-view)
