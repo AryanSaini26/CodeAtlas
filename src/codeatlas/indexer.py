@@ -57,6 +57,16 @@ class RepoIndexer:
     def index_incremental(self, resolve: bool = True) -> dict[str, int]:
         """Incremental index: only re-parse files whose content hash has changed."""
         files = self._discover_files()
+        root = self._config.repo_root
+        if not root.is_dir():
+            raise FileNotFoundError(root)
+        tracked = {Path(file.path) for file in self._store.list_files()}
+        missing = [
+            path
+            for path in sorted(tracked.difference(files))
+            if path.is_relative_to(root) and not path.exists()
+        ]
+        legacy = self._store.legacy_callers() if resolve else set()
         changed: list[Path] = []
         for path in files:
             try:
@@ -64,15 +74,17 @@ class RepoIndexer:
             except OSError:
                 continue
             existing = self._store.get_file_info(str(path))
-            if existing is None or existing.content_hash != content_hash:
+            if existing is None or existing.content_hash != content_hash or str(path) in legacy:
                 changed.append(path)
-        stats = self._index_files(changed, label="Incremental index")
-        if resolve and changed:
-            res = self._store.resolve_imports()
-            console.print(
-                f"[blue]Import resolution:[/blue] "
-                f"{res['resolved']} resolved, {res['unresolved']} unresolved"
-            )
+        with self._store.index_revision():
+            for path in missing:
+                self._store.delete_file(str(path))
+            stats = self._index_files(changed, label="Incremental index")
+            if resolve and (changed or missing):
+                self._store.reset_targets()
+                self._store.resolve_imports()
+        if missing:
+            stats["removed"] = len(missing)
         return stats
 
     def _discover_files(self) -> list[Path]:

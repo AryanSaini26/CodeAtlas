@@ -1,0 +1,121 @@
+"""Search committed Python sources in one or more repositories. No project imports."""
+
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import subprocess
+from collections import defaultdict
+from contextlib import closing
+from pathlib import Path
+
+from codeatlas.search.source import _query, package_source
+
+VERSION = "source-imports-v1"
+IMPORT = re.compile(r"(?m)^[ \t]*(?:from|import)[ \t]+([a-zA-Z_]\w*(?:\.\w+)*)")
+IDENT = re.compile(r"(?m)^\s*(?:async\s+)?(?:def|class)\s+(\w+)")
+
+
+def snapshot(repo, sha):
+    import tarfile
+
+    with subprocess.Popen(["git", "archive", "--format=tar", sha, "--", "*.py"],
+                          cwd=repo, stdout=subprocess.PIPE) as proc:
+        with tarfile.open(fileobj=proc.stdout, mode="r|") as stream:
+            for entry in stream:
+                if entry.isfile() and entry.size <= 2_000_000 and package_source(entry.name):
+                    yield entry.name, stream.extractfile(entry).read()
+        proc.stdout.read()
+        if proc.wait():
+            raise RuntimeError("Cannot read revision " + sha)
+
+
+def build(db, key, sources):
+    db.execute("PRAGMA journal_mode=WAL")
+    db.execute("CREATE TABLE IF NOT EXISTS revision(id TEXT PRIMARY KEY)")
+    db.execute("CREATE TABLE IF NOT EXISTS cache(q TEXT PRIMARY KEY, result TEXT)")
+    db.execute("CREATE TABLE IF NOT EXISTS edges(src TEXT, dst TEXT, PRIMARY KEY(src,dst))")
+    db.execute("CREATE INDEX IF NOT EXISTS incoming ON edges(dst)")
+    db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS docs USING fts5(path,body,identifiers)")
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if db.execute("SELECT 1 FROM revision WHERE id=?", (key,)).fetchone():
+            return False
+        for table in ("cache", "edges", "docs", "revision"):
+            db.execute("DELETE FROM " + table)
+        modules, imports = defaultdict(set), {}
+        for path, raw in sources:
+            text = raw.decode(errors="replace")
+            db.execute("INSERT INTO docs VALUES (?,?,?)", (path, text, " ".join(IDENT.findall(text))))
+            name = path.split(":", 1)[-1].removeprefix("src/").removesuffix(".py")
+            modules[name.removesuffix("/__init__").replace("/", ".")].add(path)
+            imports[path] = set(IMPORT.findall(text))
+        db.executemany("INSERT OR IGNORE INTO edges VALUES (?,?)", (
+            (path, dest) for path, names in imports.items() for name in names
+            if len(modules.get(name, ())) == 1 for dest in modules[name] if dest != path
+        ))
+        db.execute("INSERT INTO revision VALUES (?)", (key,))
+    return True
+
+
+def search(db, key, title):
+    # A single reader snapshot covers the ranking and the edge lookup.
+    query = _query(title)
+    if not query:
+        return {"source": [], "graph": [], "lexical": []}
+    cache_key = hashlib.sha256((VERSION + key + title).encode()).hexdigest()
+    with db:
+        db.execute("BEGIN")
+        if not db.execute("SELECT 1 FROM revision WHERE id=?", (key,)).fetchone():
+            raise RuntimeError("Workspace changed. Reopen the desired revision.")
+        hit = db.execute("SELECT result FROM cache WHERE q=?", (cache_key,)).fetchone()
+        if hit:
+            return json.loads(hit[0])
+        ranked = list(db.execute(
+            "SELECT path,-bm25(docs,3,1,4) score FROM docs WHERE docs MATCH ? "
+            "ORDER BY score DESC,path LIMIT 50", (query,)))
+        plain = [r[0] for r in db.execute(
+            "SELECT path FROM docs WHERE docs MATCH ? ORDER BY bm25(docs,1,1,0),path LIMIT 5",
+            (query,))]
+        support = defaultdict(float)
+        for rank, (path, _) in enumerate(ranked[:5], 1):
+            neighbors = list(db.execute("SELECT dst FROM edges WHERE src=? UNION "
+                                        "SELECT src FROM edges WHERE dst=?", (path, path)))
+            for (neighbor,) in neighbors:
+                support[neighbor] += 1 / (rank * len(neighbors)**0.5)
+        scores = {p: score * (1 + 0.35 * support[p]) for p, score in ranked}
+        result = {"source": [p for p, _ in ranked[:5]], "lexical": plain,
+                  "graph": sorted(scores, key=lambda p: (-scores[p], p))[:5]}
+    # Never hold a read transaction while upgrading the cache writer.
+    with db:
+        db.execute("INSERT OR REPLACE INTO cache SELECT ?,? WHERE EXISTS "
+                   "(SELECT 1 FROM revision WHERE id=?)", (cache_key, json.dumps(result), key))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("title")
+    parser.add_argument("roots", type=Path, nargs="+")
+    parser.add_argument("--db", type=Path, required=True, help="Private SQLite file outside repos")
+    args = parser.parse_args()
+    refs = []
+    for root in args.roots:
+        sha = subprocess.check_output(["git","rev-parse","HEAD"], cwd=root, text=True).strip()
+        refs.append((root.resolve(), sha))
+    key = hashlib.sha256((VERSION + repr(refs)).encode()).hexdigest()
+    if not args.db.exists():
+        args.db.touch(mode=0o600, exist_ok=False)
+    sources = ((f"{i}:{p}", raw) for i, (root, sha) in enumerate(refs)
+               for p, raw in snapshot(root, sha))
+    with closing(sqlite3.connect(args.db, timeout=60)) as db:
+        updated = build(db, key, sources)
+        edges = db.execute("""SELECT src,dst FROM edges
+           WHERE substr(src,1,instr(src,':'))<>substr(dst,1,instr(dst,':'))
+           ORDER BY src,dst LIMIT 100""").fetchall()
+        print(json.dumps(dict(indexed=updated, cross_repo=edges, hits=search(db,key,args.title))))
+
+
+if __name__ == "__main__":
+    main()
