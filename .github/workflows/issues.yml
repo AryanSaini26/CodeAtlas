@@ -1,0 +1,36 @@
+name: Held-out issue localization
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/issue-holdout]
+    paths: ["src/codeatlas/search/source.py", "benchmarks/transfer/issues.py", ".github/workflows/issues.yml"]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pyarrow pytest ruff
+      - run: |
+          set -eo pipefail
+          python benchmarks/transfer/issues.py --verified | tee issue-eval.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue-results
+          path: issue-eval.log
+
+      - name: Check source search
+        if: always()
+        run: |
+          pytest -o addopts='' tests/test_source_search.py
+          codeatlas locate-source "prose_query" --json
+          ruff check src/codeatlas/search/source.py src/codeatlas/cli.py tests/test_source_search.py
+          ruff format --diff src/codeatlas/search/source.py src/codeatlas/cli.py tests/test_source_search.py

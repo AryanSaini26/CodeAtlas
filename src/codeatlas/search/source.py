@@ -1,0 +1,52 @@
+"""Read committed Python source as text and rank files with SQLite FTS5."""
+
+import re
+import sqlite3
+import subprocess
+import tarfile
+from collections.abc import Iterable
+from contextlib import closing
+from pathlib import Path
+
+from codeatlas.search.prose import prose_query
+
+
+def source_files(root: Path) -> Iterable[tuple[str, bytes]]:
+    """Stream tracked regular files only. Never follow links or import the tree."""
+    with subprocess.Popen(
+        ["git", "archive", "--format=tar", "HEAD"], cwd=root, stdout=subprocess.PIPE
+    ) as proc:
+        assert proc.stdout is not None
+        with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
+            for item in archive:
+                if not item.isfile() or not item.name.endswith(".py") or item.size > 2_000_000:
+                    continue
+                handle = archive.extractfile(item)
+                if handle is not None:
+                    yield item.name, handle.read()
+        # Drain any remaining tar padding before checking Git's exit status.
+        proc.stdout.read()
+        if proc.wait():
+            raise RuntimeError("git archive failed")
+
+
+def rank_source(files: Iterable[tuple[str, bytes]], issue: str, limit: int = 5) -> list[str]:
+    """Blend full source, path and exact identifiers. Break ties by path."""
+    query = prose_query(issue[:4096])
+    if not query or limit <= 0:
+        return []
+    identifiers = list(dict.fromkeys(re.findall(r"[A-Za-z_]\w{2,63}", issue[:4096])))
+    terms = [i for i in identifiers if "_" in i or any(c.isupper() for c in i[1:])]
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE VIRTUAL TABLE docs USING fts5(path,body,identifiers)")
+        for path, raw in files:
+            text = raw.decode(errors="replace")
+            names = re.findall(r"(?m)^\s*(?:async\s+)?(?:def|class)\s+(\w+)", text)
+            db.execute("INSERT INTO docs VALUES (?,?,?)", (path, text, " ".join(names)))
+        clauses = [query] + [f'"{term}"' for term in terms[:8]]
+        hits = db.execute(
+            "SELECT path FROM docs WHERE docs MATCH ? "
+            "ORDER BY bm25(docs, 3.0, 1.0, 4.0), path LIMIT ?",
+            (" OR ".join(clauses), limit),
+        )
+        return [str(row[0]) for row in hits]

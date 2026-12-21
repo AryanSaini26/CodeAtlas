@@ -4,6 +4,14 @@
 
 **[Try the caller demo](https://aryansaini.dev/#try-stratum)** · Select `verify_token` and then `admin_overview` to compare two affected callers with none. The example runs in your browser.
 
+**Start from a bug report.** On 51 SWE-bench Verified issues across six repositories, source search placed a changed file in the first five suggestions **42 times**. The same queries gave 40 hits with plain full-text search and 38 with symbol search. [Inspect every ranking and miss](benchmarks/transfer/issues.md).
+
+```bash
+codeatlas locate-source "What happens when an import is retried?" --root . --limit 5
+```
+
+This reads Python files in the current Git commit without executing them. For repeated searches, use the persistent index below.
+
 **Where would you start debugging?** Given a fix title, `codeatlas locate` placed a changed file in the top five for 242 of 360 fixes across 18 Python repositories. [See why exact matching stayed optional](benchmarks/transfer/locations.md).
 
 [Explore a caller trace](https://aryansaini.dev/work/stratum/#graph-view) · [Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)
