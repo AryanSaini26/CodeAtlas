@@ -1,0 +1,41 @@
+name: File ranking on pre-fix snapshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [verify/localize-dce0166]
+    paths:
+      - "src/codeatlas/search/localize.py"
+      - "benchmarks/transfer/localize.py"
+      - ".github/workflows/localize.yml"
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[dev]'
+      - run: pytest -q -o addopts='' tests/test_file_localization.py
+      - name: Check the command on a new repository
+        run: |
+          mkdir "$RUNNER_TEMP/issue-example" && cd "$RUNNER_TEMP/issue-example"
+          echo 'def price_refund(): return 100' > payments.py
+          codeatlas index .
+          codeatlas locate "Fix refund price" --json | tee locations.json
+          grep payments.py locations.json
+      - run: python benchmarks/transfer/localize.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pre-fix-file-ranking
+          path: localization.json
+      - name: Check implementation formatting and types
+        run: |
+          ruff format --diff src/codeatlas/search/localize.py tests/test_file_localization.py src/codeatlas/cli.py
+          ruff check src tests
+          mypy src/codeatlas
