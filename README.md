@@ -4,11 +4,21 @@
 
 **[Try the caller demo](https://aryansaini.dev/#try-stratum)** · Select `verify_token` and then `admin_overview` to compare two affected callers with none. The example runs in your browser.
 
+## Where should I look first?
+
+Stratum now explains its top five suggestions using the issue title, body, identifiers and traceback paths. Across **500 SWE-bench Verified issues** the combined ranker found a changed file in the top five **410 times** versus 394 using the issue text alone. First-place hits rose from 238 to 271. On 180 separate Lite issues the corresponding top-five counts were 140 and 133.
+
+[CI run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50840128456) · [680 per-issue ranks](benchmarks/workspace/comparison.csv) · [Sampling, uncertainty and limits](benchmarks/workspace/README.md)
+
+```bash
+python tools/workspace_search.py --explain "$(cat issue.txt)" /path/to/repo --db ~/.stratum-issues.db
+```
+
 ## Will the index still be right after a rename?
 
 I replayed **1,000 historical file operations** in 100 batches from Poetry. The incremental graph matched a fresh rebuild at every checkpoint. Updating the index took **17.67 seconds** in total versus **44.09 seconds** for rebuilding. A separate WAL reader retained the previous revision until it ended its snapshot.
 
-Across **500 SWE-bench Verified issues**, an import-aware search put a changed file in the first five results 370 times. Weighted source search found 368, with four more first-place hits. The import boost stays optional.
+Using only the first issue line on the same 500 issues, an import-aware search put a changed file in the first five results 370 times. Weighted source search found 368, with four more first-place hits. The import boost stays optional.
 
 [View the run](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50831366019) · [All 500 ranks](benchmarks/workspace/ranks.csv) · [Five-million-line profile and limitations](benchmarks/workspace/README.md)
 
