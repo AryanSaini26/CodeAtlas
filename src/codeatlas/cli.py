@@ -1209,7 +1209,7 @@ def locate_batch(root: str, limit: int, source_only: bool) -> None:
     """Read up to 256 issue titles from stdin, one per line. Emit ordered JSON arrays."""
     from codeatlas.search.source import rank_sources, source_files
 
-    stream = click.get_text_stream("stdin")
+    stream = sys.stdin
     issues: list[str] = []
     while line := stream.readline(4098):
         title = line.rstrip("\r\n")
