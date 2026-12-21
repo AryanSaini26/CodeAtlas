@@ -35,13 +35,13 @@ def rank_source(files: Iterable[tuple[str, bytes]], issue: str, limit: int = 5) 
     query = prose_query(issue[:4096])
     if not query or limit <= 0:
         return []
-    identifiers = list(dict.fromkeys(re.findall(r"[A-Za-z_]\\w{2,63}", issue[:4096])))
+    identifiers = list(dict.fromkeys(re.findall(r"[A-Za-z_]\w{2,63}", issue[:4096])))
     terms = [i for i in identifiers if "_" in i or any(c.isupper() for c in i[1:])]
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE VIRTUAL TABLE docs USING fts5(path,body,identifiers)")
         for path, raw in files:
             text = raw.decode(errors="replace")
-            names = re.findall(r"(?m)^\\s*(?:async\\s+)?(?:def|class)\\s+(\\w+)", text)
+            names = re.findall(r"(?m)^\s*(?:async\s+)?(?:def|class)\s+(\w+)", text)
             db.execute("INSERT INTO docs VALUES (?,?,?)", (path, text, " ".join(names)))
         clauses = [query] + [f'"{term}"' for term in terms[:8]]
         hits = db.execute(

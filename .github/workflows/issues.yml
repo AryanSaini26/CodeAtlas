@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [qa/issue-holdout]
-    paths: ["benchmarks/transfer/issues.py", ".github/workflows/issues.yml"]
+    paths: ["src/codeatlas/search/source.py", "benchmarks/transfer/issues.py", ".github/workflows/issues.yml"]
 permissions:
   contents: read
 jobs:

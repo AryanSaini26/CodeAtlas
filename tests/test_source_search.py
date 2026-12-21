@@ -26,3 +26,8 @@ def test_only_committed_files(tmp_path: Path) -> None:
     (tmp_path / "a.py").write_bytes(b"modified")
     (tmp_path / "b.py").write_bytes(b"private")
     assert list(source_files(tmp_path)) == [("a.py", b"original")]
+
+
+def test_definition_beats_incidental_comment() -> None:
+    docs = [("a.py", b"# memo load_refund here"), ("b.py", b"def load_refund(): pass")]
+    assert rank_source(docs, "load_refund")[0] == "b.py"
