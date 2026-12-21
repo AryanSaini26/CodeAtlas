@@ -12,6 +12,10 @@ codeatlas locate-source "What happens when an import is retried?" --root . --sou
 
 This reads committed Python files without executing them. Omit `--source-only` to include tests, docs and top-level scripts. In a [replay through the installed CLI](benchmarks/transfer/cli-replay.json), filtering raised first-place source hits from **10 to 25** on the same 51 issues. For repeated searches, use the persistent index below.
 
+**Triaging more than one issue?** Pipe one title per line to `codeatlas locate-batch --root . --source-only < issues.txt`. Each output array corresponds to one input line, including duplicates and empty results. The command reads committed files once and discards its in-memory SQLite index on exit. It accepts up to 256 lines of 4,096 characters each.
+
+On [339 files and 100,055 lines](benchmarks/transfer/batch-results.json), ranking 22 distinct queries took a median **167 ms in one batch vs 2,839 ms separately**. All 88 paired rankings matched across four alternating trials. [Reproduce the comparison](benchmarks/transfer/batch.py) with the [pinned packages](benchmarks/transfer/corpus.txt) and `python benchmarks/transfer/batch.py`. Timings include index construction and ranking from in-memory source bytes. They exclude Git and process startup. The logging questions measure throughput and ranking parity only.
+
 **Where would you start debugging?** Given a fix title, `codeatlas locate` placed a changed file in the top five for 242 of 360 fixes across 18 Python repositories. [See why exact matching stayed optional](benchmarks/transfer/locations.md).
 
 [Explore a caller trace](https://aryansaini.dev/work/stratum/#graph-view) · [Quick start](#quick-start) · [Benchmark results](#what-the-benchmarks-show) · [Technical reference](PROJECT_REFERENCE.md) · [Architecture decisions](docs/ai-infra-case-study.md)

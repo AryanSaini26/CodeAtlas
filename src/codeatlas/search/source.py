@@ -4,7 +4,7 @@ import re
 import sqlite3
 import subprocess
 import tarfile
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from contextlib import closing
 from pathlib import Path
 
@@ -45,21 +45,39 @@ def source_files(root: Path, *, source_only: bool = False) -> Iterable[tuple[str
 
 def rank_source(files: Iterable[tuple[str, bytes]], issue: str, limit: int = 5) -> list[str]:
     """Blend full source, path and exact identifiers. Break ties by path."""
+    return rank_sources(files, [issue], limit)[0]
+
+
+def _query(issue: str) -> str:
     query = prose_query(issue[:4096])
-    if not query or limit <= 0:
-        return []
-    identifiers = list(dict.fromkeys(re.findall(r"[A-Za-z_]\w{2,63}", issue[:4096])))
+    if not query:
+        return ""
+    identifiers = dict.fromkeys(re.findall(r"[A-Za-z_]\w{2,63}", issue[:4096]))
     terms = [i for i in identifiers if "_" in i or any(c.isupper() for c in i[1:])]
+    return " OR ".join([query] + [f'"{term}"' for term in terms[:8]])
+
+
+def rank_sources(
+    files: Iterable[tuple[str, bytes]], issues: Sequence[str], limit: int = 5
+) -> list[list[str]]:
+    """Index one snapshot once. Preserve duplicates, order and queries without hits."""
+    if limit <= 0:
+        return [[] for _ in issues]
+    queries = [_query(issue) for issue in issues]
+    if not any(queries):
+        return [[] for _ in issues]
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE VIRTUAL TABLE docs USING fts5(path,body,identifiers)")
         for path, raw in files:
             text = raw.decode(errors="replace")
             names = re.findall(r"(?m)^\s*(?:async\s+)?(?:def|class)\s+(\w+)", text)
             db.execute("INSERT INTO docs VALUES (?,?,?)", (path, text, " ".join(names)))
-        clauses = [query] + [f'"{term}"' for term in terms[:8]]
-        hits = db.execute(
+        sql = (
             "SELECT path FROM docs WHERE docs MATCH ? "
-            "ORDER BY bm25(docs, 3.0, 1.0, 4.0), path LIMIT ?",
-            (" OR ".join(clauses), limit),
+            "ORDER BY bm25(docs, 3.0, 1.0, 4.0), path LIMIT ?"
         )
-        return [str(row[0]) for row in hits]
+        cache: dict[str, list[str]] = {"": []}
+        for query in queries:
+            if query not in cache:
+                cache[query] = [str(row[0]) for row in db.execute(sql, (query, limit))]
+        return [cache[query].copy() for query in queries]
