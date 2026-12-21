@@ -8,6 +8,8 @@
 
 **Try a plain-English search** · After [indexing](#quick-start), run `codeatlas query --prose "find dependencies for a symbol"`. The optional SQLite mode found the target in the first ten results for **135 of 202** withheld function descriptions across five Toolz and more-itertools modules. A definitions-first baseline found 98. [Inspect the comparison and nine regressions](benchmarks/transfer/prose.md).
 
+**Find a file from an issue title.** After indexing, try `codeatlas locate "fix duplicate refund" --json`. The command returns file paths, line numbers and candidate symbols. On [360 historical fixes in 18 Python projects](benchmarks/transfer/locations.md), the first five suggestions included a changed file 242 times. Promoting exact identifiers won 21 first matches and lost 20, so the option stays off by default.
+
 **Check the release decision offline** · `python benchmarks/transfer/gate.py` replays 87 separate hybrid comparisons without model downloads. Definition ranking helped 18 questions, hurt 12 and tied 57. [Inspect losses and export a blind review](benchmarks/transfer#should-the-boost-be-the-default) or [reproduce the logging cookbook comparison](benchmarks/transfer#when-lexical-boosts-hurt).
 
 ![A dependency graph with nodes sized by PageRank and coloured by community](docs/assets/screenshots/03-graph.png)

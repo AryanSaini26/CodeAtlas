@@ -1177,6 +1177,30 @@ def stats(db: str, as_json: bool) -> None:
 
 
 @cli.command()
+@click.argument("issue")
+@click.option("--db", default=".codeatlas/graph.db", show_default=True)
+@click.option("--limit", type=click.IntRange(1, 100), default=5, show_default=True)
+@click.option("--json", "as_json", is_flag=True, help="Include scores and exact token evidence")
+@click.option("--prefer-identifiers", is_flag=True, help="Promote exact names within the top five")
+def locate(issue: str, db: str, limit: int, as_json: bool, prefer_identifiers: bool) -> None:
+    """Suggest files to inspect for an issue title. Line numbers start at one."""
+    from dataclasses import asdict
+
+    from codeatlas.search.localize import locate_files
+
+    with _get_store(Path(db)) as store:
+        rows = locate_files(store, issue, limit=limit, prefer_identifiers=prefer_identifiers)
+    if as_json:
+        click.echo(_json.dumps([asdict(row) for row in rows]))
+    elif not rows:
+        click.echo("No matching definitions.")
+    else:
+        for row in rows:
+            evidence = ", ".join(row.evidence) or "text match"
+            click.echo(f"{row.file}:{row.line}  {row.symbol}  [{evidence}]")
+
+
+@cli.command()
 @click.argument("query")
 @click.option("--db", default=".codeatlas/graph.db", show_default=True)
 @click.option("--limit", default=20, show_default=True)
