@@ -11,6 +11,25 @@ SQL = """SELECT path FROM docs WHERE docs MATCH ?
          ORDER BY bm25(docs,3,1,4),path LIMIT 30"""
 
 
+def traceback_matches(db, paths):
+    # One probe per distinct suffix. Bound expansion for long generated paths.
+    if any(p.count("/") > 64 for p in paths) or not db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='aliases'"
+    ).fetchone():
+        for (path,) in db.execute("SELECT path FROM docs"):
+            rel = path.split(":", 1)[-1].removeprefix("src/")
+            if any(p == rel or p.endswith("/" + rel) for p in paths):
+                yield path
+        return
+    suffixes = set()
+    for p in paths:
+        parts = p.split("/")
+        suffixes.update("/".join(parts[i:]) for i in range(len(parts)))
+    for suffix in sorted(suffixes):
+        for (path,) in db.execute("SELECT path FROM aliases WHERE rel=?", (suffix,)):
+            yield path
+
+
 def locate(db, revision, issue):
     text = issue.strip()[:16384]
     title = text.split("\n", 1)[0]
@@ -33,10 +52,8 @@ def locate(db, revision, issue):
                     reasons.setdefault(path, {})[name] = rank
         paths = PATH.findall(text)[:30]
         if paths:
-            for (path,) in db.execute("SELECT path FROM docs"):
-                rel = path.split(":", 1)[-1].removeprefix("src/")
-                if any(p == rel or p.endswith("/" + rel) for p in paths):
-                    ranking[path] += 0.27
-                    reasons.setdefault(path, {})["path"] = True
+            for path in traceback_matches(db, paths):
+                ranking[path] += 0.27
+                reasons.setdefault(path, {})["path"] = True
     ordered = sorted(ranking, key=lambda p: (-ranking[p], p))[:5]
     return [{"path": p, "evidence": reasons[p]} for p in ordered]

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from codeatlas.search.source import _query, package_source
 
-VERSION = "source-imports-v1"
+VERSION = "source-imports-v2"
 IMPORT = re.compile(r"(?m)^[ \t]*(?:from|import)[ \t]+([a-zA-Z_]\w*(?:\.\w+)*)")
 IDENT = re.compile(r"(?m)^\s*(?:async\s+)?(?:def|class)\s+(\w+)")
 
@@ -40,15 +40,19 @@ def build(db, key, sources):
     db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS docs USING fts5(path,body,identifiers)")
     with db:
         db.execute("BEGIN IMMEDIATE")
-        if db.execute("SELECT 1 FROM revision WHERE id=?", (key,)).fetchone():
+        # Migrate pre-index workspaces atomically, even for an unchanged revision.
+        indexed = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='aliases'").fetchone()
+        db.execute("CREATE TABLE IF NOT EXISTS aliases(rel TEXT, path TEXT, PRIMARY KEY(rel,path)) WITHOUT ROWID")
+        if indexed and db.execute("SELECT 1 FROM revision WHERE id=?", (key,)).fetchone():
             return False
-        for table in ("cache", "edges", "docs", "revision"):
+        for table in ("cache", "edges", "docs", "revision", "aliases"):
             db.execute("DELETE FROM " + table)
         modules, imports = defaultdict(set), {}
         for path, raw in sources:
             text = raw.decode(errors="replace")
             db.execute("INSERT INTO docs VALUES (?,?,?)", (path, text, " ".join(IDENT.findall(text))))
             name = path.split(":", 1)[-1].removeprefix("src/").removesuffix(".py")
+            db.execute("INSERT INTO aliases VALUES (?,?)", (name + ".py", path))
             modules[name.removesuffix("/__init__").replace("/", ".")].add(path)
             imports[path] = set(IMPORT.findall(text))
         db.executemany("INSERT OR IGNORE INTO edges VALUES (?,?)", (
