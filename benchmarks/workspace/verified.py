@@ -1,6 +1,8 @@
 """One query per Verified issue at its actual base SHA. No imports of target code."""
 
+import csv
 import io
+import random
 import json
 import re
 import sqlite3
@@ -12,6 +14,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pyarrow.parquet as pq
+from issue_search import locate
 from workspace_search import build, package_source, search, snapshot
 
 DATA = "c104f840cc67f8b6eec6f759ebc8b2693d585d4a"
@@ -26,22 +29,43 @@ def download(url):
     return subprocess.check_output(["curl", "-fsSL", "--retry", "6", "--max-time", "120", url])
 
 
-def prepare():
-    info = json.loads(download(URL.replace("/datasets/","/api/datasets/")+"revision/"+DATA))
-    assert info["sha"] == DATA
+def load_cases(lite):
+    if lite:
+        base = "https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite/"
+        revision = "b0dde1093fe417d83b7184254edf8199c1f0dff5"
+    else:
+        base, revision = URL, DATA
+    info = json.loads(download(base.replace("/datasets/","/api/datasets/")+"revision/"+revision))
+    assert info["sha"] == revision
     rows = []
     for item in info["siblings"]:
         path = item["rfilename"]
         if "test" in path and path.endswith(".parquet"):
-            raw = download(URL+"resolve/"+DATA+"/"+path)
+            raw = download(base+"resolve/"+revision+"/"+path)
             for r in pq.read_table(io.BytesIO(raw)).to_pylist():
                 repo, sha = r["repo"], r["base_commit"]
                 assert repo in REPOS and re.fullmatch("[0-9a-f]{40}", sha)
                 gold = sorted({p for p in re.findall(r"^--- a/(.+\.py)$", r["patch"], re.M)
                                if package_source(p)})
                 title = r["problem_statement"].strip().splitlines()[0][:4096]
-                rows.append(dict(repo=repo,sha=sha,issue=r["instance_id"],title=title,gold=gold))
-    assert len(rows) == len({r["issue"] for r in rows}) == 500
+                rows.append(dict(repo=repo,sha=sha,issue=r["instance_id"],title=title,gold=gold,body=r["problem_statement"][:16384]))
+    assert len(rows) == len({r["issue"] for r in rows}) == (300 if lite else 500)
+    return rows
+
+
+def prepare():
+    rows = load_cases(False)
+    known = {r["issue"] for r in rows}
+    for name in ("issue-run", "verified-run", "cli-replay"):
+        known.update(r["instance"] for r in json.loads(
+            Path(f"benchmarks/transfer/{name}.json").read_text())["rows"])
+    for r in rows:
+        r["group"] = "verified"
+    for r in load_cases(True):
+        if r["issue"] not in known:
+            r["group"] = "transfer"
+            rows.append(r)
+    print("TRANSFER cases",len(rows)-500)
     Path("queries.json").write_text(json.dumps(sorted(rows,key=lambda r:r["issue"])))
 
 
@@ -69,6 +93,9 @@ def shard(lane):
                 with closing(sqlite3.connect(":memory:")) as db:
                     build(db,sha,snapshot(root,sha))
                     predictions = search(db,sha,row["title"])
+                    body = row.pop("body")
+                    predictions["fused"] = [x["path"] for x in locate(db,sha,body)]
+                    predictions["body"] = search(db,sha,body)["source"]
                 del row["title"]
                 row.update(predictions)
                 results.append(row)
@@ -79,7 +106,31 @@ def shard(lane):
 
 def score():
     rows = sum([json.loads(Path(f"ranking-{i}.json").read_text()) for i in range(10)], [])
-    assert len(rows)==len({r["issue"] for r in rows})==500
+    assert len(rows)==len({r["issue"] for r in rows})>500
+    fields = [*METRICS, "body", "fused"]
+    with Path("comparison.csv").open("w") as f:
+        out = csv.writer(f)
+        out.writerow(["group","issue","revision",*fields])
+        for row in sorted(rows,key=lambda r:r["issue"]):
+            out.writerow([row["group"],row["issue"],row["sha"],*[
+                next((i for i,p in enumerate(row[k],1) if p in row["gold"]),0)
+                for k in fields]])
+    for group in ("verified", "transfer"):
+        cases = [r for r in rows if r["group"]==group]
+        assert len(cases)==500 if group=="verified" else len(cases)>0
+        for k in fields:
+            hits = [int(bool(set(r["gold"]).intersection(r[k]))) for r in cases]
+            top = sum(bool(set(r["gold"]).intersection(r[k][:1])) for r in cases)
+            print("METHOD",group,k,len(cases),top,sum(hits))
+        for k in ("source","body"):
+            diff = [int(bool(set(r["gold"]).intersection(r["fused"]))) -
+                    int(bool(set(r["gold"]).intersection(r[k]))) for r in cases]
+            rng = random.Random(20261221)
+            boot = sorted(sum(rng.choices(diff,k=len(diff))) for _ in range(5000))
+            print("PAIRED",group,k,"wins",diff.count(1),"losses",diff.count(-1),
+                  "delta",sum(diff),"95% bootstrap interval in hits",boot[125],boot[4874])
+    Path("rankings.json").write_text(json.dumps(rows,indent=2))
+    rows = [r for r in rows if r["group"]=="verified"]
     old=set()
     for file in ("verified-run", "issue-run"):
         old.update(r["instance"] for r in json.loads(
@@ -96,7 +147,6 @@ def score():
             totals["wins"]+=int(hits["graph"] and not hits["source"])
             totals["losses"]+=int(hits["source"] and not hits["graph"])
         print("RANK",name,len(group),dict(totals))
-    Path("rankings.json").write_text(json.dumps(rows,indent=2))
 
 
 if __name__=="__main__":

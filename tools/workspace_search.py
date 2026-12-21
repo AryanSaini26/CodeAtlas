@@ -97,6 +97,7 @@ def search(db, key, title):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("title")
+    parser.add_argument("--explain", action="store_true", help="Rank issue text with evidence")
     parser.add_argument("roots", type=Path, nargs="+")
     parser.add_argument("--db", type=Path, required=True, help="Private SQLite file outside repos")
     args = parser.parse_args()
@@ -111,7 +112,16 @@ def main():
                for p, raw in snapshot(root, sha))
     with closing(sqlite3.connect(args.db, timeout=60)) as db:
         updated = build(db, key, sources)
-        edges = db.execute("""SELECT src,dst FROM edges
+        if args.explain:
+            from issue_search import locate
+
+            print(json.dumps(dict(indexed=updated, suggestions=locate(db, key, args.title))))
+            return
+        with db:
+            db.execute("BEGIN")
+            if not db.execute("SELECT 1 FROM revision WHERE id=?", (key,)).fetchone():
+                raise RuntimeError("Workspace changed before edge lookup")
+            edges = db.execute("""SELECT src,dst FROM edges
            WHERE substr(src,1,instr(src,':'))<>substr(dst,1,instr(dst,':'))
            ORDER BY src,dst LIMIT 100""").fetchall()
         print(json.dumps(dict(indexed=updated, cross_repo=edges, hits=search(db,key,args.title))))
