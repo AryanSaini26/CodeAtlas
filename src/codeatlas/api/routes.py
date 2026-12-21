@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
 import time
 from pathlib import Path
 from typing import Any, cast
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
 
 from codeatlas.api import schemas
@@ -41,6 +43,7 @@ def build_router(
     store: GraphStore,
     api_key: str | None = None,
     eval_report_path: Path | None = None,
+    writer_path: Path | None = None,
 ) -> APIRouter:
     async def auth_dep(x_api_key: str | None = Header(default=None)) -> None:
         _check_auth(api_key, x_api_key)
@@ -298,6 +301,8 @@ def build_router(
             modified=[schemas.DiffSymbolEntry(**e) for e in result["modified"]],
         )
 
+    write_slot = threading.Lock()
+
     @router.post("/reindex", response_model=schemas.ReindexResponse)
     async def reindex(
         repo_path: str = Query(default="."),
@@ -312,14 +317,33 @@ def build_router(
                 status_code=400,
                 detail={"error": f"repo_path {root} is not a directory", "field": "repo_path"},
             )
-        config = CodeAtlasConfig.find_and_load(root)
-        indexer = RepoIndexer(config, store)
+
+        def publish(writer: GraphStore) -> dict[str, int]:
+            indexer = RepoIndexer(CodeAtlasConfig.find_and_load(root), writer)
+            if incremental:
+                return indexer.index_incremental(resolve=True)
+            return indexer.index_full(resolve=True)
+
+        def rebuild(path: Path) -> dict[str, int]:
+            # Hold the slot in the worker even if its HTTP client disconnects.
+            if not write_slot.acquire(blocking=False):
+                raise HTTPException(
+                    status_code=409,
+                    detail={"error": "reindex already running"},
+                    headers={"Retry-After": "1"},
+                )
+            try:
+                with GraphStore(path) as writer:
+                    return publish(writer)
+            finally:
+                write_slot.release()
+
         start = time.monotonic()
-        stats = (
-            indexer.index_incremental(resolve=True)
-            if incremental
-            else indexer.index_full(resolve=True)
-        )
+        if writer_path is None:
+            # A second in-memory connection would open a different graph.
+            stats = publish(store)
+        else:
+            stats = await run_in_threadpool(rebuild, writer_path)
         return schemas.ReindexResponse(
             mode="incremental" if incremental else "full",
             parsed=stats.get("parsed", 0),

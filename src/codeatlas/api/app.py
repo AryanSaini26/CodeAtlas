@@ -87,7 +87,12 @@ def create_app(
 
     eval_report_path = Path(db_path).parent / "eval" / "report.json"
     app.include_router(
-        build_router(store, api_key=api_key, eval_report_path=eval_report_path),
+        build_router(
+            store,
+            api_key=api_key,
+            eval_report_path=eval_report_path,
+            writer_path=None if str(db_path) == ":memory:" else Path(db_path).resolve(),
+        ),
         prefix="/api/v1",
     )
     if hosted_store is not None:

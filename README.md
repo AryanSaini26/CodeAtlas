@@ -14,6 +14,14 @@ Stratum now explains its top five suggestions using the issue title, body, ident
 python tools/workspace_search.py --explain "$(cat issue.txt)" /path/to/repo --db ~/.stratum-issues.db
 ```
 
+## Can a reader see half a rebuild?
+
+Full and incremental indexing publish file changes, removals and import resolution in one SQLite transaction. A separate WAL reader sees the prior revision until commit. [Crash tests](tests/test_index_publication.py) stop a writer after its first 50-file batch and check the previous symbols, search results and next rebuild. Reproduce with `pytest -o addopts="" -q tests/test_index_publication.py` after installing the development dependencies.
+
+The file-backed API [keeps reads available](tests/test_api/test_reindex_isolation.py) during a rebuild. It uses a dedicated writer connection in a worker thread. Overlapping reindex requests in the same app receive HTTP 409 with a retry interval. In-memory graphs still use the original connection.
+
+Use one writer per database and a separate connection for readers. Discovery and parsing hold the writer slot, so a long rebuild may delay other writers. Use a stable checkout for reproducible inputs. A scan cannot freeze concurrent edits on disk. Incremental hashing retains the previous version of a temporarily unreadable file. Explicit parser errors abort publication.
+
 ## Will the index still be right after a rename?
 
 I replayed **1,000 historical file operations** in 100 batches from Poetry. The incremental graph matched a fresh rebuild at every checkpoint. Updating the index took **17.67 seconds** in total versus **44.09 seconds** for rebuilding. A separate WAL reader retained the previous revision until it ended its snapshot.
