@@ -6,6 +6,7 @@ import json as _json
 import platform
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 from datetime import UTC, datetime
@@ -1198,6 +1199,22 @@ def locate(issue: str, db: str, limit: int, as_json: bool, prefer_identifiers: b
         for row in rows:
             evidence = ", ".join(row.evidence) or "text match"
             click.echo(f"{row.file}:{row.line}  {row.symbol}  [{evidence}]")
+
+
+@cli.command("locate-source")
+@click.argument("issue")
+@click.option("--root", type=click.Path(exists=True, file_okay=False), default=".")
+@click.option("--limit", type=click.IntRange(1, 100), default=5, show_default=True)
+@click.option("--json", "as_json", is_flag=True)
+def locate_source(issue: str, root: str, limit: int, as_json: bool) -> None:
+    """Rank committed Python files by full text, paths and definition names."""
+    from codeatlas.search.source import rank_source, source_files
+
+    try:
+        hits = rank_source(source_files(Path(root)), issue, limit)
+    except (OSError, RuntimeError, tarfile.TarError) as exc:
+        raise click.ClickException(f"Cannot read committed source: {exc}") from exc
+    click.echo(_json.dumps(hits) if as_json else "\n".join(hits))
 
 
 @cli.command()
