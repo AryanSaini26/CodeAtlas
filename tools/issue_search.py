@@ -30,8 +30,8 @@ def traceback_matches(db, paths):
             yield path
 
 
-def locate(db, revision, issue, *, second_look=False):
-    """Append previously unseen body hits without another FTS query or snapshot."""
+def _ranks(db, revision, issue):
+    """Collect fused and body rankings from a single read transaction."""
     text = issue.strip()[:16384]
     title = text.split("\n", 1)[0]
     tokens = Counter(word for word in NAME.findall(text)
@@ -50,7 +50,7 @@ def locate(db, revision, issue, *, second_look=False):
         ]:
             if query:
                 for rank, (path,) in enumerate(db.execute(SQL, (query,)), 1):
-                    if name == "body" and rank <= 5:
+                    if name == "body":
                         body.append(path)
                     ranking[path] += weight / (5 + rank)
                     reasons.setdefault(path, {})[name] = rank
@@ -59,11 +59,27 @@ def locate(db, revision, issue, *, second_look=False):
             for path in traceback_matches(db, paths):
                 ranking[path] += 0.27
                 reasons.setdefault(path, {})["path"] = True
-    ordered = sorted(ranking, key=lambda p: (-ranking[p], p))[:5]
+    return sorted(ranking, key=lambda p: (-ranking[p], p)), body, reasons
+
+
+def rankings(db, revision, issue):
+    """Rank three alternatives against one snapshot and the same ten-file cap."""
+    fused, body, _ = _ranks(db, revision, issue)
+    # Preserve all original primary results, then spend remaining slots on
+    # unseen body matches. If body runs out, continue the primary ranking.
+    mixed = list(dict.fromkeys(fused[:5] + body + fused[5:]))
+    return {"bm25": body[:10], "fused": fused[:10], "mixed": mixed[:10]}
+
+
+def locate(db, revision, issue, *, second_look=False, limit=5):
+    if type(limit) is not int or not 1 <= limit <= 10 or (second_look and limit != 5):
+        raise ValueError("Set a limit from 1 to 10, or use second-look at the default limit")
+    ranked, body, reasons = _ranks(db, revision, issue)
+    ordered = ranked[:limit]
     primary = [{"path": p, "evidence": reasons[p]} for p in ordered]
     if not second_look:
         return primary
     return primary + [
         {"path": p, "evidence": reasons[p], "fallback": True}
-        for p in body if p not in ordered
+        for p in body[:5] if p not in ordered
     ]

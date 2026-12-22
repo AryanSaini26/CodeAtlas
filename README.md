@@ -4,6 +4,14 @@
 
 **[Search Stratum’s source](https://aryansaini.dev/demo/stratum/?symbol=search%2Flocalize.py%3A28)** · Inspect `rank_files` and trace its caller across a snapshot of 172 Python functions. [Try the three-function example](https://aryansaini.dev/#try-stratum).
 
+## Which ten files should I read?
+
+I replayed 680 bug reports at their original Git revisions. At the same ten-file limit, the combined ranking found a file in the reference fix for **602 reports**, compared with 578 for BM25 and 593 for a mixed ranking. The combined method gained 34 matches and lost ten against BM25. I kept five suggestions as the default for shorter reviews.
+
+[Compare rankings](https://aryansaini.dev/demo/stratum/#decision) · [Reproduce the benchmark](benchmarks/workspace/EQUAL_BUDGET.md) · [All 680 ranks](benchmarks/workspace/equal_budget.csv)
+
+Use `--limit 10` for ten suggestions with evidence or `--compare-ten` for all three rankings in one read transaction.
+
 ## When the first five files miss
 
 [Try a second search](https://aryansaini.dev/demo/stratum/#decision) · [Replay the ranks](benchmarks/workspace/second_look.py) · [Rebuild 100 historical indexes](benchmarks/workspace/check_expansion.py)
