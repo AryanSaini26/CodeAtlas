@@ -101,12 +101,17 @@ def search(db, key, title):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("title")
+    parser.add_argument("--limit", type=int, choices=range(1,11), help="Fused issue results (default 5)")
+    parser.add_argument("--compare-ten", action="store_true",
+                        help="Show BM25, fused and mixed ranks under the same ten-file cap")
     parser.add_argument("--explain", action="store_true", help="Rank issue text with evidence")
     parser.add_argument("--second-look", action="store_true",
                         help="Keep the five issue results and append unique full-text alternatives")
     parser.add_argument("roots", type=Path, nargs="+")
     parser.add_argument("--db", type=Path, required=True, help="Private SQLite file outside repos")
     args = parser.parse_args()
+    if sum([args.limit is not None, args.second_look, args.compare_ten]) > 1:
+        parser.error("Choose one of --limit, --compare-ten or --second-look")
     refs = []
     for root in args.roots:
         sha = subprocess.check_output(["git","rev-parse","HEAD"], cwd=root, text=True).strip()
@@ -118,10 +123,15 @@ def main():
                for p, raw in snapshot(root, sha))
     with closing(sqlite3.connect(args.db, timeout=60)) as db:
         updated = build(db, key, sources)
-        if args.explain or args.second_look:
+        if args.compare_ten:
+            from issue_search import rankings
+
+            print(json.dumps(dict(indexed=updated, rankings=rankings(db, key, args.title))))
+            return
+        if args.explain or args.second_look or args.limit:
             from issue_search import locate
 
-            hits = locate(db, key, args.title, second_look=args.second_look)
+            hits = locate(db, key, args.title, second_look=args.second_look, limit=args.limit or 5)
             print(json.dumps(dict(indexed=updated, suggestions=hits)))
             return
         with db:
