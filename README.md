@@ -30,6 +30,19 @@ I also tried using full text alone on reports with no Python path and at least 1
 PYTHONPATH=src:tools python benchmarks/workspace/heldout.py
 ```
 
+## Did a developer actually find the file faster?
+
+[Run paired searches](https://aryansaini.dev/demo/stratum/#experiment), then choose **Export all results**. Use only the final export from each session. The export is cumulative. Keep files local and get permission before analyzing someone else's results.
+
+```bash
+python tools/review_sessions.py stratum-searches.json
+PYTHONPATH=tools python benchmarks/workspace/check_sessions.py
+```
+
+The [reader](tools/review_sessions.py) verifies prompt pairs, picks and outcomes against the frozen catalog and rejects duplicate exports or unknown prompts. Two of the ten prompts have no correct file among the grep suggestions. These counts describe the catalog only. The report separates missing files, skips and prior exposure. Only pairs completed with both methods contribute to median elapsed time differences. A negative value favors Stratum. A null value means there are no comparable completions.
+
+Completion-only timings can favor a tool that fails on hard tasks. Report both completion and timing, and remember that prompts differ within a pair. A session is not a unique user. Do not infer adoption, preference or time savings from synthetic tests.
+
 ## What if the code changes during a search?
 
 **60.6% less indexing time** · Replaying 1,000 historical file operations from Poetry took 18.046 seconds with incremental graph updates and 45.830 seconds with full rebuilds. Both produced the same graph at all 100 checkpoints. [Inspect the comparison](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337208/job/157098380181) · [Method and limitations](EXPERIMENTS.md)
