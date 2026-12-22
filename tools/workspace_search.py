@@ -17,14 +17,17 @@ IMPORT = re.compile(r"(?m)^[ \t]*(?:from|import)[ \t]+([a-zA-Z_]\w*(?:\.\w+)*)")
 IDENT = re.compile(r"(?m)^\s*(?:async\s+)?(?:def|class)\s+(\w+)")
 
 
-def snapshot(repo, sha):
+def snapshot(repo, sha, *, polyglot=False):
     import tarfile
+    from context_pack import EXTENSIONS
 
-    with subprocess.Popen(["git", "archive", "--format=tar", sha, "--", "*.py"],
+    patterns = ["*" + ext for ext in EXTENSIONS] if polyglot else ["*.py"]
+
+    with subprocess.Popen(["git", "archive", "--format=tar", sha, "--", *patterns],
                           cwd=repo, stdout=subprocess.PIPE) as proc:
         with tarfile.open(fileobj=proc.stdout, mode="r|") as stream:
             for entry in stream:
-                if entry.isfile() and entry.size <= 2_000_000 and package_source(entry.name):
+                if entry.isfile() and entry.size <= 2_000_000 and (package_source(entry.name) or (polyglot and entry.name.endswith(EXTENSIONS))):
                     yield entry.name, stream.extractfile(entry).read()
         proc.stdout.read()
         if proc.wait():
@@ -54,7 +57,7 @@ def build(db, key, sources):
             name = path.split(":", 1)[-1].removeprefix("src/").removesuffix(".py")
             db.execute("INSERT INTO aliases VALUES (?,?)", (name + ".py", path))
             modules[name.removesuffix("/__init__").replace("/", ".")].add(path)
-            imports[path] = set(IMPORT.findall(text))
+            imports[path] = set(IMPORT.findall(text)) if path.endswith(".py") else set()
         db.executemany("INSERT OR IGNORE INTO edges VALUES (?,?)", (
             (path, dest) for path, names in imports.items() for name in names
             if len(modules.get(name, ())) == 1 for dest in modules[name] if dest != path
@@ -111,7 +114,11 @@ def main():
                         help="Keep the five issue results and append unique full-text alternatives")
     parser.add_argument("roots", type=Path, nargs="+")
     parser.add_argument("--db", type=Path, required=True, help="Private SQLite file outside repos")
+    parser.add_argument("--context-bytes", type=int, help="Return complete lines as UTF-8 JSON within this byte cap")
+    parser.add_argument("--polyglot", action="store_true", help="Also search Go, JS/TS, Java and Rust source as text")
     args = parser.parse_args()
+    if args.context_bytes is not None and (args.compare_ten or not 256 <= args.context_bytes <= 1048576):
+        parser.error("Use --context-bytes 256..1048576 without --compare-ten")
     if sum([args.limit is not None, args.second_look, args.compare_ten]) > 1:
         parser.error("Choose one of --limit, --compare-ten or --second-look")
     if args.signal and args.compare_ten:
@@ -121,10 +128,12 @@ def main():
         sha = subprocess.check_output(["git","rev-parse","HEAD"], cwd=root, text=True).strip()
         refs.append((root.resolve(), sha))
     key = hashlib.sha256((VERSION + repr(refs)).encode()).hexdigest()
+    if args.polyglot:
+        key = "polyglot-v1:" + key
     if not args.db.exists():
         args.db.touch(mode=0o600, exist_ok=False)
     sources = ((f"{i}:{p}", raw) for i, (root, sha) in enumerate(refs)
-               for p, raw in snapshot(root, sha))
+               for p, raw in snapshot(root, sha, polyglot=args.polyglot))
     with closing(sqlite3.connect(args.db, timeout=60)) as db:
         updated = build(db, key, sources)
         if args.compare_ten:
@@ -132,10 +141,16 @@ def main():
 
             print(json.dumps(dict(indexed=updated, rankings=rankings(db, key, args.title))))
             return
-        if args.signal or args.explain or args.second_look or args.limit:
+        if args.context_bytes or args.signal or args.explain or args.second_look or args.limit:
             from issue_search import locate
 
             hits = locate(db, key, args.title, second_look=args.second_look, limit=args.limit or 5, signal=args.signal)
+            if args.context_bytes:
+                import sys
+                from context_pack import encode, retrieve
+
+                sys.stdout.buffer.write(encode(retrieve(db, key, args.title, hits, args.context_bytes)))
+                return
             print(json.dumps(dict(indexed=updated, suggestions=hits)))
             return
         with db:

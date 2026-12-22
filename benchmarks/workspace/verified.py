@@ -29,7 +29,7 @@ def download(url):
     return subprocess.check_output(["curl", "-fsSL", "--retry", "6", "--max-time", "120", url])
 
 
-def load_cases(lite):
+def load_cases(lite, *, include_patch=False):
     if lite:
         base = "https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite/"
         revision = "b0dde1093fe417d83b7184254edf8199c1f0dff5"
@@ -49,24 +49,26 @@ def load_cases(lite):
                                if package_source(p)})
                 title = r["problem_statement"].strip().splitlines()[0][:4096]
                 rows.append(dict(repo=repo,sha=sha,issue=r["instance_id"],title=title,gold=gold,body=r["problem_statement"][:16384]))
+                if include_patch:
+                    rows[-1]["patch"] = r["patch"]
     assert len(rows) == len({r["issue"] for r in rows}) == (300 if lite else 500)
     return rows
 
 
-def prepare():
-    rows = load_cases(False)
+def prepare(*, include_patch=False):
+    rows = load_cases(False, include_patch=include_patch)
     known = {r["issue"] for r in rows}
     for name in ("issue-run", "verified-run", "cli-replay"):
         known.update(r["instance"] for r in json.loads(
             Path(f"benchmarks/transfer/{name}.json").read_text())["rows"])
     for r in rows:
         r["group"] = "verified"
-    for r in load_cases(True):
+    for r in load_cases(True, include_patch=include_patch):
         if r["issue"] not in known:
             r["group"] = "transfer"
             rows.append(r)
     print("TRANSFER cases",len(rows)-500)
-    Path("queries.json").write_text(json.dumps(sorted(rows,key=lambda r:r["issue"])))
+    Path("queries-patches.json" if include_patch else "queries.json").write_text(json.dumps(sorted(rows,key=lambda r:r["issue"])))
 
 
 def shard(lane):
@@ -160,6 +162,8 @@ if __name__=="__main__":
     mode=sys.argv[1]
     if mode=="prepare":
         prepare()
+    elif mode=="prepare-context":
+        prepare(include_patch=True)
     elif mode=="score":
         score()
     else:

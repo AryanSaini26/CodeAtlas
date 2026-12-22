@@ -6,6 +6,8 @@
 
 **[30-second demo](https://aryansaini.dev/demo/stratum/)** · [CI](https://github.com/AryanSaini26/CodeAtlas/actions/workflows/ci.yml) · [Fresh issue study](benchmarks/workspace/SIGNALS.md)
 
+**[Can 8 KiB show the right line?](benchmarks/workspace/CONTEXT.md)** On 530 issues with a verifiable changed line, one Stratum excerpt reached it 180 times, compared with 158 for BM25 and 130 for a scripted ripgrep baseline. Splitting the same budget across five files reduced Stratum to 139. Use `--context-bytes 8192 --limit 1` for a focused excerpt. Add `--polyglot` to search eight source extensions as text.
+
 Adding one-hop import evidence put a changed file first on **20 of 39 path-free issues**, up from 17. Plain BM25 got 22, so the new option stays experimental. Recompute the tables from the checkout with `PYTHONPATH=src:tools python benchmarks/workspace/signals.py`.
 
 ## Which ten files should I read?
