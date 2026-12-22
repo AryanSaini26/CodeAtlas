@@ -48,6 +48,11 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[mcp,api,webhook,hosted,dev]" faiss-cpu
 
+      - name: Verify context windows and replay archived file ranks
+        run: |
+          PYTHONPATH=src:tools python benchmarks/workspace/check_context.py
+          PYTHONPATH=src:tools python benchmarks/workspace/context_eval.py benchmarks/workspace/context.csv
+
       - name: Lint
         run: ruff check src tests
 
