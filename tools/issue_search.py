@@ -30,7 +30,7 @@ def traceback_matches(db, paths):
             yield path
 
 
-def _ranks(db, revision, issue):
+def _ranks(db, revision, issue, signal=None):
     """Collect fused and body rankings from a single read transaction."""
     text = issue.strip()[:16384]
     title = text.split("\n", 1)[0]
@@ -59,6 +59,10 @@ def _ranks(db, revision, issue):
             for path in traceback_matches(db, paths):
                 ranking[path] += 0.27
                 reasons.setdefault(path, {})["path"] = True
+        if signal and ranking:
+            from rank_signals import boost
+
+            boost(db, ranking, reasons, [w for w, _ in tokens.most_common(20)], signal)
     return sorted(ranking, key=lambda p: (-ranking[p], p)), body, reasons
 
 
@@ -71,10 +75,10 @@ def rankings(db, revision, issue):
     return {"bm25": body[:10], "fused": fused[:10], "mixed": mixed[:10]}
 
 
-def locate(db, revision, issue, *, second_look=False, limit=5):
+def locate(db, revision, issue, *, second_look=False, limit=5, signal=None):
     if type(limit) is not int or not 1 <= limit <= 10 or (second_look and limit != 5):
         raise ValueError("Set a limit from 1 to 10, or use second-look at the default limit")
-    ranked, body, reasons = _ranks(db, revision, issue)
+    ranked, body, reasons = _ranks(db, revision, issue, signal)
     ordered = ranked[:limit]
     primary = [{"path": p, "evidence": reasons[p]} for p in ordered]
     if not second_look:

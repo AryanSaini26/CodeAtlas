@@ -101,6 +101,8 @@ def search(db, key, title):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("title")
+    parser.add_argument("--signal", choices=("symbols", "imports", "both"),
+                        help="Experimental reranking of issue candidates")
     parser.add_argument("--limit", type=int, choices=range(1,11), help="Fused issue results (default 5)")
     parser.add_argument("--compare-ten", action="store_true",
                         help="Show BM25, fused and mixed ranks under the same ten-file cap")
@@ -112,6 +114,8 @@ def main():
     args = parser.parse_args()
     if sum([args.limit is not None, args.second_look, args.compare_ten]) > 1:
         parser.error("Choose one of --limit, --compare-ten or --second-look")
+    if args.signal and args.compare_ten:
+        parser.error("--compare-ten uses frozen signals")
     refs = []
     for root in args.roots:
         sha = subprocess.check_output(["git","rev-parse","HEAD"], cwd=root, text=True).strip()
@@ -128,10 +132,10 @@ def main():
 
             print(json.dumps(dict(indexed=updated, rankings=rankings(db, key, args.title))))
             return
-        if args.explain or args.second_look or args.limit:
+        if args.signal or args.explain or args.second_look or args.limit:
             from issue_search import locate
 
-            hits = locate(db, key, args.title, second_look=args.second_look, limit=args.limit or 5)
+            hits = locate(db, key, args.title, second_look=args.second_look, limit=args.limit or 5, signal=args.signal)
             print(json.dumps(dict(indexed=updated, suggestions=hits)))
             return
         with db:

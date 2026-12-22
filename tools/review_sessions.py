@@ -76,6 +76,10 @@ def summarize(sessions):
             skipped_available=0,
             retrieval_miss=0,
             first_pick_correct=0,
+            wrong_picks=0,
+            skipped=0,
+            shown_first=0,
+            elapsed_ms_all=0,
         )
         for key in TOOLS
     }
@@ -95,6 +99,10 @@ def summarize(sessions):
             for r in pair:
                 totals = counts[r["tool"]]
                 totals["total"] += 1
+                totals["wrong_picks"] += len(r["picks"]) - int(not r["skipped"])
+                totals["skipped"] += int(r["skipped"])
+                totals["shown_first"] += int(r is pair[0])
+                totals["elapsed_ms_all"] += r["elapsed_ms"]
                 if not r["available"]:
                     totals["retrieval_miss"] += 1
                 elif r["skipped"]:
