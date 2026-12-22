@@ -30,3 +30,23 @@ PYTHONPATH=src:tools python tools/workspace_search.py 'BadInput in request parse
 ~~~
 
 For a separate [timed pilot](https://aryansaini.dev/demo/stratum/?pilot=1), alternate tool and prompt order between volunteers. Use a fresh pair per participant, collect exported results only with consent and run tools/review_sessions.py on the local files. Report shown-first counts, availability, skips, wrong picks and elapsed time including skips alongside completed-pair timing. No human timings are included here.
+
+## What happens back on the original 680 issues?
+
+I rebuilt every pre-fix index for a regression check. The baseline ten-result CSV matched the [original](equal_budget.csv) byte for byte. The same optional weights that I used on the 56 issues above produced the following [per-issue ranks](signals_transfer.csv). These issues influenced the original search design. They do not constitute a new holdout.
+
+| Method | First | Top five | Top ten | MRR@10 | First gains / losses vs current |
+|---|---:|---:|---:|---:|---:|
+| Current | 367 | 550 | 602 | .6547 | — |
+| + definitions | 375 | 547 | 602 | .6633 | 27 / 19 |
+| + imports | 355 | 548 | 604 | .6444 | 4 / 16 |
+| + both | 373 | 548 | 604 | .6618 | 31 / 25 |
+
+Across the 475 reports without paths, both signals gained 25 first hits and lost 19 (226 to 232). The count at ten held at 411. Among 205 path-bearing reports, first hits stayed at 141, with six gains and six losses. The combined method lost two top-five hits across all 680 cases. Looking only at the 604 top-ten hits would hide this cost. I kept the defaults.
+
+Recompute the table from the repository root. For a fresh replay prepare queries and mirrors as described in the [equal-budget study](EQUAL_BUDGET.md). The script checks every baseline rank and path flag against the earlier CSV.
+
+~~~sh
+PYTHONPATH=src:tools python benchmarks/workspace/signals_transfer.py benchmarks/workspace/signals_transfer.csv
+PYTHONPATH=src:tools python benchmarks/workspace/signals_transfer.py queries.json mirrors replay-signals.csv
+~~~
