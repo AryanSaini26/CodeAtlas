@@ -43,3 +43,34 @@ assert sorted(traceback_matches(db, paths)) == expected
 build(db, "two", files[3:])
 assert not list(traceback_matches(db, paths))
 db.close()
+
+# A misleading traceback can displace a relevant file. The opt-in expansion
+# keeps the primary five byte-for-byte and reuses the same FTS statements.
+with sqlite3.connect(":memory:") as db:
+    sources = [(f"src/pkg/f{i}.py", b"def unique_target(): pass") for i in range(5)]
+    sources += [(f"src/pkg/g{i}.py", b"unrelated") for i in range(5)]
+    build(db, "rev", sources)
+    report = "unique_target()\n" + "\n".join(f"pkg/g{i}.py" for i in range(5))
+    statements = []
+    db.set_trace_callback(statements.append)
+    original = locate(db, "rev", report)
+    reference = list(statements)
+    statements.clear()
+    expanded = locate(db, "rev", report, second_look=True)
+    assert sum("docs MATCH" in sql for sql in statements) == sum(
+        "docs MATCH" in sql for sql in reference
+    )
+    assert expanded[:5] == original and 5 < len(expanded) <= 10
+    from workspace_search import search
+    full_text = search(db, "rev", report)["source"]
+    assert [r["path"] for r in expanded[5:]] == [p for p in full_text if p not in {r["path"] for r in original}]
+    assert len({r["path"] for r in expanded}) == len(expanded)
+    assert all(r["fallback"] and r["evidence"]["body"] <= 5 for r in expanded[5:])
+    assert not locate(db, "rev", "", second_look=True)
+    try:
+        locate(db, "stale", report, second_look=True)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("stale fallback")
+db.close()

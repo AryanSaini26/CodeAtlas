@@ -4,6 +4,21 @@
 
 **[Search Stratum’s source](https://aryansaini.dev/demo/stratum/?symbol=search%2Flocalize.py%3A28)** · Inspect `rank_files` and trace its caller across a snapshot of 172 Python functions. [Try the three-function example](https://aryansaini.dev/#try-stratum).
 
+## When the first five files miss
+
+[Try a second search](https://aryansaini.dev/demo/stratum/#decision) · [Replay the ranks](benchmarks/workspace/second_look.py) · [Rebuild 100 historical indexes](benchmarks/workspace/check_expansion.py)
+
+Use `--second-look` to append up to five unseen full-text matches, each marked `fallback`. The first five stay in order. Both lists come from the same SQLite read transaction. The ranker already fetched the full-text rows, so it needs no extra search query.
+
+```bash
+PYTHONPATH=src:tools python tools/workspace_search.py --second-look --db /tmp/stratum-demo.sqlite "put your issue here" .
+python benchmarks/workspace/second_look.py
+```
+
+Across the [frozen rankings](benchmarks/workspace/comparison.csv), the wider list recovered a relevant file on **23 of 130 misses**. Coverage rose from 410 to 428 of 500 Verified issues and from 140 to 145 of 180 separate Lite issues. Of the 23 recoveries, 18 were reports without a Python path. The wider list can contain ten files. First-place accuracy is unchanged. These ranks cannot show how many extra files a developer reads or how a different top-ten ranker would compare.
+
+I also tried using full text alone on reports with no Python path and at least 11 lines. That rule improved first hits on Verified (271 to 278) but reduced them on Lite (96 to 91), so the default ranking stays unchanged. Rebuilding 100 historical indexes across cattrs, twine, marshmallow and parsel preserved every original suggestion and added nine file suggestions in total, with no extra hits (89/100 in both cases). To reproduce, run `heldout.py` with an empty mirror directory as its argument and pass the same directory to `check_expansion.py` with `PYTHONPATH=src:tools`.
+
 ## Can a developer trust the first result?
 
 **[Try two timed search tasks](https://aryansaini.dev/demo/stratum/#experiment)** · On 500 SWE-bench Verified issues, a hit means the first result was a file changed by the reference fix. Adding identifiers and traceback paths to text search raised first hits from **238 to 271 (47.6% to 54.2%)**. On the 340 reports without an explicit Python path, the combined ranker lost two net first hits. On 100 commit subjects from four other repositories, it scored 58 first hits versus 57 for BM25 and 40 for a fixed git grep shortcut.

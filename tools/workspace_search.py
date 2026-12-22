@@ -102,6 +102,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("title")
     parser.add_argument("--explain", action="store_true", help="Rank issue text with evidence")
+    parser.add_argument("--second-look", action="store_true",
+                        help="Keep the five issue results and append unique full-text alternatives")
     parser.add_argument("roots", type=Path, nargs="+")
     parser.add_argument("--db", type=Path, required=True, help="Private SQLite file outside repos")
     args = parser.parse_args()
@@ -116,10 +118,11 @@ def main():
                for p, raw in snapshot(root, sha))
     with closing(sqlite3.connect(args.db, timeout=60)) as db:
         updated = build(db, key, sources)
-        if args.explain:
+        if args.explain or args.second_look:
             from issue_search import locate
 
-            print(json.dumps(dict(indexed=updated, suggestions=locate(db, key, args.title))))
+            hits = locate(db, key, args.title, second_look=args.second_look)
+            print(json.dumps(dict(indexed=updated, suggestions=hits)))
             return
         with db:
             db.execute("BEGIN")

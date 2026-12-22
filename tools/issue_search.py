@@ -30,12 +30,14 @@ def traceback_matches(db, paths):
             yield path
 
 
-def locate(db, revision, issue):
+def locate(db, revision, issue, *, second_look=False):
+    """Append previously unseen body hits without another FTS query or snapshot."""
     text = issue.strip()[:16384]
     title = text.split("\n", 1)[0]
     tokens = Counter(word for word in NAME.findall(text)
                      if "_" in word or any(c.isupper() for c in word[1:]))
     symbols = " OR ".join(f'"{word}"' for word, _ in tokens.most_common(20))
+    body = []
     ranking = Counter()
     reasons = {}
     with db:
@@ -48,6 +50,8 @@ def locate(db, revision, issue):
         ]:
             if query:
                 for rank, (path,) in enumerate(db.execute(SQL, (query,)), 1):
+                    if name == "body" and rank <= 5:
+                        body.append(path)
                     ranking[path] += weight / (5 + rank)
                     reasons.setdefault(path, {})[name] = rank
         paths = PATH.findall(text)[:30]
@@ -56,4 +60,10 @@ def locate(db, revision, issue):
                 ranking[path] += 0.27
                 reasons.setdefault(path, {})["path"] = True
     ordered = sorted(ranking, key=lambda p: (-ranking[p], p))[:5]
-    return [{"path": p, "evidence": reasons[p]} for p in ordered]
+    primary = [{"path": p, "evidence": reasons[p]} for p in ordered]
+    if not second_look:
+        return primary
+    return primary + [
+        {"path": p, "evidence": reasons[p], "fallback": True}
+        for p in body if p not in ordered
+    ]
