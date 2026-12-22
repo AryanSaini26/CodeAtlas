@@ -74,3 +74,20 @@ with sqlite3.connect(":memory:") as db:
     else:
         raise AssertionError("stale fallback")
 db.close()
+
+from issue_search import rankings
+
+db = sqlite3.connect(":memory:")
+build(db, "signal", [
+    ("a/main.py", b"from a.core import BadInput\nBadInput()\n"),
+    ("a/core.py", b"class BadInput: pass"),
+])
+before = rankings(db, "signal", "BadInput")
+for mode in ("symbols", "imports", "both"):
+    hits = locate(db, "signal", "BadInput", signal=mode)
+    details = {h["path"]:h["evidence"] for h in hits}
+    assert ("definitions" in details["a/core.py"]) == (mode != "imports")
+    assert ("import_vote" in details["a/main.py"]) == (mode != "symbols")
+    assert rankings(db, "signal", "BadInput") == before
+    assert not locate(db, "signal", "", signal=mode)
+db.close()

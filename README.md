@@ -4,6 +4,10 @@
 
 **[Search Stratum’s source](https://aryansaini.dev/demo/stratum/?symbol=search%2Flocalize.py%3A28)** · Inspect `rank_files` and trace its caller across a snapshot of 172 Python functions. [Try the three-function example](https://aryansaini.dev/#try-stratum).
 
+**[30-second demo](https://aryansaini.dev/demo/stratum/)** · [CI](https://github.com/AryanSaini26/CodeAtlas/actions/workflows/ci.yml) · [Fresh issue study](benchmarks/workspace/SIGNALS.md)
+
+Adding one-hop import evidence put a changed file first on **20 of 39 path-free issues**, up from 17. Plain BM25 got 22, so the new option stays experimental. Recompute the tables from the checkout with `PYTHONPATH=src:tools python benchmarks/workspace/signals.py`.
+
 ## Which ten files should I read?
 
 I replayed 680 bug reports at their original Git revisions. At the same ten-file limit, the combined ranking found a file in the reference fix for **602 reports**, compared with 578 for BM25 and 593 for a mixed ranking. The combined method gained 34 matches and lost ten against BM25. I kept five suggestions as the default for shorter reviews.

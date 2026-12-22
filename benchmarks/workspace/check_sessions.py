@@ -56,3 +56,7 @@ for field, value in [
         continue
     raise AssertionError(field)
 print("Matched pairs, skips, missing files, repeat exposure and invalid exports passed")
+assert result["outcomes"]["fused"]["shown_first"] == 2
+assert result["outcomes"]["fused"]["elapsed_ms_all"] == 107
+assert result["outcomes"]["fused"]["wrong_picks"] == 0
+assert result["outcomes"]["grep"]["skipped"] == 2

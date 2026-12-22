@@ -1,0 +1,3044 @@
+[
+ {
+  "repo": "encode/httpx",
+  "sha": "c1cc6b2462e95b84315c67bd5aefb33df73d06c4",
+  "base": "4b5a92e88e03443c2619f0905d756b159f9f0222",
+  "issue": 2666,
+  "gold": [
+   "httpx/_auth.py"
+  ],
+  "url": "https://github.com/encode/httpx/issues/2666",
+  "created": "2023-04-18T08:49:31Z",
+  "explicit": false,
+  "files": 24,
+  "bm25": {
+   "rank": 1,
+   "us": 398,
+   "peak": 8491,
+   "first": [
+    "httpx/_auth.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 629,
+   "peak": 9423,
+   "first": [
+    "httpx/_auth.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 795,
+   "peak": 13683,
+   "first": [
+    "httpx/_auth.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 1253,
+   "peak": 9551,
+   "first": [
+    "httpx/_auth.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 958,
+   "peak": 13683,
+   "first": [
+    "httpx/_auth.py"
+   ]
+  },
+  "digest": "82edea57e85734f5e7b593e953bd229bf216b77050824c9b82d986da0646e133"
+ },
+ {
+  "repo": "encode/httpx",
+  "sha": "ccd98b1a6de221fa4b497de7f7bdf89b1347024d",
+  "base": "a754e71f6fdec1c519beb0303579091288084176",
+  "issue": 2314,
+  "gold": [
+   "httpx/_models.py",
+   "httpx/_types.py"
+  ],
+  "url": "https://github.com/encode/httpx/issues/2314",
+  "created": "2022-07-20T19:32:00Z",
+  "explicit": true,
+  "files": 23,
+  "fused": {
+   "rank": 1,
+   "us": 600,
+   "peak": 13065,
+   "first": [
+    "httpx/_types.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1000,
+   "peak": 14128,
+   "first": [
+    "httpx/_types.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 624,
+   "peak": 13065,
+   "first": [
+    "httpx/_types.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 782,
+   "peak": 14576,
+   "first": [
+    "httpx/_types.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 271,
+   "peak": 12045,
+   "first": [
+    "httpx/_models.py"
+   ]
+  },
+  "digest": "b244f0ef886be0368e74fed0c8253135036d0acb38bde28e3863d27b3dd40edc"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "490b8a26dfdb704a6ed24a3cbd3ffa1e8aa03ae7",
+  "base": "0759394b1819419b035a4b3f71577ef6f38b6ddf",
+  "issue": 2795,
+  "gold": [
+   "src/black/__init__.py"
+  ],
+  "url": "https://github.com/psf/black/issues/2795",
+  "created": "2022-01-22T04:43:48Z",
+  "explicit": false,
+  "files": 57,
+  "symbols": {
+   "rank": 3,
+   "us": 1937,
+   "peak": 16424,
+   "first": [
+    "src/black/handle_ipynb_magics.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 1515,
+   "peak": 13769,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 1856,
+   "peak": 17424,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 768,
+   "peak": 13056,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "fused": {
+   "rank": 3,
+   "us": 1412,
+   "peak": 13769,
+   "first": [
+    "src/black/handle_ipynb_magics.py"
+   ]
+  },
+  "digest": "1d1ef28bc9bc0763a5aa66e41d16f8aa6cc29dd9131d7b2c03c87c14ddbce0a0"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "a5843be4100e53bb412ff75ebadbb25d89a0c95f",
+  "base": "0fceb03a36ee496005aa82c6cef8b49c493e30b0",
+  "issue": 5721,
+  "gold": [
+   "scripts/generate_schema.py",
+   "src/black/__init__.py"
+  ],
+  "url": "https://github.com/psf/black/issues/5721",
+  "created": "2026-11-21T00:11:51Z",
+  "explicit": true,
+  "files": 57,
+  "imports": {
+   "rank": 1,
+   "us": 3011,
+   "peak": 23910,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 4579,
+   "peak": 23910,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 1595,
+   "peak": 22314,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 3015,
+   "peak": 23910,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 4224,
+   "peak": 23910,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "digest": "4dbdedaa9448aa58d2b6907b6f950aef999d9ce6d7822396ae509a3de5163a06"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "4799e3405c070545855722647cbc965eb527b41e",
+  "base": "a2673740565ec4c29a265c74ea93a2e6da2db79b",
+  "issue": 3409,
+  "gold": [
+   "src/black/trans.py"
+  ],
+  "url": "https://github.com/psf/black/issues/3409",
+  "created": "2022-12-09T02:49:20Z",
+  "explicit": false,
+  "files": 55,
+  "both": {
+   "rank": 4,
+   "us": 4120,
+   "peak": 17930,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "bm25": {
+   "rank": 4,
+   "us": 1414,
+   "peak": 7624,
+   "first": [
+    "src/black/__init__.py"
+   ]
+  },
+  "fused": {
+   "rank": 4,
+   "us": 2795,
+   "peak": 9419,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "symbols": {
+   "rank": 4,
+   "us": 4148,
+   "peak": 17930,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "imports": {
+   "rank": 4,
+   "us": 2635,
+   "peak": 13345,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "digest": "3393f96336797cf33717b879dc2abd321a3f830d10f11bbc68f44ae5f055794a"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "323f2e7d53e400b2eef812b016a13e8663e48870",
+  "base": "4b23648387b5c41b7963837d5c60690fbc9b8002",
+  "issue": 3679,
+  "gold": [
+   "src/black/linegen.py",
+   "src/black/mode.py",
+   "src/blib2to3/pgen2/conv.py"
+  ],
+  "url": "https://github.com/psf/black/issues/3679",
+  "created": "2023-05-04T23:42:57Z",
+  "explicit": false,
+  "files": 56,
+  "bm25": {
+   "rank": 3,
+   "us": 1304,
+   "peak": 4356,
+   "first": [
+    "src/black/trans.py"
+   ]
+  },
+  "fused": {
+   "rank": 3,
+   "us": 1598,
+   "peak": 6966,
+   "first": [
+    "src/black/nodes.py"
+   ]
+  },
+  "symbols": {
+   "rank": 3,
+   "us": 1719,
+   "peak": 14462,
+   "first": [
+    "src/black/nodes.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 1748,
+   "peak": 11132,
+   "first": [
+    "src/black/trans.py"
+   ]
+  },
+  "both": {
+   "rank": 2,
+   "us": 2045,
+   "peak": 15646,
+   "first": [
+    "src/black/trans.py"
+   ]
+  },
+  "digest": "5d5beb989c77b1b7fe1cf11144dd6a4b10839eea9472305c89eac78060adc37a"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "b5b1eb6f60ce9febc473c6cb49f935954d108678",
+  "base": "64631f6623868d9cecdb6c98586522316ccb8dc3",
+  "issue": 4406,
+  "gold": [
+   "action/main.py"
+  ],
+  "url": "https://github.com/psf/black/issues/4406",
+  "created": "2024-07-19T22:07:52Z",
+  "explicit": false,
+  "files": 58,
+  "fused": {
+   "rank": 1,
+   "us": 3279,
+   "peak": 47221,
+   "first": [
+    "action/main.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 3498,
+   "peak": 47285,
+   "first": [
+    "action/main.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 3575,
+   "peak": 47221,
+   "first": [
+    "action/main.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 3693,
+   "peak": 47285,
+   "first": [
+    "action/main.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 1921,
+   "peak": 45748,
+   "first": [
+    "action/main.py"
+   ]
+  },
+  "digest": "6e9dec535c413df3e237f0eab97161f235e53fe098b88d1fdb95fbc5b2b5c8e1"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "bd622eda1aab7c8c6604282e2fa78381ee6370f3",
+  "base": "74371e2041a3120a049ced8f1cab0e7a6bc8ecd3",
+  "issue": 2943,
+  "gold": [
+   "src/black/linegen.py",
+   "src/black/mode.py"
+  ],
+  "url": "https://github.com/psf/black/issues/2943",
+  "created": "2022-03-19T21:55:15Z",
+  "explicit": false,
+  "files": 59,
+  "symbols": {
+   "rank": 1,
+   "us": 3092,
+   "peak": 17085,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 2647,
+   "peak": 13641,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 3750,
+   "peak": 16221,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 1143,
+   "peak": 11769,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 2504,
+   "peak": 12947,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "digest": "95f4e8cf5dc9bacda35bbd3ed9c3bab639c09b8ca0ccde48fbf2a30cb4a40ed0"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "00cd1e4a6b306679dca12730873fa49fb9c06343",
+  "base": "6cf262f7174e4b7c52768aeffcf77fc5dd90b293",
+  "issue": 4349,
+  "gold": [
+   "src/black/linegen.py",
+   "src/black/lines.py",
+   "src/black/mode.py"
+  ],
+  "url": "https://github.com/psf/black/issues/4349",
+  "created": "2024-05-05T11:59:12Z",
+  "explicit": false,
+  "files": 59,
+  "imports": {
+   "rank": 1,
+   "us": 3338,
+   "peak": 17761,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 3282,
+   "peak": 18273,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 1423,
+   "peak": 16315,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 4231,
+   "peak": 17761,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 4285,
+   "peak": 17761,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "digest": "8f34176da4c61e967b6124a47a37a055904a878bbb19beac3b3ceffa5f270c3d"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "aef52e00c618f8203548fa6d1512eb49bf60f411",
+  "base": "9e8749525bf91d5a78f2bf5534f8efaefab80b92",
+  "issue": 4730,
+  "gold": [
+   "src/black/comments.py"
+  ],
+  "url": "https://github.com/psf/black/issues/4730",
+  "created": "2025-08-07T16:50:32Z",
+  "explicit": false,
+  "files": 59,
+  "both": {
+   "rank": 4,
+   "us": 3035,
+   "peak": 15271,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "bm25": {
+   "rank": 2,
+   "us": 1004,
+   "peak": 13525,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "fused": {
+   "rank": 3,
+   "us": 1899,
+   "peak": 14665,
+   "first": [
+    "src/blib2to3/pytree.py"
+   ]
+  },
+  "symbols": {
+   "rank": 3,
+   "us": 2620,
+   "peak": 14473,
+   "first": [
+    "src/blib2to3/pytree.py"
+   ]
+  },
+  "imports": {
+   "rank": 4,
+   "us": 2386,
+   "peak": 14473,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "digest": "8f0404fcece18e1d4f3c9f97e7c7d87885d2dd94feea6d8d66cdb73ea88a5d2d"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "fc33c25068f7833c359a57569410e21b71d390dd",
+  "base": "825c249fd2f7972c2fbf605dc4ea60e4ffae3b22",
+  "issue": 4511,
+  "gold": [
+   "src/black/linegen.py"
+  ],
+  "url": "https://github.com/psf/black/issues/4511",
+  "created": "2024-11-14T02:19:33Z",
+  "explicit": false,
+  "files": 59,
+  "bm25": {
+   "rank": 1,
+   "us": 1273,
+   "peak": 8729,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "fused": {
+   "rank": 3,
+   "us": 1975,
+   "peak": 11162,
+   "first": [
+    "src/black/comments.py"
+   ]
+  },
+  "symbols": {
+   "rank": 3,
+   "us": 2740,
+   "peak": 14248,
+   "first": [
+    "src/black/comments.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 2362,
+   "peak": 10594,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 2849,
+   "peak": 14056,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "digest": "de1fc2e98f10ba776910e203dabed987bed0f7f619fdce71bb77e2e6c08fca49"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "825c249fd2f7972c2fbf605dc4ea60e4ffae3b22",
+  "base": "06e496a5a0e8f6307f66e559a5469aeaf318880e",
+  "issue": 4510,
+  "gold": [
+   "src/black/trans.py"
+  ],
+  "url": "https://github.com/psf/black/issues/4510",
+  "created": "2024-11-11T14:36:00Z",
+  "explicit": false,
+  "files": 59,
+  "fused": {
+   "rank": 3,
+   "us": 3761,
+   "peak": 34867,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "symbols": {
+   "rank": 3,
+   "us": 4396,
+   "peak": 34867,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 3082,
+   "peak": 34867,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "both": {
+   "rank": 2,
+   "us": 3325,
+   "peak": 34867,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 1339,
+   "peak": 33780,
+   "first": [
+    "src/black/trans.py"
+   ]
+  },
+  "digest": "6133072f26e1cb6f42ad5bdd491f4cc02ff49d079622d98b015f45ed0e1ab601"
+ },
+ {
+  "repo": "psf/black",
+  "sha": "01c29bd5fded1d6f17ebd4e6f2b7e3999c153bf8",
+  "base": "88e78334afa2ff046e8689dc8a8e848dd87792b6",
+  "issue": 4653,
+  "gold": [
+   "src/black/linegen.py",
+   "src/black/mode.py"
+  ],
+  "url": "https://github.com/psf/black/issues/4653",
+  "created": "2025-04-22T19:28:00Z",
+  "explicit": false,
+  "files": 60,
+  "symbols": {
+   "rank": 1,
+   "us": 3607,
+   "peak": 21171,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 2302,
+   "peak": 19571,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 3442,
+   "peak": 19571,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 1089,
+   "peak": 17898,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 2359,
+   "peak": 19571,
+   "first": [
+    "src/black/linegen.py"
+   ]
+  },
+  "digest": "9af541fe432dcecf8e573b7344c14b648f174d8a7dab9d77b91fcbef91651b45"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "bfc80118cb37ffe846847d8114e420f14792e4d9",
+  "base": "48e04d9cdbc9921fca45fc761ba538333c6eb800",
+  "issue": 14044,
+  "gold": [
+   "src/pip/_internal/cache.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/14044",
+  "created": "2026-06-09T19:27:52Z",
+  "explicit": false,
+  "files": 408,
+  "imports": {
+   "rank": 0,
+   "us": 9575,
+   "peak": 44523,
+   "first": [
+    "src/pip/_internal/metadata/pkg_resources.py"
+   ]
+  },
+  "both": {
+   "rank": 0,
+   "us": 10453,
+   "peak": 44459,
+   "first": [
+    "src/pip/_internal/metadata/pkg_resources.py"
+   ]
+  },
+  "bm25": {
+   "rank": 0,
+   "us": 3731,
+   "peak": 42934,
+   "first": [
+    "src/pip/_internal/metadata/pkg_resources.py"
+   ]
+  },
+  "fused": {
+   "rank": 0,
+   "us": 9059,
+   "peak": 44459,
+   "first": [
+    "src/pip/_internal/metadata/pkg_resources.py"
+   ]
+  },
+  "symbols": {
+   "rank": 0,
+   "us": 12319,
+   "peak": 44459,
+   "first": [
+    "src/pip/_internal/metadata/pkg_resources.py"
+   ]
+  },
+  "digest": "74fc9db6516d74448f62e706c51aac52e0958fe6f6c346c73c324af9eb43a626"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "ca6bb032830d6ff715fc837ac313c38463c4822e",
+  "base": "50723a718e1465a64291bced4380e28a364dcb6f",
+  "issue": 13545,
+  "gold": [
+   "src/pip/_internal/resolution/resolvelib/reporter.py",
+   "src/pip/_internal/resolution/resolvelib/resolver.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/13545",
+  "created": "2025-08-13T20:18:47Z",
+  "explicit": true,
+  "files": 408,
+  "both": {
+   "rank": 1,
+   "us": 6141,
+   "peak": 24861,
+   "first": [
+    "src/pip/_internal/resolution/resolvelib/reporter.py"
+   ]
+  },
+  "bm25": {
+   "rank": 2,
+   "us": 3605,
+   "peak": 18535,
+   "first": [
+    "src/pip/_internal/exceptions.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 5041,
+   "peak": 21101,
+   "first": [
+    "src/pip/_internal/resolution/resolvelib/reporter.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 4933,
+   "peak": 21133,
+   "first": [
+    "src/pip/_internal/resolution/resolvelib/reporter.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 4817,
+   "peak": 20429,
+   "first": [
+    "src/pip/_internal/resolution/resolvelib/reporter.py"
+   ]
+  },
+  "digest": "df763e1fce709a42c86cf871da6ada482f23bac89cc02ccfd5e3d16b9756d62a"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "ec097657db1a94a626ba452fd33e2618c75bde06",
+  "base": "d52011f2390f34ce3116df6526d1421e069441ce",
+  "issue": 13548,
+  "gold": [
+   "src/pip/_internal/cli/parser.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/13548",
+  "created": "2025-08-18T12:46:09Z",
+  "explicit": true,
+  "files": 408,
+  "bm25": {
+   "rank": 0,
+   "us": 3732,
+   "peak": 65724,
+   "first": [
+    "src/pip/_internal/cli/cmdoptions.py"
+   ]
+  },
+  "fused": {
+   "rank": 0,
+   "us": 9915,
+   "peak": 73446,
+   "first": [
+    "src/pip/_internal/req/req_install.py"
+   ]
+  },
+  "symbols": {
+   "rank": 0,
+   "us": 10759,
+   "peak": 73446,
+   "first": [
+    "src/pip/_internal/req/req_install.py"
+   ]
+  },
+  "imports": {
+   "rank": 0,
+   "us": 10599,
+   "peak": 73446,
+   "first": [
+    "src/pip/_internal/req/req_install.py"
+   ]
+  },
+  "both": {
+   "rank": 0,
+   "us": 12022,
+   "peak": 73446,
+   "first": [
+    "src/pip/_internal/req/req_install.py"
+   ]
+  },
+  "digest": "225eb61352a88d068e4f8adb08fe930fe7d6a535e4e8d8bd5b6f2ca9fdb4581c"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "196f992e78b55cb5f74e19da78ef51823226d302",
+  "base": "18694f6a0c568e996e0d27c3f8b3c0efe08a00fa",
+  "issue": 12603,
+  "gold": [
+   "src/pip/_internal/commands/download.py",
+   "src/pip/_internal/commands/install.py",
+   "src/pip/_internal/commands/wheel.py",
+   "src/pip/_internal/operations/prepare.py",
+   "src/pip/_internal/req/req_install.py",
+   "src/pip/_internal/resolution/resolvelib/resolver.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/12603",
+  "created": "2024-03-28T18:14:50Z",
+  "explicit": false,
+  "files": 409,
+  "fused": {
+   "rank": 1,
+   "us": 5409,
+   "peak": 13255,
+   "first": [
+    "src/pip/_internal/commands/install.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 7230,
+   "peak": 34939,
+   "first": [
+    "src/pip/_internal/commands/install.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 5330,
+   "peak": 17179,
+   "first": [
+    "src/pip/_internal/commands/install.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 6061,
+   "peak": 36515,
+   "first": [
+    "src/pip/_internal/commands/install.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 2683,
+   "peak": 12282,
+   "first": [
+    "src/pip/_internal/commands/install.py"
+   ]
+  },
+  "digest": "c6ce310efcac054f2599c2619574bb0b23c722a20d0e1114e63a9fc7d8b5dad5"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "6d28bbf065a292f67d3d66d8f47fba15a1a2d512",
+  "base": "12df3fd7ee76be1f1ad61e63e6c1d626405d93eb",
+  "issue": 13372,
+  "gold": [
+   "src/pip/_vendor/dependency_groups/_implementation.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/13372",
+  "created": "2025-05-01T23:07:27Z",
+  "explicit": false,
+  "files": 417,
+  "symbols": {
+   "rank": 0,
+   "us": 9354,
+   "peak": 36601,
+   "first": [
+    "src/pip/_vendor/pkg_resources/__init__.py"
+   ]
+  },
+  "imports": {
+   "rank": 0,
+   "us": 7174,
+   "peak": 13327,
+   "first": [
+    "src/pip/_vendor/pkg_resources/__init__.py"
+   ]
+  },
+  "both": {
+   "rank": 0,
+   "us": 8590,
+   "peak": 36601,
+   "first": [
+    "src/pip/_vendor/pkg_resources/__init__.py"
+   ]
+  },
+  "bm25": {
+   "rank": 0,
+   "us": 3945,
+   "peak": 8231,
+   "first": [
+    "src/pip/_vendor/dependency_groups/__main__.py"
+   ]
+  },
+  "fused": {
+   "rank": 0,
+   "us": 7435,
+   "peak": 12302,
+   "first": [
+    "src/pip/_vendor/pkg_resources/__init__.py"
+   ]
+  },
+  "digest": "8c41930b63e9b1456cd84b199cbd84abe4eb738ebcde3a769f7b38968f026142"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "f0fb87826c049e02afe43f387dd250ad82baaa71",
+  "base": "c33c1881a4cf4e425ecb88fdddc6604409f8e5b8",
+  "issue": 12653,
+  "gold": [
+   "src/pip/_internal/req/req_file.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/12653",
+  "created": "2024-04-26T00:09:41Z",
+  "explicit": true,
+  "files": 416,
+  "imports": {
+   "rank": 1,
+   "us": 19208,
+   "peak": 51721,
+   "first": [
+    "src/pip/_internal/req/req_file.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 8030,
+   "peak": 51721,
+   "first": [
+    "src/pip/_internal/req/req_file.py"
+   ]
+  },
+  "bm25": {
+   "rank": 0,
+   "us": 2856,
+   "peak": 48160,
+   "first": [
+    "src/pip/_internal/exceptions.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 7183,
+   "peak": 51721,
+   "first": [
+    "src/pip/_internal/req/req_file.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 7916,
+   "peak": 52573,
+   "first": [
+    "src/pip/_internal/req/req_file.py"
+   ]
+  },
+  "digest": "0880374a853d0bce706a4485b95c7bd8138e3da8c0d3c72758dc81677dbc627a"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "2bb011a22f7beabecf0556927e21d0746e0bf18b",
+  "base": "db062e8574ee78fc7a61ec3aff070395dec409ff",
+  "issue": 11457,
+  "gold": [
+   "src/pip/_internal/req/req_install.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/11457",
+  "created": "2022-09-17T13:52:48Z",
+  "explicit": false,
+  "files": 416,
+  "both": {
+   "rank": 2,
+   "us": 9822,
+   "peak": 67796,
+   "first": [
+    "src/pip/_internal/operations/install/editable_legacy.py"
+   ]
+  },
+  "bm25": {
+   "rank": 2,
+   "us": 3287,
+   "peak": 65724,
+   "first": [
+    "src/pip/_internal/operations/install/editable_legacy.py"
+   ]
+  },
+  "fused": {
+   "rank": 2,
+   "us": 7795,
+   "peak": 67796,
+   "first": [
+    "src/pip/_internal/operations/install/editable_legacy.py"
+   ]
+  },
+  "symbols": {
+   "rank": 2,
+   "us": 7656,
+   "peak": 67796,
+   "first": [
+    "src/pip/_internal/operations/install/editable_legacy.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 7355,
+   "peak": 67796,
+   "first": [
+    "src/pip/_internal/operations/install/editable_legacy.py"
+   ]
+  },
+  "digest": "47873f7879073c224c2c50e2cc776b585779cea828a01df8df8767a9c33e7f48"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "06319f213f004baf82275525284512a201127da5",
+  "base": "3f3bc6000c512abfd518f6b200383451d020f7d8",
+  "issue": 12666,
+  "gold": [
+   "src/pip/_vendor/distlib/scripts.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/12666",
+  "created": "2024-05-01T00:02:50Z",
+  "explicit": false,
+  "files": 494,
+  "bm25": {
+   "rank": 0,
+   "us": 4685,
+   "peak": 44700,
+   "first": [
+    "src/pip/_internal/cli/base_command.py"
+   ]
+  },
+  "fused": {
+   "rank": 0,
+   "us": 13645,
+   "peak": 47743,
+   "first": [
+    "src/pip/_internal/cli/req_command.py"
+   ]
+  },
+  "symbols": {
+   "rank": 5,
+   "us": 21286,
+   "peak": 47743,
+   "first": [
+    "src/pip/_internal/cli/base_command.py"
+   ]
+  },
+  "imports": {
+   "rank": 0,
+   "us": 12937,
+   "peak": 47743,
+   "first": [
+    "src/pip/_internal/cli/req_command.py"
+   ]
+  },
+  "both": {
+   "rank": 0,
+   "us": 16976,
+   "peak": 47743,
+   "first": [
+    "src/pip/_internal/cli/req_command.py"
+   ]
+  },
+  "digest": "57325d17a1a1b43e14caf5dd346f817237228a0b0917e90657dd9e71b14b8e67"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "ea93e2026575a7e9bb57e86e9af7f718b1754c8e",
+  "base": "eef2e23beb6b6cb38807496a96a8b5ed3f9467cf",
+  "issue": 12577,
+  "gold": [
+   "src/pip/_internal/build_env.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/12577",
+  "created": "2024-03-14T17:46:53Z",
+  "explicit": false,
+  "files": 495,
+  "fused": {
+   "rank": 0,
+   "us": 7505,
+   "peak": 13502,
+   "first": [
+    "src/pip/_internal/distributions/sdist.py"
+   ]
+  },
+  "symbols": {
+   "rank": 0,
+   "us": 6674,
+   "peak": 35056,
+   "first": [
+    "src/pip/_internal/distributions/sdist.py"
+   ]
+  },
+  "imports": {
+   "rank": 0,
+   "us": 9580,
+   "peak": 15038,
+   "first": [
+    "src/pip/_internal/distributions/sdist.py"
+   ]
+  },
+  "both": {
+   "rank": 0,
+   "us": 8151,
+   "peak": 35696,
+   "first": [
+    "src/pip/_internal/distributions/sdist.py"
+   ]
+  },
+  "bm25": {
+   "rank": 0,
+   "us": 2899,
+   "peak": 12214,
+   "first": [
+    "src/pip/_vendor/requests/auth.py"
+   ]
+  },
+  "digest": "d42e7ea2e242c378e15019e4e99273fe841507cd06dee714560627464ab28de1"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "9cf1c5e0c628993a92775a61fa7908b0e93e1772",
+  "base": "89950c5ed50368f84fd4e91f7b8f42da8e3ad0ba",
+  "issue": 11843,
+  "gold": [
+   "src/pip/_internal/network/session.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/11843",
+  "created": "2023-03-06T11:44:11Z",
+  "explicit": true,
+  "files": 493,
+  "symbols": {
+   "rank": 1,
+   "us": 8426,
+   "peak": 20406,
+   "first": [
+    "src/pip/_internal/network/session.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 9634,
+   "peak": 17765,
+   "first": [
+    "src/pip/_internal/network/session.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 11311,
+   "peak": 19574,
+   "first": [
+    "src/pip/_internal/network/session.py"
+   ]
+  },
+  "bm25": {
+   "rank": 2,
+   "us": 3998,
+   "peak": 11789,
+   "first": [
+    "src/pip/_vendor/requests/status_codes.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 6751,
+   "peak": 15856,
+   "first": [
+    "src/pip/_internal/network/session.py"
+   ]
+  },
+  "digest": "dd931c90a4b0f4c6cdf93992a373aae6aa9b312bc564dd91cf27535ed20d1bf0"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "dba399fe6a41615d0a59899f7ac6dfdd26a42731",
+  "base": "b551c09c4ef21c675a46504b4883d897b4b82f33",
+  "issue": 12166,
+  "gold": [
+   "src/pip/_internal/commands/completion.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/12166",
+  "created": "2023-07-19T07:18:35Z",
+  "explicit": false,
+  "files": 492,
+  "imports": {
+   "rank": 1,
+   "us": 7034,
+   "peak": 14069,
+   "first": [
+    "src/pip/_internal/commands/completion.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 7266,
+   "peak": 33717,
+   "first": [
+    "src/pip/_internal/commands/completion.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 3756,
+   "peak": 12813,
+   "first": [
+    "src/pip/_internal/commands/completion.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 6804,
+   "peak": 13726,
+   "first": [
+    "src/pip/_internal/commands/completion.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 8081,
+   "peak": 34869,
+   "first": [
+    "src/pip/_internal/commands/completion.py"
+   ]
+  },
+  "digest": "044d30a70dd7cac5f2a93291edad49c1a4afb747b0478e48c174ecbbc033f361"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "22637722aa7c9da0aaf58be82b6bef16d6efd097",
+  "base": "50a2fb4f9fca0427c192608c30f3cf536b4e4ed4",
+  "issue": 11847,
+  "gold": [
+   "src/pip/_internal/operations/prepare.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/11847",
+  "created": "2023-03-08T08:39:03Z",
+  "explicit": false,
+  "files": 487,
+  "both": {
+   "rank": 1,
+   "us": 12773,
+   "peak": 35053,
+   "first": [
+    "src/pip/_internal/operations/prepare.py"
+   ]
+  },
+  "bm25": {
+   "rank": 4,
+   "us": 4527,
+   "peak": 25904,
+   "first": [
+    "src/pip/_internal/exceptions.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 9165,
+   "peak": 27358,
+   "first": [
+    "src/pip/_internal/operations/prepare.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 9752,
+   "peak": 34861,
+   "first": [
+    "src/pip/_internal/operations/prepare.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 9455,
+   "peak": 27358,
+   "first": [
+    "src/pip/_internal/operations/prepare.py"
+   ]
+  },
+  "digest": "1bbf17451215b42afa85d383551f0d5c63e3844198cf9e4d7cae5fb59206d58f"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "98aa8b5298340dd57b1e02d24943410491a261b9",
+  "base": "1ab22ee302ea059dcf7ad01e1a1a0165ab27348c",
+  "issue": 11567,
+  "gold": [
+   "src/pip/_internal/exceptions.py",
+   "src/pip/_internal/models/link.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/11567",
+  "created": "2022-10-31T17:36:34Z",
+  "explicit": false,
+  "files": 489,
+  "bm25": {
+   "rank": 5,
+   "us": 3301,
+   "peak": 19068,
+   "first": [
+    "src/pip/_internal/operations/freeze.py"
+   ]
+  },
+  "fused": {
+   "rank": 0,
+   "us": 5201,
+   "peak": 20130,
+   "first": [
+    "src/pip/_internal/operations/freeze.py"
+   ]
+  },
+  "symbols": {
+   "rank": 0,
+   "us": 6186,
+   "peak": 20130,
+   "first": [
+    "src/pip/_internal/operations/freeze.py"
+   ]
+  },
+  "imports": {
+   "rank": 0,
+   "us": 5854,
+   "peak": 20130,
+   "first": [
+    "src/pip/_internal/operations/freeze.py"
+   ]
+  },
+  "both": {
+   "rank": 0,
+   "us": 6655,
+   "peak": 20130,
+   "first": [
+    "src/pip/_internal/operations/freeze.py"
+   ]
+  },
+  "digest": "f1c68d90755b249bf6899ff0c27713a5e32fc906ee833fe036636c2310bcfe36"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "19e802250e93ee5c9b35ef72a70d0ae4e32155c4",
+  "base": "45debccbcabcef5c2af5afdb7d3f4e5a5bebce8c",
+  "issue": 11539,
+  "gold": [
+   "src/pip/_internal/locations/_sysconfig.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/11539",
+  "created": "2022-10-24T14:07:56Z",
+  "explicit": true,
+  "files": 489,
+  "fused": {
+   "rank": 0,
+   "us": 10995,
+   "peak": 59245,
+   "first": [
+    "src/pip/_vendor/pep517/in_process/_in_process.py"
+   ]
+  },
+  "symbols": {
+   "rank": 0,
+   "us": 11441,
+   "peak": 59245,
+   "first": [
+    "src/pip/_vendor/pep517/in_process/_in_process.py"
+   ]
+  },
+  "imports": {
+   "rank": 0,
+   "us": 12377,
+   "peak": 59245,
+   "first": [
+    "src/pip/_vendor/pep517/in_process/_in_process.py"
+   ]
+  },
+  "both": {
+   "rank": 0,
+   "us": 12925,
+   "peak": 59245,
+   "first": [
+    "src/pip/_vendor/pep517/in_process/_in_process.py"
+   ]
+  },
+  "bm25": {
+   "rank": 0,
+   "us": 4175,
+   "peak": 55794,
+   "first": [
+    "src/pip/_vendor/pep517/in_process/_in_process.py"
+   ]
+  },
+  "digest": "2dd5b5a1d982b08963f7ed42b930cfa2cc8254c02ec4546aa4401459b2ba5e73"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "4b35763d5f5c8c5ec65e8c44835634a6f5b9fe87",
+  "base": "04f754d9474ee4aeabe33ccb1eb481f4ad4574f8",
+  "issue": 9330,
+  "gold": [
+   "src/pip/_internal/configuration.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/9330",
+  "created": "2020-12-21T13:56:50Z",
+  "explicit": false,
+  "files": 522,
+  "symbols": {
+   "rank": 2,
+   "us": 9804,
+   "peak": 35904,
+   "first": [
+    "src/pip/_internal/exceptions.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 6290,
+   "peak": 16953,
+   "first": [
+    "src/pip/_internal/commands/configuration.py"
+   ]
+  },
+  "both": {
+   "rank": 2,
+   "us": 6279,
+   "peak": 35040,
+   "first": [
+    "src/pip/_internal/commands/configuration.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 3943,
+   "peak": 15782,
+   "first": [
+    "src/pip/_internal/configuration.py"
+   ]
+  },
+  "fused": {
+   "rank": 2,
+   "us": 6817,
+   "peak": 16595,
+   "first": [
+    "src/pip/_internal/exceptions.py"
+   ]
+  },
+  "digest": "a5146bb8c695a77e54ca37f8bd05e42504bf25742aebe89381c23381ecb27ac1"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "b6bfa841c784834aab6f6a1c8c59aa2b288b8ec4",
+  "base": "856a6ba1174534e57d2590eabea7bdf730e544c3",
+  "issue": 10972,
+  "gold": [
+   "src/pip/_internal/commands/wheel.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/10972",
+  "created": "2022-03-16T22:01:30Z",
+  "explicit": false,
+  "files": 519,
+  "imports": {
+   "rank": 4,
+   "us": 4528,
+   "peak": 17091,
+   "first": [
+    "src/pip/_internal/commands/list.py"
+   ]
+  },
+  "both": {
+   "rank": 4,
+   "us": 5534,
+   "peak": 35328,
+   "first": [
+    "src/pip/_internal/commands/list.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 3037,
+   "peak": 12794,
+   "first": [
+    "src/pip/_internal/commands/wheel.py"
+   ]
+  },
+  "fused": {
+   "rank": 4,
+   "us": 7049,
+   "peak": 13838,
+   "first": [
+    "src/pip/_internal/commands/list.py"
+   ]
+  },
+  "symbols": {
+   "rank": 4,
+   "us": 11371,
+   "peak": 35328,
+   "first": [
+    "src/pip/_internal/commands/list.py"
+   ]
+  },
+  "digest": "1be52bb6a7004f96aadfc3726bd6f7096c145e84744b74d1628f064a63cf736a"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "71d21ccaa0a66ffb72e5ea3de0d3fea63f0cf967",
+  "base": "fc6d7778a5ee5616cc517ba8b9d41ddf5f204e5c",
+  "issue": 10590,
+  "gold": [
+   "src/pip/_internal/build_env.py",
+   "src/pip/_internal/configuration.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/10590",
+  "created": "2021-10-16T01:08:19Z",
+  "explicit": true,
+  "files": 402,
+  "both": {
+   "rank": 1,
+   "us": 8879,
+   "peak": 46315,
+   "first": [
+    "src/pip/_internal/configuration.py"
+   ]
+  },
+  "bm25": {
+   "rank": 0,
+   "us": 4452,
+   "peak": 7664,
+   "first": [
+    "src/pip/_vendor/requests/sessions.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 8663,
+   "peak": 14898,
+   "first": [
+    "src/pip/_internal/configuration.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 10317,
+   "peak": 46219,
+   "first": [
+    "src/pip/_internal/configuration.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 8046,
+   "peak": 18314,
+   "first": [
+    "src/pip/_internal/configuration.py"
+   ]
+  },
+  "digest": "378b4efae079917947e6f0128c3740f29aa22f5f7dca4d3ee44bf587d98538af"
+ },
+ {
+  "repo": "pypa/pip",
+  "sha": "f533671b0ca9689855b7bdda67f44108387fe2a9",
+  "base": "92862e28ec3f3cd0701f07bc047acab1e8643490",
+  "issue": 9625,
+  "gold": [
+   "src/pip/_internal/vcs/git.py"
+  ],
+  "url": "https://github.com/pypa/pip/issues/9625",
+  "created": "2021-02-19T09:46:59Z",
+  "explicit": false,
+  "files": 392,
+  "bm25": {
+   "rank": 3,
+   "us": 5702,
+   "peak": 30554,
+   "first": [
+    "src/pip/_internal/vcs/versioncontrol.py"
+   ]
+  },
+  "fused": {
+   "rank": 5,
+   "us": 9706,
+   "peak": 31916,
+   "first": [
+    "src/pip/_internal/vcs/versioncontrol.py"
+   ]
+  },
+  "symbols": {
+   "rank": 5,
+   "us": 11590,
+   "peak": 32652,
+   "first": [
+    "src/pip/_internal/vcs/versioncontrol.py"
+   ]
+  },
+  "imports": {
+   "rank": 4,
+   "us": 11522,
+   "peak": 31916,
+   "first": [
+    "src/pip/_internal/vcs/versioncontrol.py"
+   ]
+  },
+  "both": {
+   "rank": 4,
+   "us": 12309,
+   "peak": 32172,
+   "first": [
+    "src/pip/_internal/vcs/versioncontrol.py"
+   ]
+  },
+  "digest": "6cf8576c5bd833b94cbe77f1d40a436c4de646ec2b4d36ff36e689b22a758dbb"
+ },
+ {
+  "repo": "Textualize/rich",
+  "sha": "95fe8ff59249d9ac0534a82af7c746826a5999f4",
+  "base": "4d6d631a3d2deddf8405522d4b8c976a6d35726c",
+  "issue": 3881,
+  "gold": [
+   "rich/prompt.py"
+  ],
+  "url": "https://github.com/Textualize/rich/issues/3881",
+  "created": "2025-11-12T19:37:00Z",
+  "explicit": false,
+  "files": 122,
+  "fused": {
+   "rank": 1,
+   "us": 1547,
+   "peak": 12704,
+   "first": [
+    "rich/prompt.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1934,
+   "peak": 16791,
+   "first": [
+    "rich/prompt.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 1654,
+   "peak": 13564,
+   "first": [
+    "rich/prompt.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 2014,
+   "peak": 17047,
+   "first": [
+    "rich/prompt.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 873,
+   "peak": 11623,
+   "first": [
+    "rich/prompt.py"
+   ]
+  },
+  "digest": "365e7216a987ca77400cb34cd7629b730e4a296787abf668ceb5088138b61ef8"
+ },
+ {
+  "repo": "Textualize/rich",
+  "sha": "f0626d32f243faf680696717f8a6451544358a87",
+  "base": "8732dc52db3836302657696cd71486dfb61777c7",
+  "issue": 3729,
+  "gold": [
+   "rich/logging.py"
+  ],
+  "url": "https://github.com/Textualize/rich/issues/3729",
+  "created": "2025-05-08T14:43:15Z",
+  "explicit": true,
+  "files": 122,
+  "symbols": {
+   "rank": 1,
+   "us": 3758,
+   "peak": 69744,
+   "first": [
+    "rich/logging.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 3575,
+   "peak": 69744,
+   "first": [
+    "rich/logging.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 4008,
+   "peak": 69744,
+   "first": [
+    "rich/logging.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 1050,
+   "peak": 65724,
+   "first": [
+    "rich/logging.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 2806,
+   "peak": 69744,
+   "first": [
+    "rich/logging.py"
+   ]
+  },
+  "digest": "7b1340a68d63605309a1cd823d0dfa6301f02fe178f376fcef41d821df9330a6"
+ },
+ {
+  "repo": "Textualize/rich",
+  "sha": "30e5ed61a6064220fe2ff40f4713463488ee6d07",
+  "base": "69e1618f1f3aae6589cd6210d9d318ab0cdf91da",
+  "issue": 3569,
+  "gold": [
+   "rich/panel.py"
+  ],
+  "url": "https://github.com/Textualize/rich/issues/3569",
+  "created": "2024-11-21T07:20:23Z",
+  "explicit": false,
+  "files": 122,
+  "imports": {
+   "rank": 0,
+   "us": 4140,
+   "peak": 11167,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "both": {
+   "rank": 0,
+   "us": 3861,
+   "peak": 16703,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "bm25": {
+   "rank": 0,
+   "us": 691,
+   "peak": 7962,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "fused": {
+   "rank": 0,
+   "us": 2008,
+   "peak": 8822,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "symbols": {
+   "rank": 0,
+   "us": 2138,
+   "peak": 16703,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "digest": "8ebd1b969edd20855c4d7f2f42203a477deb1a067fcfb3da67e78d3bd49bb676"
+ },
+ {
+  "repo": "Textualize/rich",
+  "sha": "ef8f23186eacbcc51777a948897ebb646978dd8c",
+  "base": "e1e6d745f670ff3df6b8f47377c0a4006cb74066",
+  "issue": 3368,
+  "gold": [
+   "rich/pretty.py"
+  ],
+  "url": "https://github.com/Textualize/rich/issues/3368",
+  "created": "2024-05-31T06:40:34Z",
+  "explicit": true,
+  "files": 122,
+  "both": {
+   "rank": 1,
+   "us": 3188,
+   "peak": 35261,
+   "first": [
+    "rich/pretty.py"
+   ]
+  },
+  "bm25": {
+   "rank": 2,
+   "us": 924,
+   "peak": 32690,
+   "first": [
+    "tools/stress_test_pretty.py"
+   ]
+  },
+  "fused": {
+   "rank": 2,
+   "us": 3600,
+   "peak": 35261,
+   "first": [
+    "tools/stress_test_pretty.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 2503,
+   "peak": 35261,
+   "first": [
+    "rich/pretty.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 2840,
+   "peak": 35261,
+   "first": [
+    "tools/stress_test_pretty.py"
+   ]
+  },
+  "digest": "d934ac81ec0b9f5441ce7c46621ddeb01983697fa90e051ebaeba50407d6c9a3"
+ },
+ {
+  "repo": "Textualize/rich",
+  "sha": "92e7164773ab1a0dd438ba43fee5d3b76b28ba1a",
+  "base": "9f620dc50c0008c35e9f8493f198e6e593574a70",
+  "issue": 3104,
+  "gold": [
+   "rich/_export_format.py"
+  ],
+  "url": "https://github.com/Textualize/rich/issues/3104",
+  "created": "2023-08-25T15:15:42Z",
+  "explicit": false,
+  "files": 122,
+  "bm25": {
+   "rank": 2,
+   "us": 1035,
+   "peak": 65724,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "fused": {
+   "rank": 2,
+   "us": 2932,
+   "peak": 70647,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "symbols": {
+   "rank": 2,
+   "us": 3568,
+   "peak": 70647,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "imports": {
+   "rank": 5,
+   "us": 3341,
+   "peak": 72023,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "both": {
+   "rank": 5,
+   "us": 3692,
+   "peak": 70647,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "digest": "e664445c56edae701f4279f4ac3d993e4cc8809fffe179d5b55a94ea4ce1e03e"
+ },
+ {
+  "repo": "Textualize/rich",
+  "sha": "956bfa5fe558557cd5939bd44f522a6ccc5f8d18",
+  "base": "1ad6f73a4d1d3b40ac3f879feccfaad66412bd1d",
+  "issue": 3057,
+  "gold": [
+   "rich/highlighter.py"
+  ],
+  "url": "https://github.com/Textualize/rich/issues/3057",
+  "created": "2023-07-27T12:18:16Z",
+  "explicit": false,
+  "files": 122,
+  "fused": {
+   "rank": 3,
+   "us": 978,
+   "peak": 9692,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "symbols": {
+   "rank": 3,
+   "us": 1598,
+   "peak": 17947,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "imports": {
+   "rank": 3,
+   "us": 894,
+   "peak": 12934,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "both": {
+   "rank": 3,
+   "us": 1627,
+   "peak": 17947,
+   "first": [
+    "rich/console.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 472,
+   "peak": 3328,
+   "first": [
+    "rich/highlighter.py"
+   ]
+  },
+  "digest": "a95be5ca9118c12d2f0c3c7e933e2b59059244ec578096eea03a48dc1943ffd0"
+ },
+ {
+  "repo": "Textualize/rich",
+  "sha": "d9eff2aa44501ee1c6c9808543c493e4b2efe3c9",
+  "base": "8c7449f987a5c423a162aacdf969d647e6085918",
+  "issue": 2875,
+  "gold": [
+   "rich/repr.py"
+  ],
+  "url": "https://github.com/Textualize/rich/issues/2875",
+  "created": "2023-03-12T15:00:34Z",
+  "explicit": false,
+  "files": 122,
+  "symbols": {
+   "rank": 1,
+   "us": 3870,
+   "peak": 68740,
+   "first": [
+    "rich/repr.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 3602,
+   "peak": 68740,
+   "first": [
+    "rich/repr.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 4314,
+   "peak": 68740,
+   "first": [
+    "rich/repr.py"
+   ]
+  },
+  "bm25": {
+   "rank": 3,
+   "us": 1005,
+   "peak": 65724,
+   "first": [
+    "rich/style.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 2892,
+   "peak": 68740,
+   "first": [
+    "rich/repr.py"
+   ]
+  },
+  "digest": "6181371094bdadb3f96b69f68ca21ea4214d86ed05cde32be0fbd47187fb2f76"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+  "base": "8abb77a8432e03ed14a95f972b44f905279415a7",
+  "issue": 3362,
+  "gold": [
+   "src/click/_textwrap.py",
+   "src/click/formatting.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3362",
+  "created": "2026-04-21T10:23:55Z",
+  "explicit": false,
+  "files": 31,
+  "imports": {
+   "rank": 1,
+   "us": 1687,
+   "peak": 33173,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 1607,
+   "peak": 34773,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 807,
+   "peak": 31770,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 1300,
+   "peak": 33173,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1630,
+   "peak": 33173,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "digest": "7c486e42788fed1b1eedd6a4c410813d91af2dd679943d42b126c2654e8564f6"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+  "base": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+  "issue": 2110,
+  "gold": [
+   "src/click/testing.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/2110",
+  "created": "2021-10-26T13:21:25Z",
+  "explicit": true,
+  "files": 31,
+  "both": {
+   "rank": 1,
+   "us": 2260,
+   "peak": 46952,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 531,
+   "peak": 45260,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 1502,
+   "peak": 46904,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1895,
+   "peak": 46952,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 1623,
+   "peak": 46952,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "digest": "2ff2fc6b5b03107d14d05654b414599a61d2a32f33550eebddb5da9cfb441cdf"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "22177f857a34e3c35ba957553853a37f23feb37e",
+  "base": "7944461a80b780d060899c8835acab3c273a04a6",
+  "issue": 3822,
+  "gold": [
+   "src/click/types.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3822",
+  "created": "2026-09-01T00:05:35Z",
+  "explicit": true,
+  "files": 31,
+  "bm25": {
+   "rank": 1,
+   "us": 536,
+   "peak": 22320,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 1083,
+   "peak": 24226,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1232,
+   "peak": 24226,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 1121,
+   "peak": 24226,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 1266,
+   "peak": 24226,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "digest": "d749cececfbd0297861da636d53f5462689c48fd7dec232f9a584b0b5d482e51"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "fc518e41218b447e875fe27244ae692c269bcb77",
+  "base": "08a7bc6d2a2af02268b09b3b5fd8079546c81c03",
+  "issue": 3802,
+  "gold": [
+   "src/click/core.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3802",
+  "created": "2026-08-28T16:16:08Z",
+  "explicit": true,
+  "files": 31,
+  "fused": {
+   "rank": 2,
+   "us": 1729,
+   "peak": 36746,
+   "first": [
+    "src/click/termui.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1662,
+   "peak": 36746,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 1562,
+   "peak": 36746,
+   "first": [
+    "src/click/termui.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 1523,
+   "peak": 36746,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 463,
+   "peak": 34290,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "digest": "b824ebe5711d48331228951ae4aa4e2566affb9d78b4769d15f9ce674ef85ed7"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "ce57b87ac490ac8744491658d092bd86f571bf58",
+  "base": "420c8fb44eeadb537cae69d2fee3796e808558dd",
+  "issue": 2582,
+  "gold": [
+   "src/click/termui.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/2582",
+  "created": "2023-08-09T04:28:53Z",
+  "explicit": false,
+  "files": 31,
+  "symbols": {
+   "rank": 2,
+   "us": 607,
+   "peak": 19900,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 492,
+   "peak": 7442,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "both": {
+   "rank": 2,
+   "us": 661,
+   "peak": 19900,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "bm25": {
+   "rank": 2,
+   "us": 246,
+   "peak": 4049,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "fused": {
+   "rank": 2,
+   "us": 589,
+   "peak": 7365,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "digest": "ed38859ff3075953cecd66596f72bf4ca9424252d4c4311bc68ea74e74a5b1ab"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "a1d87858abd77fa8e3ffc204670ccd75b96c4781",
+  "base": "2103e157683c5e4cadc8ee1838df526a54bde9a4",
+  "issue": 2869,
+  "gold": [
+   "src/click/_termui_impl.py",
+   "src/click/termui.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/2869",
+  "created": "2025-03-10T20:15:54Z",
+  "explicit": false,
+  "files": 31,
+  "imports": {
+   "rank": 1,
+   "us": 541,
+   "peak": 7883,
+   "first": [
+    "src/click/termui.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 640,
+   "peak": 19417,
+   "first": [
+    "src/click/termui.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 264,
+   "peak": 7019,
+   "first": [
+    "src/click/termui.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 519,
+   "peak": 8747,
+   "first": [
+    "src/click/termui.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 612,
+   "peak": 19417,
+   "first": [
+    "src/click/termui.py"
+   ]
+  },
+  "digest": "af76415608262dca94c57a30952878152055645f707377f2ef1a1b571ab01502"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "f316d5cb3aa89b57c14aee54da6ac9062ac5bec4",
+  "base": "8b44edfff7d9a6c895fa804148c16b3a0bc9efb5",
+  "issue": 3571,
+  "gold": [
+   "src/click/_termui_impl.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3571",
+  "created": "2026-06-08T12:10:23Z",
+  "explicit": false,
+  "files": 31,
+  "both": {
+   "rank": 1,
+   "us": 997,
+   "peak": 20427,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 315,
+   "peak": 9412,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 853,
+   "peak": 10477,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1039,
+   "peak": 20939,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 986,
+   "peak": 10477,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "digest": "9b615e40b8e67e3f4ba124ef154830c3597fc2554198a337ae74dcc1705a5ef0"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "c2ed41490baa08002714ab79afa4a41f2d67c02c",
+  "base": "333c28d79cd982990ee98eef61ec20ab1a4f38ba",
+  "issue": 3700,
+  "gold": [
+   "src/click/testing.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3700",
+  "created": "2026-07-17T13:19:33Z",
+  "explicit": false,
+  "files": 31,
+  "bm25": {
+   "rank": 1,
+   "us": 293,
+   "peak": 5719,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 485,
+   "peak": 6601,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 859,
+   "peak": 18647,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 563,
+   "peak": 6601,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 627,
+   "peak": 18647,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "digest": "ef4d5ac91320540160e031f3968bb76e8caf67c47bed5a0385bf0b22628195ef"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "93ba0075f4881b858b61f89a753c7c10e330027e",
+  "base": "240603f240a9ff179d834fede836060d897c6980",
+  "issue": 3572,
+  "gold": [
+   "src/click/termui.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3572",
+  "created": "2026-06-08T14:41:37Z",
+  "explicit": false,
+  "files": 31,
+  "fused": {
+   "rank": 2,
+   "us": 1283,
+   "peak": 24041,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "symbols": {
+   "rank": 2,
+   "us": 1558,
+   "peak": 23017,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 1140,
+   "peak": 23017,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "both": {
+   "rank": 2,
+   "us": 1196,
+   "peak": 23017,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "bm25": {
+   "rank": 2,
+   "us": 436,
+   "peak": 20853,
+   "first": [
+    "src/click/testing.py"
+   ]
+  },
+  "digest": "1f39714a0a65d0e775ea4c4a7c83f64a189cf13496b8d51b982e4a541cd18007"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "6f85d26dcd50c1745e81040ed4f2b61f8bf293cf",
+  "base": "df2e5ed8c4e89f51ff4eddb9600d913083613e62",
+  "issue": 2877,
+  "gold": [
+   "src/click/types.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/2877",
+  "created": "2025-04-03T02:00:53Z",
+  "explicit": true,
+  "files": 31,
+  "symbols": {
+   "rank": 1,
+   "us": 979,
+   "peak": 22474,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 936,
+   "peak": 16829,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 1252,
+   "peak": 20650,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 511,
+   "peak": 15249,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 1180,
+   "peak": 16829,
+   "first": [
+    "src/click/types.py"
+   ]
+  },
+  "digest": "938099dce2935c63143dee44c4538abf0769e8e936d69540df1ef123e6437379"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "399919f740bfd26cb30d544877fafd03cfcd9091",
+  "base": "ffcc7494c991c9197902fdf4995e11b2da3e9762",
+  "issue": 3242,
+  "gold": [
+   "src/click/termui.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3242",
+  "created": "2026-03-03T23:26:44Z",
+  "explicit": true,
+  "files": 31,
+  "imports": {
+   "rank": 2,
+   "us": 695,
+   "peak": 11017,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "both": {
+   "rank": 2,
+   "us": 885,
+   "peak": 21227,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "bm25": {
+   "rank": 2,
+   "us": 353,
+   "peak": 8796,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "fused": {
+   "rank": 2,
+   "us": 796,
+   "peak": 9823,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "symbols": {
+   "rank": 2,
+   "us": 891,
+   "peak": 21387,
+   "first": [
+    "src/click/_termui_impl.py"
+   ]
+  },
+  "digest": "1535c661658398eb2bb31c3541641511a0fb1de0b8e5e0fe96e39d5295110440"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "684b3f5b5150761ec1c930bef300eb6169f483d8",
+  "base": "1a994adbb114d402275a614942e2f838a654e648",
+  "issue": 2983,
+  "gold": [
+   "src/click/core.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/2983",
+  "created": "2025-06-21T05:05:54Z",
+  "explicit": false,
+  "files": 31,
+  "both": {
+   "rank": 1,
+   "us": 1008,
+   "peak": 20506,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 279,
+   "peak": 7614,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "fused": {
+   "rank": 3,
+   "us": 477,
+   "peak": 8268,
+   "first": [
+    "examples/aliases/aliases.py"
+   ]
+  },
+  "symbols": {
+   "rank": 3,
+   "us": 739,
+   "peak": 19418,
+   "first": [
+    "examples/aliases/aliases.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 493,
+   "peak": 9113,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "digest": "c5cb8885eacb3f973a662b9efa7c0fdc60275822ace76c3d5c46c1bb2c6b2b56"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "665736bc85a19a7a2357c071394b4a545617faa3",
+  "base": "8240d25bdbb8c081b745199620b8f2fe03b10579",
+  "issue": 3059,
+  "gold": [
+   "src/click/core.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3059",
+  "created": "2025-09-12T08:46:28Z",
+  "explicit": false,
+  "files": 31,
+  "bm25": {
+   "rank": 1,
+   "us": 429,
+   "peak": 5653,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 912,
+   "peak": 8227,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1070,
+   "peak": 20604,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 959,
+   "peak": 8664,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 1393,
+   "peak": 20604,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "digest": "04eb9810d685750c55253c27d54bd1529b7d44137393999fd08c9ca1460e252c"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+  "base": "5b1aba82745cbde04c75e0bab995e5ddf0804196",
+  "issue": 3043,
+  "gold": [
+   "src/click/shell_completion.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3043",
+  "created": "2025-08-19T05:35:06Z",
+  "explicit": true,
+  "files": 31,
+  "fused": {
+   "rank": 1,
+   "us": 2344,
+   "peak": 42667,
+   "first": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 2033,
+   "peak": 42603,
+   "first": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 1996,
+   "peak": 42603,
+   "first": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 2120,
+   "peak": 42603,
+   "first": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 506,
+   "peak": 40526,
+   "first": [
+    "src/click/shell_completion.py"
+   ]
+  },
+  "digest": "9671444e7efaac3bd6228dc537724618dd4a983eca9461a4c39a042c37f3e386"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "0551bf53588ae87f462d336f24f853a156fefe3a",
+  "base": "7c99ebe23b931f27562d926814423cce85fd9766",
+  "issue": 3360,
+  "gold": [
+   "src/click/formatting.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3360",
+  "created": "2026-04-21T08:45:46Z",
+  "explicit": false,
+  "files": 31,
+  "symbols": {
+   "rank": 1,
+   "us": 946,
+   "peak": 19215,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 1010,
+   "peak": 10421,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 954,
+   "peak": 19471,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 350,
+   "peak": 8560,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 708,
+   "peak": 9584,
+   "first": [
+    "src/click/formatting.py"
+   ]
+  },
+  "digest": "b7a0fc6efad5727fded614242b67effbd7969cc91f62d3fe1ce571b735c99aee"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "0f71fe771ceefd5715b3b375c9b2e3a701c0648e",
+  "base": "c943271a269e6941fcc51e3506ead074b9dda6be",
+  "issue": 3403,
+  "gold": [
+   "src/click/core.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/3403",
+  "created": "2026-05-03T22:37:29Z",
+  "explicit": true,
+  "files": 31,
+  "imports": {
+   "rank": 1,
+   "us": 1257,
+   "peak": 16719,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "both": {
+   "rank": 1,
+   "us": 1125,
+   "peak": 21007,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 578,
+   "peak": 15574,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 1198,
+   "peak": 16719,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 1345,
+   "peak": 21007,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "digest": "0ee4584677040815e356eca4e4abd7e18d9cf1b05b64e3bf6d75b54bde4a6b5a"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "3a3e0350b6a2ea3e799440d48e779acabcf44de9",
+  "base": "8bd8b4a074c55c03b6eb5666edc44a9c43df38a2",
+  "issue": 2745,
+  "gold": [
+   "src/click/core.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/2745",
+  "created": "2024-06-20T14:10:51Z",
+  "explicit": false,
+  "files": 31,
+  "both": {
+   "rank": 1,
+   "us": 2976,
+   "peak": 25310,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "bm25": {
+   "rank": 1,
+   "us": 654,
+   "peak": 23121,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "fused": {
+   "rank": 1,
+   "us": 1558,
+   "peak": 25310,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "symbols": {
+   "rank": 1,
+   "us": 2187,
+   "peak": 25310,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "imports": {
+   "rank": 1,
+   "us": 1852,
+   "peak": 25310,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "digest": "fffa95b08451fb11f4bb3d3d3485ff039ee1bf385d34b812c286da0a5bb78d6a"
+ },
+ {
+  "repo": "pallets/click",
+  "sha": "1241abaed4e441582a21f4bf90c8482de02b92df",
+  "base": "f1f191ecd2c790b161187c78e7c88440e9524e5c",
+  "issue": 2790,
+  "gold": [
+   "src/click/exceptions.py"
+  ],
+  "url": "https://github.com/pallets/click/issues/2790",
+  "created": "2024-10-21T16:46:04Z",
+  "explicit": false,
+  "files": 31,
+  "bm25": {
+   "rank": 2,
+   "us": 443,
+   "peak": 20452,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "fused": {
+   "rank": 2,
+   "us": 941,
+   "peak": 21975,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "symbols": {
+   "rank": 2,
+   "us": 1042,
+   "peak": 21975,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "imports": {
+   "rank": 2,
+   "us": 989,
+   "peak": 21975,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "both": {
+   "rank": 2,
+   "us": 1314,
+   "peak": 21975,
+   "first": [
+    "src/click/core.py"
+   ]
+  },
+  "digest": "8960caf5d294290657022e83dd91d2e815c16303b4b9c860ba42b4bac8ad02ae"
+ }
+]
