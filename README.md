@@ -6,7 +6,7 @@
 
 **[30-second demo](https://aryansaini.dev/demo/stratum/)** · [CI](https://github.com/AryanSaini26/CodeAtlas/actions/workflows/ci.yml) · [Fresh issue study](benchmarks/workspace/SIGNALS.md)
 
-**[Can 8 KiB show the right line?](benchmarks/workspace/CONTEXT.md)** On 530 issues with a verifiable changed line, one Stratum excerpt reached it 180 times, compared with 158 for BM25 and 130 for a scripted ripgrep baseline. Splitting the same budget across five files reduced Stratum to 139. Use `--context-bytes 8192 --limit 1` for a focused excerpt. Add `--polyglot` to search eight source extensions as text.
+**[Does the new excerpt help outside Django?](benchmarks/workspace/ADAPTIVE.md)** In the same 8 KiB budget, syntax-aware excerpts put a changed line in view for 226 of 530 eligible issues, up from 180. Django accounted for 23 of the 46 additional hits. Excluding it leaves a net gain of 23. Results improved in six repositories and tied in six. Run `python benchmarks/workspace/compare_excerpts.py` to exclude each repository in turn. This measures visibility before a fix.
 
 Adding one-hop import evidence put a changed file first on **20 of 39 path-free issues**, up from 17. Plain BM25 got 22, so the new option stays experimental. Recompute the tables from the checkout with `PYTHONPATH=src:tools python benchmarks/workspace/signals.py`.
 
