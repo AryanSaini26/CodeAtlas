@@ -28,6 +28,7 @@ from codeatlas.graph.export import (
     export_json,
     export_mermaid,
 )
+from codeatlas.graph.snapshot import backup_graph, inspect_graph
 from codeatlas.graph.store import GraphStore
 from codeatlas.indexer import RepoIndexer
 from codeatlas.sync.watcher import FileWatcher
@@ -861,6 +862,29 @@ def _count_loc(files: list[Path]) -> int:
     return total
 
 
+@cli.command("backup")
+@click.argument("destination", type=click.Path(path_type=Path, dir_okay=False))
+@click.option(
+    "--db", default=".codeatlas/graph.db", show_default=True, type=click.Path(path_type=Path)
+)
+@click.option(
+    "--timeout",
+    default=60,
+    show_default=True,
+    type=click.IntRange(min=1),
+    help="Maximum seconds allowed for the online copy.",
+)
+def backup_command(destination: Path, db: Path, timeout: int) -> None:
+    """Save a verified, standalone SQLite graph to a NEW file."""
+    import sqlite3
+
+    try:
+        stats = backup_graph(db, destination, timeout=timeout)
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        raise click.ClickException(f"Graph backup failed: {exc}") from exc
+    click.echo(_json.dumps({"path": str(destination), **stats}))
+
+
 @cli.command()
 @click.option("--db", default=".codeatlas/graph.db", show_default=True)
 @click.option(
@@ -880,6 +904,8 @@ def doctor(db: str, check: str, as_json: bool) -> None:
                 indent=2,
             )
         )
+        if any(c[1] == "error" for c in checks):
+            raise click.exceptions.Exit(1)
         return
 
     table = Table(title="CodeAtlas doctor", title_style="bold cyan")
@@ -939,9 +965,7 @@ def _run_doctor_checks(db_path: Path, selected: str = "all") -> list[tuple[str, 
     if "db" in requested:
         if db_path.exists():
             try:
-                store = GraphStore(db_path)
-                stats = store.get_stats()
-                store.close()
+                stats = inspect_graph(db_path)
                 results.append(
                     (
                         "Graph DB",

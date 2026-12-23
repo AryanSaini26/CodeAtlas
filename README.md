@@ -86,3 +86,9 @@ codeatlas query --prose "find dependencies for a symbol" --limit 5
 On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. For semantic search, install `python -m pip install ".[search]"`. For MCP, use `python -m pip install ".[mcp]"`. See the [web UI setup](PROJECT_REFERENCE.md#web-ui) for frontend build steps.
 
 [Full experiment archive](EXPERIMENTS.md) · [Architecture and configuration](PROJECT_REFERENCE.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
+
+### Back up an active graph
+
+Run `codeatlas backup snapshots/today.db --db .codeatlas/graph.db --timeout 60` after creating the snapshots directory. The CLI copies committed SQLite pages, including the active write-ahead log, into a temporary database. It validates the graph schema, foreign keys, SQLite integrity and full-text index against symbol contents before publishing to a new path. Existing files are never overwritten. The destination filesystem must support hard links. The timeout covers the copy phase.
+
+Check a saved graph with `codeatlas doctor --check db --db snapshots/today.db --json`. This quick check opens the graph read-only without installing missing tables or triggers. Errors return exit status 1 in both text and JSON modes. For recovery, point a new process at a working copy of the snapshot, run a known search and compare the reported counts before switching readers. Keep backups outside the indexed tree. Repository files, configuration and optional vector indexes need separate copies.
