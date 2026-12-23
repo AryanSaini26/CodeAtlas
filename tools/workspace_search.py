@@ -12,7 +12,7 @@ from pathlib import Path
 
 from codeatlas.search.source import _query, package_source
 
-VERSION = "source-imports-v2"
+VERSION = "source-imports-v3"
 IMPORT = re.compile(r"(?m)^[ \t]*(?:from|import)[ \t]+([a-zA-Z_]\w*(?:\.\w+)*)")
 IDENT = re.compile(r"(?m)^\s*(?:async\s+)?(?:def|class)\s+(\w+)")
 
@@ -48,16 +48,34 @@ def build(db, key, sources):
         db.execute("CREATE TABLE IF NOT EXISTS aliases(rel TEXT, path TEXT, PRIMARY KEY(rel,path)) WITHOUT ROWID")
         if indexed and db.execute("SELECT 1 FROM revision WHERE id=?", (key,)).fetchone():
             return False
-        for table in ("cache", "edges", "docs", "revision", "aliases"):
+        # Retain unchanged FTS rows. Refresh graph resolution even when only a
+        # different package changed (e.g. a once-unique import is now ambiguous).
+        prior = {path:(rowid, digest) for rowid,path,digest in db.execute(
+            "SELECT rowid,path,digest FROM fingerprints"
+        )} if db.execute("SELECT 1 FROM sqlite_master WHERE name='fingerprints'").fetchone() else {}
+        if not prior:
+            db.execute("DELETE FROM docs")
+        db.execute("CREATE TABLE IF NOT EXISTS fingerprints(path TEXT UNIQUE, digest BLOB)")
+        for table in ("cache", "edges", "revision", "aliases"):
             db.execute("DELETE FROM " + table)
         modules, imports = defaultdict(set), {}
         for path, raw in sources:
             text = raw.decode(errors="replace")
-            db.execute("INSERT INTO docs VALUES (?,?,?)", (path, text, " ".join(IDENT.findall(text))))
+            digest = hashlib.sha256(raw).digest()
+            old = prior.pop(path, None)
+            if not old or old[1] != digest:
+                if old:
+                    db.execute("DELETE FROM docs WHERE rowid=?", (old[0],))
+                    db.execute("DELETE FROM fingerprints WHERE path=?", (path,))
+                result = db.execute("INSERT INTO docs VALUES (?,?,?)", (path, text, " ".join(IDENT.findall(text))))
+                db.execute("INSERT INTO fingerprints(rowid,path,digest) VALUES (?,?,?)", (result.lastrowid,path,digest))
             name = path.split(":", 1)[-1].removeprefix("src/").removesuffix(".py")
             db.execute("INSERT INTO aliases VALUES (?,?)", (name + ".py", path))
             modules[name.removesuffix("/__init__").replace("/", ".")].add(path)
             imports[path] = set(IMPORT.findall(text)) if path.endswith(".py") else set()
+        for path,(rowid,_) in prior.items():
+            db.execute("DELETE FROM docs WHERE rowid=?", (rowid,))
+            db.execute("DELETE FROM fingerprints WHERE path=?", (path,))
         db.executemany("INSERT OR IGNORE INTO edges VALUES (?,?)", (
             (path, dest) for path, names in imports.items() for name in names
             if len(modules.get(name, ())) == 1 for dest in modules[name] if dest != path
@@ -104,7 +122,8 @@ def search(db, key, title):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("title")
-    parser.add_argument("--signal", choices=("symbols", "imports", "both"),
+    parser.add_argument("--adaptive", action="store_true", help="AST-guided variable context with --context-bytes")
+    parser.add_argument("--signal", choices=("symbols", "imports", "both", "auto", "bm25"),
                         help="Experimental reranking of issue candidates")
     parser.add_argument("--limit", type=int, choices=range(1,11), help="Fused issue results (default 5)")
     parser.add_argument("--compare-ten", action="store_true",
@@ -117,6 +136,8 @@ def main():
     parser.add_argument("--context-bytes", type=int, help="Return complete lines as UTF-8 JSON within this byte cap")
     parser.add_argument("--polyglot", action="store_true", help="Also search Go, JS/TS, Java and Rust source as text")
     args = parser.parse_args()
+    if args.adaptive and not args.context_bytes:
+        parser.error("--adaptive requires --context-bytes")
     if args.context_bytes is not None and (args.compare_ten or not 256 <= args.context_bytes <= 1048576):
         parser.error("Use --context-bytes 256..1048576 without --compare-ten")
     if sum([args.limit is not None, args.second_look, args.compare_ten]) > 1:
@@ -149,7 +170,7 @@ def main():
                 import sys
                 from context_pack import encode, retrieve
 
-                sys.stdout.buffer.write(encode(retrieve(db, key, args.title, hits, args.context_bytes)))
+                sys.stdout.buffer.write(encode(retrieve(db, key, args.title, hits, args.context_bytes, adaptive_mode=args.adaptive)))
                 return
             print(json.dumps(dict(indexed=updated, suggestions=hits)))
             return

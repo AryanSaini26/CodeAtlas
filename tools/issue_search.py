@@ -78,7 +78,11 @@ def rankings(db, revision, issue):
 def locate(db, revision, issue, *, second_look=False, limit=5, signal=None):
     if type(limit) is not int or not 1 <= limit <= 10 or (second_look and limit != 5):
         raise ValueError("Set a limit from 1 to 10, or use second-look at the default limit")
-    ranked, body, reasons = _ranks(db, revision, issue, signal)
+    if signal == "auto":
+        signal = "symbols" if PATH.search(issue[:16384]) else "bm25"
+    ranked, body, reasons = _ranks(db, revision, issue, None if signal == "bm25" else signal)
+    if signal == "bm25":
+        ranked = body
     ordered = ranked[:limit]
     primary = [{"path": p, "evidence": reasons[p]} for p in ordered]
     if not second_look:

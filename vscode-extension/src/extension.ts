@@ -1,3 +1,4 @@
+import { showExcerpts } from "./excerpts";
 import * as vscode from "vscode";
 
 type SearchHit = {
@@ -247,6 +248,7 @@ async function openUi(): Promise<void> {
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.commands.registerCommand("codeatlas.openUi", openUi),
+    vscode.commands.registerCommand("codeatlas.issueContext", () => showExcerpts(context)),
     vscode.commands.registerCommand("codeatlas.searchSymbols", searchSymbols),
     vscode.commands.registerCommand("codeatlas.showSymbolDetails", showSymbolAtCursor),
     vscode.commands.registerCommand("codeatlas.showImpactRadius", showImpactRadius),

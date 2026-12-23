@@ -83,3 +83,10 @@ with TemporaryDirectory() as d:
         assert len(raw) <= 512 and any(r["path"].endswith("." + ext) for r in json.loads(raw))
     assert all(r["path"].endswith(".py") for r in json.loads(subprocess.check_output(args)))
 print("Byte caps, exact alignment, ambiguous hunks, snapshot changes and 8 extensions passed")
+
+# Keep the executable smoke checks and the published paired counts together.
+import runpy
+from adaptive import report
+
+runpy.run_path(str(Path(__file__).with_name("check_adaptive.py")))
+report(Path(__file__).with_name("adaptive.csv"))

@@ -81,7 +81,7 @@ def pack(issue, candidates, budget):
     return rows
 
 
-def retrieve(db, revision, issue, hits, budget):
+def retrieve(db, revision, issue, hits, budget, *, adaptive_mode=False):
     """Refuse to mix cached paths and a different workspace revision."""
     with db:
         db.execute("BEGIN")
@@ -93,4 +93,8 @@ def retrieve(db, revision, issue, hits, budget):
             if row is None:
                 raise RuntimeError("missing source")
             sources.append((hit["path"], row[0]))
+    if adaptive_mode:
+        from syntax_windows import adaptive
+
+        return adaptive(issue, sources, budget)
     return pack(issue, sources, budget)

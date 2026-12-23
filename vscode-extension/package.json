@@ -21,6 +21,7 @@
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
+      { "command": "codeatlas.issueContext", "title": "Stratum: Inspect Issue Context (8 KiB)" },
       {
         "command": "codeatlas.openUi",
         "title": "CodeAtlas: Open Web UI"
