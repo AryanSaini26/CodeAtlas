@@ -1,0 +1,20 @@
+[build-system]
+requires = ["uv_build>=0.9.0,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "stratum-trace"
+version = "1.1.1"
+description = "Compare a Python traceback to ranked source files and replay a past Git fix."
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Aryan Saini"}]
+dependencies = []
+
+[project.scripts]
+stratum-trace = "stratum_trace.runner:main"
+
+[project.urls]
+Repository = "https://github.com/AryanSaini26/CodeAtlas"
+Demo = "https://aryansaini26.github.io/CodeAtlas/try/"

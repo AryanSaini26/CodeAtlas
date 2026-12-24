@@ -9,8 +9,7 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any
 
-from codeatlas.search.source import package_source
-
+from ..search.source import package_source
 from .context_pack import encode
 from .issue_search import PATH, locate, traceback_matches
 from .syntax_windows import adaptive, anchors

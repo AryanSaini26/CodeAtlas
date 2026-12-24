@@ -9,9 +9,12 @@ from pathlib import Path
 from .report import MAX_REPORT, investigate, readable
 
 
-def main(argv: list[str] | None = None) -> None:
+def main(
+    argv: list[str] | None = None, *, prog: str = "stratum investigate", portable: bool = False
+) -> None:
     parser = argparse.ArgumentParser(
-        prog="stratum investigate",
+        prog=prog,
+        epilog="Run stratum-trace --demo to try a disposable Git example." if portable else None,
         description="Find likely files, test selectors and call sites from a Python failure.",
     )
     group = parser.add_mutually_exclusive_group(required=True)
