@@ -6,6 +6,10 @@
 
 Pick a file before seeing the patch. Compare the leads when they disagree, then try a bug in your own repository.
 
+**[Compare file rankings in the lab](https://aryansaini.dev/lab/?project=stratum)** on 100 historical fixes. Try a one-file inspection budget, then expand to five and check the original patch.
+
+For a separate replay on 680 SWE-bench issues, run `python benchmarks/workspace/budget.py --files 1` from the repository root. Combined ranking found a changed file first on 367 issues versus 259 for lexical search. It gained 136 hits and lost 28. Use `--group verified` or `--group transfer` for a single cohort and `--fail-on-loss` to flag any lost hits in CI.
+
 ## Run a Local Example
 
 Try the lightweight investigator with Git and Python 3.11+ with SQLite FTS5. It has no third-party runtime dependencies. The demo creates two temporary Git revisions, ranks the original files, shows the actual patch and cleans up after itself. You can run it outside a repository.
