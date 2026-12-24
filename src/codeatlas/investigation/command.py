@@ -22,7 +22,9 @@ def main(argv: list[str] | None = None) -> None:
     revision.add_argument(
         "--fixed-by", help="Score against a single-parent fix. Output counts only."
     )
-    revision.add_argument("--ref", default="HEAD", help="Git revision to inspect")
+    # On Python 3.11, argparse can mistake an explicit value identical to the
+    # default for an omitted option during mutual-exclusion checks.
+    revision.add_argument("--ref", help="Git revision to inspect (default HEAD)")
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument(
         "--bytes", type=int, default=8192, help="Maximum size of --json in UTF-8 bytes"
@@ -45,7 +47,13 @@ def main(argv: list[str] | None = None) -> None:
             result = replay(args.repo, text, args.fixed_by, limit=args.limit, budget=args.bytes)
             render = summary
         else:
-            result = investigate(args.repo, text, ref=args.ref, limit=args.limit, budget=args.bytes)
+            result = investigate(
+                args.repo,
+                text,
+                ref="HEAD" if args.ref is None else args.ref,
+                limit=args.limit,
+                budget=args.bytes,
+            )
     except (OSError, ValueError, RuntimeError, tarfile.TarError, sqlite3.Error) as exc:
         parser.error(str(exc))
     if args.json:
