@@ -10,6 +10,7 @@ import time
 from contextlib import closing
 from pathlib import Path
 
+from fetch_fixture import fetch_fixture
 from workspace_search import build, search, snapshot
 
 PINS = {
@@ -28,8 +29,7 @@ def stream():
     for repo, sha in PINS.items():
         with tempfile.TemporaryDirectory() as temp:
             subprocess.run(["git","init","--bare","-q",temp],check=True)
-            subprocess.run(["git","fetch","-q","--depth=1","--no-tags",
-                            "https://github.com/"+repo+".git",sha],cwd=temp,check=True,timeout=600)
+            fetch_fixture(temp, repo, sha)
             for path, raw in snapshot(temp,sha):
                 if lines < 5_000_000:
                     lines+=len(raw.splitlines())

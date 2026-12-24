@@ -91,7 +91,7 @@ def get_semantic_index() -> "SemanticIndex":
         except ImportError as e:
             raise RuntimeError(
                 "Semantic search requires extra dependencies. "
-                "Install with: pip install codeatlas[search]"
+                "Install with: pip install '.[search]' from the Stratum checkout"
             ) from e
         _semantic = SemanticIndex()
         store = get_store()
@@ -1201,3 +1201,19 @@ def find_change_impact(symbol_name: str) -> str:
         "get_impact_analysis, and get_agent_context. Return affected files, callers, tests, "
         f"and confidence caveats.\n\nSymbol: {symbol_name}"
     )
+
+
+@mcp.tool()
+def investigate_failure(issue: str, budget: int = 8192) -> str:
+    """Rank Python files for a failure at HEAD in the server's working repository.
+    Returns source to the requesting client. Calls and tests are name-based hints.
+    """
+    import sqlite3
+    import tarfile
+
+    from codeatlas.investigation.report import investigate
+
+    try:
+        return investigate(Path.cwd(), issue, budget=budget).decode()
+    except (OSError, ValueError, RuntimeError, tarfile.TarError, sqlite3.Error) as exc:
+        return json.dumps({"error": str(exc)})

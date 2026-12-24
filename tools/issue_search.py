@@ -1,93 +1,10 @@
-"""Fuse title, code references and traceback paths within one SQLite snapshot."""
+"""Compatibility imports for the original benchmark scripts."""
 
-import re
-from collections import Counter
-
-from codeatlas.search.source import _query
-
-PATH = re.compile(r"(?:[\w.-]+/)+[\w-]+\.py\b")
-NAME = re.compile(r"\b([a-zA-Z_]\w{2,63})(?=\(|\b)")
-SQL = """SELECT path FROM docs WHERE docs MATCH ?
-         ORDER BY bm25(docs,3,1,4),path LIMIT 30"""
-
-
-def traceback_matches(db, paths):
-    # One probe per distinct suffix. Bound expansion for long generated paths.
-    if any(p.count("/") > 64 for p in paths) or not db.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='aliases'"
-    ).fetchone():
-        for (path,) in db.execute("SELECT path FROM docs"):
-            rel = path.split(":", 1)[-1].removeprefix("src/")
-            if any(p == rel or p.endswith("/" + rel) for p in paths):
-                yield path
-        return
-    suffixes = set()
-    for p in paths:
-        parts = p.split("/")
-        suffixes.update("/".join(parts[i:]) for i in range(len(parts)))
-    for suffix in sorted(suffixes):
-        for (path,) in db.execute("SELECT path FROM aliases WHERE rel=?", (suffix,)):
-            yield path
-
-
-def _ranks(db, revision, issue, signal=None):
-    """Collect fused and body rankings from a single read transaction."""
-    text = issue.strip()[:16384]
-    title = text.split("\n", 1)[0]
-    tokens = Counter(word for word in NAME.findall(text)
-                     if "_" in word or any(c.isupper() for c in word[1:]))
-    symbols = " OR ".join(f'"{word}"' for word, _ in tokens.most_common(20))
-    body = []
-    ranking = Counter()
-    reasons = {}
-    with db:
-        db.execute("BEGIN")
-        if not db.execute("SELECT 1 FROM revision WHERE id=?", (revision,)).fetchone():
-            raise RuntimeError("Workspace changed during issue search")
-        for name, query, weight in [
-            ("title", _query(title), 1.0), ("body", _query(text), 0.65),
-            ("identifiers", symbols, 0.85),
-        ]:
-            if query:
-                for rank, (path,) in enumerate(db.execute(SQL, (query,)), 1):
-                    if name == "body":
-                        body.append(path)
-                    ranking[path] += weight / (5 + rank)
-                    reasons.setdefault(path, {})[name] = rank
-        paths = PATH.findall(text)[:30]
-        if paths:
-            for path in traceback_matches(db, paths):
-                ranking[path] += 0.27
-                reasons.setdefault(path, {})["path"] = True
-        if signal and ranking:
-            from rank_signals import boost
-
-            boost(db, ranking, reasons, [w for w, _ in tokens.most_common(20)], signal)
-    return sorted(ranking, key=lambda p: (-ranking[p], p)), body, reasons
-
-
-def rankings(db, revision, issue):
-    """Rank three alternatives against one snapshot and the same ten-file cap."""
-    fused, body, _ = _ranks(db, revision, issue)
-    # Preserve all original primary results, then spend remaining slots on
-    # unseen body matches. If body runs out, continue the primary ranking.
-    mixed = list(dict.fromkeys(fused[:5] + body + fused[5:]))
-    return {"bm25": body[:10], "fused": fused[:10], "mixed": mixed[:10]}
-
-
-def locate(db, revision, issue, *, second_look=False, limit=5, signal=None):
-    if type(limit) is not int or not 1 <= limit <= 10 or (second_look and limit != 5):
-        raise ValueError("Set a limit from 1 to 10, or use second-look at the default limit")
-    if signal == "auto":
-        signal = "symbols" if PATH.search(issue[:16384]) else "bm25"
-    ranked, body, reasons = _ranks(db, revision, issue, None if signal == "bm25" else signal)
-    if signal == "bm25":
-        ranked = body
-    ordered = ranked[:limit]
-    primary = [{"path": p, "evidence": reasons[p]} for p in ordered]
-    if not second_look:
-        return primary
-    return primary + [
-        {"path": p, "evidence": reasons[p], "fallback": True}
-        for p in body[:5] if p not in ordered
-    ]
+from codeatlas.investigation.issue_search import NAME as NAME
+from codeatlas.investigation.issue_search import PATH as PATH
+from codeatlas.investigation.issue_search import SQL as SQL
+from codeatlas.investigation.issue_search import _query as _query
+from codeatlas.investigation.issue_search import _ranks as _ranks
+from codeatlas.investigation.issue_search import locate as locate
+from codeatlas.investigation.issue_search import rankings as rankings
+from codeatlas.investigation.issue_search import traceback_matches as traceback_matches

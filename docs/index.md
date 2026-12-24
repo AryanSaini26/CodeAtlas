@@ -1,41 +1,21 @@
-# Stratum / CodeAtlas
+# Stratum
 
-> **Hosted team context for AI coding agents, powered by real-time CodeAtlas knowledge graphs.**
+Start from a failed Python test, stack trace or bug report. Compare the last local file with other leads in the same commit. Stratum also provides the CodeAtlas graph explorer for navigation and impact queries.
 
-Stratum is the hosted gateway product; CodeAtlas is the open-source engine and compatible CLI/package. CodeAtlas parses your codebase with tree-sitter, materializes it into a persistent SQLite graph, and exposes it to agents via the Model Context Protocol. Agents stop reading files by name and start querying a real graph — call chains, PageRank centrality, test coverage gaps, dependency cycles, hotspots, and more.
+![Replay showing two different leads for Django 13297](assets/investigate.svg)
 
-## Why Stratum / CodeAtlas
+## Try a Failure
 
-- **Hosted control plane foundation** — users, teams, repo tokens, GitHub App metadata, webhook replay/sync, and a `/hosted` dashboard.
-- **24 tree-sitter parsers** — Python, TypeScript/JavaScript, Go, Rust, Java, Kotlin, C/C++, C#, Ruby, PHP, Scala, Swift, Haskell, Bash, Lua, Elixir, SQL, Zig, OCaml, Julia, PowerShell, Svelte, and more.
-- **30 MCP tools** — broad agent surface area including search, graph traversal, context packs, centrality, coverage, and impact.
-- **39 CLI commands** — everything the MCP server does is also scriptable.
-- **Persistent SQLite + FTS5 store** — scales past 1M symbols, survives restarts, incrementally updatable.
-- **True PageRank centrality** — not just degree counting.
-- **Embedding-based semantic search** — FAISS + MiniLM for "find similar" queries, with reciprocal-rank-fusion hybrid over FTS5.
-- **Symbol-level diff** — *which functions* changed between two refs, not just which files.
-- **6 export formats** — DOT, JSON, Mermaid, GraphML, CSV, Cypher.
-- **Live sync** — watchdog file watcher, GitHub webhook, pre-commit hook.
-
-## Install
-
-```bash
-pip install "codeatlas[all]"
+```sh
+uvx --from git+https://github.com/AryanSaini26/CodeAtlas.git stratum investigate --file failure.txt
 ```
 
-Or via Homebrew (after `1.0.0` lands on PyPI):
+See [setup](getting-started.md) for the full graph CLI and [MCP tools](mcp-tools.md) for agent integration. Use committed source and check the named test before running it.
 
-```bash
-brew install AryanSaini26/tap/codeatlas
-```
+## Graph Quick Start
 
-Or Docker:
+From a clone of CodeAtlas, install `python -m pip install ".[mcp,api]"` into a virtual environment.
 
-```bash
-docker run --rm -v $PWD:/repo codeatlas:latest index /repo
-```
-
-## Quick start
 
 ```bash
 cd your-repo

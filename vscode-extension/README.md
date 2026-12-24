@@ -1,4 +1,8 @@
-# CodeAtlas VS Code Extension
+# Stratum VS Code Extension
+
+Select a traceback in a trusted local workspace and run **Stratum: Investigate Python Failure**. The extension reads committed Python sources through the installed `stratum` executable on PATH. The selection goes over stdin. Results open beside the editor. No HTTP server is required for this command. For multiple roots, pick the repository to inspect.
+
+Install with `pipx install git+https://github.com/AryanSaini26/CodeAtlas.git`, then restart VS Code.
 
 Query your CodeAtlas knowledge graph from the editor. Assumes `codeatlas server` (or `codeatlas ui`) is running and reachable at `codeatlas.apiBase` (default `http://127.0.0.1:8080`).
 

@@ -70,4 +70,5 @@ jobs:
             --generate-notes
 
       - name: Publish to PyPI
+        if: vars.STRATUM_PYPI_ENABLED == 'true'
         uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,7 +1,7 @@
 {
   "name": "codeatlas-vscode",
-  "displayName": "CodeAtlas",
-  "description": "Query your CodeAtlas knowledge graph from VS Code.",
+  "displayName": "Stratum · CodeAtlas",
+  "description": "Investigate Python failures and query your CodeAtlas graph from VS Code.",
   "version": "0.1.0",
   "publisher": "aryansaini26",
   "repository": {
@@ -21,7 +21,7 @@
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
-      { "command": "codeatlas.issueContext", "title": "Stratum: Inspect Issue Context (8 KiB)" },
+      { "command": "codeatlas.issueContext", "title": "Stratum: Investigate Python Failure" },
       {
         "command": "codeatlas.openUi",
         "title": "CodeAtlas: Open Web UI"

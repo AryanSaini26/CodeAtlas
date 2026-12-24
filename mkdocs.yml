@@ -1,5 +1,5 @@
 site_name: Stratum / CodeAtlas
-site_description: A hosted team context gateway powered by real-time CodeAtlas knowledge graphs for AI coding agents
+site_description: Investigate Python failures on committed source and compare leads with past fixes
 site_url: https://aryansaini26.github.io/CodeAtlas/
 repo_url: https://github.com/AryanSaini26/CodeAtlas
 repo_name: AryanSaini26/CodeAtlas

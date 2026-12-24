@@ -1,0 +1,208 @@
+import json
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from click.testing import CliRunner
+
+from codeatlas.cli import cli
+from codeatlas.investigation.context_pack import encode, pack, retrieve
+from codeatlas.investigation.issue_search import locate, rankings, traceback_matches
+from codeatlas.investigation.report import investigate, readable
+from codeatlas.investigation.workspace_search import build
+from codeatlas.server import investigate_failure
+
+
+def git(path: Path, *args: str) -> str:
+    return subprocess.check_output(["git", "-C", str(path), *args], text=True).strip()
+
+
+@pytest.fixture()
+def sample(tmp_path: Path) -> Path:
+    git(tmp_path, "init", "-q")
+    for name, body in {
+        "src/orders/api.py": "from orders.tax import get_tax\ndef calculate_total():\n    return get_tax() # café\n",
+        "src/orders/tax.py": "def get_tax(): return 3",
+        "src/orders/cart.py": "from orders.api import calculate_total\ndef cart(): return calculate_total()",
+        "tests/test_api.py": "class TestCart:\n    def test_total(self):\n        assert api.calculate_total() == 2",
+        "tests/test_invalid.py": "def broken(calculate_total",
+        "tests/test_unused.py": "# calculate_total()",
+        "tests/test_dynamic.py": "a = calculate_total()",
+    }.items():
+        file = tmp_path / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(body)
+    git(tmp_path, "add", ".")
+    git(
+        tmp_path,
+        "-c",
+        "user.name=Unit",
+        "-c",
+        "user.email=test@example.org",
+        "commit",
+        "-qm",
+        "sample",
+    )
+    return tmp_path
+
+
+ISSUE = 'calculate_total wrong value\n  File "/runner/orders/api.py", line 3'
+
+
+def test_evidence(sample: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(sample)
+    packet = investigate(sample, ISSUE)
+    data = json.loads(packet)
+    assert data == json.loads(investigate_failure(ISSUE))
+    assert data["commit"] == git(sample, "rev-parse", "HEAD")
+    lead = data["leads"][0]
+    assert lead["path"] == data["last_local_path"] == "src/orders/api.py"
+    assert lead["symbol"] == "calculate_total" and lead["line"] == 3
+    assert lead["tests"] == ["tests/test_api.py::TestCart::test_total"]
+    assert lead["possible_callers"] == ["src/orders/cart.py:2"]
+    assert lead["imports"] == ["src/orders/tax.py"]
+    assert lead["imported_by"] == ["src/orders/cart.py"]
+    assert "café" in readable(packet)
+    assert "error" in json.loads(investigate_failure(""))
+    (sample / "src/orders/api.py").write_text("raise Exception('dirty')")
+    assert investigate(sample, ISSUE) == packet
+    git(
+        sample, "-c", "user.name=Unit", "-c", "user.email=test@example.org", "commit", "-qam", "new"
+    )
+    assert investigate(sample, ISSUE, ref="HEAD~1") == packet
+    assert investigate(sample, ISSUE) != packet
+
+
+def test_cli(sample: Path) -> None:
+    runner = CliRunner()
+    result = runner.invoke(cli, ["investigate", "--repo", str(sample), "-", "--json"], input=ISSUE)
+    assert result.exit_code == 0, result.output
+    assert result.stdout_bytes == investigate(sample, ISSUE)
+    path = sample / "failure.txt"
+    path.write_text(ISSUE)
+    result = runner.invoke(cli, ["investigate", "--repo", str(sample), "--file", str(path)])
+    assert "calculate_total" in result.output
+    for args in [
+        ["--file", "absent"],
+        ["--ref", "--bad", ISSUE],
+        ["a" * 16385],
+        ["--bytes", "0", ISSUE],
+    ]:
+        assert runner.invoke(cli, ["investigate", "--repo", str(sample), *args]).exit_code == 2
+    minimal = Path(__file__).resolve().parents[1] / "stratum.py"
+    if minimal.exists():
+        assert subprocess.check_output(
+            [sys.executable, "-IS", str(minimal), "--json", ISSUE], cwd=sample
+        ) == investigate(sample, ISSUE)
+
+
+def test_limits(sample: Path) -> None:
+    for size in (1024, 1025, 2048, 8192):
+        result = investigate(sample, ISSUE, budget=size)
+        assert len(result) <= size and json.loads(result)["leads"]
+    assert "No matching" in readable(investigate(sample, "++++"))
+    for text in ("", "a" * 16385, "bad\x00"):
+        with pytest.raises(ValueError):
+            investigate(sample, text)
+    with pytest.raises(ValueError):
+        investigate(sample, ISSUE, ref="--unknown")
+    with pytest.raises(ValueError):
+        investigate(sample, ISSUE, limit=12)
+    with pytest.raises(ValueError):
+        investigate(sample, ISSUE, budget=900)
+    data = json.loads(investigate(sample, ISSUE + "\norders/tax.py"))
+    assert data["disagrees"] and "Different lead" in readable(encode(data))
+
+
+def test_shared_benchmark_core() -> None:
+    db = sqlite3.connect(":memory:")
+    files = [
+        ("orders/api.py", b"from orders.tax import get_tax\ndef calculate_total(): pass"),
+        ("orders/tax.py", b"def get_tax(): pass"),
+    ]
+    assert build(db, "a", files) and not build(db, "a", files)
+    assert rankings(db, "a", ISSUE)["fused"][0] == files[0][0]
+    for signal in ("auto", "both", "symbols", "bm25", "imports"):
+        hits = locate(db, "a", ISSUE, signal=signal, second_look=True)
+        for mode in (True, False):
+            assert retrieve(db, "a", ISSUE, hits, 1024, adaptive_mode=mode)
+    assert list(traceback_matches(db, ["a/" * 80 + "orders/api.py"])) == ["orders/api.py"]
+    with pytest.raises(ValueError):
+        locate(db, "a", ISSUE, signal="invalid")
+    assert build(db, "b", [("orders/api.py", b"def change(): pass")])
+    with pytest.raises(RuntimeError):
+        locate(db, "a", ISSUE)
+    with pytest.raises(RuntimeError):
+        retrieve(db, "a", ISSUE, hits, 1024)
+    with pytest.raises(RuntimeError):
+        retrieve(db, "b", ISSUE, [{"path": "bad"}], 1024)
+    assert len(encode(pack("orders/api.py:30", [("orders/api.py", "abc\n" * 80)], 256))) <= 256
+    db.close()
+
+
+def test_node_id(sample: Path) -> None:
+    node = "tests/test_api.py::TestCart::test_total"
+    for selector in [node, node + "[id-42]", "./" + node, node.replace("/", "\\")]:
+        report = investigate(sample, selector)
+        data = json.loads(report)
+        assert data["test_calls"] == ["calculate_total"]
+        assert data["leads"][0]["path"] == "src/orders/api.py"
+        assert "Calls in test" in readable(report)
+    for missing in [
+        "tests/test_invalid.py::test_broken",
+        "unknown.py::test",
+        "tests/test_api.py::test",
+    ]:
+        assert "test_calls" not in json.loads(investigate(sample, missing))
+
+
+def test_replay(sample: Path) -> None:
+    from codeatlas.investigation.replay import replay, summary
+
+    with pytest.raises(ValueError, match="single-parent"):
+        replay(sample, ISSUE, "HEAD")
+    with pytest.raises(ValueError, match="local fix"):
+        replay(sample, ISSUE, "--help")
+    (sample / "src/orders/api.py").write_text("def secret_new_name(): pass")
+    git(
+        sample,
+        "-c",
+        "user.name=Unit",
+        "-c",
+        "user.email=test@example.org",
+        "commit",
+        "-qam",
+        "private title",
+    )
+    output = replay(sample, ISSUE, "HEAD", limit=1, budget=1024)
+    assert json.loads(output) == dict(
+        schema=1,
+        eligible_files=1,
+        returned=1,
+        first_hit_rank=1,
+        last_path_hit=True,
+        disagrees=False,
+        shortened=False,
+    )
+    assert "rank 1" in summary(output)
+    miss = replay(sample, "secret_new_name", "HEAD", limit=1)
+    assert json.loads(miss)["first_hit_rank"] is None and "No changed file" in summary(miss)
+    runner = CliRunner()
+    args = ["investigate", "--repo", str(sample), "--fixed-by", "HEAD", ISSUE]
+    assert "rank 1" in runner.invoke(cli, args).output
+    assert json.loads(runner.invoke(cli, [*args, "--json"]).output)["first_hit_rank"] == 1
+    assert runner.invoke(cli, [*args, "--ref", "HEAD"]).exit_code == 2
+    (sample / "tests/test_api.py").write_text("def test_total(): pass")
+    git(
+        sample,
+        "-c",
+        "user.name=Unit",
+        "-c",
+        "user.email=test@example.org",
+        "commit",
+        "-qam",
+        "tests",
+    )
+    assert "Unscored" in summary(replay(sample, ISSUE, "HEAD"))

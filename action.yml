@@ -1,0 +1,28 @@
+name: Stratum failure investigation
+description: Write a local, byte-limited set of Python leads from a failure report
+inputs:
+  report:
+    description: UTF-8 report file, up to 16384 characters
+    required: true
+  revision:
+    description: Locally available revision of the checked-out project
+    default: HEAD
+    required: false
+outputs:
+  packet:
+    description: Private runner path to the local JSON result
+    value: ${{ steps.search.outputs.packet }}
+runs:
+  using: composite
+  steps:
+    - id: search
+      shell: bash
+      env:
+        STRATUM_REPORT: ${{ inputs.report }}
+        STRATUM_REF: ${{ inputs.revision }}
+      run: |
+        set -euo pipefail
+        packet=$(mktemp "$RUNNER_TEMP/stratum-XXXXXXXX")
+        python3 -IS "$GITHUB_ACTION_PATH/stratum.py" --repo "$GITHUB_WORKSPACE" \
+          --file="$STRATUM_REPORT" --ref="$STRATUM_REF" --json >"$packet"
+        echo "packet=$packet" >> "$GITHUB_OUTPUT"

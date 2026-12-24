@@ -1,102 +1,33 @@
-# Launch draft — CodeAtlas 1.0
+# First field trial
 
-> This file is an internal draft. Copy sections into HN / Reddit / X / the blog when it's time to ship. The GIFs live under `docs/assets/` and need to be recorded before posting.
+Start with ten Python developers who have a failing pytest case or regularly triage CI. Recruit from projects where you already have a working relationship, colleagues who maintain Python services, or a university programming group. Ask privately for permission before sharing a link. Avoid unrelated pull request threads.
 
----
+## The question
 
-## One-liner
+When a traceback points inside a dependency, does seeing a second lead and a related test help someone find the first useful file faster?
 
-CodeAtlas 1.0 — tree-sitter → SQLite + FAISS graph + 30 MCP tools + web UI. `pip install codeatlas`.
+1. Ask for a recent public failure they can reproduce. Use the failing commit. Accept a private local trial without requesting its source or logs.
+2. Observe whether they can start without help. Record setup failures. For a comparison, use two unfamiliar tasks of similar length and alternate which tool goes first. Give the usual workflow its normal editor, agent, or repeated searches.
+3. Record time to the first useful file, whether the person opened it, whether a suggested test was relevant, and whether they abandoned the task. Ask what they would have opened next. Report incomplete sessions separately.
+4. Check back after seven days for a second, different bug they chose to investigate. Keep only consented aggregate results. Count distinct developers separately from benchmark runs or site visits.
 
-## Pitch (≤280 chars)
+Decide ahead of time. If three of ten independently use it again and two bring another real failure, improve their most common friction. If setup blocks them, fix setup and repeat. If people finish setup but consistently prefer their existing workflow, pause development and interview them about the next step that still hurts.
 
-Open-sourced **CodeAtlas 1.0** — a persistent code knowledge graph for AI agents. Tree-sitter for 24 languages, PageRank + FAISS embeddings in SQLite, 30 MCP tools, 39 CLI commands, React web UI. One install. MIT licensed.
+## First run on a past failure
 
-## HN title
-
-Show HN: CodeAtlas – Persistent code knowledge graph for AI agents (26 langs, MCP)
-
-## HN body
-
-Hi HN — I've been building CodeAtlas for a few months and tagged 1.0 this week.
-
-The premise is simple: most AI coding agents waste 60–80% of their context window orienting themselves in a codebase before doing real work. CodeAtlas parses the repo once with tree-sitter, stores symbols and relationships in a persistent SQLite + FTS5 graph, and exposes 30 MCP tools plus a CLI and web UI over it. Agents jump straight to the right symbol; humans get a force graph, PageRank ranking, and a diff view over two git refs.
-
-A few things I'm proud of:
-
-- **True semantic search.** FAISS + sentence-transformers embeddings, hybrid ranking with FTS5 via reciprocal rank fusion. Not "grep with bigger letters."
-- **PageRank centrality**, not degree-based "god nodes." Callers weighted by the importance of *their* callers.
-- **Persistent storage.** 1M+ symbols in SQLite, incremental reindex via content hashes, watchdog + GitHub webhook for live updates.
-- **Visibility.** React + Vite + Tailwind web UI backed by a FastAPI layer — same data the MCP tools see. `codeatlas ui` launches both on one port.
-
-24 languages: Python, TypeScript/TSX, Go, Rust, JavaScript, Java, Kotlin, C, C++, C#, Ruby, PHP, Scala, Bash, Lua, Elixir, Swift, Haskell, SQL, Zig, OCaml, Julia, PowerShell, Svelte.
-
-Install: `pip install codeatlas` → `codeatlas index .` → `codeatlas ui`.
-
-GitHub: https://github.com/AryanSaini26/CodeAtlas
-Docs: https://aryansaini26.github.io/CodeAtlas/
-MIT licensed. Would love feedback, especially on the MCP tool surface and what's missing for real agent workflows.
-
----
-
-## X / Twitter thread
-
-**1/** Shipped **CodeAtlas 1.0** — an open-source code knowledge graph for AI agents. `pip install codeatlas`.
-
-24 languages. 30 MCP tools. FAISS semantic search. PageRank centrality. React web UI. MIT licensed.
-
-**2/** Why it exists: AI coding agents burn most of their context just orienting. CodeAtlas indexes once → agents jump straight to the right symbol. No repeated greps, no hallucinated call chains.
-
-**3/** What's in the box:
-- Tree-sitter parsers (26 langs)
-- SQLite + FTS5 graph (1M+ symbols)
-- FAISS embeddings, hybrid search
-- PageRank, communities, hotspots, dead code, coverage gaps
-- 39 CLI commands, 30 MCP tools, 6 export formats
-- React UI backed by FastAPI
-
-**4/** Drop this in your Claude Code config:
-
-```json
-{ "mcpServers": { "codeatlas": { "command": "codeatlas", "args": ["serve"] } } }
+```sh
+stratum investigate --file failure.txt --fixed-by HEAD --json
 ```
 
-and your agent gets instant structural + semantic access to the whole repo.
+Use the original report and the single commit that fixed it. The command ranks the parent revision before checking the diff. It prints no source, filenames or commit IDs on success. A hit means one suggested file changed. A null rank on an eligible fix counts as a miss.
 
-**5/** GitHub: https://github.com/AryanSaini26/CodeAtlas
-GIF: [web UI walkthrough]
-Docs: [mkdocs link]
+## Alternatives worth comparing
 
-Would love feedback. What MCP tools are missing for your workflow?
+- [errd](https://pypi.org/project/errd/) and [PatchPacket](https://github.com/CHAPAPOPA/patchpacket) are close alternatives for building debugging context. [pytest-diagnose](https://github.com/tescalada/pytest-diagnose) records structured test failures. Ask whether a competing lead and an independent check against the eventual fix would change the next file someone opens.
 
----
+- [Graphify](https://github.com/Graphify-Labs/graphify), [GitNexus](https://github.com/nxpatterns/gitnexus) and [CodeGraphContext](https://github.com/CodeGraphContext/CodeGraphContext) already cover repository graphs and navigation. Compare the first useful edit location after starting from a failure.
+- [Serena](https://github.com/oraios/serena) can resolve symbol references. Treat spelling-based caller hints as approximate.
+- [Agentless](https://github.com/OpenAutoCoder/Agentless) and [LocAgent](https://github.com/gersteinlab/LocAgent) tackle localization. Keep model, requests, tool time and cost separate from retrieval-only results.
+- Include the last local path and the editor's usual search. Test a clean checkout and a warm index separately. Keep the same revision and file cap and hide the solution until scoring.
 
-## Reddit (r/LocalLLaMA, r/ClaudeAI, r/programming)
-
-Title: **CodeAtlas 1.0 — an open-source persistent code graph + MCP server for AI agents (24 languages, FAISS, PageRank)**
-
-Body: *(reuse HN body, adjust opener to the subreddit tone)*
-
----
-
-## Blog post outline
-
-1. **The problem.** How much of an agent's context is wasted on orientation? Concrete numbers from a small experiment.
-2. **Prior art.** Tree-sitter ecosystem, LangGraph/LlamaIndex for RAG, Sourcegraph. Where CodeAtlas sits (local-first, graph-first, MCP-native).
-3. **Design choices.** Why SQLite over Neo4j. Why FAISS over Chroma. Why PageRank over degree.
-4. **MCP surface.** Walk through `get_symbol_details`, `find_similar_code`, `get_change_impact`.
-5. **Web UI screenshots.**
-6. **What's next.** Multi-repo, more languages, better ranking for hybrid search.
-
----
-
-## Checklist before posting
-
-- [ ] `docs/assets/hero.gif` recorded (indexing + agent chaining MCP tools + web UI).
-- [ ] `docs/assets/web-ui.gif` recorded (graph → search → symbol detail → diff).
-- [ ] Screenshots PNGed under `docs/assets/ui-overview.png`, `ui-graph.png`, `ui-diff.png`.
-- [ ] PyPI `codeatlas==1.0.0` live.
-- [ ] `brew install AryanSaini26/tap/codeatlas` works.
-- [ ] VS Code marketplace listing live.
-- [ ] GH Pages docs site live at `https://aryansaini26.github.io/CodeAtlas/`.
-- [ ] Post to HN, Reddit, X in that order — HN traffic usually seeds the rest.
+For a wider release, follow the [Show HN guidelines](https://news.ycombinator.com/showhn.html) and let readers try the working tool immediately. Record one case it loses as well as one it wins. For an [MCP registry listing](https://modelcontextprotocol.io/registry/quickstart), first verify ownership of the published distribution and namespace. A listing is one way to reach a tester. It does not establish repeated use.

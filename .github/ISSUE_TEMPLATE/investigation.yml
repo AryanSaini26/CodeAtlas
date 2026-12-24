@@ -1,0 +1,28 @@
+name: Stratum field report
+description: Report a missed lead or a useful investigation without sharing private code
+title: "[Investigation] "
+body:
+  - type: markdown
+    attributes:
+      value: Please omit private filenames, source, tracebacks and credentials. Public examples are optional.
+  - type: dropdown
+    id: input
+    attributes:
+      label: What did you start with?
+      options: [pytest node ID, Traceback, Issue text, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What happened?
+      options: [Could not start, First lead helped, Another lead helped, Last path was better, No useful file]
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: What did you open next and why?
+      description: Mention the version, your usual tool and whether you tried this on another bug.
+    validations:
+      required: true

@@ -1,18 +1,75 @@
-# Stratum · CodeAtlas
+# Stratum
 
-**Which callers could break if a function changes?** CodeAtlas uses Tree-sitter and SQLite to turn a repository into a searchable graph. Stratum lets developers and coding agents query that graph through a web UI, CLI, HTTP API and **30 MCP tools**.
+**Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
-**[Search Stratum’s source](https://aryansaini.dev/demo/stratum/?symbol=search%2Flocalize.py%3A28)** · Inspect `rank_files` and trace its caller across a snapshot of 172 Python functions. [Try the three-function example](https://aryansaini.dev/#try-stratum).
+![Replay of Django 13297. The last path was in SQLite. The first suggestion was the views file changed by the fix.](docs/assets/investigate.svg)
 
-**[30-second demo](https://aryansaini.dev/demo/stratum/)** · [CI](https://github.com/AryanSaini26/CodeAtlas/actions/workflows/ci.yml) · [Fresh issue study](benchmarks/workspace/SIGNALS.md)
+[Try two timed examples in your browser](https://aryansaini.dev/demo/stratum/#experiment) · [Check all 680 outcomes](benchmarks/workspace/PATHS.md) · [Report a miss](https://github.com/AryanSaini26/CodeAtlas/issues/new?template=investigation.yml)
 
-**[Does the new excerpt help outside Django?](benchmarks/workspace/ADAPTIVE.md)** In the same 8 KiB budget, syntax-aware excerpts put a changed line in view for 226 of 530 eligible issues, up from 180. Django accounted for 23 of the 46 additional hits. Excluding it leaves a net gain of 23. Results improved in six repositories and tied in six. Run `python benchmarks/workspace/compare_excerpts.py` to exclude each repository in turn. This measures visibility before a fix.
+## Try One Failure
+
+From a Python package repository with Git and uv, substitute a failing node ID from your own test suite.
+
+```sh
+uvx --from git+https://github.com/AryanSaini26/CodeAtlas.git stratum investigate 'tests/test_orders.py::test_refund'
+```
+
+For a repeatable example, clone Stratum and try its own tests. This path uses Python 3.11+ with SQLite FTS5 and Git. It requires no pip install.
+
+```sh
+git clone --depth 1 https://github.com/AryanSaini26/CodeAtlas.git
+cd CodeAtlas
+python3 -IS stratum.py 'tests/test_investigation.py::test_limits'
+```
+
+For recurring use install with `pipx install git+https://github.com/AryanSaini26/CodeAtlas.git`. Use a short report, up to 16,384 characters. Supply a whole node ID on its own to inspect calls in that test without collecting or executing it.
+
+```sh
+stratum investigate --file failure.txt --ref HEAD
+stratum investigate --repo ./service --json --bytes 8192 - < failure.txt
+```
+
+The **entire JSON response** fits the requested byte budget, including metadata and newline. A smaller budget can omit secondary leads or excerpts. The CLI reads committed package files up to 2 MB, excludes root-level scripts and ignores working-tree edits. It uses name matches for possible callers and tests. Check aliases, dispatch and parametrization before acting. A traceback path can be right even when another file ranks first.
+
+## Would It Have Found Your Last Fix?
+
+Use the original failure text and a single-parent fix commit in a repository with history.
+
+```sh
+stratum investigate --file failure.txt --fixed-by HEAD --json
+```
+
+The command searches the **parent** first, freezes the packet, then checks its leads against files touched by the fix. The summary contains only counts, a rank and flags. No filenames, hashes, tracebacks, source or telemetry. A null rank with eligible files means a miss. Zero eligible files means the case cannot be scored. Use a pre-fix report to avoid giving away the answer. A file hit alone cannot establish the cause.
+
+## When It Helps
+
+On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. No time savings or repair success are inferred.
+
+## Use It in Your Workflow
+
+- **VS Code** · Install the [extension](vscode-extension/README.md), select a traceback and run **Stratum: Investigate Python Failure**. Download the VSIX from the `stratum-editor` artifact of a passing [CI run](https://github.com/AryanSaini26/CodeAtlas/actions/workflows/ci.yml).
+- **MCP** · From a checkout install `python -m pip install ".[mcp]"`. Run `stratum serve` from the repository being investigated and call `investigate_failure`. The requesting client receives source excerpts. Review its data policy first.
+- **GitHub Actions** · Use [this composite action](action.yml) after checkout on a Linux runner with Python 3.11+ and Git. Pin a reviewed commit. The `packet` output is a temporary path on that runner. No automatic comments, artifact uploads or test runs.
+- **Code graph** · The [CodeAtlas engine](PROJECT_REFERENCE.md) also supports persistent indexing, impact queries, a web UI and symbol search. [Explore a snapshot](https://aryansaini.dev/demo/stratum/).
+
+```yaml
+- uses: AryanSaini26/CodeAtlas@main
+  id: investigate
+  with:
+    report: failure.txt
+    revision: HEAD
+```
+
+<details>
+<summary>Benchmark history, graph consistency and paired search protocol</summary>
+
+**[Does the new excerpt help outside Django?](benchmarks/workspace/ADAPTIVE.md)** In the same 8 KiB budget, syntax-aware excerpts put a changed line in view for 227 of 530 eligible issues, up from 180. Django accounted for 23 of the 47 additional hits. Excluding it leaves a net gain of 24. Results improved in seven repositories and tied in five. Run `python benchmarks/workspace/compare_excerpts.py` to exclude each repository in turn. This measures visibility before a fix.
 
 Adding one-hop import evidence put a changed file first on **20 of 39 path-free issues**, up from 17. Plain BM25 got 22, so the new option stays experimental. Recompute the tables from the checkout with `PYTHONPATH=src:tools python benchmarks/workspace/signals.py`.
 
 ## Can the reader see the line that changed?
 
-[Adaptive source excerpts](benchmarks/workspace/ADAPTIVE.md) located a changed line in **226 of 530** scorable issues, up from 180 under the same 8 KiB limit. I measured 62 gains and 16 regressions. On a separate 2026 sample, the improvement narrowed to one case. The VS Code extension exposes this as an opt-in command.
+[Adaptive source excerpts](benchmarks/workspace/ADAPTIVE.md) located a changed line in **227 of 530** scorable issues, up from 180 under the same 8 KiB limit. I measured 62 gains and 15 regressions. On a separate 2026 sample, the improvement narrowed to one case. The investigation packet shares its budget with metadata, so these figures apply only to the standalone selector.
 
 ## Which ten files should I read?
 
@@ -41,7 +98,7 @@ I also tried using full text alone on reports with no Python path and at least 1
 
 **[Try two timed search tasks](https://aryansaini.dev/demo/stratum/#experiment)** · On 500 SWE-bench Verified issues, a hit means the first result was a file changed by the reference fix. Adding identifiers and traceback paths to text search raised first hits from **238 to 271 (47.6% to 54.2%)**. On the 340 reports without an explicit Python path, the combined ranker lost two net first hits. On 100 commit subjects from four other repositories, it scored 58 first hits versus 57 for BM25 and 40 for a fixed git grep shortcut.
 
-[Results and caveats](benchmarks/workspace/GENERALIZATION.md) · [Ranking implementation](tools/issue_search.py) · [Reproduce the four-repository test](benchmarks/workspace/heldout.py)
+[Results and caveats](benchmarks/workspace/GENERALIZATION.md) · [Ranking implementation](src/codeatlas/investigation/issue_search.py) · [Reproduce the four-repository test](benchmarks/workspace/heldout.py)
 
 ```bash
 # From an installed checkout
@@ -66,6 +123,8 @@ Completion-only timings can favor a tool that fails on hard tasks. Report both c
 **60.6% less indexing time** · Replaying 1,000 historical file operations from Poetry took 18.046 seconds with incremental graph updates and 45.830 seconds with full rebuilds. Both produced the same graph at all 100 checkpoints. [Inspect the comparison](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337208/job/157098380181) · [Method and limitations](EXPERIMENTS.md)
 
 **[Replay a commit between reads](https://aryansaini.dev/demo/stratum/#reliability)** · A reader could report zero files and one Python file when a writer committed between two queries. The file-backed API now uses one SQLite snapshot per response. [See the regression tests](tests/test_api/test_reindex_isolation.py) and [CI results](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337273/job/157098380393).
+
+</details>
 
 ## Quick start
 

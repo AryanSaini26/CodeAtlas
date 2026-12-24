@@ -45,12 +45,34 @@ jobs:
           atlas-smoke/bin/codeatlas stats
           atlas-smoke/bin/codeatlas query example_function
 
+          atlas-smoke/bin/stratum investigate --repo "$GITHUB_WORKSPACE" "prose_query" --json > leads.json
+          python -c 'import json; assert json.load(open("leads.json"))["leads"]'
+
+      - name: Prepare a compact example
+        run: echo "prose_query drops tokens" > "$RUNNER_TEMP/report.txt"
+      - uses: ./
+        id: investigate
+        with:
+          report: ${{ runner.temp }}/report.txt
+      - name: Verify the runner-local packet
+        env:
+          PACKET: ${{ steps.investigate.outputs.packet }}
+        run: |
+          python - <<'PYTHON'
+          import json, os, pathlib
+          raw = pathlib.Path(os.environ["PACKET"]).read_bytes()
+          assert len(raw) <= 8192
+          assert json.loads(raw)["commit"] == os.environ["GITHUB_SHA"]
+          PYTHON
+
       - name: Install dependencies
         run: pip install -e ".[mcp,api,webhook,hosted,dev]" faiss-cpu
 
       - name: Verify context windows and replay archived file ranks
         run: |
           PYTHONPATH=src:tools python benchmarks/workspace/check_context.py
+          python benchmarks/workspace/check_paths.py
+          python benchmarks/workspace/check_packets.py
           PYTHONPATH=src:tools python benchmarks/workspace/context_eval.py benchmarks/workspace/context.csv
 
       - name: Lint
@@ -97,6 +119,14 @@ jobs:
           npm ci
           npm audit --audit-level=moderate
           npm run compile
+          npm run package -- --no-dependencies --out stratum.vsix
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.13'
+        with:
+          name: stratum-editor
+          path: vscode-extension/stratum.vsix
+          if-no-files-found: error
 
       - name: Preserve coverage with this CI run
         if: matrix.python-version == '3.13'

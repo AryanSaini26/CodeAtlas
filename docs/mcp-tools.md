@@ -1,13 +1,17 @@
 # MCP tools
 
-CodeAtlas exposes 30 tools over the Model Context Protocol. Agents call them the same way they call filesystem or web-fetch tools.
+Stratum exposes tools over the Model Context Protocol. Agents call them the same way they call filesystem or web-fetch tools.
+
+## Failure investigation
+
+Launch the server from the target Git repository. Call `investigate_failure(issue, budget=8192)` with issue text, a traceback or a single pytest node ID. This tool reads HEAD independently of any previously indexed graph. The result includes source excerpts sent to the MCP client. Keep this tool in a trusted workspace.
 
 ## Search + lookup
 
 | Tool | Purpose |
 |---|---|
 | `search_symbols(query, kind_filter?, file_filter?, limit?)` | FTS5 search with optional kind/file scoping |
-| `find_similar_code(query, limit?)` | FAISS semantic search (requires `codeatlas[search]`) |
+| `find_similar_code(query, limit?)` | FAISS semantic search (requires the `search` extra) |
 | `get_symbol_details(symbol_name)` | Full metadata for one symbol |
 | `get_symbol_context(symbol_name, context_lines?)` | Metadata + surrounding source |
 | `get_agent_context(query, budget_tokens?, limit?, mode?)` | Token-budgeted context pack for agent workflows |

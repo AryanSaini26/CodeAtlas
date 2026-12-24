@@ -397,7 +397,7 @@ def _semantic_index_for_eval(
         if require_semantic:
             raise click.ClickException(
                 "Semantic eval required but search dependencies are not installed. "
-                "Install with: pip install codeatlas[search]"
+                "Install with: pip install '.[search]' from the Stratum checkout"
             ) from exc
         return None, {
             "enabled": False,
@@ -1313,7 +1313,7 @@ def query(
             except ImportError:
                 console.print(
                     "[red]Semantic search requires extra dependencies.[/red]\n"
-                    "Install with: [cyan]pip install codeatlas[search][/cyan]"
+                    "Install with: [cyan]pip install '.[search]' from the Stratum checkout[/cyan]"
                 )
                 return
 
@@ -2614,7 +2614,7 @@ def serve(db: str, transport: str) -> None:
 
     store = _get_store(Path(db))
     set_store(store)
-    console.print(f"[green]Starting CodeAtlas MCP server[/green] (db: {db})")
+    Console(stderr=True).print(f"[green]Starting CodeAtlas MCP server[/green] (db: {db})")
     from typing import Literal, cast
 
     mcp.run(transport=cast(Literal["stdio", "sse", "streamable-http"], transport))
@@ -2965,7 +2965,7 @@ def server(
         import uvicorn
     except ImportError as exc:
         raise click.ClickException(
-            "FastAPI/Uvicorn not installed. Run: pip install 'codeatlas[api]'"
+            "FastAPI/Uvicorn not installed. Run: pip install '.[api]' from the Stratum checkout"
         ) from exc
 
     from codeatlas.api import create_app
@@ -3030,7 +3030,7 @@ def ui(
         import uvicorn
     except ImportError as exc:
         raise click.ClickException(
-            "FastAPI/Uvicorn not installed. Run: pip install 'codeatlas[api]'"
+            "FastAPI/Uvicorn not installed. Run: pip install '.[api]' from the Stratum checkout"
         ) from exc
 
     from codeatlas.api import create_app
@@ -3283,3 +3283,14 @@ def pre_commit(hook_type: str) -> None:
         config_path.write_text(f"repos:{hook_block}")
         console.print("[green]Created .pre-commit-config.yaml with codeatlas-index hook[/green]")
     console.print("Run [cyan]pre-commit install[/cyan] to activate.")
+
+
+@cli.command(
+    "investigate", context_settings={"ignore_unknown_options": True}, add_help_option=False
+)
+@click.argument("args", nargs=-1, type=click.UNPROCESSED)
+def investigate_command(args: tuple[str, ...]) -> None:
+    """Locate a Python failure in committed source, with test and caller hints."""
+    from codeatlas.investigation.command import main
+
+    main(list(args))

@@ -19,7 +19,7 @@ runs:
       with:
         python-version: ${{ inputs.python-version }}
     - shell: bash
-      run: pip install "codeatlas[mcp,api,webhook,hosted]"
+      run: pip install "$GITHUB_ACTION_PATH/../../..[mcp,api,webhook,hosted]"
     - shell: bash
       run: |
         codeatlas index . --db .codeatlas/graph.db
