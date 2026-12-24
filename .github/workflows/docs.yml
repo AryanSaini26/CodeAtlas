@@ -7,6 +7,7 @@ on:
     paths:
       - "docs/**"
       - "tools/build_portable.py"
+      - "tools/portable/**"
       - "src/codeatlas/investigation/**"
       - "src/codeatlas/search/**"
       - "src/codeatlas/__init__.py"
@@ -38,15 +39,32 @@ jobs:
 
       - run: mkdocs build --strict
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.18"
+
       - name: Build and verify the portable CLI
         run: |
           test -s site/try/index.html
           test -s site/try/replay.js
           test -s site/try/style.css
-          python tools/build_portable.py site/try
+          python tools/build_portable.py site/try --wheel
           cd site/try
           sha256sum -c stratum.pyz.sha256
           python -IS stratum.pyz --help
+          sha256sum -c *.whl.sha256
+          python -m venv "$RUNNER_TEMP/trace"
+          "$RUNNER_TEMP/trace/bin/python" -m pip install --no-index *.whl
+          "$RUNNER_TEMP/trace/bin/stratum-trace" --demo > "$RUNNER_TEMP/trace.txt"
+          python -IS stratum.pyz --demo | diff -u "$RUNNER_TEMP/trace.txt" -
+          uvx --offline --from "$PWD/stratum_trace-1.1.1-py3-none-any.whl" stratum-trace --version
+
+      - name: Capture the installed CLI demonstration
+        run: |
+          python tools/portable/preview.py "$RUNNER_TEMP/trace.txt" "$RUNNER_TEMP/terminal.html"
+          timeout 60s google-chrome --headless --user-data-dir="$RUNNER_TEMP/chrome" --disable-gpu --hide-scrollbars --window-size=1400,840 \
+            --screenshot="$PWD/site/try/terminal.png" "file://$RUNNER_TEMP/terminal.html"
+          test -s site/try/terminal.png
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'

@@ -6,7 +6,26 @@
 
 Pick a file before seeing the patch. Compare the leads when they disagree, then try a bug in your own repository.
 
-![Replay of Django 13297. The last path was in SQLite. The first suggestion was the views file changed by the fix.](docs/assets/investigate.svg)
+## Run a Local Example
+
+Try the lightweight investigator with Git and Python 3.11+ with SQLite FTS5. It has no third-party runtime dependencies. The demo creates two temporary Git revisions, ranks the original files, shows the actual patch and cleans up after itself. You can run it outside a repository.
+
+```sh
+uvx --from https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl stratum-trace --demo
+```
+
+![Synthetic refund demo. The traceback points to checkout.py. The second lead, returns.py, contains the missing delivery fee.](https://aryansaini26.github.io/CodeAtlas/try/terminal.png)
+
+To keep the command, install the [wheel](https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl) with uv or pipx. [Check the SHA-256 digest](https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl.sha256). For plain Python, download [stratum.pyz](https://aryansaini26.github.io/CodeAtlas/try/stratum.pyz) and its [checksum](https://aryansaini26.github.io/CodeAtlas/try/stratum.pyz.sha256), then run `python3 -IS stratum.pyz --demo`.
+
+```sh
+uv tool install https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl
+stratum-trace --version
+# From your own repo, point to a pre-fix report and a single-parent fix.
+stratum-trace --file failure.txt --fixed-by HEAD --json
+```
+
+`stratum-trace` accepts the same investigation arguments as `stratum investigate`. The full checkout adds graph indexing, language parsers and optional integrations. Build both portable artifacts from source with `python tools/build_portable.py dist --wheel` using uv 0.9.18.
 
 [Try two timed examples in your browser](https://aryansaini.dev/demo/stratum/#experiment) · [Check all 680 outcomes](benchmarks/workspace/PATHS.md) · [Report a miss](https://github.com/AryanSaini26/CodeAtlas/issues/new?template=investigation.yml)
 

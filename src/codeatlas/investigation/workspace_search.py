@@ -8,7 +8,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 
-from codeatlas.search.source import package_source
+from ..search.source import package_source
 
 VERSION = "source-imports-v3"
 IMPORT = re.compile(r"(?m)^[ \t]*(?:from|import)[ \t]+([a-zA-Z_]\w*(?:\.\w+)*)")

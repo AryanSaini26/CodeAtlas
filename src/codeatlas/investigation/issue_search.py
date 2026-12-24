@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterator
 from typing import Any
 
-from codeatlas.search.source import _query
+from ..search.source import _query
 
 PATH = re.compile(r"(?:[\w.-]+/)+[\w-]+\.py\b")
 NAME = re.compile(r"\b([a-zA-Z_]\w{2,63})(?=\(|\b)")

@@ -71,3 +71,5 @@ header,nav{gap:12px;font-size:14px}
 #local,footer{padding-top:30px}
 }
 @media(prefers-reduced-motion:reduce){#choices button{transition:none}#choices button:active{transform:none}}
+
+#local img{display:block;width:100%;height:auto;margin:18px 0;border-radius:12px}

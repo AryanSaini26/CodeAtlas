@@ -8,7 +8,7 @@ from collections.abc import Iterable, Sequence
 from contextlib import closing
 from pathlib import Path
 
-from codeatlas.search.prose import prose_query
+from .prose import prose_query
 
 
 def package_source(name: str) -> bool:

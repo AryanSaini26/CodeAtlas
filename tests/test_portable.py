@@ -43,3 +43,19 @@ def test_portable_roundtrip(tmp_path: Path) -> None:
     result = run(*command, report, "--fixed-by", "HEAD", "--json")
     assert json.loads(result)["first_hit_rank"] == 1
     assert b"pricing" not in result and b"refund" not in result
+
+
+def test_demo_isolated_from_callers_git(tmp_path: Path) -> None:
+    archive = build(tmp_path)
+    outside = tmp_path / "unrelated"
+    outside.mkdir()
+    command = [sys.executable, "-IS", str(archive)]
+    env = dict(os.environ, GIT_DIR=str(outside), GIT_INDEX_FILE=str(outside / "index"))
+    output = subprocess.check_output([*command, "--demo"], cwd=tmp_path, env=env, text=True)
+    assert "Synthetic fixture" in output
+    assert "shop/checkout.py" in output and "shop/returns.py" in output
+    assert "last local path miss" in output
+    assert "+    return subtotal + delivery" in output
+    assert list(outside.iterdir()) == []
+    version = subprocess.check_output([*command, "--version"], cwd=tmp_path, text=True)
+    assert version.strip() == "stratum-trace 1.1.1"
