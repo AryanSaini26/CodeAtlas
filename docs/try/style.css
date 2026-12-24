@@ -1,0 +1,73 @@
+:root{color-scheme:dark;--bg:#101718;--ink:#f3f5ef;--quiet:#b0bdbb;--mint:#9aebc5;--line:#364443;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 56px;max-width:1152px;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header,nav,.brand,.actions,.command{display:flex;align-items:center;gap:24px}
+header,.actions,.command{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:20px 0;font-size:15px}
+.brand{gap:10px;font-size:22px;font-weight:650;letter-spacing:-.04em;color:var(--ink)}
+main{max-width:896px;margin:auto}
+a{color:var(--mint);text-underline-offset:4px}
+header a,#cases a,.primary{text-decoration:none}
+header a:hover,#cases a:hover{text-decoration:underline}
+a:hover{color:white}
+button,summary,a{touch-action:manipulation;cursor:pointer}
+button{font:inherit}
+:focus-visible{outline:3px solid #eba850;outline-offset:4px}
+.intro{padding:clamp(36px,6vw,68px) 0 32px}
+.tag{font:600 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.044em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(40px,6.2vw,74px);margin:14px 0}
+h2{font-size:clamp(26px,3vw,36px);margin:12px 0}
+p{color:var(--quiet);text-wrap:pretty}
+.intro p{font-size:clamp(17px,2vw,20px)}
+#cases{gap:0}
+#cases a{font-size:15px;font-weight:600;color:var(--quiet);padding:12px 24px;border-radius:10px 10px 0 0}
+#cases a[aria-current]{background:var(--mint);color:#122b23}
+.paper{background:#f2f3ed;color:#152726;border-radius:0 14px 14px 14px;display:grid;grid-template-columns: .9fr 1.1fr;gap:32px;align-items:center;padding:clamp(24px,4vw,40px);min-height:344px;color-scheme:light}
+.paper p{color:#435450}
+.paper .tag{color:#19624c}
+#choices button{position:relative;display:block;background:white;border:1px solid #bbc9bf;border-radius:8px;text-align:left;width:100%;padding:14px 36px 14px 16px;color:#182f29;line-height:1.35;transition:transform .15s ease}
+#choices button+button{margin-top:10px}
+#choices button:after{content:"→";position:absolute;right:14px;top:calc(50% - 13px);font-size:18px}
+#choices span{font-size:14px;font-weight:600;color:#49605a}
+#choices code{display:block;margin-top:5px}
+code,h3{font:500 14px/1.5 var(--mono);overflow-wrap:anywhere}
+#choices,#result,.prompt{min-width:0}
+#choices button:hover{background:#e2f8ec;border-color:#167557}
+#choices button:active{transform:scale(.985)}
+h3{font-size:17px;font-weight:bold;margin:10px 0}
+.actions{margin-top:20px;gap:10px;flex-wrap:wrap;font-size:15px}
+.actions a{color:#155441}
+.primary,.command button{display:inline-block;font-weight:600;background:var(--mint);padding:11px 18px;border-radius:8px;color:#112921;border:0}
+.primary:hover,.command button:hover{background:#bff7db;color:#112921}
+.actions .primary{background:#163d33;color:white}
+.actions .primary:hover{background:#175e4d}
+.actions a:hover{text-decoration:underline}
+aside{font-size:14px;display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;padding:24px 0 48px}
+#local,footer{border-top:1px solid var(--line);padding:44px 0 0;margin-bottom:40px;scroll-margin-top:20px}
+#local p,footer p{max-width:74ch;margin-bottom:20px}
+p code{color:var(--ink)}
+.command{padding:18px;border:1px solid #465755;border-radius:10px;margin:18px 0;background:#192425}
+.command button{font-size:14px;min-width:84px}
+summary{padding:13px 0;font-weight:bold;color:var(--mint)}
+summary:hover{color:white}
+#status{font-size:14px;color:var(--mint)}
+@media(max-width:760px){
+.paper,aside{grid-template-columns:1fr;gap:22px}
+.paper{min-height:auto}
+aside{gap:8px;padding-bottom:30px}
+#cases a{padding:12px 15px}
+}
+@media(max-width:540px){
+header,nav{gap:12px;font-size:14px}
+.brand{font-size:19px;gap:6px}
+.brand svg{width:26px}
+.paper{padding:22px 16px}
+#cases a{flex:1;text-align:center;font-size:14px;padding:12px 5px}
+#choices code,.command code{font-size:13px}
+#choices button{padding-left:12px}
+.command{align-items:flex-start;flex-direction:column;gap:14px}
+#local,footer{padding-top:30px}
+}
+@media(prefers-reduced-motion:reduce){#choices button{transition:none}#choices button:active{transform:none}}

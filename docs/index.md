@@ -2,6 +2,10 @@
 
 Start from a failed Python test, stack trace or bug report. Compare the last local file with other leads in the same commit. Stratum also provides the CodeAtlas graph explorer for navigation and impact queries.
 
+**[Try three real fixes in your browser](https://aryansaini26.github.io/CodeAtlas/try/)** · [Download the portable Python CLI](https://aryansaini26.github.io/CodeAtlas/try/#local)
+
+Pick a file before seeing the patch. Compare the leads when they disagree, then try a bug in your own repository.
+
 ![Replay showing two different leads for Django 13297](assets/investigate.svg)
 
 ## Try a Failure

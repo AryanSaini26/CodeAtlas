@@ -2,6 +2,10 @@
 
 **Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
+**[Try three real fixes in your browser](https://aryansaini26.github.io/CodeAtlas/try/)** · [Download the portable Python CLI](https://aryansaini26.github.io/CodeAtlas/try/#local)
+
+Pick a file before seeing the patch. Compare the leads when they disagree, then try a bug in your own repository.
+
 ![Replay of Django 13297. The last path was in SQLite. The first suggestion was the views file changed by the fix.](docs/assets/investigate.svg)
 
 [Try two timed examples in your browser](https://aryansaini.dev/demo/stratum/#experiment) · [Check all 680 outcomes](benchmarks/workspace/PATHS.md) · [Report a miss](https://github.com/AryanSaini26/CodeAtlas/issues/new?template=investigation.yml)
