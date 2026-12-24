@@ -13,7 +13,17 @@ When a traceback points inside a dependency, does seeing a second lead and a rel
 
 Decide ahead of time. If three of ten independently use it again and two bring another real failure, improve their most common friction. If setup blocks them, fix setup and repeat. If people finish setup but consistently prefer their existing workflow, pause development and interview them about the next step that still hurts.
 
+## First run on a past failure
+
+```sh
+stratum investigate --file failure.txt --fixed-by HEAD --json
+```
+
+Use the original report and the single commit that fixed it. The command ranks the parent revision before checking the diff. It prints no source, filenames or commit IDs on success. A hit means one suggested file changed. A null rank on an eligible fix counts as a miss.
+
 ## Alternatives worth comparing
+
+- [errd](https://pypi.org/project/errd/) and [PatchPacket](https://github.com/CHAPAPOPA/patchpacket) are close alternatives for building debugging context. [pytest-diagnose](https://github.com/tescalada/pytest-diagnose) records structured test failures. Ask whether a competing lead and an independent check against the eventual fix would change the next file someone opens.
 
 - [Graphify](https://github.com/Graphify-Labs/graphify), [GitNexus](https://github.com/nxpatterns/gitnexus) and [CodeGraphContext](https://github.com/CodeGraphContext/CodeGraphContext) already cover repository graphs and navigation. Compare the first useful edit location after starting from a failure.
 - [Serena](https://github.com/oraios/serena) can resolve symbol references. Treat spelling-based caller hints as approximate.

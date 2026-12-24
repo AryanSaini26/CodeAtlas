@@ -31,9 +31,19 @@ stratum investigate --repo ./service --json --bytes 8192 - < failure.txt
 
 The **entire JSON response** fits the requested byte budget, including metadata and newline. A smaller budget can omit secondary leads or excerpts. The CLI reads committed package files up to 2 MB, excludes root-level scripts and ignores working-tree edits. It uses name matches for possible callers and tests. Check aliases, dispatch and parametrization before acting. A traceback path can be right even when another file ranks first.
 
+## Would It Have Found Your Last Fix?
+
+Use the original failure text and a single-parent fix commit in a repository with history.
+
+```sh
+stratum investigate --file failure.txt --fixed-by HEAD --json
+```
+
+The command searches the **parent** first, freezes the packet, then checks its leads against files touched by the fix. The summary contains only counts, a rank and flags. No filenames, hashes, tracebacks, source or telemetry. A null rank with eligible files means a miss. Zero eligible files means the case cannot be scored. Use a pre-fix report to avoid giving away the answer. A file hit alone cannot establish the cause.
+
 ## When It Helps
 
-On 156 historical reports with a resolvable local path, following the last path found a changed file first 115 times. Stratum did so 120 times. **17 gains and 12 losses** explain why both leads stay visible. Without a path, Stratum led plain report search by only three first hits in 475 reports. No time savings or repair success are inferred.
+On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. No time savings or repair success are inferred.
 
 ## Use It in Your Workflow
 

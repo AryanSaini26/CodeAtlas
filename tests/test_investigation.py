@@ -156,3 +156,53 @@ def test_node_id(sample: Path) -> None:
         "tests/test_api.py::test",
     ]:
         assert "test_calls" not in json.loads(investigate(sample, missing))
+
+
+def test_replay(sample: Path) -> None:
+    from codeatlas.investigation.replay import replay, summary
+
+    with pytest.raises(ValueError, match="single-parent"):
+        replay(sample, ISSUE, "HEAD")
+    with pytest.raises(ValueError, match="local fix"):
+        replay(sample, ISSUE, "--help")
+    (sample / "src/orders/api.py").write_text("def secret_new_name(): pass")
+    git(
+        sample,
+        "-c",
+        "user.name=Unit",
+        "-c",
+        "user.email=test@example.org",
+        "commit",
+        "-qam",
+        "private title",
+    )
+    output = replay(sample, ISSUE, "HEAD", limit=1, budget=1024)
+    assert json.loads(output) == dict(
+        schema=1,
+        eligible_files=1,
+        returned=1,
+        first_hit_rank=1,
+        last_path_hit=True,
+        disagrees=False,
+        shortened=False,
+    )
+    assert "rank 1" in summary(output)
+    miss = replay(sample, "secret_new_name", "HEAD", limit=1)
+    assert json.loads(miss)["first_hit_rank"] is None and "No changed file" in summary(miss)
+    runner = CliRunner()
+    args = ["investigate", "--repo", str(sample), "--fixed-by", "HEAD", ISSUE]
+    assert "rank 1" in runner.invoke(cli, args).output
+    assert json.loads(runner.invoke(cli, [*args, "--json"]).output)["first_hit_rank"] == 1
+    assert runner.invoke(cli, [*args, "--ref", "HEAD"]).exit_code == 2
+    (sample / "tests/test_api.py").write_text("def test_total(): pass")
+    git(
+        sample,
+        "-c",
+        "user.name=Unit",
+        "-c",
+        "user.email=test@example.org",
+        "commit",
+        "-qam",
+        "tests",
+    )
+    assert "Unscored" in summary(replay(sample, ISSUE, "HEAD"))

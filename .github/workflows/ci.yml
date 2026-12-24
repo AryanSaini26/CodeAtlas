@@ -72,6 +72,7 @@ jobs:
         run: |
           PYTHONPATH=src:tools python benchmarks/workspace/check_context.py
           python benchmarks/workspace/check_paths.py
+          python benchmarks/workspace/check_packets.py
           PYTHONPATH=src:tools python benchmarks/workspace/context_eval.py benchmarks/workspace/context.csv
 
       - name: Lint

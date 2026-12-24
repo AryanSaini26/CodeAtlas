@@ -11,9 +11,14 @@ REPORT = run_path(str(Path(__file__).parents[1] / "benchmarks/workspace/compare_
 def test_frozen_excerpt_population():
     read = REPORT["read"]
     rows, projects = REPORT["compare"](read("adaptive.csv")[::-1], read("context.csv"))
-    assert rows == {"both": 164, "gain": 62, "loss": 16, "miss": 288, "unscored": 150}
+    assert rows == {"both": 165, "gain": 62, "loss": 15, "miss": 288, "unscored": 150}
+    # An installed traceback omits the src/ prefix of the checked-out tree.
+    recovered = next(
+        row for row in read("adaptive.csv") if row["issue"] == "pytest-dev__pytest-5631"
+    )
+    assert recovered["baseline"] == recovered["adaptive"] == "1"
     assert len(projects) == 12
-    assert sum(r["gain"] > r["loss"] for r in projects.values()) == 6
+    assert sum(r["gain"] > r["loss"] for r in projects.values()) == 7
     assert projects["django__django"]["gain"] - projects["django__django"]["loss"] == 23
 
 
