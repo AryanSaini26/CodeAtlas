@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101718">
+<meta name="description" content="Try three real Python debugging decisions. Compare a traceback with Stratum, inspect the merged patches and replay a fix in your own Git repository.">
+<title>Where did the fix land? · Stratum</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="replay.js"></script>
+</head>
+<body>
+<header><a class="brand" href="../"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5aa995" d="m1 21 15 8 15-8v3l-15 8-15-8z"/><path fill="#83deb9" d="m1 14 15 8 15-8v4l-15 8-15-8z"/><path fill="#adeecf" d="m1 9 15-8 15 8-15 8z"/></svg>Stratum</a>
+<nav><a href="#local">Run locally</a><a href="https://github.com/AryanSaini26/CodeAtlas">GitHub</a></nav></header>
+<main>
+<section class="intro">
+<div class="tag">Python / Patch replay</div>
+<h1>Where did the fix land?</h1>
+<p>Pick the file you’d open first. Then see what the maintainer changed.</p>
+</section>
+<noscript>Turn on JavaScript for the three examples, or use the local command below.</noscript>
+<section id="game" hidden aria-label="Patch replay">
+<nav id="cases" aria-label="Choose a case"></nav>
+<div class="paper">
+<div class="prompt">
+<div id="number" class="tag"></div>
+<h2 id="title" tabindex="-1"></h2>
+<p id="symptom"></p>
+</div>
+<div id="choices"></div>
+<div id="result" hidden>
+<div class="tag" id="verdict"></div>
+<h3 id="file" tabindex="-1"></h3>
+<p id="reason"></p>
+<div class="actions"><a id="diff">Inspect patch</a><a id="next" class="primary"></a></div>
+</div>
+</div>
+</section>
+<aside>
+<p>Three handpicked replays from pre-fix commits. Your choices stay in this tab. A match means the patch touched that file, even if the bug started elsewhere.</p>
+<p>Across <a href="https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/PATHS.md">680 reports</a>, Stratum’s first file matched 370 times. In 42 disagreements with the last local path, only Stratum matched in 19, only the path in 13, both in 2 and neither in 8.</p>
+</aside>
+<section id="local">
+<div class="tag">Local CLI / No account</div>
+<h2>Try a bug you already fixed.</h2>
+<p>Save the original failure as <code>failure.txt</code> in your Python repository. Leave out the solution. Replace <code>HEAD</code> with the single-parent fix commit if it isn’t the latest commit. Make sure its parent is available locally.</p>
+<div class="command"><code id="uv">uvx --from git+https://github.com/AryanSaini26/CodeAtlas.git stratum investigate --file failure.txt --fixed-by HEAD --json</code><button data-copy="uv" aria-label="Copy uv command">Copy</button></div>
+<p>Stratum ranks files from the parent revision before comparing them with the patch. The replay returns counts and ranks. Remove <code>--fixed-by HEAD</code> to investigate a current failure and see local paths and source excerpts.</p>
+<details><summary>Use Python without uv or pip</summary>
+<p>Download <a href="stratum.pyz" download>stratum.pyz</a> and its <a href="stratum.pyz.sha256" download>SHA-256 checksum</a> into the same directory. Requires Git and Python 3.11+ with SQLite FTS5. You can also <a href="https://github.com/AryanSaini26/CodeAtlas/blob/main/tools/build_portable.py">inspect the build script</a>.</p>
+<div class="command"><code id="py">python3 -IS stratum.pyz --file failure.txt --fixed-by HEAD --json</code><button data-copy="py" aria-label="Copy Python command">Copy</button></div>
+</details>
+<p role="status" id="status"></p>
+</section>
+<footer><h2>Did it change where you looked?</h2>
+<p>Share which lead helped, what missed, or where setup broke. GitHub issues are public. Keep code, traces and private filenames out of the report.</p>
+<a class="primary" href="https://github.com/AryanSaini26/CodeAtlas/issues/new?template=investigation.yml">Report a result</a></footer>
+</main>
+</body></html>

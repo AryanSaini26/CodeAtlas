@@ -1,10 +1,16 @@
 name: Deploy MkDocs
 
 on:
+  pull_request:
   push:
     branches: [main]
     paths:
       - "docs/**"
+      - "tools/build_portable.py"
+      - "src/codeatlas/investigation/**"
+      - "src/codeatlas/search/**"
+      - "src/codeatlas/__init__.py"
+      - "LICENSE"
       - "mkdocs.yml"
       - "CHANGELOG.md"
       - ".github/workflows/docs.yml"
@@ -12,11 +18,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event.pull_request.number || 'production' }}
   cancel-in-progress: true
 
 jobs:
@@ -34,11 +38,27 @@ jobs:
 
       - run: mkdocs build --strict
 
+      - name: Build and verify the portable CLI
+        run: |
+          test -s site/try/index.html
+          test -s site/try/replay.js
+          test -s site/try/style.css
+          python tools/build_portable.py site/try
+          cd site/try
+          sha256sum -c stratum.pyz.sha256
+          python -IS stratum.pyz --help
+
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: site
 
   deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:
