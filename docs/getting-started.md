@@ -5,18 +5,24 @@
 - Python 3.11+
 - A git-managed codebase
 
-## Install
+## Investigate a failure
 
-```bash
-pip install "codeatlas[all]"
+```sh
+pipx install git+https://github.com/AryanSaini26/CodeAtlas.git
+stratum investigate --file failure.txt
+stratum investigate 'tests/test_orders.py::test_refund'
+stratum investigate --json --bytes 8192 - < failure.txt
 ```
 
-The `[all]` extra pulls in `mcp`, `search` (FAISS + sentence-transformers for semantic search), and `webhook` (starlette + uvicorn for the GitHub webhook endpoint). Drop extras you don't need:
+Use a committed Python package. The CLI reads up to 16,384 characters. The JSON packet contains source excerpts. Keep it local when working with private code.
 
-```bash
-pip install codeatlas            # core (parsers + store + CLI)
-pip install "codeatlas[mcp]"     # + MCP server
-pip install "codeatlas[search]"  # + FAISS embeddings
+## Install graph extras
+
+The PyPI name `codeatlas` belongs to a different package. From a clone of this repository, in a virtual environment, choose the extras you need.
+
+```sh
+python -m pip install ".[api,mcp]"
+python -m pip install ".[search]"  # Optional FAISS embeddings
 ```
 
 ## Initialize a repo

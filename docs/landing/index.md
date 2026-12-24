@@ -1,34 +1,19 @@
-# Stratum — persistent context infrastructure for AI agents
+# Investigate a Python failure
 
-> Hosted team context powered by the CodeAtlas engine: tree-sitter parsers, a persistent SQLite + FTS5 graph, FAISS semantic search, PageRank centrality, GitHub App sync foundation, and a 30-tool MCP surface.
+Use a local traceback, bug report or pytest node ID to find a first file to read, with a second lead when the traceback and ranking disagree. [Start here](../getting-started.md).
 
-![Stratum interactive code graph](../assets/screenshots/03-graph.png)
+![Traceback and alternative in Django](../assets/investigate.svg)
 
-## Why it exists
+## Explore the graph
 
-AI coding agents waste most of their context window orienting themselves in a codebase. Stratum gives teams a persistent CodeAtlas-backed structural and semantic index so agents can navigate intelligently from the first token — no repeated greps, no hallucinated call chains.
-
-## What makes it different
-
-| | Stratum / CodeAtlas | Typical alternatives |
-|---|---|---|
-| Storage | Persistent SQLite + FTS5 (1M+ symbols) | Flat `graph.json` re-serialized every run |
-| Semantic search | FAISS + MiniLM embeddings | Keyword grep only |
-| Centrality | PageRank (caller-weighted) | Degree-based "god nodes" |
-| MCP surface | 30 tools | 3–5 tools |
-| CLI surface | 39 commands | <10 |
-| Interactive UI | React SPA + FastAPI | Static HTML export |
-| Incremental sync | watchdog + webhook + pre-commit | Full reindex each run |
-
-## 30-second tour
+From the CodeAtlas checkout install the optional tools with `python -m pip install ".[api,mcp]"`, then switch to your target project.
 
 ```bash
-pip install codeatlas
-codeatlas index /path/to/repo
-stratum ui                         # API + web UI on :8080
+codeatlas index .
+stratum ui
 ```
 
-Point Claude Code at `codeatlas serve` to hand agents 30 MCP tools over the same graph:
+Start an MCP server with `codeatlas serve` in that project.
 
 ```json
 {
@@ -57,6 +42,5 @@ Point Claude Code at `codeatlas serve` to hand agents 30 MCP tools over the same
 ## Links
 
 - GitHub: <https://github.com/AryanSaini26/CodeAtlas>
-- PyPI: <https://pypi.org/project/codeatlas/>
 - Docs: <https://aryansaini26.github.io/CodeAtlas/>
 - VS Code extension: *(pending marketplace publish)*

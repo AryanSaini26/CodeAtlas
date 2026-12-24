@@ -1,6 +1,6 @@
 """Semantic and hybrid search layer.
 
-These modules require the 'search' extra: pip install codeatlas[search]
+These modules require the 'search' extra: pip install '.[search]' from the Stratum checkout
 """
 
 from typing import Any

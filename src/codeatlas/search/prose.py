@@ -1,9 +1,13 @@
 """Build a bounded, literal FTS5 query from a natural-language description."""
 
-import re
+from __future__ import annotations
 
-from codeatlas.graph.store import GraphStore
-from codeatlas.models import Symbol
+import re
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from codeatlas.graph.store import GraphStore
+    from codeatlas.models import Symbol
 
 _WORD = re.compile(r"[^\W_]+")
 _SKIP = frozenset(

@@ -1,6 +1,6 @@
 # CodeAtlas examples
 
-End-to-end demos you can copy-paste. Each example is self-contained and assumes you have `codeatlas` on your `PATH` (`pip install codeatlas[all]`).
+End-to-end demos you can copy-paste. Each example is self-contained and assumes you have `codeatlas` on your `PATH` (`python -m pip install ".[all]" from the checkout`).
 
 | Directory | What it shows |
 |---|---|

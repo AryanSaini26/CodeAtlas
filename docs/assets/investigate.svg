@@ -1,0 +1,20 @@
+<svg width="900" height="280" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">Where should you look when a Django view fails in SQLite?</title>
+<desc id="d">Replay of Django 13297. The last local path suggested SQLite operations. Stratum led with the generic view base file, which the eventual fix touched.</desc>
+<style>
+text {font: 17px ui-monospace,Consolas,monospace;fill:#e2e8f0}
+.label {font:600 14px system-ui,sans-serif;letter-spacing:1px;fill:#9fb2cc}
+@media (prefers-reduced-motion:no-preference){
+@keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.a,.b,.c{animation:reveal .45s both}.a{animation-delay:.55s}.b{animation-delay:1.45s}.c{animation-delay:2.6s}
+}
+</style>
+<rect width="900" height="280" fill="#101824" rx="16"/>
+<text x="30" y="34" class="label">DJANGO  /  #13297</text>
+<text x="870" y="34" class="label" text-anchor="end">REPLAY   ·   8954f25</text>
+<text x="30" y="74"><tspan style="fill:#74e2bf">$ </tspan>stratum investigate --file report.txt --ref 8954f25</text>
+<path d="M30 97H870" stroke="#29384d"/>
+<g class="a"><text x="30" y="134" class="label">LAST PATH</text><text x="208" y="134">django/db/backends/sqlite3/operations.py</text></g>
+<g class="b"><text x="30" y="176" class="label" style="fill:#74e2bf">FIRST LEAD</text><text x="208" y="176">django/views/generic/base.py:26</text><text x="208" y="205" style="fill:#a6bbd6;font-size:15px">ContextMixin.get_context_data</text></g>
+<g class="c"><rect x="30" y="225" width="840" height="38" rx="7" fill="#123531"/><text x="48" y="250" style="fill:#8deacc;font: 16px system-ui,sans-serif">Checked against the later patch · It changed the views file.</text></g>
+</svg>

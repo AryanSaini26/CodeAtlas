@@ -14,7 +14,7 @@ try:
     from fastapi.staticfiles import StaticFiles
 except ImportError as exc:
     raise ImportError(
-        "FastAPI is required for codeatlas.api. Install with: pip install 'codeatlas[api]'"
+        "FastAPI is required for codeatlas.api. Install with: pip install '.[api]' from the Stratum checkout"
     ) from exc
 
 from codeatlas import observability

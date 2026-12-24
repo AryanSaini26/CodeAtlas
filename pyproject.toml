@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "codeatlas"
+name = "stratum-investigator"
 version = "1.1.0"
-description = "An MCP server that constructs real-time code knowledge graphs for AI coding agents"
+description = "Investigate Python failures in committed code and explore code graphs with MCP"
 readme = { file = "README.md", content-type = "text/markdown" }
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
@@ -67,7 +67,7 @@ webhook = ["starlette>=0.27.0", "uvicorn>=0.20.0"]
 api = ["fastapi>=0.110.0", "uvicorn>=0.20.0", "httpx>=0.27.0", "prometheus-client>=0.20.0"]
 observability = ["opentelemetry-api>=1.20.0"]
 hosted = ["pyjwt[crypto]>=2.8.0"]
-all = ["codeatlas[mcp,search,webhook,api,hosted]"]
+all = ["stratum-investigator[mcp,search,webhook,api,hosted]"]
 dev = ["pytest>=7.0.0", "pytest-cov>=4.0.0", "ruff>=0.1.0", "mypy>=1.0.0", "build>=1.0.0", "hypothesis>=6.0.0"]
 
 [project.scripts]
