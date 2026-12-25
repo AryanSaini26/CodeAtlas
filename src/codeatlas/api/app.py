@@ -47,12 +47,12 @@ def create_app(
 ) -> FastAPI:
     """Build a FastAPI app backed by a ``GraphStore``.
 
-    The caller owns the ``db_path``; the app opens a single read-mostly
-    connection against it. Pass ``api_key`` to require ``X-API-Key`` on
+    Local mode opens a single graph reader. Hosted mode uses per-repository
+    graphs only. Pass ``api_key`` to require ``X-API-Key`` on
     every request. Pass ``static_dir`` pointing at a built frontend bundle
     (``frontend/dist``) to serve the SPA from the same origin under ``/``.
     """
-    store = GraphStore(Path(db_path))
+    store = GraphStore.service_reader(db_path) if hosted_db_path is None else None
     hosted_store = None
     sync_worker = None
     if hosted_db_path is not None:
@@ -71,7 +71,8 @@ def create_app(
         finally:
             if sync_worker is not None:
                 sync_worker.shutdown(wait=True)
-            store.close()
+            if store is not None:
+                store.close()
             if hosted_store is not None:
                 hosted_store.close()
 
@@ -90,7 +91,7 @@ def create_app(
         allow_headers=["*"],
     )
 
-    if hosted_store is None:
+    if store is not None:
         root = Path(allowed_root or os.getenv("STRATUM_REPO_ROOT") or Path.cwd()).resolve()
         eval_report_path = Path(db_path).parent / "eval" / "report.json"
         app.include_router(
@@ -105,6 +106,8 @@ def create_app(
         )
     if hosted_store is not None:
         from codeatlas.api.hosted_routes import build_hosted_router
+
+        assert hosted_store is not None
 
         app.state.sync_worker = sync_worker
         app.include_router(

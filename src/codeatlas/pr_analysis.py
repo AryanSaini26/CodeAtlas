@@ -172,11 +172,8 @@ def analyze_pr(
     graph_db_path: Path | str, repo_root: Path | str, base: str, head: str = "HEAD"
 ) -> PRAnalysis:
     changed_files = get_git_changed_files_range(Path(repo_root), base, head)
-    store = GraphStore(Path(graph_db_path))
-    try:
+    with GraphStore(graph_db_path, read_only=True) as store, store.read_snapshot():
         return analyze_changed_files(store, repo_root, changed_files, base=base, head=head)
-    finally:
-        store.close()
 
 
 def _risk_band(score: float) -> str:

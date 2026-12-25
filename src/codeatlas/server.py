@@ -25,14 +25,15 @@ def get_store() -> GraphStore:
         db_path = Path(".codeatlas/graph.db")
         if not db_path.exists():
             raise RuntimeError("No graph database found. Run 'codeatlas index' first.")
-        _store = GraphStore(db_path)
+        _store = GraphStore(db_path, read_only=True)
     return _store
 
 
-def set_store(store: GraphStore) -> None:
+def set_store(store: GraphStore | None) -> None:
     """Inject a store instance (used by CLI and tests)."""
-    global _store
+    global _store, _semantic
     _store = store
+    _semantic = None
 
 
 _VALID_SYMBOL_KINDS = frozenset(
@@ -433,9 +434,10 @@ def get_graph_stats() -> str:
     Returns file/symbol/relationship counts plus breakdowns by language and symbol kind.
     """
     store = get_store()
-    stats: dict[str, Any] = dict(store.get_stats())
-    stats["languages"] = store.get_language_breakdown()
-    stats["kinds"] = store.get_kind_breakdown()
+    with store.read_snapshot():
+        stats: dict[str, Any] = dict(store.get_stats())
+        stats["languages"] = store.get_language_breakdown()
+        stats["kinds"] = store.get_kind_breakdown()
     return json.dumps(stats, indent=2)
 
 
@@ -1167,16 +1169,14 @@ def find_usages(symbol_name: str, limit: int = 50) -> str:
 def graph_summary_resource() -> str:
     """Expose graph statistics as an MCP resource."""
     store = get_store()
-    stats = store.get_stats()
-    return json.dumps(
-        {
-            **stats,
+    with store.read_snapshot():
+        stats = {
+            **store.get_stats(),
             "languages": store.get_language_breakdown(),
             "kinds": store.get_kind_breakdown(),
             "relationship_confidence": store.get_confidence_stats(),
-        },
-        indent=2,
-    )
+        }
+    return json.dumps(stats, indent=2)
 
 
 @mcp.resource("codeatlas://symbol/{symbol_id}")

@@ -22,7 +22,7 @@ _TEST_FILE_RE = re.compile(
 class GraphStore:
     """
     Stores symbols, relationships, and file metadata in a SQLite database.
-    Uses WAL mode, FTS5 for keyword search, and recursive CTEs for graph traversals.
+    Uses WAL mode, FTS5 for keyword search and breadth-first relationship traversal.
     """
 
     def __init__(self, db_path: str | Path = ":memory:", *, read_only: bool = False) -> None:
@@ -43,6 +43,18 @@ class GraphStore:
         except BaseException:
             self.close()
             raise
+
+    @classmethod
+    def service_reader(cls, db_path: str | Path) -> "GraphStore":
+        """Keep watching a file for later publications, even on first startup."""
+        if str(db_path) == ":memory:":
+            return cls()
+        path = Path(db_path)
+        if not path.exists() or not path.stat().st_size:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with cls(path):
+                pass
+        return cls(path, read_only=True)
 
     def __enter__(self) -> "GraphStore":
         return self
@@ -475,12 +487,12 @@ class GraphStore:
         return [self._row_to_symbol(r) for r in rows]
 
     def get_stats(self) -> dict[str, int]:
-        conn = self._conn
-        return {
-            "files": conn.execute("SELECT COUNT(*) FROM files").fetchone()[0],
-            "symbols": conn.execute("SELECT COUNT(*) FROM symbols").fetchone()[0],
-            "relationships": conn.execute("SELECT COUNT(*) FROM relationships").fetchone()[0],
-        }
+        row = self._conn.execute(
+            """SELECT (SELECT COUNT(*) FROM files) AS files,
+                      (SELECT COUNT(*) FROM symbols) AS symbols,
+                      (SELECT COUNT(*) FROM relationships) AS relationships"""
+        ).fetchone()
+        return dict(row)
 
     def get_language_breakdown(self) -> dict[str, int]:
         """Return symbol counts grouped by language."""

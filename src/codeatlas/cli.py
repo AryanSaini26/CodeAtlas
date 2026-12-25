@@ -42,9 +42,14 @@ from codeatlas.sync.watcher import FileWatcher
 console = Console()
 
 
-def _get_store(db_path: Path) -> GraphStore:
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-    return GraphStore(db_path)
+def _get_store(db_path: Path, *, writable: bool = False) -> GraphStore:
+    if writable:
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        return GraphStore(db_path)
+    # Preserve empty reports before the first index without creating a database.
+    if not db_path.exists() or not db_path.stat().st_size:
+        return GraphStore()
+    return GraphStore(db_path, read_only=True)
 
 
 @click.group()
@@ -138,7 +143,7 @@ def index(repo_path: str, db: str, incremental: bool, watch: bool, workers: int)
     """Index a repository into the knowledge graph."""
     config = CodeAtlasConfig.find_and_load(Path(repo_path))
     config.graph.db_path = Path(db)
-    store = _get_store(Path(db))
+    store = _get_store(Path(db), writable=True)
     indexer = RepoIndexer(config, store, workers=workers)
 
     if incremental:
@@ -255,7 +260,7 @@ def _benchmark_repo(
     with tempfile.TemporaryDirectory(prefix="codeatlas-bench-") as tmp:
         db_path = Path(tmp) / "bench.db"
         config.graph.db_path = db_path
-        store = _get_store(db_path)
+        store = _get_store(db_path, writable=True)
         try:
             indexer = RepoIndexer(config, store, workers=workers)
             files = indexer._discover_files()
@@ -878,11 +883,10 @@ def list_files(db: str, lang: str | None) -> None:
 @click.option("--json", "as_json", is_flag=True, help="Output as JSON")
 def stats(db: str, as_json: bool) -> None:
     """Show graph statistics."""
-    store = _get_store(Path(db))
-    s = store.get_stats()
-    lang_breakdown = store.get_language_breakdown()
-    kind_breakdown = store.get_kind_breakdown()
-    store.close()
+    with _get_store(Path(db)) as store, store.read_snapshot():
+        s = store.get_stats()
+        lang_breakdown = store.get_language_breakdown()
+        kind_breakdown = store.get_kind_breakdown()
 
     if as_json:
         import json
@@ -1592,7 +1596,7 @@ def watch(repo_path: str, db: str) -> None:
     """Watch a repository for file changes and update the graph in real-time."""
     config = CodeAtlasConfig.find_and_load(Path(repo_path))
     config.graph.db_path = Path(db)
-    store = _get_store(Path(db))
+    store = _get_store(Path(db), writable=True)
     watcher = FileWatcher(config, store)
     try:
         watcher.start(blocking=True)
@@ -1611,7 +1615,7 @@ def webhook(repo_path: str, db: str, port: int, secret: str | None) -> None:
 
     from codeatlas.sync.webhook import WebhookHandler
 
-    store = _get_store(Path(db))
+    store = _get_store(Path(db), writable=True)
     handler = WebhookHandler(store, Path(repo_path), secret=secret)
     app = handler.create_app()
     console.print(
@@ -2341,14 +2345,17 @@ def viz(
 @click.option("--transport", type=click.Choice(["stdio"]), default="stdio", show_default=True)
 def serve(db: str, transport: str) -> None:
     """Start the MCP server."""
-    from codeatlas.server import mcp, set_store
-
-    store = _get_store(Path(db))
-    set_store(store)
-    Console(stderr=True).print(f"[green]Starting CodeAtlas MCP server[/green] (db: {db})")
     from typing import Literal, cast
 
-    mcp.run(transport=cast(Literal["stdio", "sse", "streamable-http"], transport))
+    from codeatlas.server import mcp, set_store
+
+    with GraphStore.service_reader(db) as store:
+        set_store(store)
+        try:
+            Console(stderr=True).print(f"[green]Starting CodeAtlas MCP server[/green] (db: {db})")
+            mcp.run(transport=cast(Literal["stdio", "sse", "streamable-http"], transport))
+        finally:
+            set_store(None)
 
 
 @cli.group()
