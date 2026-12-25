@@ -632,8 +632,7 @@ def build_pr_impact_comment(
     """
     from codeatlas.graph.store import GraphStore
 
-    store = GraphStore(Path(graph_db_path))
-    try:
+    with GraphStore(graph_db_path, read_only=True) as store, store.read_snapshot():
         changed_symbols = 0
         affected: dict[str, tuple[str, str]] = {}  # id -> (qualified_name, file)
         affected_files: set[str] = set()
@@ -647,8 +646,6 @@ def build_pr_impact_comment(
                         continue
                     affected[dep.id] = (dep.qualified_name, dep.file_path)
                     affected_files.add(dep.file_path)
-    finally:
-        store.close()
 
     lines = [
         "## 🛰️ Stratum impact analysis",
