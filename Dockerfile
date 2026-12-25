@@ -17,6 +17,9 @@ COPY src/ ./src/
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir ".[all]"
 
+RUN useradd --create-home --uid 10001 stratum \
+    && install -d -o stratum -g stratum /repo
+USER stratum
 WORKDIR /repo
 
 ENTRYPOINT ["codeatlas"]

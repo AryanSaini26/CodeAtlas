@@ -49,7 +49,7 @@ cd CodeAtlas
 python3 -IS stratum.py 'tests/test_investigation.py::test_limits'
 ```
 
-For recurring use install with `pipx install git+https://github.com/AryanSaini26/CodeAtlas.git`. Use a short report, up to 16,384 characters. Supply a whole node ID on its own to inspect calls in that test without collecting or executing it.
+For recurring Python investigations install with `pipx install git+https://github.com/AryanSaini26/CodeAtlas.git`. Use a short report, up to 16,384 characters. Supply a whole node ID on its own to inspect calls in that test without collecting or executing it.
 
 ```sh
 stratum investigate --file failure.txt --ref HEAD
@@ -162,12 +162,14 @@ git clone https://github.com/AryanSaini26/CodeAtlas.git
 cd CodeAtlas
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install .
+python -m pip install ".[languages]"
 codeatlas index .
 codeatlas stats
 codeatlas query "index"
 codeatlas query --prose "find dependencies for a symbol" --limit 5
 ```
+
+**Choose your parser set.** A plain install now includes only the Python grammar. Install `.[languages]` to retain all 24 parsers when upgrading or indexing mixed repositories. The registry warns about missing grammars. A partial index cannot answer questions about omitted files. The dev and all extras include the full set. The container runs as UID 10001 and needs write access to its graph directory.
 
 On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. For semantic search, install `python -m pip install ".[search]"`. For MCP, use `python -m pip install ".[mcp]"`. See the [web UI setup](PROJECT_REFERENCE.md#web-ui) for frontend build steps.
 

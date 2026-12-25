@@ -27,7 +27,7 @@ class GraphStore:
 
     def __init__(self, db_path: str | Path = ":memory:") -> None:
         self._db_path = str(db_path)
-        self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
+        self._conn = sqlite3.connect(self._db_path, timeout=5.0, check_same_thread=False)
         # Capture the connection, never self. Explicit cleanup stays the primary path.
         self._cleanup = weakref.finalize(self, self._conn.close)
         try:
@@ -144,8 +144,9 @@ class GraphStore:
             try:
                 conn.execute(stmt)
                 conn.commit()
-            except sqlite3.OperationalError:
-                pass  # Column already exists
+            except sqlite3.OperationalError as exc:
+                if not str(exc).lower().startswith("duplicate column name:"):
+                    raise
 
     @contextmanager
     def _transaction(self) -> Generator[sqlite3.Connection, None, None]:

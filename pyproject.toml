@@ -26,6 +26,19 @@ classifiers = [
 dependencies = [
     "tree-sitter>=0.23.0",
     "tree-sitter-python>=0.23.0",
+    "pydantic>=2.0.0",
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "watchdog>=4.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/AryanSaini26/CodeAtlas"
+Repository = "https://github.com/AryanSaini26/CodeAtlas"
+Issues = "https://github.com/AryanSaini26/CodeAtlas/issues"
+
+[project.optional-dependencies]
+languages = [
     "tree-sitter-typescript>=0.23.0",
     "tree-sitter-go>=0.23.0",
     "tree-sitter-rust>=0.23.0",
@@ -49,26 +62,15 @@ dependencies = [
     "tree-sitter-julia>=0.23.0",
     "tree-sitter-powershell>=0.26.0",
     "tree-sitter-svelte>=1.0.0",
-    "pydantic>=2.0.0",
-    "click>=8.0.0",
-    "rich>=13.0.0",
-    "watchdog>=4.0.0",
 ]
-
-[project.urls]
-Homepage = "https://github.com/AryanSaini26/CodeAtlas"
-Repository = "https://github.com/AryanSaini26/CodeAtlas"
-Issues = "https://github.com/AryanSaini26/CodeAtlas/issues"
-
-[project.optional-dependencies]
 mcp = ["mcp>=1.0.0,<2"]
 search = ["faiss-cpu>=1.7.0", "sentence-transformers>=2.0.0"]
 webhook = ["starlette>=0.27.0", "uvicorn>=0.20.0"]
 api = ["fastapi>=0.110.0", "uvicorn>=0.20.0", "httpx>=0.27.0", "prometheus-client>=0.20.0"]
 observability = ["opentelemetry-api>=1.20.0"]
 hosted = ["pyjwt[crypto]>=2.8.0"]
-all = ["stratum-investigator[mcp,search,webhook,api,hosted]"]
-dev = ["pytest>=7.0.0", "pytest-cov>=4.0.0", "ruff>=0.1.0", "mypy>=1.0.0", "build>=1.0.0", "hypothesis>=6.0.0"]
+all = ["stratum-investigator[languages,mcp,search,webhook,api,hosted]"]
+dev = ["stratum-investigator[languages]", "pytest>=7.0.0", "pytest-cov>=4.0.0", "ruff>=0.1.0", "mypy>=1.0.0", "build>=1.0.0", "hypothesis>=6.0.0"]
 
 [project.scripts]
 codeatlas = "codeatlas.cli:cli"
