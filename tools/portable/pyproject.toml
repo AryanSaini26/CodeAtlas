@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "stratum-trace"
-version = "1.1.1"
+version = "1.2.0"
 description = "Compare a Python traceback to ranked source files and replay a past Git fix."
 requires-python = ">=3.11"
 license = "MIT"

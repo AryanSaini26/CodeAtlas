@@ -79,7 +79,7 @@ def main():
     )
     parser.add_argument(
         "--signal",
-        choices=("symbols", "imports", "both", "auto", "bm25"),
+        choices=("symbols", "imports", "both", "auto", "bm25", "definitions"),
         help="Experimental reranking of issue candidates",
     )
     parser.add_argument(

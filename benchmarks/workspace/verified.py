@@ -99,6 +99,8 @@ def shard(lane):
                     row["explicit_path"] = bool(PATH.search(body.strip()[:16384]))
                     predictions["fused"] = [x["path"] for x in locate(db,sha,body)]
                     predictions["body"] = search(db,sha,body)["source"]
+                    predictions["declarations"] = [x["path"] for x in locate(db,sha,body,signal="definitions")]
+                    predictions["weighted"] = [x["path"] for x in locate(db,sha,body,signal="bm25")]
                 del row["title"]
                 row.update(predictions)
                 results.append(row)
@@ -109,8 +111,10 @@ def shard(lane):
 
 def score():
     rows = sum([json.loads(Path(f"ranking-{i}.json").read_text()) for i in range(10)], [])
-    assert len(rows)==len({r["issue"] for r in rows})>500
-    fields = [*METRICS, "body", "fused"]
+    assert len(rows)==len({r["issue"] for r in rows})==680
+    from paired_rank import report
+    report(rows)
+    fields = [*METRICS, "body", "fused", "weighted", "declarations"]
     with Path("comparison.csv").open("w") as f:
         out = csv.writer(f)
         out.writerow(["group","issue","revision",*fields])

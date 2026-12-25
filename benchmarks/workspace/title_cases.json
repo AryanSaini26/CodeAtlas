@@ -1,0 +1,74 @@
+[
+  {
+    "repo": "pallets/click",
+    "fix": "fc518e41218b447e875fe27244ae692c269bcb77",
+    "issue": 3802,
+    "title": "`KeyboardInterrupt` during `click.prompt()` can race"
+  },
+  {
+    "repo": "pallets/click",
+    "fix": "fbdd434028fe07ecf35084c945b43b938dfd639f",
+    "issue": 3700,
+    "title": "Deprecate `isolated_filesystem()`"
+  },
+  {
+    "repo": "pallets/click",
+    "fix": "c3535905c77a29afc84861b29d3ad366ce5451bd",
+    "issue": 3043,
+    "title": "Multi-line help text is not handled correctly in fish"
+  },
+  {
+    "repo": "pallets/werkzeug",
+    "fix": "f88164a271dd3e86a3241389ddc5c53eca4b9e4a",
+    "issue": 3146,
+    "title": "FloatConverter breaks for values smaller than 0.0001"
+  },
+  {
+    "repo": "pallets/werkzeug",
+    "fix": "f516c4005c7c4510b61ae07969450771b929809d",
+    "issue": 2842,
+    "title": "MultiDict does not handle None values"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "fix": "bc28ba9b990378ae74de9243aba5adcad562f9f7",
+    "issue": 1241,
+    "title": "Way to specify KW_ONLY location in the constructor like in dataclass.KW_ONLY"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "fix": "c9efbf15a44d364989286658100390849db5aa72",
+    "issue": 1664,
+    "title": "`from attrs import *` raises AttributeError: `__all__` still lists metadata removed in 24.1.0"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "fix": "48b8611c27779811d161200e17de8da24aae7feb",
+    "issue": 1400,
+    "title": "Allow attrs class object as input of attrs.fields"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "fix": "862696afb52fb7c0d47d45e05ec4feb844c11001",
+    "issue": 1479,
+    "title": "Alias not available during field transformation"
+  },
+  {
+    "repo": "python-attrs/attrs",
+    "fix": "5bab46deb916520b153892d73400978ccb08ef96",
+    "issue": 1243,
+    "title": "Collections of inner validators for `deep_iterable`/`deep_mapping`"
+  },
+  {
+    "repo": "psf/black",
+    "fix": "040bb82b57caf168767f1e3885c220803da328cd",
+    "issue": 5905,
+    "title": "Raw string merge from #5515 oscillates between two layouts under `--unstable`"
+  },
+  {
+    "repo": "psf/black",
+    "fix": "4799e3405c070545855722647cbc965eb527b41e",
+    "issue": 3409,
+    "title": "string_processing: reformats to exceed line length and is also ugly"
+  }
+]
