@@ -221,6 +221,10 @@ export type HostedRepo = {
   updated_at: number;
 };
 
+export type HostedSyncResponse =
+  | { repo: HostedRepo; status: "queued" }
+  | { repo: HostedRepo; event: HostedSyncEvent };
+
 export type HostedSyncEvent = {
   id: string;
   repo_id: string;
@@ -448,7 +452,7 @@ export const hostedApi = {
       body: JSON.stringify(payload),
     }),
   syncRepo: (repoId: string) =>
-    hostedReq<{ repo: HostedRepo; event: HostedSyncEvent }>(
+    hostedReq<HostedSyncResponse>(
       `/repos/${encodeURIComponent(repoId)}/sync`,
       undefined,
       { method: "POST" },
@@ -536,7 +540,7 @@ export const hostedApi = {
       { method: "POST", body: JSON.stringify(payload) },
     ),
   syncGithubRepo: (providerRepoId: string) =>
-    hostedReq<{ repo: HostedRepo; event: HostedSyncEvent }>(
+    hostedReq<HostedSyncResponse>(
       `/github/repos/${encodeURIComponent(providerRepoId)}/sync`,
       undefined,
       { method: "POST" },

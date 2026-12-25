@@ -11,14 +11,18 @@ import base64
 import hashlib
 import hmac
 import json
+import os
+import re
 import secrets
 import sqlite3
 import subprocess
+import threading
 import time
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, Field
 
@@ -269,22 +273,101 @@ class RepoRegistration:
     clone_url: str | None = None
 
 
+def local_development() -> bool:
+    if os.getenv("STRATUM_DEV_MODE") != "1":
+        return False
+    origin = os.getenv("STRATUM_PUBLIC_URL", "").strip()
+    if not origin:
+        return True
+    try:
+        parts = urlsplit(origin)
+        return parts.scheme in {"http", "https"} and parts.hostname in {
+            "localhost",
+            "127.0.0.1",
+            "::1",
+        }
+    except ValueError:
+        return False
+
+
+def check_repository_source(identifier: str, branch: str | None, url: str | None) -> None:
+    if not re.fullmatch(r"[0-9]{1,24}", identifier):
+        raise ValueError("Expected a numeric GitHub repository ID")
+    if branch is not None and (
+        not re.fullmatch(r"[\w][\w./-]*", branch)
+        or ".." in branch
+        or branch.endswith(("/", "."))
+        or "//" in branch
+    ):
+        raise ValueError("Invalid default branch")
+    if url is not None:
+        if local_development() and Path(url).is_absolute() and Path(url).is_dir():
+            return
+        if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+/?", url) or any(
+            v in {".", ".."} for v in url.split("/")
+        ):
+            raise ValueError("Expected an HTTPS GitHub repository")
+
+
 class HostedStore:
     """SQLite metadata store for local hosted-MVP demos."""
 
     def __init__(self, db_path: Path | str) -> None:
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
-        self._conn.row_factory = sqlite3.Row
-        # The background sync worker opens its own connection to the same file;
-        # a busy timeout lets writers wait out a transient lock instead of
-        # raising "database is locked".
-        self._conn.execute("PRAGMA busy_timeout = 5000")
+        self._local = threading.local()
+        self._lock = threading.RLock()
+        self._connections: list[sqlite3.Connection] = []
+        self._closed = False
+        self._conn.execute("PRAGMA journal_mode=WAL")
         self._migrate()
+        self._conn.execute(
+            "CREATE TABLE IF NOT EXISTS oauth_states (state TEXT PRIMARY KEY, expires REAL NOT NULL)"
+        )
+        self._conn.commit()
+
+    @property
+    def _conn(self) -> sqlite3.Connection:
+        # FastAPI sync handlers and the background worker never share transactions.
+        with self._lock:
+            if self._closed:
+                raise RuntimeError("Store closed")
+            conn: sqlite3.Connection | None = getattr(self._local, "connection", None)
+            if conn is None:
+                conn = sqlite3.connect(self.db_path, check_same_thread=False, timeout=5)
+                conn.row_factory = sqlite3.Row
+                conn.execute("PRAGMA busy_timeout=5000")
+                conn.execute("PRAGMA synchronous=NORMAL")
+                self._connections.append(conn)
+                self._local.connection = conn
+            return conn
 
     def close(self) -> None:
-        self._conn.close()
+        with self._lock:
+            self._closed = True
+            for conn in self._connections:
+                conn.close()
+            self._connections.clear()
+
+    def reserve_login(self, state: str, now: float, limit: int) -> bool:
+        with self._conn as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("DELETE FROM oauth_states WHERE expires<=?", (now,))
+            if int(conn.execute("SELECT COUNT(*) FROM oauth_states").fetchone()[0]) >= limit:
+                return False
+            conn.execute(
+                "INSERT INTO oauth_states VALUES (?,?)",
+                (hashlib.sha256(state.encode()).hexdigest(), now + 600),
+            )
+            return True
+
+    def consume_login(self, state: str, now: float) -> bool:
+        with self._conn as conn:
+            cursor = conn.execute(
+                "DELETE FROM oauth_states WHERE state=? AND expires>?",
+                (hashlib.sha256(state.encode()).hexdigest(), now),
+            )
+            return cursor.rowcount == 1
 
     def _ensure_column(self, table: str, column: str, ddl: str) -> None:
         rows = self._conn.execute(f"PRAGMA table_info({table})").fetchall()
@@ -627,12 +710,16 @@ class HostedStore:
         )
         if row is None:
             return None
-        self._conn.execute(
-            "UPDATE tokens SET last_used_at = ? WHERE id = ?",
-            (_now_ms(), row["id"]),
-        )
-        self._conn.commit()
+        now = _now_ms()
+        if row["last_used_at"] is None or now - int(row["last_used_at"]) >= 60000:
+            with self._conn as conn:
+                conn.execute(
+                    "UPDATE tokens SET last_used_at=? WHERE id=? AND (last_used_at IS NULL OR last_used_at<=?)",
+                    (now, row["id"], now - 60000),
+                )
         record = self.get_token(str(row["id"]))
+        if record.revoked_at is not None:
+            return None
         if record.subject_type == "team":
             return HostedPrincipal(token=record, team_id=record.subject_id)
         repo = self.get_repo(record.subject_id)
@@ -735,10 +822,12 @@ class HostedStore:
         team = self.get_team(team_slug)
         now = _now_ms()
         existing = self._conn.execute(
-            "SELECT id FROM github_installations WHERE installation_id = ?",
+            "SELECT id,team_id FROM github_installations WHERE installation_id = ?",
             (installation_id,),
         ).fetchone()
         if existing:
+            if existing["team_id"] != team.id:
+                raise PermissionError("Installation already belongs to another team")
             installation_pk = str(existing["id"])
             self._conn.execute(
                 """
@@ -829,13 +918,16 @@ class HostedStore:
         clone_url: str | None = None,
         local_path: str | None = None,
     ) -> GitHubRepository:
+        check_repository_source(provider_repo_id, default_branch, clone_url)
         installation = self.get_github_installation(installation_id)
         now = _now_ms()
         existing = self._conn.execute(
-            "SELECT id FROM github_repositories WHERE provider_repo_id = ?",
+            "SELECT id,installation_id FROM github_repositories WHERE provider_repo_id = ?",
             (provider_repo_id,),
         ).fetchone()
         if existing:
+            if existing["installation_id"] != installation.id:
+                raise PermissionError("Repository already belongs to another installation")
             repo_pk = str(existing["id"])
             self._conn.execute(
                 """
@@ -987,19 +1079,25 @@ class HostedStore:
         root = (
             Path(checkout_root) if checkout_root is not None else self.db_path.parent / "checkouts"
         )
+        check_repository_source(provider_repo_id, github_repo.default_branch, github_repo.clone_url)
+        root = root.resolve()
         target = root / provider_repo_id
+        if target.is_symlink() or not target.resolve().is_relative_to(root):
+            raise ValueError("Invalid checkout directory")
         root.mkdir(parents=True, exist_ok=True)
         action = "updated"
         if (target / ".git").is_dir():
             self._run_git(["fetch", "--all", "--prune"], cwd=target)
             if github_repo.default_branch:
-                self._run_git(["checkout", github_repo.default_branch], cwd=target)
+                self._run_git(["checkout", github_repo.default_branch, "--"], cwd=target)
             self._run_git(["pull", "--ff-only"], cwd=target)
         else:
             action = "cloned"
-            self._run_git(["clone", "--depth", "1", github_repo.clone_url, str(target)], cwd=root)
+            self._run_git(
+                ["clone", "--depth", "1", "--", github_repo.clone_url, str(target)], cwd=root
+            )
             if github_repo.default_branch:
-                self._run_git(["checkout", github_repo.default_branch], cwd=target)
+                self._run_git(["checkout", github_repo.default_branch, "--"], cwd=target)
         now = _now_ms()
         self._conn.execute(
             """
@@ -1027,7 +1125,12 @@ class HostedStore:
 
     def _run_git(self, args: list[str], *, cwd: Path) -> None:
         result = subprocess.run(
-            ["git", *args],
+            ["git", "-c", "http.followRedirects=false", *args],
+            env={
+                **os.environ,
+                "GIT_ALLOW_PROTOCOL": "https:file" if local_development() else "https",
+                "GIT_TERMINAL_PROMPT": "0",
+            },
             cwd=cwd,
             capture_output=True,
             text=True,
@@ -1481,7 +1584,7 @@ class HostedStore:
                 "languages": {},
                 "kinds": {},
             }
-        store = GraphStore(graph_db)
+        store = GraphStore(graph_db, read_only=True)
         try:
             base = store.get_stats()
             return {

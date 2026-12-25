@@ -89,22 +89,25 @@ export default function HostedPage() {
     return list.find((repo) => repo.id === selectedRepoId) ?? list[0] ?? null;
   }, [repos.data?.repos, selectedRepoId]);
 
+  // A queued response precedes publication. Refresh details on completion.
+  const revision = [selectedRepo?.id, selectedRepo?.last_sync_status, selectedRepo?.last_indexed_at];
+  const syncing = !!selectedRepo && IN_PROGRESS_SYNC_STATUSES.includes(selectedRepo.last_sync_status);
   const events = useQuery({
-    queryKey: ["hosted", "events", selectedRepo?.id],
+    queryKey: ["hosted", "events", ...revision],
     queryFn: () => hostedApi.syncEvents(selectedRepo!.id),
     enabled: !!selectedRepo,
     retry: false,
   });
 
   const stats = useQuery({
-    queryKey: ["hosted", "stats", selectedRepo?.id],
+    queryKey: ["hosted", "stats", ...revision],
     queryFn: () => hostedApi.repoStats(selectedRepo!.id),
     enabled: !!selectedRepo,
     retry: false,
   });
 
   const evalResult = useQuery({
-    queryKey: ["hosted", "eval", selectedRepo?.id],
+    queryKey: ["hosted", "eval", ...revision],
     queryFn: () => hostedApi.latestEval(selectedRepo!.id),
     enabled: !!selectedRepo,
     retry: false,
@@ -457,7 +460,7 @@ export default function HostedPage() {
                     <Button
                       size="sm"
                       onClick={() => syncRepo.mutate(selectedRepo)}
-                      disabled={syncRepo.isPending}
+                      disabled={syncRepo.isPending || syncing}
                     >
                       <Icon name="refresh" size={12} /> Sync
                     </Button>

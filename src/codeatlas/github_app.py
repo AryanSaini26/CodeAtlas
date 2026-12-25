@@ -89,9 +89,9 @@ def load_github_app_config() -> GitHubAppConfig:
 
 
 def verify_github_signature(payload: bytes, signature: str | None, secret: str | None) -> bool:
-    """Verify GitHub's X-Hub-Signature-256 header when a secret is configured."""
+    """Verify GitHub's X-Hub-Signature-256 header and require a configured secret."""
     if not secret:
-        return True
+        return False
     if not signature or not signature.startswith("sha256="):
         return False
     expected = "sha256=" + hmac.new(secret.encode(), payload, hashlib.sha256).hexdigest()
@@ -178,7 +178,7 @@ def mint_installation_token(
         import jwt
     except ImportError as exc:  # pragma: no cover - exercised via env without extra
         raise RuntimeError(
-            "PyJWT is required to mint GitHub installation tokens; install codeatlas[hosted]"
+            "PyJWT is required to mint GitHub installation tokens; install stratum-investigator[hosted]"
         ) from exc
 
     now = int(time.time())

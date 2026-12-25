@@ -113,6 +113,7 @@ def test_stored_token_hash_uses_scrypt(tmp_path: Path) -> None:
         store.close()
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_github_activation_clones_when_no_local_path(tmp_path: Path) -> None:
     store = HostedStore(tmp_path / "hosted.db")
     try:
@@ -268,6 +269,7 @@ def test_repo_freshness_detects_new_commits(tmp_path: Path) -> None:
         store.close()
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_seed_demo_repo_issues_readonly_repo_token(tmp_path: Path) -> None:
     source = _git_repo(tmp_path / "source")
     store = HostedStore(tmp_path / "hosted.db")
@@ -435,6 +437,7 @@ def test_sync_worker_runs_job_off_thread_and_marks_ready(tmp_path: Path) -> None
         reopened.close()
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_github_sync_clones_checkout_and_indexes(tmp_path: Path) -> None:
     store = HostedStore(tmp_path / "hosted.db")
     try:

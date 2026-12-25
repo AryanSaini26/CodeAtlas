@@ -79,7 +79,7 @@ def db_path(tmp_path: Path) -> Path:
 
 @pytest.fixture
 def client(db_path: Path) -> TestClient:
-    app = create_app(db_path=db_path)
+    app = create_app(db_path=db_path, allowed_root=db_path.parent)
     return TestClient(app)
 
 
@@ -327,12 +327,14 @@ def test_hosted_repo_registration_rejects_missing_path(tmp_path: Path, db_path: 
 
 @pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_github_activation_and_push_webhook_sync(
+    monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
     db_path: Path,
 ) -> None:
     repo_path = tmp_path / "repo"
     repo_path.mkdir()
     (repo_path / "app.py").write_text("def greet(name: str) -> str:\n    return f'hi {name}'\n")
+    monkeypatch.setenv("STRATUM_GITHUB_WEBHOOK_SECRET", "fixture")
     app = create_app(db_path=db_path, hosted_db_path=tmp_path / "hosted.db")
     client = TestClient(app)
     token = client.post("/api/hosted/v1/dev/bootstrap").json()["token"]
@@ -392,7 +394,14 @@ def test_hosted_github_activation_and_push_webhook_sync(
     }
     webhook = client.post(
         "/api/hosted/v1/github/webhook",
-        headers={"X-GitHub-Event": "push", "X-GitHub-Delivery": "delivery-1"},
+        headers={
+            "X-GitHub-Event": "push",
+            "X-GitHub-Delivery": "delivery-1",
+            "X-Hub-Signature-256": "sha256="
+            + hmac.new(
+                b"fixture", json.dumps(payload, separators=(",", ":")).encode(), hashlib.sha256
+            ).hexdigest(),
+        },
         json=payload,
     )
     # Webhook returns fast: the sync is queued on the background worker.
@@ -412,7 +421,14 @@ def test_hosted_github_activation_and_push_webhook_sync(
     # A redelivery of the same X-GitHub-Delivery is a no-op (idempotent).
     duplicate = client.post(
         "/api/hosted/v1/github/webhook",
-        headers={"X-GitHub-Event": "push", "X-GitHub-Delivery": "delivery-1"},
+        headers={
+            "X-GitHub-Event": "push",
+            "X-GitHub-Delivery": "delivery-1",
+            "X-Hub-Signature-256": "sha256="
+            + hmac.new(
+                b"fixture", json.dumps(payload, separators=(",", ":")).encode(), hashlib.sha256
+            ).hexdigest(),
+        },
         json=payload,
     )
     assert duplicate.json()["status"] == "duplicate"
@@ -543,6 +559,7 @@ def test_hosted_webhook_rate_limited(
     # One request per installation, no refill, so the second is rejected.
     monkeypatch.setenv("STRATUM_WEBHOOK_RATE_CAPACITY", "1")
     monkeypatch.setenv("STRATUM_WEBHOOK_RATE_REFILL", "0")
+    monkeypatch.setenv("STRATUM_GITHUB_WEBHOOK_SECRET", "fixture")
     app = create_app(db_path=db_path, hosted_db_path=tmp_path / "hosted.db")
     client = TestClient(app)
     payload = {"installation": {"id": 555}, "zen": "ping"}
@@ -550,14 +567,28 @@ def test_hosted_webhook_rate_limited(
     first = client.post(
         "/api/hosted/v1/github/webhook",
         json=payload,
-        headers={"X-GitHub-Event": "ping", "X-GitHub-Delivery": "d1"},
+        headers={
+            "X-GitHub-Event": "ping",
+            "X-GitHub-Delivery": "d1",
+            "X-Hub-Signature-256": "sha256="
+            + hmac.new(
+                b"fixture", json.dumps(payload, separators=(",", ":")).encode(), hashlib.sha256
+            ).hexdigest(),
+        },
     )
     assert first.status_code == 200
 
     second = client.post(
         "/api/hosted/v1/github/webhook",
         json=payload,
-        headers={"X-GitHub-Event": "ping", "X-GitHub-Delivery": "d2"},
+        headers={
+            "X-GitHub-Event": "ping",
+            "X-GitHub-Delivery": "d2",
+            "X-Hub-Signature-256": "sha256="
+            + hmac.new(
+                b"fixture", json.dumps(payload, separators=(",", ":")).encode(), hashlib.sha256
+            ).hexdigest(),
+        },
     )
     assert second.status_code == 429
     assert second.headers["Retry-After"] == "1"

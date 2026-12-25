@@ -8,10 +8,11 @@ import time
 from contextlib import closing
 from pathlib import Path
 
+from workspace_search import build, search
+
 from codeatlas.config import CodeAtlasConfig
 from codeatlas.graph.store import GraphStore
 from codeatlas.indexer import RepoIndexer, console
-from workspace_search import build, search
 
 POETRY = "2ff8206a5117bd6cc945eb024426497224580d87"
 

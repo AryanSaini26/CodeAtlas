@@ -2,10 +2,11 @@
 
 import sqlite3
 from contextlib import closing
-from workspace_search import build
+
 from context_pack import encode, retrieve
 from issue_search import locate
 from syntax_windows import adaptive
+from workspace_search import build
 
 with closing(sqlite3.connect(":memory:")) as db:
     main = ("0:app/x.py", b"from pkg.y import load_data\ndef run(): return load_data()")

@@ -12,7 +12,7 @@ import tracemalloc
 from contextlib import closing
 from pathlib import Path
 
-from issue_search import PATH, _query, SQL, locate
+from issue_search import PATH, SQL, _query, locate
 from workspace_search import build, snapshot
 
 HERE = Path(__file__).parent

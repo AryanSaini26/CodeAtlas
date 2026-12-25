@@ -4,6 +4,8 @@
 
 **[Try three real fixes in your browser](https://aryansaini26.github.io/CodeAtlas/try/)** · [Download the portable Python CLI](https://aryansaini26.github.io/CodeAtlas/try/#local)
 
+On [680 SWE-bench issues](https://github.com/AryanSaini26/CodeAtlas/actions/runs/51716163019/job/159873196493), the optional definition ranker put a changed file first on **390 of 680** reports. The default ranked 367 first and weighted BM25 ranked 319 first. The optional strategy gained 38 first hits and lost 15 against the default.
+
 Pick a file before seeing the patch. Compare the leads when they disagree, then try a bug in your own repository.
 
 **[Compare file rankings in the lab](https://aryansaini.dev/lab/?project=stratum)** on 100 historical fixes. Try a one-file inspection budget, then expand to five and check the original patch.
@@ -149,7 +151,7 @@ Completion-only timings can favor a tool that fails on hard tasks. Report both c
 
 ## What if the code changes during a search?
 
-**60.6% less indexing time** · Replaying 1,000 historical file operations from Poetry took 18.046 seconds with incremental graph updates and 45.830 seconds with full rebuilds. Both produced the same graph at all 100 checkpoints. [Inspect the comparison](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337208/job/157098380181) · [Method and limitations](EXPERIMENTS.md)
+**52.4% less indexing time** · Replaying 1,000 historical file operations from Poetry took 16.9 seconds with incremental graph updates and 35.6 seconds with full rebuilds. Both produced the same graph at all 100 checkpoints. [Inspect the comparison](https://github.com/AryanSaini26/CodeAtlas/actions/runs/51716163019/job/159871613423) · [Method and limitations](EXPERIMENTS.md)
 
 **[Replay a commit between reads](https://aryansaini.dev/demo/stratum/#reliability)** · A reader could report zero files and one Python file when a writer committed between two queries. The file-backed API now uses one SQLite snapshot per response. [See the regression tests](tests/test_api/test_reindex_isolation.py) and [CI results](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337273/job/157098380393).
 
@@ -177,8 +179,18 @@ On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerS
 
 [Full experiment archive](EXPERIMENTS.md) · [Architecture and configuration](PROJECT_REFERENCE.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
+### Operate the hosted service
+
+Use a writable volume owned by UID 10001 at `/data`. Migrate ownership before starting the non-root image with a pre-existing volume. The hosted service exposes `/api/hosted/v1` and `/health`. Run the single-repository API separately and restrict its root with `STRATUM_REPO_ROOT`. MCP file reads default to the current working directory.
+
+Use `X-Stratum-Admin` with `STRATUM_ADMIN_TOKEN` for hosted metrics. With no admin token, that endpoint is disabled. Keep local development mode off on shared deployments. GitHub setup waits for a signed installation event. Provide the webhook secret before installing the app. A manual hosted sync queues work, so poll its status before fetching a graph. SQLite state, worktrees and graphs must stay together on persistent storage.
+
 ### Back up an active graph
 
 Run `codeatlas backup snapshots/today.db --db .codeatlas/graph.db --timeout 60` after creating the snapshots directory. The CLI copies committed SQLite pages, including the active write-ahead log, into a temporary database. It validates the graph schema, foreign keys, SQLite integrity and full-text index against symbol contents before publishing to a new path. Existing files are never overwritten. The destination filesystem must support hard links. The timeout covers the copy phase.
 
 Check a saved graph with `codeatlas doctor --check db --db snapshots/today.db --json`. This quick check opens the graph read-only without installing missing tables or triggers. Errors return exit status 1 in both text and JSON modes. For recovery, point a new process at a working copy of the snapshot, run a known search and compare the reported counts before switching readers. Keep backups outside the indexed tree. Repository files, configuration and optional vector indexes need separate copies.
+
+## Architecture decisions
+
+[SQLite reads](docs/adr/001-storage.md) · [Index publication](docs/adr/002-index-publication.md) · [Hosted access](docs/adr/003-hosted-boundary.md) · [Capacity limits](docs/adr/004-capacity.md)

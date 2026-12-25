@@ -9,6 +9,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from codeatlas.github_app import (
     PR_BOT_MARKER,
     GitHubAppConfig,
@@ -85,7 +87,7 @@ def test_github_signature_validation() -> None:
 
     assert verify_github_signature(payload, f"sha256={digest}", secret)
     assert not verify_github_signature(payload, "sha256=wrong", secret)
-    assert verify_github_signature(payload, None, None)
+    assert not verify_github_signature(payload, None, None)
 
 
 def test_parse_webhook_payload_rejects_non_object() -> None:
@@ -204,6 +206,7 @@ def _push_payload(provider_repo_id: int, clone_url: str) -> dict:
     }
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_push_webhook_dedupes_redelivered_delivery_id(tmp_path: Path) -> None:
     store = HostedStore(tmp_path / "hosted.db")
     try:

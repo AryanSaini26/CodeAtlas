@@ -26,7 +26,10 @@ def test_reads_and_duplicate_submissions_during_reindex(tmp_path: Path) -> None:
 
     path = "/api/v1/reindex"
     params = {"repo_path": str(root), "incremental": "false"}
-    with TestClient(create_app(tmp_path / "graph.db")) as client, ThreadPoolExecutor(2) as pool:
+    with (
+        TestClient(create_app(tmp_path / "graph.db", allowed_root=tmp_path)) as client,
+        ThreadPoolExecutor(2) as pool,
+    ):
         with patch.object(GraphStore, "resolve_imports", hold):
             work = pool.submit(client.post, path, params=params)
             try:

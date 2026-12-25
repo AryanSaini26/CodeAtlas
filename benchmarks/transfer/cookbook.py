@@ -7,11 +7,12 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from measure import HERE, bind_gold, measure
+
 from codeatlas.config import CodeAtlasConfig
 from codeatlas.graph.store import GraphStore
 from codeatlas.indexer import RepoIndexer
 from codeatlas.search.embeddings import SemanticIndex
-from measure import HERE, bind_gold, measure
 
 
 def main():

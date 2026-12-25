@@ -26,7 +26,7 @@ Use one writer per database and a separate connection for readers. Discovery and
 
 ## Will the index still be right after a rename?
 
-I replayed **1,000 historical file operations** in 100 batches from Poetry. The incremental graph matched a fresh rebuild at every checkpoint. Updating the index took **18.046 seconds** in total versus **45.830 seconds** for rebuilding. A separate WAL reader retained the previous revision until it ended its snapshot. [Compare all 100 batches](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337208/job/157098380181).
+I replayed **1,000 historical file operations** in 100 batches from Poetry. The incremental graph matched a fresh rebuild at every checkpoint. Updating the index took **16.9 seconds** in total versus **35.6 seconds** for rebuilding. A separate WAL reader retained the previous revision until it ended its snapshot. [Compare all 100 batches](https://github.com/AryanSaini26/CodeAtlas/actions/runs/51716163019/job/159871613423).
 
 In a [separate scale test](https://github.com/AryanSaini26/CodeAtlas/actions/runs/50894337208/job/157098380228), uncached queries over **5,019,009 lines** took **110.58 ms at p95**. The ranking study measures whether the right file appears, while this test measures lookup time.
 

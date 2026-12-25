@@ -27,6 +27,18 @@ class ChangeImpact:
     affected_files: list[str] = field(default_factory=list)
 
 
+def _check_ref(value: str) -> str:
+    if (
+        not value
+        or value.startswith("-")
+        or ".." in value
+        or ":" in value
+        or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in value)
+    ):
+        raise ValueError("Invalid Git ref")
+    return value
+
+
 def get_git_changed_files(repo_path: Path, ref: str = "HEAD", staged: bool = False) -> list[str]:
     """Get list of changed files from git.
 
@@ -42,7 +54,7 @@ def get_git_changed_files(repo_path: Path, ref: str = "HEAD", staged: bool = Fal
             # Show both staged and unstaged changes vs HEAD
             cmd = ["git", "diff", "HEAD", "--name-only", "--diff-filter=ACMR"]
         else:
-            cmd = ["git", "diff", ref, "--name-only", "--diff-filter=ACMR"]
+            cmd = ["git", "diff", _check_ref(ref), "--name-only", "--diff-filter=ACMR"]
 
         result = subprocess.run(
             cmd,
@@ -62,7 +74,7 @@ def get_git_diff_lines(repo_path: Path, file_path: str, ref: str = "HEAD") -> li
     Returns a list of line numbers (1-indexed) that were added or modified.
     """
     try:
-        cmd = ["git", "diff", ref, "-U0", "--", file_path]
+        cmd = ["git", "diff", _check_ref(ref), "-U0", "--", file_path]
         result = subprocess.run(
             cmd,
             cwd=repo_path,
@@ -165,7 +177,7 @@ def get_file_at_ref(repo_path: Path, ref: str, file_path: str) -> str | None:
     """
     try:
         result = subprocess.run(
-            ["git", "show", f"{ref}:{file_path}"],
+            ["git", "show", f"{_check_ref(ref)}:{file_path}", "--"],
             cwd=repo_path,
             capture_output=True,
             text=True,
@@ -193,7 +205,8 @@ def get_git_changed_files_range(
                 "diff",
                 "--name-only",
                 "--diff-filter=ACMRD",
-                f"{since_ref}..{until_ref}",
+                f"{_check_ref(since_ref)}..{_check_ref(until_ref)}",
+                "--",
             ],
             cwd=repo_path,
             capture_output=True,

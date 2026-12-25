@@ -49,7 +49,18 @@ def build_router(
     api_key: str | None = None,
     eval_report_path: Path | None = None,
     writer_path: Path | None = None,
+    allowed_root: Path | None = None,
 ) -> APIRouter:
+    root_dir = (allowed_root or Path.cwd()).resolve()
+
+    def confined(value: str) -> Path:
+        candidate = (root_dir / value).resolve()
+        if not candidate.is_relative_to(root_dir):
+            raise HTTPException(
+                status_code=400, detail={"error": "Outside repository root", "field": "repo_path"}
+            )
+        return candidate
+
     async def auth_dep(x_api_key: str | None = Header(default=None)) -> None:
         _check_auth(api_key, x_api_key)
 
@@ -279,7 +290,7 @@ def build_router(
         repo_path: str = Query(default="."),
         limit: int = Query(default=20, ge=1, le=_MAX_LIMIT),
     ) -> schemas.HotspotsResponse:
-        results = store.get_hotspots(repo_path, limit=_clamp_limit(limit))
+        results = store.get_hotspots(str(confined(repo_path)), limit=_clamp_limit(limit))
         return schemas.HotspotsResponse(
             count=len(results),
             hotspots=[schemas.HotspotEntry(**r) for r in results],
@@ -319,7 +330,7 @@ def build_router(
 
         try:
             result = await run_in_threadpool(
-                compute_symbol_diff, Path(repo_path), since_ref=since, until_ref=until
+                compute_symbol_diff, confined(repo_path), since_ref=since, until_ref=until
             )
         except Exception as exc:
             raise HTTPException(
@@ -344,7 +355,7 @@ def build_router(
         from codeatlas.config import CodeAtlasConfig
         from codeatlas.indexer import RepoIndexer
 
-        root = Path(repo_path).resolve()
+        root = confined(repo_path)
         if not root.is_dir():
             raise HTTPException(
                 status_code=400,

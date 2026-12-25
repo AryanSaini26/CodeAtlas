@@ -3,9 +3,11 @@
 import hashlib
 import os
 import stat
+import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import IO
 
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn
@@ -56,9 +58,10 @@ class RepoIndexer:
         root = self._config.repo_root
         if not root.is_dir():
             raise FileNotFoundError(root)
-        # Acquire the writer before reading the inventory. A competing writer
-        # must not invalidate the diff between discovery and publication.
-        with self._store.index_revision():
+        # Stage parser results before taking the writer. A concurrent publication
+        # invalidates our inventory, so never apply a stale diff over a newer root.
+        with tempfile.SpooledTemporaryFile(max_size=8 << 20, mode="w+b") as staged:
+            revision = self._store.data_version()
             files = self._discover_files()
             tracked = {Path(f.path): f.content_hash for f in self._store.list_files()}
             removed = [p for p in tracked.keys() - set(files) if p.is_relative_to(root)]
@@ -74,14 +77,28 @@ class RepoIndexer:
                     if tracked.get(path) == digest and str(path) not in legacy:
                         continue
                 changed.append(path)
-            for path in removed:
-                self._store.delete_file(str(path))
-            stats = self._index_files(changed, label="Full index" if full else "Incremental index")
+            stats = self._index_files(
+                changed, stage=staged, label="Full index" if full else "Incremental index"
+            )
             if stats["errors"]:
                 raise RuntimeError(f"Index revision aborted after {stats['errors']} parse errors")
-            if resolve and (full or changed or removed):
-                self._store.reset_targets()
-                self._store.resolve_imports()
+            staged.seek(0)
+            with self._store.index_revision():
+                if self._store.data_version() != revision:
+                    raise RuntimeError("Graph changed during indexing. Retry the index.")
+                for path in removed:
+                    self._store.delete_file(str(path))
+                batch: list[ParseResult] = []
+                for raw in staged:
+                    batch.append(ParseResult.model_validate_json(raw))
+                    if len(batch) >= 50:
+                        self._store.upsert_batch(batch)
+                        batch.clear()
+                if batch:
+                    self._store.upsert_batch(batch)
+                if resolve and (full or changed or removed):
+                    self._store.reset_targets()
+                    self._store.resolve_imports()
             if removed:
                 stats["removed"] = len(removed)
         return stats
@@ -114,7 +131,9 @@ class RepoIndexer:
                     result.append(path)
         return sorted(result)
 
-    def _index_files(self, files: list[Path], label: str, batch_size: int = 50) -> dict[str, int]:
+    def _index_files(
+        self, files: list[Path], label: str, batch_size: int = 50, *, stage: IO[bytes] | None = None
+    ) -> dict[str, int]:
         stats: dict[str, int] = {"parsed": 0, "skipped": 0, "errors": 0}
         start = time.monotonic()
         batch: list[ParseResult] = []
@@ -124,7 +143,10 @@ class RepoIndexer:
                 console.print(f"[red]Error parsing {path}: {err}[/red]")
                 stats["errors"] += 1
             elif result is not None:
-                batch.append(result)
+                if stage is None:
+                    batch.append(result)
+                else:
+                    stage.write(result.model_dump_json().encode() + b"\n")
                 stats["parsed"] += 1
             else:
                 stats["skipped"] += 1
