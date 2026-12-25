@@ -790,7 +790,8 @@ def test_get_file_content_not_found() -> None:
     assert "error" in result
 
 
-def test_get_file_content_full_file(tmp_path: Any) -> None:
+def test_get_file_content_full_file(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STRATUM_REPO_ROOT", str(tmp_path))
     f = tmp_path / "hello.py"
     f.write_text("def foo():\n    return 1\n")
     result = json.loads(get_file_content(str(f)))
@@ -800,7 +801,8 @@ def test_get_file_content_full_file(tmp_path: Any) -> None:
     assert result["end_line"] == 2
 
 
-def test_get_file_content_line_range(tmp_path: Any) -> None:
+def test_get_file_content_line_range(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STRATUM_REPO_ROOT", str(tmp_path))
     f = tmp_path / "multi.py"
     f.write_text("line1\nline2\nline3\nline4\nline5\n")
     result = json.loads(get_file_content(str(f), start_line=2, end_line=4))
@@ -809,7 +811,8 @@ def test_get_file_content_line_range(tmp_path: Any) -> None:
     assert result["end_line"] == 4
 
 
-def test_get_file_content_start_only(tmp_path: Any) -> None:
+def test_get_file_content_start_only(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STRATUM_REPO_ROOT", str(tmp_path))
     f = tmp_path / "code.py"
     f.write_text("a\nb\nc\n")
     result = json.loads(get_file_content(str(f), start_line=2))
@@ -817,7 +820,10 @@ def test_get_file_content_start_only(tmp_path: Any) -> None:
     assert "c" in result["content"]
 
 
-def test_get_file_content_file_path_in_result(tmp_path: Any) -> None:
+def test_get_file_content_file_path_in_result(
+    tmp_path: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("STRATUM_REPO_ROOT", str(tmp_path))
     f = tmp_path / "src.py"
     f.write_text("x = 1\n")
     result = json.loads(get_file_content(str(f)))

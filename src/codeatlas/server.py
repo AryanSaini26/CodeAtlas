@@ -1,6 +1,7 @@
 """MCP server exposing CodeAtlas knowledge graph tools."""
 
 import json
+import os
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -64,7 +65,7 @@ def _validation_error(field: str, message: str, value: Any = None) -> str:
 
 def _validate_limit(limit: int, field: str = "limit") -> int | str:
     """Clamp a limit to [1, 500]. Returns the int, or a JSON error string."""
-    if not isinstance(limit, int) or limit < 1:
+    if type(limit) is not int or limit < 1:
         return _validation_error(field, f"{field} must be a positive integer", limit)
     return min(limit, _MAX_LIMIT)
 
@@ -160,6 +161,9 @@ def trace_call_chain(symbol_name: str, max_depth: int = 5) -> str:
 
     Shows what functions/methods are called transitively.
     """
+    if type(max_depth) is not int or max_depth < 1:
+        return _validation_error("max_depth", "Invalid max_depth", max_depth)
+    max_depth = min(max_depth, 32)
     store = get_store()
     matches = store.find_symbols_by_name(symbol_name)
     if not matches:
@@ -183,6 +187,9 @@ def get_impact_analysis(symbol_name: str, max_depth: int = 5) -> str:
 
     Traces reverse dependencies to find all callers/importers.
     """
+    if type(max_depth) is not int or max_depth < 1:
+        return _validation_error("max_depth", "Invalid max_depth", max_depth)
+    max_depth = min(max_depth, 32)
     store = get_store()
     matches = store.find_symbols_by_name(symbol_name)
     if not matches:
@@ -270,6 +277,9 @@ def get_agent_context(
     The pack includes matching symbols, incoming/outgoing relationships with
     confidence labels, and compact file summaries.
     """
+    if type(budget_tokens) is not int or budget_tokens < 1:
+        return _validation_error("budget_tokens", "Invalid budget_tokens", budget_tokens)
+    budget_tokens = min(budget_tokens, 32768)
     if not isinstance(query, str) or not query.strip():
         return _validation_error("query", "query must be a non-empty string", query)
     if budget_tokens < 128:
@@ -357,6 +367,8 @@ def list_symbols_by_kind(
         limit: Maximum number of results per page (default 100, max 500)
         offset: Number of results to skip for pagination (default 0)
     """
+    if type(offset) is not int or offset < 0:
+        return _validation_error("offset", "Invalid offset", offset)
     validated = _validate_kind(kind)
     if validated.startswith("{"):
         return validated
@@ -495,6 +507,9 @@ def analyze_complexity(limit: int = 20) -> str:
     Returns the most connected symbols (highest in-degree + out-degree),
     which are the most critical and potentially most complex parts of the codebase.
     """
+    if type(limit) is not int or limit < 1:
+        return _validation_error("limit", "Invalid limit", limit)
+    limit = min(limit, 500)
     store = get_store()
     centrality = store.get_symbol_centrality(limit=limit)
     return json.dumps(
@@ -515,6 +530,9 @@ def find_path_between_symbols(source: str, target: str, max_depth: int = 10) -> 
         target: Name of the destination symbol
         max_depth: Maximum path length to search
     """
+    if type(max_depth) is not int or max_depth < 1:
+        return _validation_error("max_depth", "Invalid max_depth", max_depth)
+    max_depth = min(max_depth, 32)
     store = get_store()
     src_matches = store.find_symbols_by_name(source)
     tgt_matches = store.find_symbols_by_name(target)
@@ -556,6 +574,9 @@ def get_file_coupling(limit: int = 20) -> str:
     Returns file pairs ranked by how many relationships exist between them.
     High coupling between files may indicate they should be merged or refactored.
     """
+    if type(limit) is not int or limit < 1:
+        return _validation_error("limit", "Invalid limit", limit)
+    limit = min(limit, 500)
     store = get_store()
     coupling = store.get_file_coupling(limit=limit)
     return json.dumps(
@@ -579,6 +600,9 @@ def get_change_impact(repo_path: str = ".", ref: str = "HEAD", max_depth: int = 
         ref: Git ref to diff against (default: HEAD for uncommitted changes)
         max_depth: How deep to trace reverse dependencies
     """
+    if type(max_depth) is not int or max_depth < 1:
+        return _validation_error("max_depth", "Invalid max_depth", max_depth)
+    max_depth = min(max_depth, 32)
     from pathlib import Path
 
     from codeatlas.git_integration import analyze_change_impact
@@ -621,6 +645,9 @@ def find_similar_code(query: str, limit: int = 10) -> str:
     Examples: "find all places where we handle authentication errors",
     "show me the database connection setup"
     """
+    if type(limit) is not int or limit < 1:
+        return _validation_error("limit", "Invalid limit", limit)
+    limit = min(limit, 500)
     store = get_store()
     sem = get_semantic_index()
     results = sem.search(query, store, limit=limit)
@@ -661,6 +688,9 @@ def find_by_decorator(
         file_filter: Optional path substring to restrict results (e.g. 'src/api/')
         limit: Maximum number of results to return
     """
+    if type(limit) is not int or limit < 1:
+        return _validation_error("limit", "Invalid limit", limit)
+    limit = min(limit, 500)
     store = get_store()
     results = store.find_symbols_by_decorator(decorator_name, file_filter=file_filter, limit=limit)
     return json.dumps(
@@ -700,6 +730,9 @@ def get_symbol_history(
         repo_path: Path to the git repository (default: current directory)
         max_commits: Maximum number of commits to return
     """
+    if type(max_commits) is not int or max_commits < 1:
+        return _validation_error("max_commits", "Invalid max_commits", max_commits)
+    max_commits = min(max_commits, 100)
     import subprocess
 
     store = get_store()
@@ -826,6 +859,9 @@ def get_hotspots(repo_path: str = ".", limit: int = 20) -> str:
         repo_path: Path to the git repository (default: current directory)
         limit: Maximum number of hotspot files to return
     """
+    if type(limit) is not int or limit < 1:
+        return _validation_error("limit", "Invalid limit", limit)
+    limit = min(limit, 500)
     store = get_store()
     hotspots = store.get_hotspots(repo_path=repo_path, limit=limit)
     return json.dumps(
@@ -863,6 +899,9 @@ def get_api_surface(file_filter: str | None = None, limit: int = 200) -> str:
         file_filter: Only include symbols from files matching this path prefix
         limit: Maximum number of symbols to return (default 200)
     """
+    if type(limit) is not int or limit < 1:
+        return _validation_error("limit", "Invalid limit", limit)
+    limit = min(limit, 500)
     store = get_store()
     symbols = store.get_api_surface(file_filter=file_filter, limit=limit)
     by_file: dict[str, list[dict[str, Any]]] = {}
@@ -872,7 +911,7 @@ def get_api_surface(file_filter: str | None = None, limit: int = 200) -> str:
                 "name": s.name,
                 "qualified_name": s.qualified_name,
                 "kind": s.kind.value,
-                "line": s.span.start.line,
+                "line": s.span.start.line + 1,
                 "signature": s.signature,
                 "docstring": s.docstring,
             }
@@ -906,11 +945,20 @@ def get_file_content(
         start_line: First line to return (1-indexed, inclusive)
         end_line: Last line to return (1-indexed, inclusive)
     """
-    path = Path(file_path)
-    if not path.exists():
-        return json.dumps({"error": f"File not found: {file_path}"})
+    if start_line is not None and (type(start_line) is not int or start_line < 1):
+        return _validation_error("start_line", "Invalid start_line", start_line)
+    if end_line is not None and (type(end_line) is not int or end_line < 1):
+        return _validation_error("end_line", "Invalid end_line", end_line)
+    root = Path(os.environ.get("STRATUM_REPO_ROOT") or Path.cwd()).resolve()
     try:
-        content = path.read_text(errors="replace")
+        path = (root / file_path).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            return _validation_error("file_path", "File not found in repository")
+        with path.open("rb") as source:
+            raw = source.read((1 << 20) + 1)
+        if len(raw) > 1 << 20:
+            return _validation_error("file_path", "File exceeds 1 MiB")
+        content = raw.decode(errors="replace")
     except OSError as exc:
         return json.dumps({"error": str(exc)})
 
@@ -955,6 +1003,8 @@ def get_coverage_gaps(
         limit: Maximum number of symbols to return (default 100, max 500)
         offset: Number of symbols to skip before returning (default 0)
     """
+    if type(offset) is not int or offset < 0:
+        return _validation_error("offset", "Invalid offset", offset)
     validated_limit = _validate_limit(limit)
     if isinstance(validated_limit, str):
         return validated_limit
@@ -1007,6 +1057,9 @@ def get_symbol_context(symbol_name: str, context_lines: int = 5) -> str:
         symbol_name: Name of the symbol to look up
         context_lines: Extra lines to include before/after the symbol's span (default 5)
     """
+    if type(context_lines) is not int or context_lines < 0:
+        return _validation_error("context_lines", "Invalid context_lines", context_lines)
+    context_lines = min(context_lines, 100)
     store = get_store()
     matches = store.find_symbols_by_name(symbol_name)
     if not matches:
@@ -1074,6 +1127,9 @@ def find_usages(symbol_name: str, limit: int = 50) -> str:
         symbol_name: Name of the symbol to look up (partial matches supported)
         limit: Maximum number of usages to return (default 50)
     """
+    if type(limit) is not int or limit < 1:
+        return _validation_error("limit", "Invalid limit", limit)
+    limit = min(limit, 500)
     store = get_store()
     matches = store.find_symbols_by_name(symbol_name)
     if not matches:
@@ -1208,6 +1264,9 @@ def investigate_failure(issue: str, budget: int = 8192) -> str:
     """Rank Python files for a failure at HEAD in the server's working repository.
     Returns source to the requesting client. Calls and tests are name-based hints.
     """
+    if type(budget) is not int or budget < 1:
+        return _validation_error("budget", "Invalid budget", budget)
+    budget = min(budget, 32768)
     import sqlite3
     import tarfile
 

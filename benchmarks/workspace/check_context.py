@@ -1,6 +1,7 @@
 """Local budget, line alignment, revision, and CLI integration checks."""
 
 import json
+import runpy
 import sqlite3
 import subprocess
 import sys
@@ -8,6 +9,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from adaptive import report
 from context_eval import targets
 from context_pack import encode, pack, retrieve
 from workspace_search import build
@@ -85,8 +87,7 @@ with TemporaryDirectory() as d:
 print("Byte caps, exact alignment, ambiguous hunks, snapshot changes and 8 extensions passed")
 
 # Keep the executable smoke checks and the published paired counts together.
-import runpy
-from adaptive import report
+
 
 runpy.run_path(str(Path(__file__).with_name("check_adaptive.py")))
 report(Path(__file__).with_name("adaptive.csv"))

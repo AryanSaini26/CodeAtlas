@@ -862,3 +862,21 @@ def test_pagerank_ranking_kind_filter(graph_store: GraphStore) -> None:
     ranking = graph_store.get_pagerank_ranking(kind_filter="class")
     assert all(r["kind"] == "class" for r in ranking)
     assert any(r["name"] == "Widget" for r in ranking)
+
+
+def test_cycle_keeps_shortest_depth_and_closing_edge(graph_store: GraphStore) -> None:
+    a, b, c = ("test.py::" + name for name in "abc")
+    graph_store.upsert_parse_result(
+        _make_result(
+            symbols=[_make_symbol(name, line=i * 10) for i, name in enumerate("abc", 1)],
+            relationships=[
+                _make_relationship(a, b),
+                _make_relationship(b, c),
+                _make_relationship(c, a),
+            ],
+        )
+    )
+    for result in (graph_store.trace_call_chain(a, 100), graph_store.get_impact_analysis(a, 100)):
+        assert [r["depth"] for r in result] == [1, 2, 3]
+        assert {(r["source_id"], r["target_id"]) for r in result} == {(a, b), (b, c), (c, a)}
+    assert len(graph_store.trace_call_chain(a, 1)) == 1

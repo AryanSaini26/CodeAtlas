@@ -2,8 +2,8 @@
 
 import csv
 import io
-import random
 import json
+import random
 import re
 import sqlite3
 import subprocess

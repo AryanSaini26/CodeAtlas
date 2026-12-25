@@ -1,7 +1,7 @@
 """Smoke test traceback evidence, multi-repository identity, and stale reads."""
 import sqlite3
 
-from issue_search import locate
+from issue_search import locate, rankings, traceback_matches
 from workspace_search import build
 
 db = sqlite3.connect(":memory:")
@@ -20,7 +20,6 @@ else:
 assert not locate(db, "after", "place_order")
 db.close()
 
-from issue_search import traceback_matches
 
 db = sqlite3.connect(":memory:")
 files = [(p, b"") for p in ("0:src/orders/a.py", "1:orders/a.py", "2:src/a.py", "3:odd/a.py")]
@@ -75,7 +74,6 @@ with sqlite3.connect(":memory:") as db:
         raise AssertionError("stale fallback")
 db.close()
 
-from issue_search import rankings
 
 db = sqlite3.connect(":memory:")
 build(db, "signal", [

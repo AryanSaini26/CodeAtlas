@@ -70,7 +70,7 @@ api = ["fastapi>=0.110.0", "uvicorn>=0.20.0", "httpx>=0.27.0", "prometheus-clien
 observability = ["opentelemetry-api>=1.20.0"]
 hosted = ["pyjwt[crypto]>=2.8.0"]
 all = ["stratum-investigator[languages,mcp,search,webhook,api,hosted]"]
-dev = ["stratum-investigator[languages]", "pytest>=7.0.0", "pytest-cov>=4.0.0", "ruff>=0.1.0", "mypy>=1.0.0", "build>=1.0.0", "hypothesis>=6.0.0"]
+dev = ["numpy>=1.26","faiss-cpu>=1.7","stratum-investigator[languages,api,hosted,webhook,mcp]", "pytest>=7.0.0", "pytest-cov>=4.0.0", "ruff>=0.1.0", "mypy>=1.0.0", "build>=1.0.0", "hypothesis>=6.0.0"]
 
 [project.scripts]
 codeatlas = "codeatlas.cli:cli"

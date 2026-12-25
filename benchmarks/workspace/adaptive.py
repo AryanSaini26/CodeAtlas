@@ -7,11 +7,12 @@ from contextlib import closing
 from multiprocessing import Pool
 from pathlib import Path
 from sqlite3 import connect
+
 from context_eval import intersects, targets
 from context_pack import encode, pack
-from syntax_windows import adaptive
 from issue_search import rankings
-from workspace_search import snapshot, build
+from syntax_windows import adaptive
+from workspace_search import build, snapshot
 
 
 def evaluate(q):

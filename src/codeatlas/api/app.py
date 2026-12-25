@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import secrets
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -42,6 +43,7 @@ def create_app(
     api_key: str | None = None,
     static_dir: str | Path | None = None,
     hosted_db_path: str | Path | None = None,
+    allowed_root: str | Path | None = None,
 ) -> FastAPI:
     """Build a FastAPI app backed by a ``GraphStore``.
 
@@ -83,21 +85,24 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=allow_origins or ["*"],
-        allow_credentials=True,
+        allow_credentials=bool(allow_origins and "*" not in allow_origins),
         allow_methods=["GET", "POST"],
         allow_headers=["*"],
     )
 
-    eval_report_path = Path(db_path).parent / "eval" / "report.json"
-    app.include_router(
-        build_router(
-            store,
-            api_key=api_key,
-            eval_report_path=eval_report_path,
-            writer_path=None if str(db_path) == ":memory:" else Path(db_path).resolve(),
-        ),
-        prefix="/api/v1",
-    )
+    if hosted_store is None:
+        root = Path(allowed_root or os.getenv("STRATUM_REPO_ROOT") or Path.cwd()).resolve()
+        eval_report_path = Path(db_path).parent / "eval" / "report.json"
+        app.include_router(
+            build_router(
+                store,
+                api_key=api_key,
+                allowed_root=root,
+                eval_report_path=eval_report_path,
+                writer_path=None if str(db_path) == ":memory:" else Path(db_path).resolve(),
+            ),
+            prefix="/api/v1",
+        )
     if hosted_store is not None:
         from codeatlas.api.hosted_routes import build_hosted_router
 
@@ -127,10 +132,21 @@ def create_app(
         return {"status": "ok", "version": "1.1.0"}
 
     @app.get("/metrics", include_in_schema=False)
-    def metrics() -> Response:
+    def metrics(request: Request) -> Response:
+        admin = os.environ.get("STRATUM_ADMIN_TOKEN")
+        if hosted_store is not None and not admin:
+            return Response(status_code=404)
+        required = admin or api_key
+        header = "X-Stratum-Admin" if admin else "X-API-Key"
+        if required and not secrets.compare_digest(
+            request.headers.get(header, "").encode(), required.encode()
+        ):
+            return Response(status_code=401)
         exposition = observability.metrics_exposition()
         if exposition is None:
-            return Response("metrics unavailable (install codeatlas[api])", status_code=503)
+            return Response(
+                "metrics unavailable (install stratum-investigator[api])", status_code=503
+            )
         body, content_type = exposition
         return Response(content=body, media_type=content_type)
 

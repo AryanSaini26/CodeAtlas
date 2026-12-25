@@ -43,6 +43,8 @@ _RISKY_PATH_PARTS = {
 
 
 def _snippet(text: str, match: re.Match[str]) -> str:
+    if any(pattern.search(text) for _, pattern in _SECRET_PATTERNS):
+        return "[redacted]"
     start = max(0, match.start() - 32)
     end = min(len(text), match.end() + 32)
     return text[start:end].replace("\n", " ")[:160]

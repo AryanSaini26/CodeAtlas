@@ -24,11 +24,13 @@ WORKDIR /app
 COPY pyproject.toml README.md LICENSE ./
 COPY src/ ./src/
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir ".[all]"
+    && pip install --no-cache-dir ".[languages,api,hosted,mcp,webhook]"
 
 COPY --from=frontend /frontend/dist ./frontend/dist
 
 # SQLite metadata + per-repo graphs live on a persistent Fly volume at /data.
+RUN useradd --system --create-home --uid 10001 stratum && install -d -o stratum -g stratum /data
+USER stratum
 ENV PORT=8080
 EXPOSE 8080
 

@@ -347,3 +347,23 @@ def test_index_full_with_workers_parallel(sample_repo: Path) -> None:
     rows = store._conn.execute("SELECT name FROM symbols").fetchall()
     names = {r["name"] for r in rows}
     assert {"greet", "clamp", "load"}.issubset(names)
+
+
+def test_parallel_publisher_invalidates_staging(sample_repo: Path) -> None:
+    path = sample_repo / "graph.db"
+    config = CodeAtlasConfig(repo_root=sample_repo, graph=GraphConfig(db_path=path))
+    with GraphStore(path) as writer, GraphStore(path) as other:
+        indexer = RepoIndexer(config, writer)
+        discover = indexer._discover_files
+
+        def concurrent_write() -> list[Path]:
+            # A second writer can commit while the first is still walking files.
+            RepoIndexer(config, other).index_full()
+            return discover()
+
+        with patch.object(indexer, "_discover_files", side_effect=concurrent_write):
+            with pytest.raises(RuntimeError, match="Graph changed"):
+                indexer.index_full()
+        assert len(writer.list_files()) == 3
+        indexer.index_incremental()
+        assert writer.get_stats() == other.get_stats()

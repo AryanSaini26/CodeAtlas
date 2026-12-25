@@ -43,7 +43,7 @@ def compute_context_savings(
     have to read after grepping. Honest and repo-grounded (files read from the
     checkout).
     """
-    store = GraphStore(Path(graph_db_path))
+    store = GraphStore(Path(graph_db_path), read_only=True)
     try:
         pack = build_context_pack(store, query, budget_tokens=budget, limit=limit, mode="pagerank")
     finally:
@@ -116,7 +116,7 @@ def build_self_retrieval_suite(store: GraphStore, *, limit: int = 15) -> list[di
 
 def run_repo_retrieval_eval(graph_db_path: Path | str, *, limit: int = 15) -> dict[str, Any]:
     """Run a self-retrieval comparison across modes for a synced repo's graph."""
-    store = GraphStore(Path(graph_db_path))
+    store = GraphStore(Path(graph_db_path), read_only=True)
     try:
         tasks = build_self_retrieval_suite(store, limit=limit)
         if not tasks:

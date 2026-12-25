@@ -25,14 +25,21 @@ class GraphStore:
     Uses WAL mode, FTS5 for keyword search, and recursive CTEs for graph traversals.
     """
 
-    def __init__(self, db_path: str | Path = ":memory:") -> None:
+    def __init__(self, db_path: str | Path = ":memory:", *, read_only: bool = False) -> None:
         self._db_path = str(db_path)
-        self._conn = sqlite3.connect(self._db_path, timeout=5.0, check_same_thread=False)
+        if read_only and self._db_path == ":memory:":
+            raise ValueError("Read-only graphs require a file")
+        target = Path(db_path).resolve().as_uri() + "?mode=ro" if read_only else self._db_path
+        self._conn = sqlite3.connect(target, uri=read_only, timeout=5.0, check_same_thread=False)
         # Capture the connection, never self. Explicit cleanup stays the primary path.
         self._cleanup = weakref.finalize(self, self._conn.close)
         try:
             self._conn.row_factory = sqlite3.Row
-            self._setup()
+            self._conn.execute("PRAGMA busy_timeout=5000")
+            if read_only:
+                self._conn.execute("PRAGMA query_only=ON")
+            else:
+                self._setup()
         except BaseException:
             self.close()
             raise
@@ -52,6 +59,8 @@ class GraphStore:
         conn = self._conn
         if self._db_path != ":memory:":
             conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=NORMAL")
+            conn.execute("PRAGMA wal_autocheckpoint=1000")
         conn.execute("PRAGMA foreign_keys=ON")
 
         conn.executescript("""
@@ -179,6 +188,10 @@ class GraphStore:
         with self._transaction() as conn:
             conn.execute("BEGIN IMMEDIATE")
             yield
+
+    def data_version(self) -> int:
+        """Changes when another connection publishes a revision."""
+        return int(self._conn.execute("PRAGMA data_version").fetchone()[0])
 
     def legacy_callers(self) -> set[str]:
         """Refresh old resolved edges once to recover their original token."""
@@ -326,50 +339,39 @@ class GraphStore:
         """
         BFS traversal of CALLS relationships starting from symbol_id.
         Returns list of {source_id, target_id, depth} dicts.
-        Uses a recursive CTE.
+        Visits each expanded symbol once, including in cyclic graphs.
         """
-        rows = self._conn.execute(
-            """
-            WITH RECURSIVE call_chain(source_id, target_id, depth) AS (
-                SELECT source_id, target_id, 1
-                FROM relationships
-                WHERE source_id = ? AND kind = 'calls'
-                UNION ALL
-                SELECT r.source_id, r.target_id, cc.depth + 1
-                FROM relationships r
-                JOIN call_chain cc ON r.source_id = cc.target_id
-                WHERE r.kind = 'calls' AND cc.depth < ?
-            )
-            SELECT DISTINCT source_id, target_id, depth FROM call_chain
-            ORDER BY depth
-            """,
-            (symbol_id, max_depth),
-        ).fetchall()
-        return [dict(r) for r in rows]
+        return self._walk_edges(symbol_id, max_depth, reverse=False)
 
     def get_impact_analysis(self, symbol_id: str, max_depth: int = 10) -> list[dict[str, object]]:
-        """
-        Reverse traversal: what symbols would be affected if symbol_id changes.
-        Uses a recursive CTE traversing edges in reverse.
-        """
-        rows = self._conn.execute(
-            """
-            WITH RECURSIVE impact(source_id, target_id, depth) AS (
-                SELECT source_id, target_id, 1
-                FROM relationships
-                WHERE target_id = ?
-                UNION ALL
-                SELECT r.source_id, r.target_id, imp.depth + 1
-                FROM relationships r
-                JOIN impact imp ON r.target_id = imp.source_id
-                WHERE imp.depth < ?
-            )
-            SELECT DISTINCT source_id, target_id, depth FROM impact
-            ORDER BY depth
-            """,
-            (symbol_id, max_depth),
-        ).fetchall()
-        return [dict(r) for r in rows]
+        """Follow incoming relationships once, including the edge closing a cycle."""
+        return self._walk_edges(symbol_id, max_depth, reverse=True)
+
+    def _walk_edges(self, origin: str, depth: int, *, reverse: bool) -> list[dict[str, object]]:
+        # A breadth-first frontier gives shortest depths without expanding cycles
+        # or enumerating every path in a graph with many shared descendants.
+        current = {origin}
+        seen: set[str] = set()
+        column = "target_id" if reverse else "source_id"
+        predicate = "" if reverse else " AND kind='calls'"
+        result: list[dict[str, object]] = []
+        with self.read_snapshot():
+            for level in range(1, depth + 1):
+                if not current:
+                    break
+                seen.update(current)
+                ordered = sorted(current)
+                current = set()
+                for offset in range(0, len(ordered), 500):
+                    ids = ordered[offset : offset + 500]
+                    slots = ",".join("?" for _ in ids)
+                    sql = f"SELECT DISTINCT source_id,target_id FROM relationships WHERE {column} IN ({slots}){predicate} ORDER BY source_id,target_id"
+                    for row in self._conn.execute(sql, ids):
+                        result.append({**dict(row), "depth": level})
+                        other = row["source_id" if reverse else "target_id"]
+                        if other and other not in seen:
+                            current.add(other)
+        return result
 
     def _fts_query(
         self,
@@ -1126,7 +1128,7 @@ class GraphStore:
                     lbl = labels[nb]
                     counts[lbl] = counts.get(lbl, 0) + 1
                 # Pick the most common label, tiebreak by lexicographic order
-                best_label = max(counts.items(), key=lambda kv: (kv[1], -hash(kv[0])))[0]
+                best_label = min(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0]
                 if labels[node] != best_label:
                     labels[node] = best_label
                     changed = True

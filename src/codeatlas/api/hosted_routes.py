@@ -7,11 +7,11 @@ import secrets
 import time
 from pathlib import Path
 from typing import Any, Literal, cast
-from urllib.parse import urlsplit
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 from codeatlas.agent_context import build_context_pack
 from codeatlas.context_policy import ContextPolicy
@@ -34,6 +34,7 @@ from codeatlas.hosted import (
     HostedStore,
     RepoRegistration,
 )
+from codeatlas.hosted import local_development as _local_development
 from codeatlas.hosted_eval import compute_context_savings, run_repo_retrieval_eval
 from codeatlas.hosted_worker import SyncJobWorker
 from codeatlas.rate_limit import context_rate_limiter, webhook_rate_limiter
@@ -140,24 +141,6 @@ def _validate_repo_audience(repo: HostedRepo, audience: str | None) -> None:
 _MAX_OAUTH_STATES = 4096
 
 
-def _local_development() -> bool:
-    """Local setup is explicit and never installed under a public origin."""
-    if os.environ.get("STRATUM_DEV_MODE") != "1":
-        return False
-    url = os.environ.get("STRATUM_PUBLIC_URL", "").strip()
-    if not url:
-        return True
-    try:
-        origin = urlsplit(url)
-        return origin.scheme in {"http", "https"} and origin.hostname in {
-            "localhost",
-            "127.0.0.1",
-            "::1",
-        }
-    except ValueError:
-        return False
-
-
 def build_hosted_router(
     hosted: HostedStore,
     worker: SyncJobWorker | None = None,
@@ -173,8 +156,7 @@ def build_hosted_router(
     router = APIRouter()
     _webhook_limiter = webhook_rate_limiter()
     _context_limiter = context_rate_limiter()
-    # OAuth CSRF states: state -> expiry epoch seconds (in-process, single deploy).
-    _oauth_states: dict[str, float] = {}
+    login_limit = webhook_rate_limiter()
 
     def _oauth_redirect_uri(config: Any) -> str:
         base = (config.public_url or "").rstrip("/")
@@ -213,7 +195,8 @@ def build_hosted_router(
         except Exception:
             pass
 
-    async def principal_dep(
+    def principal_dep(
+        request: Request,
         authorization: str | None = Header(default=None),
     ) -> HostedPrincipal:
         token = _bearer_token(authorization)
@@ -222,12 +205,32 @@ def build_hosted_router(
         principal = hosted.verify_token(token)
         if principal is None:
             raise HTTPException(status_code=401, detail={"error": "invalid bearer token"})
+        route = request.scope["route"].path
+        if route.endswith("/sync"):
+            scope = "repo:sync"
+        elif route.endswith(
+            ("/context", "/remote-mcp", "/explain-query", "/explain", "/context-savings")
+        ):
+            scope = "context:read"
+        elif request.method == "GET":
+            scope = "hosted:read"
+        else:
+            scope = "hosted:write"
+        if (
+            principal.repo_id
+            and request.method == "GET"
+            and ("/repos" in route or route.endswith("/me"))
+            and "/github/" not in route
+        ):
+            scope = "context:read"
+        if scope not in principal.token.scopes or (principal.repo_id and scope != "context:read"):
+            raise HTTPException(status_code=403, detail={"error": "insufficient scope"})
         return principal
 
     if _local_development():
 
         @router.post("/dev/bootstrap")
-        async def dev_bootstrap(payload: BootstrapRequest | None = None) -> dict[str, Any]:
+        def dev_bootstrap(payload: BootstrapRequest | None = None) -> dict[str, Any]:
             payload = payload or BootstrapRequest()
             result = hosted.bootstrap_dev(
                 email=payload.email,
@@ -238,11 +241,11 @@ def build_hosted_router(
             return result.model_dump()
 
     @router.get("/me")
-    async def me(principal: HostedPrincipal = Depends(principal_dep)) -> dict[str, Any]:
+    def me(principal: HostedPrincipal = Depends(principal_dep)) -> dict[str, Any]:
         return principal.model_dump()
 
     @router.get("/demo-info")
-    async def demo_info() -> dict[str, Any]:
+    def demo_info() -> dict[str, Any]:
         # Public, opt-in: exposes the read-only demo repo token (set via env after
         # `codeatlas hosted seed-demo`) so visitors can explore without signup.
         token = os.environ.get("STRATUM_DEMO_TOKEN")
@@ -252,7 +255,7 @@ def build_hosted_router(
         return {"enabled": True, "token": token, "repo_id": repo_id}
 
     @router.get("/metrics")
-    async def metrics(
+    def metrics(
         x_stratum_admin: str | None = Header(default=None),
     ) -> dict[str, Any]:
         # Admin-only: disabled unless STRATUM_ADMIN_TOKEN is set, to avoid
@@ -265,7 +268,7 @@ def build_hosted_router(
         return hosted.metrics()
 
     @router.get("/audit")
-    async def audit_log(
+    def audit_log(
         limit: int = Query(default=50, ge=1, le=500),
         x_stratum_admin: str | None = Header(default=None),
     ) -> dict[str, Any]:
@@ -278,14 +281,18 @@ def build_hosted_router(
         return {"events": [e.model_dump() for e in hosted.list_audit_events(limit=limit)]}
 
     @router.get("/teams")
-    async def teams(_: HostedPrincipal = Depends(principal_dep)) -> dict[str, Any]:
-        return {"teams": [team.model_dump() for team in hosted.list_teams()]}
+    def teams(principal: HostedPrincipal = Depends(principal_dep)) -> dict[str, Any]:
+        return {
+            "teams": [hosted.get_team(principal.team_id).model_dump()] if principal.team_id else []
+        }
 
     @router.post("/teams")
-    async def create_team(
+    def create_team(
         payload: TeamCreateRequest,
         _: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
+        if not _local_development() and "teams:admin" not in _.token.scopes:
+            raise HTTPException(status_code=403, detail="Team administrator required")
         try:
             team = hosted.create_team(slug=payload.slug, name=payload.name)
         except Exception as exc:
@@ -293,19 +300,21 @@ def build_hosted_router(
         return {"team": team.model_dump()}
 
     @router.get("/repos")
-    async def repos(principal: HostedPrincipal = Depends(principal_dep)) -> dict[str, Any]:
+    def repos(principal: HostedPrincipal = Depends(principal_dep)) -> dict[str, Any]:
         repo_list = hosted.list_repos(team_id=principal.team_id)
         if principal.repo_id:
             repo_list = [repo for repo in repo_list if repo.id == principal.repo_id]
         return {"repos": [repo.model_dump() for repo in repo_list]}
 
     @router.post("/repos")
-    async def create_repo(
+    def create_repo(
         payload: RepoCreateRequest,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
         if principal.token.subject_type != "team":
             raise HTTPException(status_code=403, detail={"error": "team token required"})
+        if not _local_development():
+            raise HTTPException(status_code=403, detail="Use a verified GitHub installation")
         try:
             team = hosted.get_team(payload.team_slug)
             if principal.team_id != team.id:
@@ -330,7 +339,7 @@ def build_hosted_router(
         return {"repo": repo.model_dump()}
 
     @router.get("/repos/{repo_id}")
-    async def get_repo(
+    def get_repo(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -338,13 +347,16 @@ def build_hosted_router(
         return {"repo": repo.model_dump()}
 
     @router.post("/repos/{repo_id}/sync")
-    async def sync_repo(
+    def sync_repo(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
         repo = _require_repo_access(hosted, repo_id, principal)
         github_provider_repo_id = repo.provider_repo_id if repo.provider == "github" else None
         try:
+            if worker is not None and not _local_development():
+                worker.enqueue(repo.id, github_provider_repo_id=github_provider_repo_id)
+                return {"status": "queued", "repo": hosted.get_repo(repo.id).model_dump()}
             result = hosted.run_sync_pipeline(
                 repo.id,
                 github_provider_repo_id=github_provider_repo_id,
@@ -363,7 +375,7 @@ def build_hosted_router(
         return {"repo": result.repo.model_dump(), "event": result.event.model_dump()}
 
     @router.get("/repos/{repo_id}/stats")
-    async def repo_stats(
+    def repo_stats(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -371,7 +383,7 @@ def build_hosted_router(
         return {"repo": repo.model_dump(), "stats": hosted.repo_stats(repo.id)}
 
     @router.post("/repos/{repo_id}/eval")
-    async def run_repo_eval(
+    def run_repo_eval(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -387,7 +399,7 @@ def build_hosted_router(
         return {"eval": summary}
 
     @router.get("/repos/{repo_id}/eval")
-    async def latest_repo_eval(
+    def latest_repo_eval(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -395,7 +407,7 @@ def build_hosted_router(
         return {"eval": hosted.get_latest_repo_eval(repo.id)}
 
     @router.get("/repos/{repo_id}/context-savings")
-    async def context_savings(
+    def context_savings(
         repo_id: str,
         q: str = Query(..., min_length=1),
         principal: HostedPrincipal = Depends(principal_dep),
@@ -411,7 +423,7 @@ def build_hosted_router(
         return {"savings": compute_context_savings(graph_db, root, q)}
 
     @router.get("/repos/{repo_id}/explain-query")
-    async def explain_query(
+    def explain_query(
         repo_id: str,
         q: str = Query(..., min_length=1),
         mode: Literal["fts", "pagerank"] = "pagerank",
@@ -424,7 +436,7 @@ def build_hosted_router(
             raise HTTPException(status_code=409, detail={"error": "repo has not been synced"})
         from codeatlas.retrieval_trace import build_query_trace
 
-        store = GraphStore(graph_db)
+        store = GraphStore(graph_db, read_only=True)
         try:
             # Hosted graphs have no semantic index; FTS + PageRank stages apply.
             return build_query_trace(store, q, mode=mode)
@@ -432,7 +444,7 @@ def build_hosted_router(
             store.close()
 
     @router.get("/repos/{repo_id}/freshness")
-    async def repo_freshness(
+    def repo_freshness(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -440,7 +452,7 @@ def build_hosted_router(
         return {"freshness": hosted.repo_freshness(repo.id)}
 
     @router.get("/repos/{repo_id}/explain")
-    async def explain_repo(
+    def explain_repo(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -450,14 +462,14 @@ def build_hosted_router(
             raise HTTPException(status_code=409, detail={"error": "repo has not been synced"})
         from codeatlas.repo_overview import build_repo_explainer
 
-        store = GraphStore(graph_db)
+        store = GraphStore(graph_db, read_only=True)
         try:
             return build_repo_explainer(store, repo_name=repo.name)
         finally:
             store.close()
 
     @router.get("/repos/{repo_id}/context-queries")
-    async def context_queries(
+    def context_queries(
         repo_id: str,
         limit: int = Query(default=25, ge=1, le=100),
         principal: HostedPrincipal = Depends(principal_dep),
@@ -468,7 +480,7 @@ def build_hosted_router(
         }
 
     @router.get("/repos/{repo_id}/lineage")
-    async def repo_lineage(
+    def repo_lineage(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -479,7 +491,7 @@ def build_hosted_router(
         return {"lineage": build_lineage_graph(root)}
 
     @router.get("/repos/{repo_id}/sync-events")
-    async def sync_events(
+    def sync_events(
         repo_id: str,
         limit: int = Query(default=20, ge=1, le=100),
         principal: HostedPrincipal = Depends(principal_dep),
@@ -489,7 +501,7 @@ def build_hosted_router(
         return {"events": [event.model_dump() for event in events]}
 
     @router.get("/repos/{repo_id}/context")
-    async def repo_context(
+    def repo_context(
         repo_id: str,
         q: str = Query(..., min_length=1),
         budget: int = Query(default=2000, ge=128, le=50000),
@@ -503,7 +515,7 @@ def build_hosted_router(
         if not graph_db.is_file():
             raise HTTPException(status_code=409, detail={"error": "repo has not been synced"})
         started = time.monotonic()
-        store = GraphStore(graph_db)
+        store = GraphStore(graph_db, read_only=True)
         try:
             pack = build_context_pack(
                 store,
@@ -520,7 +532,7 @@ def build_hosted_router(
             store.close()
 
     @router.post("/repos/{repo_id}/remote-mcp")
-    async def remote_mcp(
+    def remote_mcp(
         repo_id: str,
         payload: RemoteMCPRequest,
         x_stratum_audience: str | None = Header(default=None),
@@ -548,7 +560,7 @@ def build_hosted_router(
                 raise HTTPException(status_code=400, detail={"error": f"unsupported mode: {mode}"})
             mode_cast = cast(Literal["fts", "semantic", "hybrid", "pagerank"], mode)
             started = time.monotonic()
-            store = GraphStore(graph_db)
+            store = GraphStore(graph_db, read_only=True)
             try:
                 pack = build_context_pack(
                     store,
@@ -576,7 +588,7 @@ def build_hosted_router(
         )
 
     @router.post("/repos/{repo_id}/tokens")
-    async def repo_token(
+    def repo_token(
         repo_id: str,
         payload: TokenCreateRequest,
         principal: HostedPrincipal = Depends(principal_dep),
@@ -593,7 +605,7 @@ def build_hosted_router(
         return issued.model_dump()
 
     @router.post("/tokens/{token_id}/revoke")
-    async def revoke_token(
+    def revoke_token(
         token_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -614,7 +626,7 @@ def build_hosted_router(
         return {"revoked": token_id}
 
     @router.get("/repos/{repo_id}/connection")
-    async def connection(
+    def connection(
         repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -642,7 +654,7 @@ def build_hosted_router(
         }
 
     @router.get("/github/app")
-    async def github_app() -> dict[str, Any]:
+    def github_app() -> dict[str, Any]:
         config = load_github_app_config()
         return {
             "brand": "Stratum",
@@ -668,11 +680,13 @@ def build_hosted_router(
         }
 
     @router.get("/github/setup")
-    async def github_setup_callback(
+    def github_setup_callback(
         installation_id: str = Query(..., min_length=1),
         setup_action: str | None = None,
         team_slug: str = "default",
     ) -> dict[str, Any]:
+        if not _local_development():
+            return {"status": "pending", "next": "Waiting for a signed installation event."}
         hosted.create_team(slug=team_slug, name="Default Team")
         installation = hosted.upsert_github_installation(
             team_slug=team_slug,
@@ -689,28 +703,35 @@ def build_hosted_router(
         }
 
     @router.post("/github/installations")
-    async def register_github_installation(
+    def register_github_installation(
         payload: GitHubInstallationRequest,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
         if principal.token.subject_type != "team":
             raise HTTPException(status_code=403, detail={"error": "team token required"})
+        if not _local_development() and "installations:admin" not in principal.token.scopes:
+            raise HTTPException(status_code=403, detail="Use a signed installation event")
         team = hosted.get_team(payload.team_slug)
         if principal.team_id != team.id:
             raise HTTPException(status_code=403, detail={"error": "token cannot access team"})
-        installation = hosted.upsert_github_installation(
-            team_slug=payload.team_slug,
-            installation_id=payload.installation_id,
-            account_login=payload.account_login,
-            account_type=payload.account_type,
-            account_id=payload.account_id,
-            app_slug=payload.app_slug,
-            permissions=payload.permissions,
-        )
+        try:
+            installation = hosted.upsert_github_installation(
+                team_slug=payload.team_slug,
+                installation_id=payload.installation_id,
+                account_login=payload.account_login,
+                account_type=payload.account_type,
+                account_id=payload.account_id,
+                app_slug=payload.app_slug,
+                permissions=payload.permissions,
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail="Cannot change ownership") from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Invalid repository registration") from exc
         return {"installation": installation.model_dump()}
 
     @router.get("/github/installations")
-    async def github_installations(
+    def github_installations(
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
         return {
@@ -721,7 +742,7 @@ def build_hosted_router(
         }
 
     @router.post("/github/installations/{installation_id}/repos")
-    async def register_github_repo(
+    def register_github_repo(
         installation_id: str,
         payload: GitHubRepositoryRequest,
         principal: HostedPrincipal = Depends(principal_dep),
@@ -731,21 +752,32 @@ def build_hosted_router(
             raise HTTPException(
                 status_code=403, detail={"error": "token cannot access installation"}
             )
-        repo = hosted.upsert_github_repository(
-            installation_id=payload.installation_id,
-            provider_repo_id=payload.provider_repo_id,
-            full_name=payload.full_name,
-            name=payload.name,
-            owner=payload.owner,
-            private=payload.private,
-            default_branch=payload.default_branch,
-            clone_url=payload.clone_url,
-            local_path=payload.local_path,
-        )
+        if payload.installation_id not in (installation.id, installation.installation_id):
+            raise HTTPException(status_code=403, detail="Installation mismatch")
+        if not _local_development() and (
+            payload.local_path is not None or "installations:admin" not in principal.token.scopes
+        ):
+            raise HTTPException(status_code=403, detail="Use a verified GitHub repository")
+        try:
+            repo = hosted.upsert_github_repository(
+                installation_id=installation.id,
+                provider_repo_id=payload.provider_repo_id,
+                full_name=payload.full_name,
+                name=payload.name,
+                owner=payload.owner,
+                private=payload.private,
+                default_branch=payload.default_branch,
+                clone_url=payload.clone_url,
+                local_path=payload.local_path,
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=403, detail="Cannot change ownership") from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Invalid repository registration") from exc
         return {"repository": repo.model_dump()}
 
     @router.get("/github/installations/{installation_id}/repos")
-    async def github_repos(
+    def github_repos(
         installation_id: str,
         refresh: bool = Query(default=False),
         principal: HostedPrincipal = Depends(principal_dep),
@@ -770,7 +802,7 @@ def build_hosted_router(
         return {"source": source, "repositories": [repo.model_dump() for repo in repos]}
 
     @router.post("/github/repos/{provider_repo_id}/activate")
-    async def activate_github_repo(
+    def activate_github_repo(
         provider_repo_id: str,
         payload: GitHubActivateRequest,
         principal: HostedPrincipal = Depends(principal_dep),
@@ -781,6 +813,8 @@ def build_hosted_router(
             raise HTTPException(status_code=403, detail={"error": "team token required"})
         if principal.team_id != installation.team_id:
             raise HTTPException(status_code=403, detail={"error": "token cannot access repo"})
+        if not _local_development() and payload.local_path is not None:
+            raise HTTPException(status_code=403, detail="Server-managed checkouts only")
         try:
             repo = hosted.activate_github_repository(
                 provider_repo_id,
@@ -792,7 +826,7 @@ def build_hosted_router(
         return {"repo": repo.model_dump()}
 
     @router.post("/github/repos/{provider_repo_id}/sync")
-    async def sync_github_repo(
+    def sync_github_repo(
         provider_repo_id: str,
         principal: HostedPrincipal = Depends(principal_dep),
     ) -> dict[str, Any]:
@@ -803,33 +837,37 @@ def build_hosted_router(
         if principal.team_id != installation.team_id:
             raise HTTPException(status_code=403, detail={"error": "token cannot access repo"})
         try:
+            if worker is not None and not _local_development():
+                active = hosted.get_repo_by_provider_id(provider_repo_id)
+                if active is None:
+                    active = hosted.activate_github_repository(provider_repo_id)
+                worker.enqueue(active.id, github_provider_repo_id=provider_repo_id)
+                return {"status": "queued", "repo": hosted.get_repo(active.id).model_dump()}
             result = hosted.sync_github_repository(provider_repo_id)
         except Exception as exc:
             raise HTTPException(status_code=400, detail={"error": str(exc)}) from exc
         return {"repo": result.repo.model_dump(), "event": result.event.model_dump()}
 
     @router.get("/github/oauth/login")
-    async def github_oauth_login() -> RedirectResponse:
+    def github_oauth_login(request: Request) -> RedirectResponse:
+        _enforce_rate_limit(login_limit, request.client.host if request.client else "unknown")
         config = load_github_app_config()
         if not config.oauth_configured:
             raise HTTPException(status_code=400, detail={"error": "GitHub OAuth is not configured"})
         destination = _oauth_redirect_uri(config)
         now = time.time()
-        for stale in [s for s, exp in _oauth_states.items() if exp < now]:
-            _oauth_states.pop(stale, None)
-        if len(_oauth_states) >= _MAX_OAUTH_STATES:
+        state = secrets.token_urlsafe(24)
+        if not hosted.reserve_login(state, now, _MAX_OAUTH_STATES):
             raise HTTPException(
                 status_code=429,
                 detail={"error": "Too many pending logins. Retry later."},
                 headers={"Retry-After": "60"},
             )
-        state = secrets.token_urlsafe(24)
-        _oauth_states[state] = now + 600
         url = build_oauth_authorize_url(config, state=state, redirect_uri=destination)
         return RedirectResponse(url, status_code=307)
 
     @router.get("/github/oauth/callback")
-    async def github_oauth_callback(
+    def github_oauth_callback(
         code: str | None = None,
         state: str | None = None,
     ) -> RedirectResponse:
@@ -838,8 +876,7 @@ def build_hosted_router(
             raise HTTPException(status_code=400, detail={"error": "GitHub OAuth is not configured"})
         if not code or not state:
             raise HTTPException(status_code=400, detail={"error": "missing code or state"})
-        expiry = _oauth_states.pop(state, None)
-        if expiry is None or expiry < time.time():
+        if not hosted.consume_login(state, time.time()):
             raise HTTPException(status_code=401, detail={"error": "invalid or expired state"})
         try:
             access_token = exchange_oauth_code(
@@ -866,7 +903,20 @@ def build_hosted_router(
         x_github_delivery: str | None = Header(default=None),
         x_hub_signature_256: str | None = Header(default=None),
     ) -> dict[str, Any]:
-        raw = await request.body()
+        return await run_in_threadpool(
+            process_delivery,
+            await request.body(),
+            x_github_event,
+            x_github_delivery,
+            x_hub_signature_256,
+        )
+
+    def process_delivery(
+        raw: bytes,
+        x_github_event: str | None,
+        x_github_delivery: str | None,
+        x_hub_signature_256: str | None,
+    ) -> dict[str, Any]:
         config = load_github_app_config()
         if not verify_github_signature(raw, x_hub_signature_256, config.webhook_secret):
             raise HTTPException(status_code=401, detail={"error": "invalid GitHub signature"})
