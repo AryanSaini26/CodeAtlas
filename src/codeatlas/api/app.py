@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -62,6 +63,8 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         try:
+            if hosted_store is not None and os.getenv("STRATUM_SINGLE_WORKER") == "1":
+                hosted_store.mark_interrupted_syncs()
             yield
         finally:
             if sync_worker is not None:

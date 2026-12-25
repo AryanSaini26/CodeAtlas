@@ -12,6 +12,7 @@ from __future__ import annotations
 import os
 import threading
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
 
 
@@ -24,10 +25,15 @@ class _Bucket:
 class TokenBucketRateLimiter:
     """Classic token bucket: ``capacity`` burst, refilled at ``refill_per_second``."""
 
-    def __init__(self, *, capacity: float, refill_per_second: float) -> None:
+    def __init__(
+        self, *, capacity: float, refill_per_second: float, max_keys: int = 10_000
+    ) -> None:
+        if max_keys < 1:
+            raise ValueError("max_keys must be positive")
+        self.max_keys = max_keys
         self.capacity = float(capacity)
         self.refill_per_second = float(refill_per_second)
-        self._buckets: dict[str, _Bucket] = {}
+        self._buckets: OrderedDict[str, _Bucket] = OrderedDict()
         self._lock = threading.Lock()
 
     def allow(self, key: str, *, cost: float = 1.0, now: float | None = None) -> bool:
@@ -36,8 +42,19 @@ class TokenBucketRateLimiter:
         with self._lock:
             bucket = self._buckets.get(key)
             if bucket is None:
+                if len(self._buckets) >= self.max_keys:
+                    # Don't erase live budgets. Only recycle the oldest idle
+                    # key after a full refill interval, in constant time.
+                    oldest = next(iter(self._buckets.values()))
+                    if (
+                        self.refill_per_second <= 0
+                        or moment - oldest.updated < self.capacity / self.refill_per_second
+                    ):
+                        return False
+                    self._buckets.popitem(last=False)
                 bucket = _Bucket(tokens=self.capacity, updated=moment)
                 self._buckets[key] = bucket
+            self._buckets.move_to_end(key)
             elapsed = max(0.0, moment - bucket.updated)
             bucket.tokens = min(self.capacity, bucket.tokens + elapsed * self.refill_per_second)
             bucket.updated = moment

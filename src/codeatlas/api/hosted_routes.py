@@ -7,15 +7,17 @@ import secrets
 import time
 from pathlib import Path
 from typing import Any, Literal, cast
-
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
-from fastapi.responses import RedirectResponse
-from pydantic import BaseModel, Field
+from urllib.parse import urlsplit
 
 from codeatlas.agent_context import build_context_pack
 from codeatlas.context_policy import ContextPolicy
 from codeatlas.context_security import scan_context_pack
 from codeatlas.data_lineage import build_lineage_graph
+from codeatlas.hosted_eval import compute_context_savings, run_repo_retrieval_eval
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
+from fastapi.responses import RedirectResponse
+from pydantic import BaseModel, Field
+
 from codeatlas.github_app import (
     build_oauth_authorize_url,
     exchange_oauth_code,
@@ -33,7 +35,6 @@ from codeatlas.hosted import (
     HostedStore,
     RepoRegistration,
 )
-from codeatlas.hosted_eval import compute_context_savings, run_repo_retrieval_eval
 from codeatlas.hosted_worker import SyncJobWorker
 from codeatlas.rate_limit import context_rate_limiter, webhook_rate_limiter
 
@@ -136,6 +137,27 @@ def _validate_repo_audience(repo: HostedRepo, audience: str | None) -> None:
         )
 
 
+_MAX_OAUTH_STATES = 4096
+
+
+def _local_development() -> bool:
+    """Local setup is explicit and never installed under a public origin."""
+    if os.environ.get("STRATUM_DEV_MODE") != "1":
+        return False
+    url = os.environ.get("STRATUM_PUBLIC_URL", "").strip()
+    if not url:
+        return True
+    try:
+        origin = urlsplit(url)
+        return origin.scheme in {"http", "https"} and origin.hostname in {
+            "localhost",
+            "127.0.0.1",
+            "::1",
+        }
+    except ValueError:
+        return False
+
+
 def build_hosted_router(
     hosted: HostedStore,
     worker: SyncJobWorker | None = None,
@@ -202,16 +224,18 @@ def build_hosted_router(
             raise HTTPException(status_code=401, detail={"error": "invalid bearer token"})
         return principal
 
-    @router.post("/dev/bootstrap")
-    async def dev_bootstrap(payload: BootstrapRequest | None = None) -> dict[str, Any]:
-        payload = payload or BootstrapRequest()
-        result = hosted.bootstrap_dev(
-            email=payload.email,
-            name=payload.name,
-            team_slug=payload.team_slug,
-            team_name=payload.team_name,
-        )
-        return result.model_dump()
+    if _local_development():
+
+        @router.post("/dev/bootstrap")
+        async def dev_bootstrap(payload: BootstrapRequest | None = None) -> dict[str, Any]:
+            payload = payload or BootstrapRequest()
+            result = hosted.bootstrap_dev(
+                email=payload.email,
+                name=payload.name,
+                team_slug=payload.team_slug,
+                team_name=payload.team_name,
+            )
+            return result.model_dump()
 
     @router.get("/me")
     async def me(principal: HostedPrincipal = Depends(principal_dep)) -> dict[str, Any]:
@@ -789,15 +813,19 @@ def build_hosted_router(
         config = load_github_app_config()
         if not config.oauth_configured:
             raise HTTPException(status_code=400, detail={"error": "GitHub OAuth is not configured"})
-        # Drop expired states so the in-memory store can't grow unbounded.
+        destination = _oauth_redirect_uri(config)
         now = time.time()
         for stale in [s for s, exp in _oauth_states.items() if exp < now]:
             _oauth_states.pop(stale, None)
+        if len(_oauth_states) >= _MAX_OAUTH_STATES:
+            raise HTTPException(
+                status_code=429,
+                detail={"error": "Too many pending logins. Retry later."},
+                headers={"Retry-After": "60"},
+            )
         state = secrets.token_urlsafe(24)
         _oauth_states[state] = now + 600
-        url = build_oauth_authorize_url(
-            config, state=state, redirect_uri=_oauth_redirect_uri(config)
-        )
+        url = build_oauth_authorize_url(config, state=state, redirect_uri=destination)
         return RedirectResponse(url, status_code=307)
 
     @router.get("/github/oauth/callback")

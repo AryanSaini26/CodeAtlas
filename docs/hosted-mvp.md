@@ -122,7 +122,11 @@ and generated/vendor path warnings.
 
 ## API Shape
 
-All hosted endpoints except `/api/hosted/v1/dev/bootstrap` require:
+For local development, prefer the CLI bootstrap command above. The HTTP bootstrap route only exists with STRATUM_DEV_MODE=1 and an unset or loopback STRATUM_PUBLIC_URL. Bind development servers to loopback only. Never enable this mode on a public listener.
+
+Set STRATUM_SINGLE_WORKER=1 only when one process exclusively owns a hosted database, as in the single-volume Fly example. At startup it marks interrupted pending, cloning and indexing jobs as failed. Retry from the repository page. This does not replay external deliveries or discard a previously published graph. Leave it unset for shared workers.
+
+Protected team endpoints require:
 
 ```text
 Authorization: Bearer <token>

@@ -20,11 +20,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
+from codeatlas.config import CodeAtlasConfig
+from codeatlas.indexer import RepoIndexer
 from pydantic import BaseModel, Field
 
-from codeatlas.config import CodeAtlasConfig
 from codeatlas.graph.store import GraphStore
-from codeatlas.indexer import RepoIndexer
 
 TokenSubject = Literal["team", "repo"]
 
@@ -1167,6 +1167,20 @@ class HostedStore:
             (repo_id, limit),
         ).fetchall()
         return [HostedSyncEvent.model_validate(_row_to_dict(row)) for row in rows]
+
+    def mark_interrupted_syncs(self) -> int:
+        """Run before accepting requests, only with exclusive worker ownership.
+
+        Old jobs may have required a delivery ID or ephemeral provider
+        credentials. Surface an actionable failure instead of guessing.
+        """
+        with self._conn:
+            updated = self._conn.execute(
+                """UPDATE repos SET last_sync_status='failed', last_error=?, updated_at=?
+                   WHERE last_sync_status IN ('pending','cloning','indexing')""",
+                ("Sync interrupted by a worker restart. Retry the sync.", _now_ms()),
+            )
+            return updated.rowcount
 
     def set_sync_status(
         self,

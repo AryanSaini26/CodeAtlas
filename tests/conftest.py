@@ -3,8 +3,6 @@
 from pathlib import Path
 
 import pytest
-
-from codeatlas.graph.store import GraphStore
 from codeatlas.parsers.bash_parser import BashParser
 from codeatlas.parsers.c_parser import CParser
 from codeatlas.parsers.cpp_parser import CppParser
@@ -26,6 +24,8 @@ from codeatlas.parsers.sql_parser import SqlParser
 from codeatlas.parsers.swift_parser import SwiftParser
 from codeatlas.parsers.typescript_parser import TypeScriptParser
 from codeatlas.parsers.zig_parser import ZigParser
+
+from codeatlas.graph.store import GraphStore
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
@@ -349,3 +349,9 @@ def sample_sql_path() -> Path:
 @pytest.fixture
 def sample_sql_source(sample_sql_path: Path) -> str:
     return sample_sql_path.read_text()
+
+
+@pytest.fixture
+def local_bootstrap(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STRATUM_DEV_MODE", "1")
+    monkeypatch.delenv("STRATUM_PUBLIC_URL", raising=False)
