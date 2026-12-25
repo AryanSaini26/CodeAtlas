@@ -349,3 +349,9 @@ def sample_sql_path() -> Path:
 @pytest.fixture
 def sample_sql_source(sample_sql_path: Path) -> str:
     return sample_sql_path.read_text()
+
+
+@pytest.fixture
+def local_bootstrap(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STRATUM_DEV_MODE", "1")
+    monkeypatch.delenv("STRATUM_PUBLIC_URL", raising=False)

@@ -10,6 +10,8 @@ primary_region = "iad"
   dockerfile = "deploy/Dockerfile"
 
 [env]
+  # Exactly one process owns each local SQLite volume.
+  STRATUM_SINGLE_WORKER = "1"
   PORT = "8080"
   # After the first deploy, set the real URL so GitHub App callbacks resolve:
   #   fly secrets set STRATUM_PUBLIC_URL="https://<your-app>.fly.dev"

@@ -1168,6 +1168,20 @@ class HostedStore:
         ).fetchall()
         return [HostedSyncEvent.model_validate(_row_to_dict(row)) for row in rows]
 
+    def mark_interrupted_syncs(self) -> int:
+        """Run before accepting requests, only with exclusive worker ownership.
+
+        Old jobs may have required a delivery ID or ephemeral provider
+        credentials. Surface an actionable failure instead of guessing.
+        """
+        with self._conn:
+            updated = self._conn.execute(
+                """UPDATE repos SET last_sync_status='failed', last_error=?, updated_at=?
+                   WHERE last_sync_status IN ('pending','cloning','indexing')""",
+                ("Sync interrupted by a worker restart. Retry the sync.", _now_ms()),
+            )
+            return updated.rowcount
+
     def set_sync_status(
         self,
         repo_id_or_name: str,

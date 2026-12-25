@@ -7,6 +7,7 @@ the schemas from ``codeatlas.api.schemas``; store helpers do the real work.
 from __future__ import annotations
 
 import asyncio
+import hmac
 import json
 import threading
 import time
@@ -39,7 +40,7 @@ def _clamp_limit(limit: int, field: str = "limit") -> int:
 def _check_auth(api_key: str | None, header_value: str | None) -> None:
     if api_key is None:
         return
-    if header_value != api_key:
+    if not header_value or not hmac.compare_digest(header_value.encode(), api_key.encode()):
         raise HTTPException(status_code=401, detail={"error": "invalid API key"})
 
 
@@ -55,13 +56,19 @@ def build_router(
     dependencies = [Depends(auth_dep)] if api_key is not None else []
     router = APIRouter(dependencies=dependencies)
 
+    # Keep the entire transaction on one worker. A lock covers all users
+    # of this connection, including stream samples and in-memory reindexes.
+    # File-backed writers use a separate WAL connection.
+    reader = threading.Lock()
+
     def snapshot(read: Callable[_P, _R]) -> Callable[_P, Coroutine[Any, Any, _R]]:
-        # Keep the shared reader on its event loop. The wrapped function is
-        # synchronous so no other request can enter during its transaction.
+        def serialized(*args: _P.args, **kwargs: _P.kwargs) -> _R:
+            with reader, store.read_snapshot():
+                return read(*args, **kwargs)
+
         @wraps(read)
         async def endpoint(*args: _P.args, **kwargs: _P.kwargs) -> _R:
-            with store.read_snapshot():
-                return read(*args, **kwargs)
+            return await run_in_threadpool(serialized, *args, **kwargs)
 
         return endpoint
 
@@ -311,7 +318,9 @@ def build_router(
         from codeatlas.git_integration import compute_symbol_diff
 
         try:
-            result = compute_symbol_diff(Path(repo_path), since_ref=since, until_ref=until)
+            result = await run_in_threadpool(
+                compute_symbol_diff, Path(repo_path), since_ref=since, until_ref=until
+            )
         except Exception as exc:
             raise HTTPException(
                 status_code=400,
@@ -365,7 +374,11 @@ def build_router(
         start = time.monotonic()
         if writer_path is None:
             # A second in-memory connection would open a different graph.
-            stats = publish(store)
+            def in_memory() -> dict[str, int]:
+                with reader:
+                    return publish(store)
+
+            stats = await run_in_threadpool(in_memory)
         else:
             stats = await run_in_threadpool(rebuild, writer_path)
         return schemas.ReindexResponse(
@@ -375,6 +388,8 @@ def build_router(
             errors=stats.get("errors", 0),
             duration_ms=int((time.monotonic() - start) * 1000),
         )
+
+    sample_stats = snapshot(store.get_stats)
 
     @router.get("/stream")
     async def stream(
@@ -395,8 +410,7 @@ def build_router(
             while True:
                 try:
                     # Release before yielding or sleeping between events.
-                    with store.read_snapshot():
-                        stats = store.get_stats()
+                    stats = await sample_stats()
                 except Exception:
                     stats = {"files": 0, "symbols": 0, "relationships": 0}
                 if stats["symbols"] != last_symbols:

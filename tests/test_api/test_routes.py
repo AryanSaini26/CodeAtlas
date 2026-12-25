@@ -274,6 +274,7 @@ def test_hosted_routes_require_bearer_auth(tmp_path: Path, db_path: Path) -> Non
     assert resp.status_code == 401
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_bootstrap_register_sync_and_context(tmp_path: Path, db_path: Path) -> None:
     repo_path = tmp_path / "repo"
     repo_path.mkdir()
@@ -311,6 +312,7 @@ def test_hosted_bootstrap_register_sync_and_context(tmp_path: Path, db_path: Pat
     assert context.json()["result_count"] >= 1
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_repo_registration_rejects_missing_path(tmp_path: Path, db_path: Path) -> None:
     app = create_app(db_path=db_path, hosted_db_path=tmp_path / "hosted.db")
     client = TestClient(app)
@@ -323,6 +325,7 @@ def test_hosted_repo_registration_rejects_missing_path(tmp_path: Path, db_path: 
     assert resp.status_code == 400
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_github_activation_and_push_webhook_sync(
     tmp_path: Path,
     db_path: Path,
@@ -421,6 +424,7 @@ def test_hosted_github_activation_and_push_webhook_sync(
     assert repo_after["last_sync_status"] == "ready"
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_webhook_async_clone_index_and_context(
     tmp_path: Path,
     db_path: Path,
@@ -559,6 +563,7 @@ def test_hosted_webhook_rate_limited(
     assert second.headers["Retry-After"] == "1"
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_context_rate_limited(
     tmp_path: Path,
     db_path: Path,
@@ -613,6 +618,7 @@ def test_hosted_github_webhook_rejects_invalid_signature(
     assert resp.status_code == 401
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_github_refresh_clone_sync_and_remote_mcp(
     tmp_path: Path,
     db_path: Path,
@@ -756,6 +762,7 @@ def test_hosted_github_oauth_login_and_callback(
     assert bad.status_code == 401
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_repo_eval_endpoint(tmp_path: Path, db_path: Path) -> None:
     repo_path = tmp_path / "repo"
     repo_path.mkdir()
@@ -801,6 +808,7 @@ def test_hosted_demo_info_endpoint(
     assert info == {"enabled": True, "token": "cat_demo", "repo_id": "repo_abc"}
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_metrics_endpoint_admin_gated(
     tmp_path: Path,
     db_path: Path,
@@ -833,6 +841,7 @@ def test_hosted_metrics_endpoint_admin_gated(
     assert any(e["action"] == "token.issue" for e in audit.json()["events"])
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_context_savings_endpoint(tmp_path: Path, db_path: Path) -> None:
     repo_path = tmp_path / "repo"
     repo_path.mkdir()
@@ -866,6 +875,7 @@ def test_hosted_context_savings_endpoint(tmp_path: Path, db_path: Path) -> None:
     assert s["file_count"] >= 1
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_context_feed_logs_queries(tmp_path: Path, db_path: Path) -> None:
     repo_path = tmp_path / "repo"
     repo_path.mkdir()
@@ -904,6 +914,7 @@ def test_hosted_context_feed_logs_queries(tmp_path: Path, db_path: Path) -> None
     assert feed[0]["tokens"] >= 1
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_explain_query_endpoint(tmp_path: Path, db_path: Path) -> None:
     repo_path = tmp_path / "repo"
     repo_path.mkdir()
@@ -930,6 +941,7 @@ def test_hosted_explain_query_endpoint(tmp_path: Path, db_path: Path) -> None:
     assert "explanation" in data
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_hosted_repo_lineage_endpoint(tmp_path: Path, db_path: Path) -> None:
     repo_path = tmp_path / "repo"
     repo_path.mkdir()

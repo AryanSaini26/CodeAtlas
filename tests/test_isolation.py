@@ -79,6 +79,7 @@ def test_sync_failure_records_audit_event(tmp_path: Path) -> None:
         store.close()
 
 
+@pytest.mark.usefixtures("local_bootstrap")
 def test_revoked_token_denied_over_http(tmp_path: Path) -> None:
     db = tmp_path / "graph.db"
     GraphStore(db).close()
@@ -94,3 +95,40 @@ def test_revoked_token_denied_over_http(tmp_path: Path) -> None:
     )
     assert revoke.status_code == 200
     assert client.get("/api/hosted/v1/repos", headers=headers).status_code == 401
+
+
+@pytest.mark.parametrize(
+    "dev, url, expected",
+    [
+        ("0", "", 404),
+        ("1", "https://host.example", 404),
+        ("1", "http://127.0.0.1:8080", 200),
+    ],
+)
+def test_bootstrap_is_local_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, dev: str, url: str, expected: int
+) -> None:
+    monkeypatch.setenv("STRATUM_DEV_MODE", dev)
+    monkeypatch.setenv("STRATUM_PUBLIC_URL", url)
+    with TestClient(create_app(tmp_path / "g.db", hosted_db_path=tmp_path / "h.db")) as client:
+        assert client.post("/api/hosted/v1/dev/bootstrap").status_code == expected
+
+
+def test_restart_marks_only_interrupted_jobs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / "h.db"
+    store = HostedStore(path)
+    try:
+        store.bootstrap_dev()
+        repo = store.register_repo(RepoRegistration("default", "example", _repo(tmp_path / "repo")))
+        assert store.mark_interrupted_syncs() == 0
+        store.set_sync_status(repo.id, "indexing")
+        monkeypatch.setenv("STRATUM_SINGLE_WORKER", "1")
+        with TestClient(create_app(tmp_path / "g.db", hosted_db_path=path)):
+            result = store.get_repo(repo.id)
+            assert result.last_sync_status == "failed"
+            assert "Retry" in (result.last_error or "")
+            assert store.mark_interrupted_syncs() == 0
+    finally:
+        store.close()
