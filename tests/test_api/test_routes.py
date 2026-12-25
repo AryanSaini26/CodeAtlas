@@ -10,6 +10,10 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from fastapi.testclient import TestClient
+
+from codeatlas.api.app import create_app
+from codeatlas.graph.store import GraphStore
 from codeatlas.models import (
     FileInfo,
     ParseResult,
@@ -20,10 +24,6 @@ from codeatlas.models import (
     Symbol,
     SymbolKind,
 )
-from fastapi.testclient import TestClient
-
-from codeatlas.api.app import create_app
-from codeatlas.graph.store import GraphStore
 
 
 def _sym(

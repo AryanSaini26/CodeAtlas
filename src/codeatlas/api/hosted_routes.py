@@ -9,15 +9,14 @@ from pathlib import Path
 from typing import Any, Literal, cast
 from urllib.parse import urlsplit
 
-from codeatlas.agent_context import build_context_pack
-from codeatlas.context_policy import ContextPolicy
-from codeatlas.context_security import scan_context_pack
-from codeatlas.data_lineage import build_lineage_graph
-from codeatlas.hosted_eval import compute_context_savings, run_repo_retrieval_eval
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
+from codeatlas.agent_context import build_context_pack
+from codeatlas.context_policy import ContextPolicy
+from codeatlas.context_security import scan_context_pack
+from codeatlas.data_lineage import build_lineage_graph
 from codeatlas.github_app import (
     build_oauth_authorize_url,
     exchange_oauth_code,
@@ -35,6 +34,7 @@ from codeatlas.hosted import (
     HostedStore,
     RepoRegistration,
 )
+from codeatlas.hosted_eval import compute_context_savings, run_repo_retrieval_eval
 from codeatlas.hosted_worker import SyncJobWorker
 from codeatlas.rate_limit import context_rate_limiter, webhook_rate_limiter
 

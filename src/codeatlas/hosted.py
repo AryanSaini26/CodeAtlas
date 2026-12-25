@@ -20,11 +20,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
-from codeatlas.config import CodeAtlasConfig
-from codeatlas.indexer import RepoIndexer
 from pydantic import BaseModel, Field
 
+from codeatlas.config import CodeAtlasConfig
 from codeatlas.graph.store import GraphStore
+from codeatlas.indexer import RepoIndexer
 
 TokenSubject = Literal["team", "repo"]
 
