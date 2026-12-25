@@ -60,12 +60,10 @@ nav:
   - Getting started: getting-started.md
   - CLI reference: cli.md
   - MCP tools: mcp-tools.md
-  - AI infra case study: ai-infra-case-study.md
-  - Startup roadmap: startup-roadmap.md
-  - Stratum startup plan: stratum-startup-plan.md
+  - Retrieval tradeoffs: retrieval-case-study.md
+  - Field trial protocol: field-trial.md
   - Hosted MVP: hosted-mvp.md
   - Observability: observability.md
-  - Demo script: demo-script.md
   - Deploy (Google Cloud, free): deploy-gcp.md
   - Deploy (DigitalOcean): deploy-digitalocean.md
   - Deploy (Oracle, free): deploy-oracle.md

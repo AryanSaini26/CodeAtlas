@@ -9,7 +9,7 @@ Run installation commands from the repository root in an activated Python 3.11+ 
 - **Persistent SQLite + FTS5 graph** — scales past 1M symbols, incrementally updated; not a flat `graph.json` re-serialized every run.
 - **True embedding-based semantic search** — FAISS + sentence-transformers, not just keyword matching. Hybrid mode blends FTS5 + vectors via reciprocal rank fusion.
 - **PageRank centrality** — caller-weighted importance, not degree-based "god node" heuristics. Plus label-propagation communities, git-churn hotspots, and coverage gaps.
-- **30 MCP tools, 39 CLI commands, 6 export formats** — the widest agent and terminal surface in the category.
+- **MCP, CLI and six graph export formats** for different workflows.
 - **Full React web UI** — interactive force graph, search, symbol details, analysis tabs — all backed by a FastAPI layer. Launch with one command: `codeatlas ui`.
 - **24 languages via tree-sitter** — Python, TypeScript/TSX, Go, Rust, JavaScript, Java, Kotlin, C, C++, C#, Ruby, PHP, Scala, Bash, Lua, Elixir, Swift, Haskell, SQL, Zig, OCaml, Julia, PowerShell, Svelte.
 - **Hosted gateway foundation** — local-dev Stratum control plane with users, teams, bearer tokens, per-repo graph DBs, GitHub App metadata, webhook replay/sync, and a `/hosted` dashboard.
@@ -22,7 +22,7 @@ flowchart LR
   B --> C[(SQLite graph<br/>FTS5 · symbols · edges)]
   C --> D[FAISS embeddings]
   C --> E[PageRank · communities]
-  C --> F[MCP server<br/>30 tools]
+  C --> F[MCP server]
   C --> G[HTTP API · FastAPI]
   G --> H[React UI<br/>graph · eval · savings]
   I[GitHub App<br/>OAuth + signed webhooks] --> J[Background sync worker<br/>clone → index]
@@ -42,7 +42,7 @@ flowchart LR
   right-sized for a single-VPS MVP.
 - **SQLite + per-repo graph DBs** instead of Postgres — simple ops and natural
   per-repo isolation; a known tradeoff to revisit at multi-node scale.
-- Full rationale, bottlenecks, and failure modes: [docs/ai-infra-case-study.md](docs/ai-infra-case-study.md).
+- Full rationale, bottlenecks, and failure modes: [docs/retrieval-case-study.md](docs/retrieval-case-study.md).
 
 ## Screenshots
 
@@ -91,8 +91,8 @@ CodeAtlas ships with a reproducible AI-infra benchmark instead of only a feature
 - GitHub App sync foundation: `codeatlas hosted github status`, `refresh-repos`, `webhook-test`, and `sync` validate Stratum app config, refresh installation repos from a fixture/token source, record delivery IDs, clone hosted checkouts, activate GitHub repos, and trigger per-repo graph sync without live GitHub credentials in CI.
 - Hosted security and remote context: repo-scoped `/remote-mcp` validates `X-Stratum-Audience`, serves context packs and graph summaries, and includes prompt-injection/secret/vendor-path scan results.
 - `codeatlas context <query> --mode fts|semantic|hybrid|pagerank --build-semantic --budget 2000 --json` returns agent-ready context packs with definitions, callers, callees, file summaries, confidence labels, and budget trimming.
-- `docs/ai-infra-case-study.md` explains architecture, tradeoffs, bottlenecks, failure modes, and how the benchmark changed implementation choices.
-- `docs/startup-roadmap.md` frames the commercial wedge as agent infrastructure: persistent team context, evals, security, and observability for any coding agent.
+- `docs/retrieval-case-study.md` explains architecture, tradeoffs, bottlenecks, failure modes, and how the benchmark changed implementation choices.
+- [Field trial protocol](docs/field-trial.md) defines how to measure start-up friction, useful leads and repeated use.
 - `docs/hosted-mvp.md` shows the local hosted gateway flow and the pieces intentionally stubbed before real OAuth, billing, and remote MCP routing.
 
 ```bash
@@ -123,7 +123,7 @@ codeatlas data-lineage --repo examples/data-pipeline --format openlineage -o ben
 - **HTTP/JSON API** — FastAPI layer over the graph for custom frontends and tooling.
 - **Real-time sync** — Watchdog file watcher and GitHub webhook handler for incremental updates.
 - **Change impact analysis** — Git-aware diff analysis showing which symbols and files are affected.
-- **MCP server** — 30 tools exposed via the Model Context Protocol for AI agent consumption.
+- **MCP server** — [Tools and resources](docs/mcp-tools.md) for code search and diagnosis.
 - **Graph export** — DOT (Graphviz), JSON (D3.js), Mermaid, GraphML, CSV, and Cypher formats.
 - **Config files** — Optional `codeatlas.toml` for per-repo settings.
 
@@ -395,7 +395,7 @@ Add to your Claude Code MCP settings:
 }
 ```
 
-### Available MCP Tools (30)
+### Graph tools
 
 | Tool | Description |
 |------|-------------|

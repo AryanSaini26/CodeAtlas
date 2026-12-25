@@ -887,6 +887,7 @@ def stats(db: str, as_json: bool) -> None:
         s = store.get_stats()
         lang_breakdown = store.get_language_breakdown()
         kind_breakdown = store.get_kind_breakdown()
+        observed = store.watch_revision()
 
     if as_json:
         import json
@@ -894,6 +895,8 @@ def stats(db: str, as_json: bool) -> None:
         s_any: dict[str, Any] = dict(s)
         s_any["languages"] = lang_breakdown
         s_any["kinds"] = kind_breakdown
+        if observed:
+            s_any["watch"] = observed
         console.print(json.dumps(s_any, indent=2))
     else:
         table = Table(title="CodeAtlas Graph Stats")
@@ -903,24 +906,15 @@ def stats(db: str, as_json: bool) -> None:
             table.add_row(key.capitalize(), str(val))
         console.print(table)
 
+        if observed:
+            console.print(
+                f"Watch · {observed['head'] or 'no revision'} · tracked files "
+                f"{observed['tracked_state']} · {observed['event_lag_ms']} ms to publication",
+                markup=False,
+            )
+
         if lang_breakdown:
             lang_table = Table(title="Languages")
-            lang_table.add_column("Language", style="cyan")
-            lang_table.add_column("Files", justify="right", style="green")
-            for lang, count in sorted(lang_breakdown.items(), key=lambda kv: -kv[1]):
-                lang_table.add_row(lang, str(count))
-            console.print(lang_table)
-
-        if kind_breakdown:
-            kind_table = Table(title="Symbol Kinds")
-            kind_table.add_column("Kind", style="cyan")
-            kind_table.add_column("Count", justify="right", style="green")
-            for kind, count in sorted(kind_breakdown.items(), key=lambda kv: -kv[1]):
-                kind_table.add_row(kind, str(count))
-            console.print(kind_table)
-
-        if lang_breakdown:
-            lang_table = Table(title="By Language")
             lang_table.add_column("Language", style="cyan")
             lang_table.add_column("Symbols", justify="right", style="green")
             for lang, count in lang_breakdown.items():
@@ -928,7 +922,7 @@ def stats(db: str, as_json: bool) -> None:
             console.print(lang_table)
 
         if kind_breakdown:
-            kind_table = Table(title="By Kind")
+            kind_table = Table(title="Symbol Kinds")
             kind_table.add_column("Kind", style="cyan")
             kind_table.add_column("Count", justify="right", style="green")
             for kind, count in kind_breakdown.items():

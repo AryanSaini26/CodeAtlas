@@ -1,6 +1,8 @@
-# First field trial
+# Field trial protocol for Python failures
 
-Start with ten Python developers who have a failing pytest case or regularly triage CI. Recruit from projects where you already have a working relationship, colleagues who maintain Python services, or a university programming group. Ask privately for permission before sharing a link. Avoid unrelated pull request threads.
+This is a proposed opt-in study. There are no participant results on this page.
+
+Invite ten Python developers who regularly triage CI to participate voluntarily. Ask permission to collect aggregate results. Keep source files and failure reports on participant devices.
 
 ## The question
 

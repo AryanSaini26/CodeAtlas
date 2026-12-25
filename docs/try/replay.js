@@ -28,6 +28,35 @@ const cases = [
 const el = id => document.getElementById(id);
 const labels = ["Last local path", "Stratum’s first lead", "Neither file"];
 const answers = new Map();
+// Totals and scorable denominators are checked against the frozen packet replay.
+const outcomes = {
+  "all": [680, 370, 550, 530, 224],
+  "split": [42, 21, 37, 33, 12],
+  "missing": [512, 241, 394, 394, 139]
+};
+function compare() {
+  const [total, first, five, scored, lines] = outcomes[el("subset").value];
+  const rows = [
+    ["First file matched", first, total],
+    ["A file in the first five matched", five, total],
+    ["A changed line was visible", lines, scored]
+  ];
+  el("counts").replaceChildren(...rows.map(([name, value, max]) => {
+    const row = document.createElement("div");
+    const label = document.createElement("span");
+    const bar = document.createElement("meter");
+    const count = document.createElement("strong");
+    label.textContent = name;
+    bar.setAttribute("aria-hidden", "true");
+    bar.max = max;
+    bar.value = value;
+    count.textContent = value + " / " + max;
+    row.append(label, bar, count);
+    return row;
+  }));
+}
+el("subset").addEventListener("change", compare);
+compare();
 let active;
 function reveal(i, selected, focus) {
   const item = cases[i];

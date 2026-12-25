@@ -41,7 +41,7 @@ src/codeatlas/
   graph/           # SQLite graph store, analysis, and export (DOT/JSON/Mermaid)
   search/          # FAISS semantic search and hybrid (BM25 + vector) search
   sync/            # File watcher and GitHub webhook handler
-  server.py        # MCP server (23 tools)
+  server.py        # MCP tools, resources and prompts
   cli.py           # Click CLI
   config.py        # Pydantic config models
   models.py        # Core data models (Symbol, Relationship, etc.)

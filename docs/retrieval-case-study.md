@@ -1,4 +1,4 @@
-# AI Infra Case Study
+# Retrieval tradeoffs in a local code graph
 
 CodeAtlas is code-intelligence infrastructure for AI coding agents. It turns a
 repository into a persistent graph, then serves that graph through a CLI, HTTP
@@ -75,7 +75,7 @@ The benchmark captures:
 
 The committed OSS baseline currently covers 314 files, 7,581 symbols, and
 21,443 relationships across the three pinned repos. It reports 0.778 file
-recall@k, 0.476 multi-symbol recall@k, 0.578 MRR, and about 60% context savings.
+recall@k, 0.476 multi-symbol recall@k, 0.578 MRR, and about 60% estimated context savings under the historical heuristic. These are internal estimates, not observed client bills.
 Semantic/hybrid rows are explicitly fallback rows in that committed artifact;
 use `--build-semantic --require-semantic` before publishing vector-search claims.
 

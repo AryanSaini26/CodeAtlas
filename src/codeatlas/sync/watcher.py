@@ -1,5 +1,7 @@
-"""File system watcher for real-time incremental graph updates."""
+"""Watchdog events invalidate a revision. A single worker publishes the next one."""
 
+import os
+import subprocess
 import threading
 import time
 from pathlib import Path
@@ -11,138 +13,133 @@ from watchdog.observers import Observer
 
 from codeatlas.config import CodeAtlasConfig
 from codeatlas.graph.store import GraphStore
-from codeatlas.parsers import ParserRegistry
+from codeatlas.indexer import RepoIndexer
 
-console = Console()
+console = Console(stderr=True)
+
+
+def _revision(root: Path) -> tuple[str | None, str]:
+    """Git's tracked state is evidence, not a hash of untracked source files."""
+
+    def git(*args: str) -> bytes:
+        return subprocess.check_output(
+            ["git", "--no-optional-locks", *args], cwd=root, stderr=subprocess.DEVNULL, timeout=5
+        )
+
+    try:
+        head = git("rev-parse", "--verify", "HEAD").decode().strip()
+        dirty = git("status", "--porcelain", "-uno", "--", ".")
+        return head, "dirty" if dirty else "clean"
+    except (OSError, subprocess.SubprocessError):
+        return None, "unknown"
+
+
+class _ChangedDuringIndex(Exception):
+    pass
 
 
 class _ChangeCollector(FileSystemEventHandler):
-    """Collects file change events and debounces them."""
+    def __init__(self, config: CodeAtlasConfig, store: GraphStore, debounce: float = 0.15) -> None:
+        self.root = config.repo_root.absolute()
+        self.exclude = set(config.exclude_dirs)
+        self.extensions = set(config.parser.include_extensions)
+        self.indexer = RepoIndexer(config, store)
+        self.store = store
+        self.debounce = debounce
+        self.changed = threading.Event()
+        self.stopped = threading.Event()
 
-    def __init__(
-        self,
-        config: CodeAtlasConfig,
-        store: GraphStore,
-        registry: ParserRegistry,
-        debounce_seconds: float = 0.5,
-    ) -> None:
-        self._config = config
-        self._store = store
-        self._registry = registry
-        self._debounce = debounce_seconds
-        self._pending: dict[str, float] = {}
-        self._lock = threading.Lock()
-        self._timer: threading.Timer | None = None
-        self._exclude = set(config.exclude_dirs)
-        self._extensions = set(config.parser.include_extensions)
-
-    def _should_process(self, path: str) -> bool:
-        p = Path(path)
-        if not p.is_file():
+    def _relevant(self, path: bytes | str, directory: bool) -> bool:
+        p = Path(os.fsdecode(path)).absolute()
+        if not p.is_relative_to(self.root):
             return False
-        if p.suffix.lower() not in self._extensions:
+        relative = p.relative_to(self.root)
+        if relative.as_posix() == ".git/HEAD" or relative.parts[:3] == (".git", "refs", "heads"):
+            return True
+        if self.exclude.intersection(relative.parts):
             return False
-        if any(part in self._exclude for part in p.parts):
-            return False
-        return True
+        return (
+            directory
+            or p.suffix.lower() in self.extensions
+            or p.name in {".gitignore", ".codeatlas-ignore"}
+        )
 
-    def on_modified(self, event: FileSystemEvent) -> None:
-        if event.is_directory:
+    def on_any_event(self, event: FileSystemEvent) -> None:
+        if event.event_type not in {"created", "deleted", "modified", "moved"}:
             return
-        self._schedule(str(event.src_path))
-
-    def on_created(self, event: FileSystemEvent) -> None:
-        if event.is_directory:
+        if event.is_directory and event.event_type == "modified":
             return
-        self._schedule(str(event.src_path))
+        if any(
+            self._relevant(p, event.is_directory) for p in (event.src_path, event.dest_path) if p
+        ):
+            self.changed.set()
 
-    def on_deleted(self, event: FileSystemEvent) -> None:
-        if event.is_directory:
-            return
-        path = str(event.src_path)
-        if self._should_process_extension(path):
-            with self._lock:
-                self._pending[path] = -1  # sentinel for deletion
-            self._reset_timer()
+    def refresh(self, started: float) -> None:
+        head, state = _revision(self.root)
 
-    def _should_process_extension(self, path: str) -> bool:
-        return Path(path).suffix.lower() in self._extensions
+        def publish() -> None:
+            if self.changed.is_set() or self.stopped.is_set():
+                raise _ChangedDuringIndex
+            self.store.record_watch(head, state, round((time.monotonic() - started) * 1000))
 
-    def _schedule(self, path: str) -> None:
-        if not self._should_process(path):
-            return
-        with self._lock:
-            self._pending[path] = time.monotonic()
-        self._reset_timer()
+        self.indexer.index_incremental(before_commit=publish)
 
-    def _reset_timer(self) -> None:
-        if self._timer is not None:
-            self._timer.cancel()
-        self._timer = threading.Timer(self._debounce, self._flush)
-        self._timer.daemon = True
-        self._timer.start()
-
-    def _flush(self) -> None:
-        with self._lock:
-            batch = dict(self._pending)
-            self._pending.clear()
-
-        for path, ts in batch.items():
-            if ts == -1:
-                # File was deleted
-                self._store.delete_file(path)
-                console.print(f"[red]Removed:[/red] {path}")
-            else:
-                # File was created or modified
+    def run(self) -> None:
+        self.changed.set()  # Catch edits made before startup and while the observer attached.
+        while not self.stopped.is_set():
+            self.changed.wait()
+            started = time.monotonic()
+            while not self.stopped.is_set():
+                self.changed.clear()
+                if self.changed.wait(self.debounce):
+                    continue
                 try:
-                    result = self._registry.parse_file(Path(path))
-                    if result is not None:
-                        self._store.upsert_parse_result(result)
-                        console.print(
-                            f"[green]Updated:[/green] {path} "
-                            f"({result.file_info.symbol_count} symbols)"
-                        )
+                    self.refresh(started)
+                except _ChangedDuringIndex:
+                    continue
                 except Exception as exc:
-                    console.print(f"[red]Error parsing {path}:[/red] {exc}")
+                    console.print(f"Index unchanged. Retrying after error: {exc}", markup=False)
+                    self.stopped.wait(2)
+                    continue
+                break
 
 
 class FileWatcher:
-    """Watches a repository directory and incrementally updates the graph."""
+    """Coalesce filesystem changes without overlapping writes to the same graph."""
 
     def __init__(self, config: CodeAtlasConfig, store: GraphStore) -> None:
         self._config = config
         self._store = store
-        self._registry = ParserRegistry()
         self._observer: Any = None
 
     def start(self, blocking: bool = True) -> None:
-        """Start watching the repository for file changes.
-
-        Args:
-            blocking: If True, block until interrupted. If False, run in background.
-        """
-        handler = _ChangeCollector(self._config, self._store, self._registry)
+        if self.is_running:
+            raise RuntimeError("Watcher already running")
+        self._handler = _ChangeCollector(self._config, self._store)
         self._observer = Observer()
-        self._observer.schedule(handler, str(self._config.repo_root), recursive=True)
+        self._observer.schedule(self._handler, str(self._config.repo_root), recursive=True)
         self._observer.start()
-
-        console.print(
-            f"[blue]Watching[/blue] {self._config.repo_root} for changes... (Ctrl+C to stop)"
-        )
-
+        self._worker = threading.Thread(target=self._handler.run, daemon=True)
+        self._worker.start()
+        console.print(f"Watching {self._config.repo_root} for changes (Ctrl+C to stop)")
         if blocking:
             try:
-                while self._observer.is_alive():
+                while self.is_running:
                     self._observer.join(timeout=1)
             except KeyboardInterrupt:
+                pass
+            finally:
                 self.stop()
 
     def stop(self) -> None:
         if self._observer is not None:
+            self._handler.stopped.set()
+            self._handler.changed.set()
             self._observer.stop()
             self._observer.join()
-            console.print("[yellow]Watcher stopped.[/yellow]")
+            self._worker.join()
+            self._observer = None
 
     @property
     def is_running(self) -> bool:
-        return self._observer is not None and self._observer.is_alive()
+        return self._observer is not None and self._observer.is_alive() and self._worker.is_alive()

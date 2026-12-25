@@ -76,6 +76,10 @@ class GraphStore:
         conn.execute("PRAGMA foreign_keys=ON")
 
         conn.executescript("""
+            CREATE TABLE IF NOT EXISTS watch_revision (
+                head TEXT, tracked_state TEXT, event_lag_ms INTEGER, published_at INTEGER
+            );
+
             CREATE TABLE IF NOT EXISTS files (
                 path        TEXT PRIMARY KEY,
                 language    TEXT NOT NULL,
@@ -199,7 +203,24 @@ class GraphStore:
         """Use one writer connection, with separate WAL readers for snapshots."""
         with self._transaction() as conn:
             conn.execute("BEGIN IMMEDIATE")
+            conn.execute("DELETE FROM watch_revision")
             yield
+
+    def record_watch(self, head: str | None, state: str, lag_ms: int) -> None:
+        """Attach watcher observations inside the transaction publishing the graph."""
+        if not self._conn.in_transaction:
+            raise RuntimeError("Watch observations require an index revision")
+        self._conn.execute(
+            "INSERT INTO watch_revision VALUES (?,?,?,unixepoch())", (head, state, lag_ms)
+        )
+
+    def watch_revision(self) -> dict[str, Any] | None:
+        if not self._conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='watch_revision'"
+        ).fetchone():
+            return None
+        row = self._conn.execute("SELECT * FROM watch_revision").fetchone()
+        return dict(row) if row else None
 
     def data_version(self) -> int:
         """Changes when another connection publishes a revision."""
