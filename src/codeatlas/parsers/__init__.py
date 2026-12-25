@@ -1,68 +1,71 @@
-"""Parser registry - routes files to the correct language parser."""
+"""Register the installed grammars without requiring native add-ons for Python."""
 
+import warnings
+from importlib import import_module
 from pathlib import Path
+from typing import Any
 
 from codeatlas.models import ParseResult
 from codeatlas.parsers.base import BaseParser
-from codeatlas.parsers.bash_parser import BashParser
-from codeatlas.parsers.c_parser import CParser
-from codeatlas.parsers.cpp_parser import CppParser
-from codeatlas.parsers.csharp_parser import CSharpParser
-from codeatlas.parsers.elixir_parser import ElixirParser
-from codeatlas.parsers.go_parser import GoParser
-from codeatlas.parsers.haskell_parser import HaskellParser
-from codeatlas.parsers.java_parser import JavaParser
-from codeatlas.parsers.javascript_parser import JavaScriptParser
-from codeatlas.parsers.julia_parser import JuliaParser
-from codeatlas.parsers.kotlin_parser import KotlinParser
-from codeatlas.parsers.lua_parser import LuaParser
-from codeatlas.parsers.ocaml_parser import OCamlParser
-from codeatlas.parsers.php_parser import PhpParser
-from codeatlas.parsers.powershell_parser import PowerShellParser
-from codeatlas.parsers.python_parser import PythonParser
-from codeatlas.parsers.ruby_parser import RubyParser
-from codeatlas.parsers.rust_parser import RustParser
-from codeatlas.parsers.scala_parser import ScalaParser
-from codeatlas.parsers.sql_parser import SqlParser
-from codeatlas.parsers.svelte_parser import SvelteParser
-from codeatlas.parsers.swift_parser import SwiftParser
-from codeatlas.parsers.typescript_parser import TypeScriptParser
-from codeatlas.parsers.zig_parser import ZigParser
+
+_MODULES = {
+    "PythonParser": "python_parser",
+    "TypeScriptParser": "typescript_parser",
+    "GoParser": "go_parser",
+    "RustParser": "rust_parser",
+    "JavaParser": "java_parser",
+    "CppParser": "cpp_parser",
+    "CSharpParser": "csharp_parser",
+    "RubyParser": "ruby_parser",
+    "JavaScriptParser": "javascript_parser",
+    "KotlinParser": "kotlin_parser",
+    "PhpParser": "php_parser",
+    "ScalaParser": "scala_parser",
+    "CParser": "c_parser",
+    "ZigParser": "zig_parser",
+    "OCamlParser": "ocaml_parser",
+    "BashParser": "bash_parser",
+    "LuaParser": "lua_parser",
+    "ElixirParser": "elixir_parser",
+    "SwiftParser": "swift_parser",
+    "HaskellParser": "haskell_parser",
+    "SqlParser": "sql_parser",
+    "JuliaParser": "julia_parser",
+    "PowerShellParser": "powershell_parser",
+    "SvelteParser": "svelte_parser",
+}
+
+
+def __getattr__(name: str) -> Any:
+    # Preserve the original public parser imports for users with those extras.
+    if name not in _MODULES:
+        raise AttributeError(name)
+    module = import_module(f".{_MODULES[name]}", __name__)
+    return getattr(module, name)
 
 
 class ParserRegistry:
-    """Routes files to the correct parser by extension."""
+    """Route files to installed parsers by extension."""
 
     def __init__(self) -> None:
         self._parsers: dict[str, BaseParser] = {}
-        for parser in [
-            PythonParser(),
-            TypeScriptParser(),
-            GoParser(),
-            RustParser(),
-            JavaParser(),
-            CppParser(),
-            CSharpParser(),
-            RubyParser(),
-            JavaScriptParser(),
-            KotlinParser(),
-            PhpParser(),
-            ScalaParser(),
-            CParser(),
-            ZigParser(),
-            OCamlParser(),
-            BashParser(),
-            LuaParser(),
-            ElixirParser(),
-            SwiftParser(),
-            HaskellParser(),
-            SqlParser(),
-            JuliaParser(),
-            PowerShellParser(),
-            SvelteParser(),
-        ]:
+        missing = []
+        for name in _MODULES:
+            try:
+                parser: BaseParser = __getattr__(name)()
+            except ModuleNotFoundError as exc:
+                if name == "PythonParser" or not (exc.name or "").startswith("tree_sitter_"):
+                    raise
+                missing.append(name.removesuffix("Parser"))
+                continue
             for ext in parser.supported_extensions:
                 self._parsers[ext] = parser
+        if missing:
+            warnings.warn(
+                f"Disabled parsers: {', '.join(missing)}. Install the [languages] extra for full indexing.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
 
     def get_parser(self, path: Path) -> BaseParser | None:
         return self._parsers.get(path.suffix.lower())

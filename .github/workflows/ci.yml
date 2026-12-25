@@ -38,6 +38,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/atlas-smoke"
           "$RUNNER_TEMP/atlas-smoke/bin/python" -m pip install .
           cd "$RUNNER_TEMP"
+          atlas-smoke/bin/python -c 'import importlib.util as u; assert u.find_spec("tree_sitter_go") is None'
           atlas-smoke/bin/codeatlas --help
           mkdir atlas-sample
           printf 'def example_function():\n    return 42\n' > atlas-sample/example.py
@@ -66,7 +67,7 @@ jobs:
           PYTHON
 
       - name: Install dependencies
-        run: pip install -e ".[mcp,api,webhook,hosted,dev]" faiss-cpu
+        run: pip install -e ".[languages,mcp,api,webhook,hosted,dev]" faiss-cpu
 
       - name: Verify context windows and replay archived file ranks
         run: |
