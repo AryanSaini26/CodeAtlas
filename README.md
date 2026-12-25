@@ -76,12 +76,14 @@ The command searches the **parent** first, freezes the packet, then checks its l
 
 On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. The [replay](https://aryansaini26.github.io/CodeAtlas/try/#evidence) separates first-file hits from changed lines visible in the 8 KiB packet. No time savings or repair success are inferred. See the [proposed field trial](docs/field-trial.md).
 
+A [separate 50-title pilot](benchmarks/workspace/LATER.md) went the other way. Weighted BM25 put a changed file first 18 times and Stratum did so 17 times. Lean kept the same first hits but showed a changed line in 9 of 39 eligible cases, compared with 10 for full. No local path resolved on these short titles.
+
 ## Use It in Your Workflow
 
 - **VS Code** · Install the [extension](vscode-extension/README.md), select a traceback and run **Stratum: Investigate Python Failure**. Download the VSIX from the `stratum-editor` artifact of a passing [CI run](https://github.com/AryanSaini26/CodeAtlas/actions/workflows/ci.yml).
-- **MCP** · From a checkout install `python -m pip install ".[mcp]"`. Run `stratum serve` from the repository being investigated and call `investigate_failure`. The requesting client receives source excerpts. Review its data policy first.
+- **MCP** · From a checkout install `python -m pip install ".[mcp]"`. Start `stratum serve --profile lean` in the target repository for five tools including `investigate_failure`. The default `stratum serve` keeps all 31. [Compare the profiles](docs/mcp-tools.md) with `stratum mcp-cost`. The requesting client receives source excerpts. Review its data policy first.
 - **GitHub Actions** · Use [this composite action](action.yml) after checkout on a Linux runner with Python 3.11+ and Git. Pin a reviewed commit. The `packet` output is a temporary path on that runner. No automatic comments, artifact uploads or test runs.
-- **Code graph** · The [CodeAtlas engine](PROJECT_REFERENCE.md) also supports persistent indexing, impact queries, a web UI and symbol search. [Explore a snapshot](https://aryansaini.dev/demo/stratum/).
+- **Code graph** · [Review Python import paths across two commits](docs/cli.md#check-a-python-change) with `stratum pr-analyze`. The [CodeAtlas engine](PROJECT_REFERENCE.md) also supports persistent indexing, impact queries, a web UI and symbol search. [Explore a snapshot](https://aryansaini.dev/demo/stratum/).
 
 ```yaml
 - uses: AryanSaini26/CodeAtlas@main

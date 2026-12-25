@@ -67,3 +67,75 @@ def test_analyze_pr_uses_git_range(tmp_path: Path) -> None:
     _index(repo, db).close()
     analysis = analyze_pr(db, repo, base=base, head="HEAD")
     assert "auth.py" in analysis.changed_files
+
+
+def test_revision_impact(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(["init"], repo)
+    for path, source in {
+        "src/shop/api.py": "def total(): return 1\n",
+        "src/shop/view.py": "from .api import total as calc\ndef render(): return calc()",
+        "src/shop/model.py": "from . import view",
+        "tests/test_view.py": "from shop.view import render\ndef test_view(): assert render()",
+        "tests/test_api.py": "import shop.api as api\ndef test_total(): assert api.total()",
+        "tests/test_model.py": "from shop.model import main",
+        "src/other/api.py": "def total(): return 42",
+        "src/other/client.py": "from .api import total\ntotal()",
+        "src/shop/broken.py": "def invalid(",
+        "src/loop/a.py": "import loop.b",
+        "src/loop/b.py": "import loop.a",
+    }.items():
+        file = repo / path
+        file.parent.mkdir(exist_ok=True, parents=True)
+        file.write_text(source)
+    _git(["add", "."], repo)
+    _git(["commit", "-m", "base"], repo)
+    base = _git(["rev-parse", "HEAD"], repo)
+    api = repo / "src/shop/api.py"
+    api.write_text("from . import view\ndef subtotal(): return 1\n")
+    _git(["commit", "-am", "change"], repo)
+    head = _git(["rev-parse", "HEAD"], repo)
+    db = tmp_path / "graph.db"
+    _index(repo, db).close()
+    api.write_text("def total(): return 0")  # dirty working copy
+    report = analyze_pr(db, repo, base="HEAD^", head="HEAD")
+    evidence = report.to_dict()["python_impact"]
+    assert evidence["base"] == base and evidence["head"] == head
+    assert evidence["skipped"] == ["src/shop/broken.py"]
+    assert evidence["cycles"] == [["src/shop/api.py", "src/shop/view.py", "src/shop/api.py"]]
+    assert evidence["removed"] == [
+        dict(
+            symbol="shop.api.total",
+            source="src/shop/api.py:1",
+            references=["src/shop/view.py:2", "tests/test_api.py:2"],
+        )
+    ]
+    assert ["tests/test_view.py", "src/shop/view.py", "src/shop/api.py"] in evidence["tests"]
+    assert ["tests/test_api.py", "src/shop/api.py"] in evidence["tests"]
+    assert all(p[0] != "tests/test_model.py" for p in evidence["tests"])
+    md = render_pr_markdown(report)
+    assert "Added cycle" in md and "Possible calls at head" in md and "advisory" in md
+
+
+def test_deleted_module_and_no_remaining_python(tmp_path: Path) -> None:
+    from codeatlas.revision_impact import compare, pin
+
+    _git(["init"], tmp_path)
+    api = tmp_path / "api.py"
+    api.write_text("def total(): pass")
+    client = tmp_path / "ui.py"
+    client.write_text("from api import total\ntotal()")
+    _git(["add", "."], tmp_path)
+    _git(["commit", "-m", "base"], tmp_path)
+    base = pin(tmp_path, "HEAD")
+    api.unlink()
+    _git(["commit", "-am", "delete"], tmp_path)
+    head = pin(tmp_path, "HEAD")
+    assert compare(tmp_path, base, head, ["api.py"])["removed"] == [
+        dict(symbol="api.total", source="api.py:1", references=["ui.py:2"])
+    ]
+    client.unlink()
+    _git(["commit", "-am", "empty"], tmp_path)
+    final = pin(tmp_path, "HEAD")
+    assert compare(tmp_path, base, final, ["api.py", "ui.py"])["removed"] == []

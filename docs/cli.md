@@ -1,6 +1,6 @@
 # CLI reference
 
-Every CodeAtlas CLI subcommand. Run `codeatlas <cmd> --help` for option details.
+Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option details.
 
 ## Setup
 
@@ -19,7 +19,7 @@ Every CodeAtlas CLI subcommand. Run `codeatlas <cmd> --help` for option details.
 | `codeatlas bench [PATH] [--workers N] [--json] [--eval-suite SUITE] [--build-semantic]` | Benchmark indexing throughput and optional eval quality |
 | `codeatlas bench-suite --repos REPOS --suite SUITE --out DIR` | Run pinned multi-repo benchmark/eval suite |
 | `codeatlas agent-eval --suite SUITE --repos REPOS --out DIR [--agent-adapter shell\|codex\|claude\|aider\|mock]` | Validate or run labeled agent outcome A/B tasks |
-| `codeatlas perf-report --repos REPOS --out DIR [--profile]` | Generate a recruiter-facing scale/performance report |
+| `codeatlas perf-report --repos REPOS --out DIR [--profile]` | Generate a scale and performance report |
 | `codeatlas doctor [--db DB] [--check env,db,semantic,mcp,api,bench] [--json]` | Diagnose install, DB, semantic, API, MCP, and benchmark health |
 | `codeatlas hosted bootstrap --hosted-db DB` | Create a local-dev hosted user, team, and bearer token |
 | `codeatlas hosted register-repo --team TEAM --path PATH --name NAME` | Register a repo in the hosted metadata store |
@@ -50,6 +50,7 @@ Every CodeAtlas CLI subcommand. Run `codeatlas <cmd> --help` for option details.
 | `codeatlas hotspots [--limit N]` | git_churn × in_degree ranking |
 | `codeatlas coupling [--limit N]` | Tightly-coupled file pairs |
 | `codeatlas coverage-gaps [--file-filter F]` | Public symbols with no test references |
+| `stratum pr-analyze --base REF --head REF [--format json]` | Review changed symbols, test hints and Python import paths |
 | `codeatlas impact <symbol>` | Transitive change-impact set |
 | `codeatlas diff --since <ref>` | Symbol-level git diff |
 
@@ -64,7 +65,8 @@ Every CodeAtlas CLI subcommand. Run `codeatlas <cmd> --help` for option details.
 
 | Command | Purpose |
 |---|---|
-| `codeatlas serve` | Start the MCP server on stdio |
+| `stratum serve [--profile full\|lean]` | Start the stdio [MCP server](mcp-tools.md) |
+| `stratum mcp-cost [--encoding o200k_base] [--issue TEXT]` | Compare tool definitions and optional response text |
 | `codeatlas server --hosted-db DB` | Start the HTTP API with hosted-MVP routes mounted |
 | `codeatlas ui --hosted-db DB` | Start the web UI with the `/hosted` dashboard enabled |
 | `codeatlas watch` | Foreground file watcher |
@@ -78,3 +80,22 @@ From a checkout with the full package installed, start `stratum watch .` in one 
 The `watch` object reports the observed Git HEAD, tracked worktree status, publication timestamp (Unix seconds) and `event_lag_ms` from the first observed event in a batch to the commit boundary. This includes debounce and any retries. It does not measure filesystem notification delay. Untracked code may be indexed even when Git reports clean tracked files. A missing Git revision yields `unknown`. A manual index clears the last watch observation.
 
 Watch mode is a local working-tree view. An editor saving a file can race a notification. Stop the watcher and run `stratum index . --incremental` to reconcile after a missed filesystem event. Use `stratum investigate` for a committed snapshot. For a post-commit refresh without a watcher, run `stratum pre-commit --hook-type post-commit` and `pre-commit install --hook-type post-commit` in a repository that uses pre-commit.
+
+
+## Check a Python change
+
+From a checkout with both revisions available, index the head before running the existing PR command.
+
+```sh
+stratum index .
+stratum pr-analyze --base origin/main --head HEAD --format json
+```
+
+For Python changes, the existing PR Action and CLI now include a `python_impact` section. It pins both commits independently of the local graph. The rest of the report still uses the index and working copy. Keep those aligned with the requested head.
+
+- `cycles` shows one shortest closing path per newly added module import, with rotations deduplicated.
+- `removed` pairs a missing top-level definition at its old location with up to five possible calls through imports at the head.
+- `tests` and `paths` trace imports toward a changed file, up to two edges. A test path identifies a file to inspect.
+- `skipped` records ambiguous, unavailable, oversized or unparsable Python files. The parser considers module-level imports and ordinary package paths with an optional `src/` root.
+
+Shadowed aliases, re-exports, dynamic imports and runtime dispatch can change these results. Review the evidence before acting. Missing references do not prove dead code or absent tests. These paths add no points to the score and never fail a build.
