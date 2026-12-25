@@ -33,7 +33,7 @@ stratum-trace --version
 stratum-trace --file failure.txt --fixed-by HEAD --json
 ```
 
-`stratum-trace` accepts the same investigation arguments as `stratum investigate`. The full checkout adds graph indexing, language parsers and optional integrations. Build both portable artifacts from source with `python tools/build_portable.py dist --wheel` using uv 0.9.18.
+`stratum-trace` accepts the same investigation arguments as `stratum investigate`. The portable `stratum-trace` wheel (1.2.0) handles failure reports. The full `stratum-investigator` checkout (1.1.0) provides `stratum` and `codeatlas` with graph indexing, language parsers and optional integrations. The two packages have separate version histories. Build both portable artifacts from source with `python tools/build_portable.py dist --wheel` using uv 0.9.18.
 
 [Try two timed examples in your browser](https://aryansaini.dev/demo/stratum/#experiment) · [Check all 680 outcomes](benchmarks/workspace/PATHS.md) · [Report a miss](https://github.com/AryanSaini26/CodeAtlas/issues/new?template=investigation.yml)
 
@@ -74,7 +74,7 @@ The command searches the **parent** first, freezes the packet, then checks its l
 
 ## When It Helps
 
-On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. No time savings or repair success are inferred.
+On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. The [replay](https://aryansaini26.github.io/CodeAtlas/try/#evidence) separates first-file hits from changed lines visible in the 8 KiB packet. No time savings or repair success are inferred. See the [proposed field trial](docs/field-trial.md).
 
 ## Use It in Your Workflow
 

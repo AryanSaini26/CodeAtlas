@@ -70,3 +70,11 @@ Every CodeAtlas CLI subcommand. Run `codeatlas <cmd> --help` for option details.
 | `codeatlas watch` | Foreground file watcher |
 | `codeatlas webhook --port 8000` | GitHub webhook endpoint |
 | `codeatlas pre-commit install` | Install the git pre-commit hook |
+
+## Watch a checkout
+
+From a checkout with the full package installed, start `stratum watch .` in one terminal. Run `stratum stats --json` in another. The watcher catches up at startup and coalesces filesystem events for 150 ms before each incremental pass. A rename, atomic save, checkout or ignore-file change triggers a new inventory. The scan hashes eligible files and reparses changes. A delivered event during a pass invalidates that pass before commit and schedules another.
+
+The `watch` object reports the observed Git HEAD, tracked worktree status, publication timestamp (Unix seconds) and `event_lag_ms` from the first observed event in a batch to the commit boundary. This includes debounce and any retries. It does not measure filesystem notification delay. Untracked code may be indexed even when Git reports clean tracked files. A missing Git revision yields `unknown`. A manual index clears the last watch observation.
+
+Watch mode is a local working-tree view. An editor saving a file can race a notification. Stop the watcher and run `stratum index . --incremental` to reconcile after a missed filesystem event. Use `stratum investigate` for a committed snapshot. For a post-commit refresh without a watcher, run `stratum pre-commit --hook-type post-commit` and `pre-commit install --hook-type post-commit` in a repository that uses pre-commit.

@@ -41,6 +41,19 @@
 <p>Three handpicked replays from pre-fix commits. Your choices stay in this tab. A match means the patch touched that file, even if the bug started elsewhere.</p>
 <p>Across <a href="https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/PATHS.md">680 reports</a>, Stratum’s first file matched 370 times. In 42 disagreements with the last local path, only Stratum matched in 19, only the path in 13, both in 2 and neither in 8.</p>
 </aside>
+<section id="evidence" aria-labelledby="study">
+<div class="tag">Replay data / 8 KiB per report</div>
+<h2 id="study">How much did the first lead reveal?</h2>
+<label for="subset">Compare reports</label>
+<select id="subset">
+<option value="all">All reports</option>
+<option value="split">Path and first lead disagreed</option>
+<option value="missing">No local path resolved</option>
+</select>
+<div id="counts" aria-live="polite"></div>
+<p>File matches count reports where a suggested file changed. Line matches use only patches with a nonblank line removed or replaced. The packet includes metadata and source together.</p>
+<p><a href="https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/packets.csv">Inspect the recorded cases</a> · <a href="https://github.com/AryanSaini26/CodeAtlas/blob/main/benchmarks/workspace/PATHS.md">Read the method</a></p>
+</section>
 <section id="local">
 <div class="tag">Local CLI / No account</div>
 <h2>Try Stratum in your terminal.</h2>

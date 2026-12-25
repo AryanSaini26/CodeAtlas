@@ -45,8 +45,15 @@ h3{font-size:17px;font-weight:bold;margin:10px 0}
 .actions .primary:hover{background:#175e4d}
 .actions a:hover{text-decoration:underline}
 aside{font-size:14px;display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;padding:24px 0 48px}
-#local,footer{border-top:1px solid var(--line);padding:44px 0 0;margin-bottom:40px;scroll-margin-top:20px}
-#local p,footer p{max-width:74ch;margin-bottom:20px}
+#evidence select{display:block;margin:6px 0 18px;width:100%;max-width:22rem;font:inherit;border:1px solid #627c74;border-radius:8px;background:#192425;padding:10px;color:var(--ink)}
+#evidence label{font-weight:600;color:var(--quiet)}
+#counts{margin-bottom:20px}
+#counts div{display:grid;grid-template-columns:minmax(15rem,1fr) 2fr 7rem;gap:16px;align-items:center;padding:10px 0}
+#counts strong{font:600 15px var(--mono);text-align:right;color:var(--mint)}
+meter{width:100%;height:16px}
+meter::-webkit-meter-optimum-value{background:#9aebc5}
+#evidence,#local,footer{border-top:1px solid var(--line);padding:44px 0 0;margin-bottom:40px;scroll-margin-top:20px}
+#evidence p,#local p,footer p{max-width:74ch;margin-bottom:20px}
 p code{color:var(--ink)}
 .command{padding:18px;border:1px solid #465755;border-radius:10px;margin:18px 0;background:#192425}
 .command button{font-size:14px;min-width:84px}
@@ -57,6 +64,8 @@ summary:hover{color:white}
 .paper,aside{grid-template-columns:1fr;gap:22px}
 .paper{min-height:auto}
 aside{gap:8px;padding-bottom:30px}
+#counts div{grid-template-columns:1fr auto;gap:2px 10px}
+#counts meter{grid-row:2;grid-column:1/-1}
 #cases a{padding:12px 15px}
 }
 @media(max-width:540px){
@@ -68,7 +77,7 @@ header,nav{gap:12px;font-size:14px}
 #choices code,.command code{font-size:13px}
 #choices button{padding-left:12px}
 .command{align-items:flex-start;flex-direction:column;gap:14px}
-#local,footer{padding-top:30px}
+#evidence,#local,footer{padding-top:30px}
 }
 @media(prefers-reduced-motion:reduce){#choices button{transition:none}#choices button:active{transform:none}}
 

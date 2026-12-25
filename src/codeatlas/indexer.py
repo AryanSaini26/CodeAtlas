@@ -5,6 +5,7 @@ import os
 import stat
 import tempfile
 import time
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import IO
@@ -50,11 +51,15 @@ class RepoIndexer:
         """Publish one complete graph, including removals and resolved imports."""
         return self._publish(full=True, resolve=resolve)
 
-    def index_incremental(self, resolve: bool = True) -> dict[str, int]:
+    def index_incremental(
+        self, resolve: bool = True, *, before_commit: Callable[[], None] | None = None
+    ) -> dict[str, int]:
         """Refresh changed files and remove paths now outside the indexing policy."""
-        return self._publish(full=False, resolve=resolve)
+        return self._publish(full=False, resolve=resolve, before_commit=before_commit)
 
-    def _publish(self, *, full: bool, resolve: bool) -> dict[str, int]:
+    def _publish(
+        self, *, full: bool, resolve: bool, before_commit: Callable[[], None] | None = None
+    ) -> dict[str, int]:
         root = self._config.repo_root
         if not root.is_dir():
             raise FileNotFoundError(root)
@@ -99,6 +104,8 @@ class RepoIndexer:
                 if resolve and (full or changed or removed):
                     self._store.reset_targets()
                     self._store.resolve_imports()
+                if before_commit is not None:
+                    before_commit()
             if removed:
                 stats["removed"] = len(removed)
         return stats
