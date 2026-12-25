@@ -206,3 +206,94 @@ def test_replay(sample: Path) -> None:
         "tests",
     )
     assert "Unscored" in summary(replay(sample, ISSUE, "HEAD"))
+
+
+def test_lean_evidence(sample: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from codeatlas.mcp_profiles import diagnose
+
+    monkeypatch.chdir(sample)
+    selector = "tests/test_api.py::TestCart::test_total"
+    (sample / "tests/test_api.py").write_text("def uncommitted(): pass")
+    packet = json.loads(diagnose(ISSUE))
+    assert packet["commit"] == git(sample, "rev-parse", "HEAD")
+    lead = packet["leads"][0]
+    assert lead["role"] == "primary"
+    assert lead["path"] == "src/orders/api.py"
+    assert lead["start"] <= lead["line"] == 3 <= lead["end"]
+    assert "café" in lead["lines"][lead["line"] - lead["start"]]
+    assert "possible_callers" not in lead and packet["omitted"]["unverified_callers"]
+    assert packet["test_hint"] == {
+        "path": "tests/test_api.py",
+        "selector": selector,
+        "start": 2,
+        "end": 3,
+        "evidence": "test call spelling",
+    }
+    for size in (1024, 1025, 2048, 8192):
+        raw = diagnose(ISSUE + "\norders/tax.py", size)
+        assert len(raw.encode()) <= size
+        first, other = json.loads(raw)["leads"]
+        assert first["role"] == "primary" and other["role"] == "alternative"
+        assert first["path"] != other["path"] and first["evidence"] and other["evidence"]
+    assert json.loads(diagnose("++++"))["test_hint"] is None
+    assert all("error" in json.loads(diagnose(ISSUE, size)) for size in [1023, 8193])
+    assert "error" in json.loads(diagnose(""))
+
+
+def test_lean_budget_includes_metadata(sample: Path) -> None:
+    from codeatlas.mcp_profiles import select_leads
+
+    packet = json.loads(investigate(sample, ISSUE + "\norders/tax.py"))
+    packet["excerpts"][0]["lines"][0] = "é" * 8000
+    packet["leads"][1]["symbol"] = "x" * 1500
+    raw = select_leads(sample, packet, 1024)
+    assert len(raw) <= 1024
+    packet = json.loads(raw)
+    assert len(packet["leads"]) == 1
+    assert "primary_source" in packet["omitted"]["budget"]
+    assert "alternative" in packet["omitted"]["budget"]
+
+
+def test_mcp_profiles_and_measurement(sample: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import asyncio
+
+    from codeatlas.mcp_profiles import profile
+    from codeatlas.server import mcp
+
+    monkeypatch.chdir(sample)
+    lean = profile("lean")
+    tools = asyncio.run(lean.list_tools())
+    assert {tool.name for tool in tools} == {
+        "search_code",
+        "trace_symbol",
+        "impact_of",
+        "file_excerpt",
+        "investigate_failure",
+    }
+    assert profile("full") is mcp
+    full = asyncio.run(mcp.list_tools())
+    assert "search_symbols" in {tool.name for tool in full}
+    assert "search_code" not in {tool.name for tool in full}
+    with pytest.raises(ValueError):
+        profile("other")
+    runner = CliRunner()
+    measured = runner.invoke(cli, ["mcp-cost", "--issue", ISSUE])
+    assert measured.exit_code == 0, measured.output
+    result = json.loads(measured.output)
+    assert result["lean"]["tools"] == 5 < result["full"]["tools"] == len(full)
+    assert result["lean"]["list"]["bytes"] < result["full"]["list"]["bytes"]
+    assert result["full"]["revision"] == result["lean"]["revision"]
+    assert "tokens" not in result["lean"]["list"]
+    assert result["lean"]["result"]["bytes"] <= 8192
+    assert runner.invoke(cli, ["mcp-cost", "--issue", ""]).exit_code != 0
+
+
+def test_split_primary_keeps_the_stated_line(sample: Path) -> None:
+    from codeatlas.mcp_profiles import select_leads
+
+    packet = json.loads(investigate(sample, ISSUE))
+    packet["excerpts"].append({"path": "src/orders/api.py", "start": 1, "lines": ["unrelated"]})
+    result = json.loads(select_leads(sample, packet, 8192))
+    primary = result["leads"][0]
+    assert "café" in primary["lines"][primary["line"] - primary["start"]]
+    assert result["omitted"]["other_windows"] >= 1

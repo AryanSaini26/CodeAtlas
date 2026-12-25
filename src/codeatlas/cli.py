@@ -2337,11 +2337,21 @@ def viz(
 @cli.command()
 @click.option("--db", default=".codeatlas/graph.db", show_default=True)
 @click.option("--transport", type=click.Choice(["stdio"]), default="stdio", show_default=True)
-def serve(db: str, transport: str) -> None:
+@click.option(
+    "--profile",
+    "profile_name",
+    type=click.Choice(["full", "lean"]),
+    default="full",
+    show_default=True,
+)
+def serve(db: str, transport: str, profile_name: str) -> None:
     """Start the MCP server."""
     from typing import Literal, cast
 
-    from codeatlas.server import mcp, set_store
+    from codeatlas.mcp_profiles import profile
+    from codeatlas.server import set_store
+
+    mcp = profile(profile_name)
 
     with GraphStore.service_reader(db) as store:
         set_store(store)
@@ -2350,6 +2360,28 @@ def serve(db: str, transport: str) -> None:
             mcp.run(transport=cast(Literal["stdio", "sse", "streamable-http"], transport))
         finally:
             set_store(None)
+
+
+@cli.command("mcp-cost")
+@click.option(
+    "--encoding",
+    type=click.Choice(["o200k_base", "cl100k_base"]),
+    help="Optional local tiktoken encoding.",
+)
+@click.option("--issue", help="Compare the returned text for one Python failure at HEAD.")
+def mcp_cost(encoding: str | None, issue: str | None) -> None:
+    """Compare schema size without invoking a model or sending source."""
+    import asyncio
+
+    try:
+        from codeatlas.mcp_profiles import measure
+
+        report = asyncio.run(measure(encoding, issue))
+    except ImportError as exc:
+        raise click.ClickException("Install the mcp extra, plus tiktoken for --encoding.") from exc
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(_json.dumps(report, indent=2))
 
 
 @cli.group()

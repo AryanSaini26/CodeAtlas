@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from codeatlas import revision_impact
 from codeatlas.context_security import scan_text
 from codeatlas.git_integration import get_git_changed_files_range
 from codeatlas.graph.store import GraphStore
@@ -32,6 +33,7 @@ class PRAnalysis:
     security_findings: list[dict[str, str]] = field(default_factory=list)
     risk_score: float = 0.0
     risk_reasons: list[str] = field(default_factory=list)
+    python_impact: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -46,6 +48,7 @@ class PRAnalysis:
             "security_findings": self.security_findings,
             "risk_score": self.risk_score,
             "risk_reasons": self.risk_reasons,
+            "python_impact": self.python_impact,
         }
 
 
@@ -171,9 +174,17 @@ def analyze_changed_files(
 def analyze_pr(
     graph_db_path: Path | str, repo_root: Path | str, base: str, head: str = "HEAD"
 ) -> PRAnalysis:
-    changed_files = get_git_changed_files_range(Path(repo_root), base, head)
+    root = Path(repo_root)
+    changed_files = get_git_changed_files_range(root, base, head)
+    evidence = None
+    if any(path.endswith(".py") for path in changed_files):
+        old, new = revision_impact.pin(root, base), revision_impact.pin(root, head)
+        changed_files = get_git_changed_files_range(root, old, new)
+        evidence = revision_impact.compare(root, old, new, changed_files)
     with GraphStore(graph_db_path, read_only=True) as store, store.read_snapshot():
-        return analyze_changed_files(store, repo_root, changed_files, base=base, head=head)
+        result = analyze_changed_files(store, repo_root, changed_files, base=base, head=head)
+    result.python_impact = evidence
+    return result
 
 
 def _risk_band(score: float) -> str:
@@ -203,8 +214,10 @@ def render_pr_markdown(a: PRAnalysis, *, marker: bool = False) -> str:
         lines += ["", "**Relevant existing tests to run:**"]
         lines += [f"- {t}" for t in a.suggested_tests[:10]]
     if a.untested_changes:
-        lines += ["", "**Changed public symbols missing tests:**"]
+        lines += ["", "**Changed public symbols with no test reference in this graph (advisory):**"]
         lines += [f"- `{u['qualified_name']}` — {u['file']}" for u in a.untested_changes[:10]]
+    if a.python_impact is not None:
+        lines += revision_impact.markdown(a.python_impact)
     if a.security_findings:
         lines += ["", "**Security findings in changed files:**"]
         lines += [
