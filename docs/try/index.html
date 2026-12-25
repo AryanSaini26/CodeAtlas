@@ -44,13 +44,14 @@
 <div class="tag">Local CLI / No account</div>
 <h2>Try Stratum in your terminal.</h2>
 <p>Start with a synthetic refund bug. This command uses uv to run the lightweight CLI and creates a temporary Git repository. No checkout required. You’ll need Git and Python 3.11+ with SQLite FTS5.</p>
-<div class="command"><code id="demo">uvx --from https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl stratum-trace --demo</code><button data-copy="demo" aria-label="Copy demo command">Copy</button></div>
+<div class="command"><code id="demo">uvx --from https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.2.0-py3-none-any.whl stratum-trace --demo</code><button data-copy="demo" aria-label="Copy demo command">Copy</button></div>
 <a href="terminal.png"><img src="terminal.png" alt="A refund example where the second file, returns.py, includes the fix. The traceback alone misses it." width="1400" height="840" loading="lazy"></a>
-<p>Keep the <a href="stratum_trace-1.1.1-py3-none-any.whl" download>Python wheel</a> and <a href="stratum_trace-1.1.1-py3-none-any.whl.sha256" download>checksum</a> for offline use. Install the downloaded wheel with <code>uv tool install ./stratum_trace-1.1.1-py3-none-any.whl</code>.</p>
+<p>Keep the <a href="stratum_trace-1.2.0-py3-none-any.whl" download>Python wheel</a> and <a href="stratum_trace-1.2.0-py3-none-any.whl.sha256" download>checksum</a> for offline use. Install the downloaded wheel with <code>uv tool install ./stratum_trace-1.2.0-py3-none-any.whl</code>.</p>
 <h2>Try a bug you already fixed.</h2>
 <p>Save the original failure as <code>failure.txt</code> in your Python repository. Leave out the solution. Replace <code>HEAD</code> with the single-parent fix commit if it isn’t the latest commit. Make sure its parent is available locally.</p>
-<div class="command"><code id="uv">uvx --from https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl stratum-trace --file failure.txt --fixed-by HEAD --json</code><button data-copy="uv" aria-label="Copy uv command">Copy</button></div>
+<div class="command"><code id="uv">uvx --from https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.2.0-py3-none-any.whl stratum-trace --file failure.txt --fixed-by HEAD --json</code><button data-copy="uv" aria-label="Copy uv command">Copy</button></div>
 <p>Stratum ranks files from the parent revision before comparing them with the patch. The replay returns counts and ranks. Remove <code>--fixed-by HEAD</code> to investigate a current failure and see local paths and source excerpts.</p>
+<p>No file path in the report? Run again with <code>--definitions</code> to try the experimental ranking. Compare the first hit before and after.</p>
 <details><summary>Use Python without uv or pip</summary>
 <p>Download <a href="stratum.pyz" download>stratum.pyz</a> and its <a href="stratum.pyz.sha256" download>SHA-256 checksum</a> into the same directory. Run <code>python3 -IS stratum.pyz --demo</code> for the example. Requires Git and Python 3.11+ with SQLite FTS5. You can also <a href="https://github.com/AryanSaini26/CodeAtlas/blob/main/tools/build_portable.py">inspect the build script</a>.</p>
 <div class="command"><code id="py">python3 -IS stratum.pyz --file failure.txt --fixed-by HEAD --json</code><button data-copy="py" aria-label="Copy Python command">Copy</button></div>

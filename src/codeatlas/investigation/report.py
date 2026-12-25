@@ -117,7 +117,13 @@ def _pytest_calls(db: sqlite3.Connection, selector: str) -> list[str]:
 
 
 def investigate(
-    root: Path, issue: str, *, ref: str = "HEAD", limit: int = 5, budget: int = 8192
+    root: Path,
+    issue: str,
+    *,
+    ref: str = "HEAD",
+    limit: int = 5,
+    budget: int = 8192,
+    definitions: bool = False,
 ) -> bytes:
     """Budget covers the entire compact UTF-8 JSON packet, including its newline."""
     issue = issue.strip().replace("\\", "/")
@@ -140,7 +146,7 @@ def investigate(
         calls = _pytest_calls(db, issue)
         if calls:
             issue = (" ".join(calls) + "\n" + issue)[:MAX_REPORT]
-        hits = locate(db, sha, issue, limit=limit)
+        hits = locate(db, sha, issue, limit=limit, signal="definitions" if definitions else None)
         last = next(
             (p for part in reversed(PATH.findall(issue)) for p in traceback_matches(db, [part])),
             None,
@@ -220,7 +226,8 @@ def readable(raw: bytes) -> str:
         )
     for index, row in enumerate(info["leads"], 1):
         reasons = ", ".join(
-            "path match" if k == "path" else f"{k} #{v}" for k, v in row["evidence"].items()
+            "path match" if k == "path" else (f"defines {v}" if k == "definition" else f"{k} #{v}")
+            for k, v in row["evidence"].items()
         )
         lines.append(f"{index}. {row['path']}:{row['line']}  {row['symbol'] or ''}  ({reasons})")
         for key in ("tests", "possible_callers", "imports", "imported_by"):

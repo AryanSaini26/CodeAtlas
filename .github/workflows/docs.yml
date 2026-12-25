@@ -57,8 +57,19 @@ jobs:
           "$RUNNER_TEMP/trace/bin/python" -m pip install --no-index *.whl
           "$RUNNER_TEMP/trace/bin/stratum-trace" --demo > "$RUNNER_TEMP/trace.txt"
           python -IS stratum.pyz --demo | diff -u "$RUNNER_TEMP/trace.txt" -
-          uvx --offline --from "$PWD/stratum_trace-1.1.1-py3-none-any.whl" stratum-trace --version
+          uvx --offline --from "$PWD/stratum_trace-1.2.0-py3-none-any.whl" stratum-trace --version
 
+      - uses: actions/checkout@v4
+        with:
+          ref: f6b26bdac9129cf5bde6caf1c49268abde7d91d8
+          path: previous-release
+          persist-credentials: false
+      - name: Preserve existing 1.1.1 download links
+        run: |
+          python previous-release/tools/build_portable.py "$RUNNER_TEMP/prior" --wheel
+          cp "$RUNNER_TEMP"/prior/*.whl* site/try/
+          cd site/try
+          sha256sum -c *.whl.sha256
       - name: Capture the installed CLI demonstration
         run: |
           python tools/portable/preview.py "$RUNNER_TEMP/trace.txt" "$RUNNER_TEMP/terminal.html"

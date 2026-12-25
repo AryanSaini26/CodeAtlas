@@ -36,6 +36,48 @@ def traceback_matches(db: sqlite3.Connection, paths: list[str]) -> Iterator[str]
             yield path
 
 
+def _definitions(
+    db: sqlite3.Connection,
+    text: str,
+    ranking: dict[str, float],
+    reasons: dict[str, dict[str, Any]],
+) -> None:
+    """Add precise declaration evidence for reports without a Python path.
+
+    FTS tokenizes snake_case. Check the original spelling before assigning
+    credit and abstain on ambiguous or very common definitions.
+    """
+    names: dict[str, None] = {}
+    for match in NAME.finditer(text):
+        word = match.group()
+        if not word.strip("_") or word.startswith("__") or len(word) < 4:
+            continue
+        if word.isidentifier() and (
+            "_" in word
+            or any(c.isupper() for c in word[1:])
+            or text[match.end() : match.end() + 1] == "("
+            or (match.start() > 0 and text[match.start() - 1] == chr(96))
+        ):
+            names[word] = None
+        if len(names) == 8:
+            break
+    for name in names:
+        hits = db.execute(
+            "SELECT path, identifiers FROM docs WHERE docs MATCH ? LIMIT 17",
+            (f'identifiers : "{name}"',),
+        ).fetchall()
+        if len(hits) > 16:
+            continue
+        exact = [path for path, definitions in hits if name in definitions.split()]
+        if len(exact) != 1:
+            continue
+        path = exact[0]
+        # Bound the effect of verbose reports with many identifiers in a single file.
+        if "definition" not in reasons.get(path, {}):
+            ranking[path] += 0.14
+            reasons.setdefault(path, {})["definition"] = name
+
+
 def _ranks(
     db: sqlite3.Connection, revision: str, issue: str, signal: str | None = None
 ) -> tuple[list[str], list[str], dict[str, dict[str, Any]]]:
@@ -69,7 +111,10 @@ def _ranks(
             for path in traceback_matches(db, paths):
                 ranking[path] += 0.27
                 reasons.setdefault(path, {})["path"] = True
-        if signal and ranking:
+        if signal == "definitions":
+            if not paths:
+                _definitions(db, text, ranking, reasons)
+        elif signal and ranking:
             from .rank_signals import boost
 
             boost(db, ranking, reasons, [w for w, _ in tokens.most_common(20)], signal)

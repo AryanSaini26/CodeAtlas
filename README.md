@@ -8,22 +8,24 @@ Pick a file before seeing the patch. Compare the leads when they disagree, then 
 
 **[Compare file rankings in the lab](https://aryansaini.dev/lab/?project=stratum)** on 100 historical fixes. Try a one-file inspection budget, then expand to five and check the original patch.
 
-For a separate replay on 680 SWE-bench issues, run `python benchmarks/workspace/budget.py --files 1` from the repository root. Combined ranking found a changed file first on 367 issues versus 259 for lexical search. It gained 136 hits and lost 28. Use `--group verified` or `--group transfer` for a single cohort and `--fail-on-loss` to flag any lost hits in CI.
+For a separate replay on 680 SWE-bench issues, run `python benchmarks/workspace/budget.py --files 1` from the repository root. Combined ranking found a changed file first on **367 of 680** reports versus 319 for weighted BM25 and 259 for the lexical baseline. Without Python paths the lead over weighted BM25 narrowed to 226 versus 223 on 475 reports. [Try the optional declaration search](benchmarks/workspace/DEFINITIONS.md). Use `--group verified` or `--group transfer` for a single cohort and `--fail-on-loss` to flag any lost hits in CI.
+
+Stratum is the product name. The GitHub repository and original Python package retain the CodeAtlas name for compatibility.
 
 ## Run a Local Example
 
 Try the lightweight investigator with Git and Python 3.11+ with SQLite FTS5. It has no third-party runtime dependencies. The demo creates two temporary Git revisions, ranks the original files, shows the actual patch and cleans up after itself. You can run it outside a repository.
 
 ```sh
-uvx --from https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl stratum-trace --demo
+uvx --from https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.2.0-py3-none-any.whl stratum-trace --demo
 ```
 
 ![Synthetic refund demo. The traceback points to checkout.py. The second lead, returns.py, contains the missing delivery fee.](https://aryansaini26.github.io/CodeAtlas/try/terminal.png)
 
-To keep the command, install the [wheel](https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl) with uv or pipx. [Check the SHA-256 digest](https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl.sha256). For plain Python, download [stratum.pyz](https://aryansaini26.github.io/CodeAtlas/try/stratum.pyz) and its [checksum](https://aryansaini26.github.io/CodeAtlas/try/stratum.pyz.sha256), then run `python3 -IS stratum.pyz --demo`.
+To keep the command, install the [wheel](https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.2.0-py3-none-any.whl) with uv or pipx. [Check the SHA-256 digest](https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.2.0-py3-none-any.whl.sha256). For plain Python, download [stratum.pyz](https://aryansaini26.github.io/CodeAtlas/try/stratum.pyz) and its [checksum](https://aryansaini26.github.io/CodeAtlas/try/stratum.pyz.sha256), then run `python3 -IS stratum.pyz --demo`.
 
 ```sh
-uv tool install https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.1.1-py3-none-any.whl
+uv tool install https://aryansaini26.github.io/CodeAtlas/try/stratum_trace-1.2.0-py3-none-any.whl
 stratum-trace --version
 # From your own repo, point to a pre-fix report and a single-parent fix.
 stratum-trace --file failure.txt --fixed-by HEAD --json

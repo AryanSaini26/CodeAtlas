@@ -42,6 +42,10 @@ def test_portable_roundtrip(tmp_path: Path) -> None:
     assert "return 2" in str(found["excerpts"])
     result = run(*command, report, "--fixed-by", "HEAD", "--json")
     assert json.loads(result)["first_hit_rank"] == 1
+    reranked = run(
+        *command, "--definitions", "refund_total returns one", "--fixed-by", "HEAD", "--json"
+    )
+    assert json.loads(reranked)["first_hit_rank"] == 1
     assert b"pricing" not in result and b"refund" not in result
 
 
@@ -58,4 +62,4 @@ def test_demo_isolated_from_callers_git(tmp_path: Path) -> None:
     assert "+    return subtotal + delivery" in output
     assert list(outside.iterdir()) == []
     version = subprocess.check_output([*command, "--version"], cwd=tmp_path, text=True)
-    assert version.strip() == "stratum-trace 1.1.1"
+    assert version.strip() == "stratum-trace 1.2.0"

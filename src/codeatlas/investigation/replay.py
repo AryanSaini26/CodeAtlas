@@ -10,7 +10,15 @@ from .report import investigate
 from .workspace_search import snapshot
 
 
-def replay(root: Path, issue: str, fix: str, *, budget: int = 8192, limit: int = 5) -> bytes:
+def replay(
+    root: Path,
+    issue: str,
+    fix: str,
+    *,
+    budget: int = 8192,
+    limit: int = 5,
+    definitions: bool = False,
+) -> bytes:
     """Resolve one parent, freeze exactly the usual result, then read the change."""
 
     def git(*args: str) -> bytes:
@@ -24,7 +32,9 @@ def replay(root: Path, issue: str, fix: str, *, budget: int = 8192, limit: int =
     if len(history) != 2:
         raise ValueError("Choose a single-parent fix. Fetch more history for a shallow clone.")
     base = history[1]
-    packet = json.loads(investigate(root, issue, ref=base, budget=budget, limit=limit))
+    packet = json.loads(
+        investigate(root, issue, ref=base, budget=budget, limit=limit, definitions=definitions)
+    )
     # Inspect the fix only after the ordinary packet is complete. No future
     # filenames, commit messages, patch text or test changes enter retrieval.
     changed = set(

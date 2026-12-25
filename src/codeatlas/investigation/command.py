@@ -33,6 +33,11 @@ def main(
         "--bytes", type=int, default=8192, help="Maximum size of --json in UTF-8 bytes"
     )
     parser.add_argument("--json", action="store_true")
+    parser.add_argument(
+        "--definitions",
+        action="store_true",
+        help="Experimentally promote unique declarations for reports without paths",
+    )
     args = parser.parse_args(argv)
     try:
         text = args.issue
@@ -47,7 +52,14 @@ def main(
         if args.fixed_by is not None:
             from .replay import replay, summary
 
-            result = replay(args.repo, text, args.fixed_by, limit=args.limit, budget=args.bytes)
+            result = replay(
+                args.repo,
+                text,
+                args.fixed_by,
+                limit=args.limit,
+                budget=args.bytes,
+                definitions=args.definitions,
+            )
             render = summary
         else:
             result = investigate(
@@ -56,6 +68,7 @@ def main(
                 ref="HEAD" if args.ref is None else args.ref,
                 limit=args.limit,
                 budget=args.bytes,
+                definitions=args.definitions,
             )
     except (OSError, ValueError, RuntimeError, tarfile.TarError, sqlite3.Error) as exc:
         parser.error(str(exc))
