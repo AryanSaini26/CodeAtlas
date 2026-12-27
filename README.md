@@ -98,10 +98,15 @@ Add `--json` for per-case ranks without report text, paths or commit IDs. Add `-
 [Prioritize pytest cases using a local coverage report](docs/cli.md#choose-which-pytest-cases-to-run-first) recorded at the base commit. The planner picks the test that executed the most changed lines in that revision, then adds tests that reach different lines. It shows exactly which old lines each test exercised, which observations fell outside your budget and where evidence is missing.
 
 ```sh
+# First run, without a coverage artifact
+stratum test-plan --base origin/main --head HEAD --ranking changed --format manifest
+# Subsequent runs, using an earlier coverage report
 stratum test-plan --base origin/main --head HEAD --coverage-json ../base.json --limit 3
 ```
 
-On [PR 28](https://github.com/AryanSaini26/CodeAtlas/pull/28), one unchanged test had exercised five of nine replaced or removed lines. The other four lacked usable evidence. New code and changed tests need a fresh run. Use the first batch for feedback and keep your full suite.
+Use [`--format manifest`](docs/cli.md#verify-what-ran-on-the-reviewed-commit) to put changed tests first and pass both commit IDs to [CodeTrials](https://github.com/AryanSaini26/CodeTrials). It checks the early batch and the independent full suite against the reviewed checkout. [Run the local demo](docs/cli.md#try-a-deliberate-miss-locally) to see a failure that only the full suite catches.
+
+In a [six-case replay](benchmarks/early_batch/README.md) across Click, Humanize and more-itertools, changed tests alone found 24 of 36 newly failing pytest IDs. Both ranking methods found 28 when allowed up to three more tests. They missed the same eight. Three cases were historical and three deliberately seeded. Keep the full suite as the release gate.
 
 ## When It Helps
 

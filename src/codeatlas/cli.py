@@ -8,7 +8,7 @@ import tarfile
 import tempfile
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import click
 from rich.console import Console
@@ -1829,23 +1829,45 @@ def policy_check(repo_path: str, as_json: bool) -> None:
 
 
 @cli.command(name="test-plan")
-@click.option("--base", required=True, help="Commit labelled in the coverage.py report")
+@click.option(
+    "--base", required=True, help="Earlier commit matching the coverage label when supplied"
+)
 @click.option("--head", default="HEAD", show_default=True, help="Commit to compare")
 @click.option("--repo", "repo_path", type=click.Path(path_type=Path, file_okay=False), default=".")
-@click.option("--coverage-json", type=click.Path(path_type=Path, dir_okay=False), required=True)
+@click.option(
+    "--coverage-json",
+    type=click.Path(path_type=Path, dir_okay=False),
+    help="Coverage with pytest contexts. Required unless using --ranking changed.",
+)
 @click.option("--limit", type=click.IntRange(1, 50), default=5, show_default=True)
-@click.option("--format", "fmt", type=click.Choice(["text", "json"]), default="text")
+@click.option(
+    "--ranking",
+    type=click.Choice(["greedy", "individual", "changed"]),
+    default="greedy",
+    show_default=True,
+    help="Add tests for distinct lines (greedy), by count (individual) or request edited files only (changed)",
+)
+@click.option("--format", "fmt", type=click.Choice(["text", "json", "manifest"]), default="text")
 def test_plan(
-    base: str, head: str, repo_path: Path, coverage_json: Path, limit: int, fmt: str
+    base: str,
+    head: str,
+    repo_path: Path,
+    coverage_json: Path | None,
+    limit: int,
+    fmt: str,
+    ranking: Literal["greedy", "individual", "changed"],
 ) -> None:
-    """Prioritize pytest cases that exercised lines changed since BASE."""
-    from codeatlas.coverage_plan import plan, render
+    """Plan changed pytest files first, then optional coverage-based selectors."""
+    from codeatlas.coverage_plan import manifest, plan, render
 
     try:
-        result = plan(repo_path, base, head, coverage_json, limit)
+        result = plan(repo_path, base, head, coverage_json, limit, ranking=ranking)
     except (OSError, ValueError) as error:
         raise click.ClickException(str(error)) from error
-    click.echo(_json.dumps(result) if fmt == "json" else render(result))
+    if fmt == "manifest":
+        click.echo(_json.dumps(manifest(result)))
+    else:
+        click.echo(_json.dumps(result) if fmt == "json" else render(result))
 
 
 @cli.command(name="pr-analyze")

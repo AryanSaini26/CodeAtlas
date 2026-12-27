@@ -194,3 +194,88 @@ def test_cli_uses_real_pytest_contexts(tmp_path: Path) -> None:
     ]
     text = CliRunner().invoke(cli, args)
     assert text.exit_code == 0 and "Run the full suite" in text.output
+
+
+def test_manifest_pins_both_ends_and_preserves_nodeids(change: Path) -> None:
+    args = [
+        "test-plan",
+        "--repo",
+        str(change),
+        "--base",
+        "HEAD^",
+        "--head",
+        "HEAD",
+        "--coverage-json",
+        str(change / "base.json"),
+        "--limit",
+        "2",
+    ]
+    expected = {
+        "schema": "stratum.test-plan.v1",
+        "base": git(change, "rev-parse", "HEAD^"),
+        "head": git(change, "rev-parse", "HEAD"),
+        "changed_tests": ["tests/test_edit.py"],
+        "selectors": [A, C],
+    }
+    result = CliRunner().invoke(cli, [*args, "--format", "manifest"])
+    assert result.exit_code == 0 and json.loads(result.output) == expected
+    text = CliRunner().invoke(cli, args)
+    assert text.output.index("Run changed tests first") < text.output.index(A)
+    counts = CliRunner().invoke(cli, [*args, "--format", "json", "--ranking", "individual"])
+    data = json.loads(counts.output)
+    assert data["ranking"] == "individual"
+    assert [p["nodeid"] for p in data["picks"]] == [A, B]
+    assert data["picks"][1]["new_hits"] == []
+    assert data["selected"] == 3 < data["observed"]
+    stale = CliRunner().invoke(cli, [*args, "--format", "manifest", "--base", "HEAD"])
+    assert stale.exit_code and expected["schema"] not in stale.output
+
+
+def test_early_batch_demo_leaves_a_failure_for_the_full_run(tmp_path: Path) -> None:
+    script = Path(__file__).resolve().parents[1] / "tools" / "test_plan_demo.py"
+    out = tmp_path / "demo"
+    subprocess.run([sys.executable, str(script), str(out)], check=True)
+    repo = out / "repo"
+    batch = json.loads((out / "plan.json").read_text())
+    assert batch == {
+        "schema": "stratum.test-plan.v1",
+        "base": git(repo, "rev-parse", "HEAD^"),
+        "head": git(repo, "rev-parse", "HEAD"),
+        "changed_tests": ["tests/test_receipt.py"],
+        "selectors": ["tests/test_cart.py::test_discount"],
+    }
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith(("COV_CORE_", "COVERAGE_", "PYTEST_"))
+    }
+    env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    for args, count in [
+        ([*batch["changed_tests"], *batch["selectors"]], 1),
+        ([], 2),
+    ]:
+        result = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "--tb=no", *args],
+            cwd=repo,
+            env=env,
+            text=True,
+            capture_output=True,
+        )
+        assert result.returncode == 1
+        assert f"{count} failed, 1 passed" in result.stdout
+        assert "test_discount" in result.stdout
+        assert ("test_quantity" in result.stdout) == (count == 2)
+        assert not git(repo, "status", "--porcelain")
+
+
+def test_changed_only_needs_no_prior_report_and_can_abstain(change: Path) -> None:
+    args = ["test-plan", "--repo", str(change), "--base", "HEAD^"]
+    missing = CliRunner().invoke(cli, args)
+    assert missing.exit_code == 1 and "--coverage-json" in missing.output
+    edited = CliRunner().invoke(cli, [*args, "--ranking", "changed", "--format", "manifest"])
+    data = json.loads(edited.output)
+    assert data["selectors"] == [] and data["changed_tests"] == ["tests/test_edit.py"]
+    assert data["head"] == git(change, "rev-parse", "HEAD")
+    empty = plan(change, "HEAD", "HEAD", None, ranking="changed")
+    assert "No changed test files" in render(empty) and "Prior line evidence" not in render(empty)
+    assert not empty["picks"] and "old_lines" not in empty

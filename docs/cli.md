@@ -50,7 +50,7 @@ Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option detail
 | `codeatlas hotspots [--limit N]` | git_churn × in_degree ranking |
 | `codeatlas coupling [--limit N]` | Tightly-coupled file pairs |
 | `codeatlas coverage-gaps [--file-filter F]` | Public symbols with no test references |
-| `stratum test-plan --base REF --coverage-json FILE [--limit 5]` | [Prioritize pytest cases with prior line evidence](#choose-which-pytest-cases-to-run-first) |
+| `stratum test-plan --base REF [--coverage-json FILE] [--ranking changed]` | [Prioritize pytest cases with prior line evidence](#choose-which-pytest-cases-to-run-first) |
 | `stratum pr-analyze --base REF --head REF [--format json]` | Review changed symbols, test hints and Python import paths |
 | `codeatlas impact <symbol>` | Transitive change-impact set |
 | `codeatlas diff --since <ref>` | Symbol-level git diff |
@@ -107,7 +107,17 @@ Shadowed aliases, re-exports, dynamic imports and runtime dispatch can change th
 
 ## Choose which pytest cases to run first
 
-Use `stratum test-plan` when you have a coverage report from a clean **base commit** and a later committed change. It works without a Stratum index or a hosted service. The planner reads Git and a local report. It does not collect tests, launch a runner or decide which tests to skip.
+Start from a Git checkout with both revisions available. The planner reads committed files and requires no Stratum index or hosted service. It does not collect or execute tests.
+
+### Start without coverage
+
+Use `--ranking changed` to request only the added or edited pytest files, even on the first CI run. This mode never reads a coverage artifact. It produces no unchanged selectors or line metrics. If the request is empty, go directly to the full suite.
+
+```sh
+stratum test-plan --base origin/main --head HEAD --ranking changed --format manifest
+```
+
+To add unchanged tests that exercised modified code, use the default greedy ranking with a coverage report from the clean **base commit**.
 
 ### Record a baseline once
 
@@ -133,16 +143,55 @@ stratum test-plan --base "$(cat ../baseline-revision)" --coverage-json ../base.j
 
 The default `--head` is `HEAD`. The planner reads the exact endpoint diff with zero context. Use the merge base as your recorded base for a branch comparison. It matches repository-relative file paths exactly. A selector qualifies when it ran on a replaced or removed line in the base and its test file still exists unchanged. Setup, teardown and collection alone do not qualify.
 
-The first pick reaches the most distinct old lines. Each subsequent pick must add a previously unrepresented line. Ties go to the lexically first node ID. The default is five selectors and the limit is 1–50. This greedy rule favors breadth and can return fewer tests than requested. It does not estimate runtime or predict failures.
+Run every changed test file first. The limit applies only to additional unchanged selectors. The first pick reaches the most distinct old lines. Each subsequent pick must add a previously unrepresented line. Ties go to the lexically first node ID. The default is five selectors and the limit is 1–50. This greedy rule favors breadth and can return fewer tests than requested. It does not estimate runtime or predict failures. To compare a simpler strategy, pass `--ranking individual`. This sorts tests by their own line counts, which can select several tests covering identical lines. A redundant pick contributes zero `new_hits`.
 
 - `picks[].new_hits` lists the exact **base** file and line for each newly explained observation.
 - `files[].deferred` lists lines reached by another eligible selector outside the chosen batch.
 - `files[].unobserved` includes lines without a usable unchanged selector. These can include comments, blank lines, gaps in the report and lines exercised only by tests that changed.
 - `added_lines` counts all head-side additions in the analyzed Python files, including replacements. Only a fresh run can establish what exercises new code.
-- `changed_tests` lists added or edited `test_*.py` and `*_test.py` files to run separately. `review` lists other changes such as deleted tests, configuration and non-Python files.
+- `changed_tests` lists added or edited `test_*.py` and `*_test.py` files to run first. `review` lists other changes such as deleted tests, configuration and non-Python files.
 
 The comparison accepts up to 256 changed paths, 100,000 old lines per analyzed file and a 128 MiB JSON report. For a larger report use [coverage json --include](https://coverage.readthedocs.io/en/latest/commands/cmd_json.html) to scope the export to the affected source files. Missing files have no usable observations. Renames are treated as deletion and addition.
 
 ### What one real change looked like
 
 On [Stratum PR 28](https://github.com/AryanSaini26/CodeAtlas/pull/28), 1,274 tests passed at base `5f3c216`. Comparing that coverage with `dea6c0a` yielded one eligible selector, `tests/test_demo_monorepo.py::test_demo_monorepo_blast_radius`. It had executed five of the nine replaced or removed lines in `src/codeatlas/pr_analysis.py` at lines 88, 119, 121, 126 and 128. Four old lines had no eligible observations. The patch also added 46 source lines and edited `tests/test_pr_analysis.py`. That file belongs in the next run. **Run the full suite before merging**, even when every old line has a match.
+
+### Verify what ran on the reviewed commit
+
+Export an execution request from the repository root. Save the richer `--format json` report separately if you also want the line evidence.
+
+```sh
+head=$(git rev-parse HEAD)
+stratum test-plan --base "$(cat ../baseline-revision)" --head "$head" \
+  --coverage-json ../base.json --limit 3 --format manifest > ../plan.json
+```
+
+The `stratum.test-plan.v1` object has exactly five fields.
+
+| Field | Meaning |
+| --- | --- |
+| `schema` | `stratum.test-plan.v1` |
+| `base` | Full earlier commit ID, matching the coverage label when coverage is used |
+| `head` | Full commit ID under review |
+| `changed_tests` | Ordered repository-relative test paths to expand against a fresh collection at head |
+| `selectors` | Ordered, exact pytest node IDs from unchanged files, including parameter values |
+
+Keep the manifest private if test IDs contain sensitive values. Treat each ID as one string. Do not interpolate IDs into shell commands. If either list is empty, run the other. If both are empty, proceed directly to the complete suite.
+
+[CodeTrials](https://github.com/AryanSaini26/CodeTrials/tree/main/examples/jobs) independently collects the reviewed checkout, expands each changed file in collection order and appends the exact selectors. It checks the commit, rejects missing IDs and verifies receipts against the expected jobs. The complete suite has its own job even if every early test passes. A manifest by itself cannot establish that any test ran.
+
+### Try a deliberate miss locally
+
+Use Python 3.12 with the full Stratum package, pytest-cov and a local CodeTrials checkout installed. From the Stratum source tree, point `ct` at that checkout. This demo creates a new temporary directory and two tiny Git commits. It runs only the generated cart tests.
+
+```sh
+ct=$(cd ../CodeTrials && pwd)
+out=$(mktemp -d)
+python tools/test_plan_demo.py "$out/demo"
+cd "$out/demo/repo"
+python "$ct/examples/jobs/run.py" ../plan.json "$out/proof" \
+  --commit "$(git rev-parse HEAD)" --run cart --configuration py312
+```
+
+Expect exit **1** with `status: not_clean`. The receipt test passes and the selected discount test fails. The complete suite catches a second failure in `test_quantity`. Check `comparison.missed_by_early` and both verified jobs in `$out/proof/review.json`. Exit 2 indicates an invalid or incomplete run. The [six-case timing study](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/early_batch) compares both rankings, changed tests alone and ordinary pytest order.
