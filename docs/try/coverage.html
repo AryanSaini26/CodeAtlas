@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101718'/%3E%3Cpath d='M6 11l10-5 10 5-10 5zM6 16l10 5 10-5M6 21l10 5 10-5' fill='none' stroke='%235be2be' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101718">
+<meta name="description" content="Explore what the first tests and a larger reference run actually reached in six historical Python changes.">
+<title>What did the tests miss? · Stratum</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="coverage.css">
+<script defer src="coverage.js"></script>
+</head>
+<body>
+<header><a class="brand" href="../"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5aa995" d="m1 21 15 8 15-8v3l-15 8-15-8z"/><path fill="#83deb9" d="m1 14 15 8 15-8v4l-15 8-15-8z"/><path fill="#adeecf" d="m1 9 15-8 15 8-15 8z"/></svg>Stratum</a>
+<nav><a href="tests.html">Test replay</a><a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/patch_audit">Method</a></nav></header>
+<main>
+<section class="intro">
+<div class="tag">Patch audit / Six Python changes</div>
+<h1>What did the tests miss?</h1>
+<p>Both test subsets passed on all six patches. On one, 17 changed statements never ran. Pick a change and follow the evidence to its source.</p>
+</section>
+<noscript>Enable JavaScript or <a href="patches.json">open the measured records</a>.</noscript>
+<p role="status" id="status"></p>
+<div id="lab" hidden>
+<div class="controls"><label for="patch">Historical change</label><select id="patch"></select><a id="commit">View commit</a></div>
+<section class="sheet" aria-label="Patch coverage">
+<div class="analysis">
+<div class="tag" id="revision"></div>
+<h2 id="headline"></h2>
+<div id="meters"></div>
+<p id="summary"></p>
+</div>
+<div class="inspect">
+<div class="tabs" role="group" aria-label="Inspect evidence">
+<button data-view="statements" type="button" aria-pressed="true">Statements</button>
+<button data-view="branches" type="button" aria-pressed="false">Branch exits</button>
+</div>
+<p id="path"></p>
+<div id="points" aria-label="Changed locations"></div>
+<p id="hint"></p>
+</div>
+</section>
+<div class="legend"><span>Ran in both</span><span>Only in broader run</span><span>Never reached</span></div>
+<section class="runs" aria-label="Test runs" aria-live="polite">
+<div><div class="tag" id="small"></div><code id="test"></code></div>
+<div><div class="tag" id="large"></div><div id="suite"></div></div>
+</section>
+</div>
+<footer>
+<h2>Why check branches separately?</h2>
+<p>A test can enter a condition every time and never take the alternative. An arrow links a changed decision to one possible destination. A run may reach every statement and still miss one of those paths.</p>
+<p>For each commit, one named test ran first, including all its parameter cases. A separate run used a broader subset at the same revision. Across the six patches it reached 10 more changed statements and 13 more branch exits. Both runs used Python 3.12. Other versions can reach different paths.</p>
+<p>These handpicked examples measure execution. Passing tests can still miss bugs. Keep the complete suite and review exclusions, platform differences and assertions.</p>
+<p><a href="../cli/#audit-which-changed-lines-ran">Use the CLI</a> · <a href="patches.json">Download data</a> · <a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/patch_audit">Repeat the comparison</a></p>
+</footer>
+</main>
+</body></html>

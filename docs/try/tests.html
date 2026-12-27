@@ -64,6 +64,7 @@
 <h2>What did each strategy know?</h2>
 <p>Both chose from tests that passed on the original revision. Stratum looked for a test that reached the statement next to the insertion. The baseline picked the test that had covered the most lines in the same module. Ties went to the first pytest ID alphabetically.</p>
 <p>These are 51 locations in two modules, each with two artificial edits. Every changed test subset ran twice. Each selected test also ran separately. A test that misses the bug can still reach that line with a different input. Keep the full suite before merging.</p>
+<p><a href="coverage.html">See what ran in six historical patches →</a></p>
 <p><a href="../cli/#find-tests-around-inserted-statements">Run the planner</a> · <a href="insertions.json">Download data</a> · <a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/anchors">Reproduce the study</a></p>
 </footer>
 </main>

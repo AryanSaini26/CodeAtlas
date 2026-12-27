@@ -112,6 +112,14 @@ The optional [`--ranking impact` strategy](docs/cli.md#follow-imports-and-divers
 
 If the patch only adds statements, [`--ranking anchors`](docs/cli.md#find-tests-around-inserted-statements) can use prior tests of an unchanged neighbor. [Try one test at a time](https://aryansaini26.github.io/CodeAtlas/try/tests.html). In [two seeded experiments](benchmarks/anchors/README.md), it caught **49 of 51** failing early returns versus four for the widest test in each module. With input guards at the same sites, 15 edits broke the reference subsets. It caught just **six of 15**.
 
+### What actually ran on the patch?
+
+[`stratum patch-audit`](docs/cli.md#audit-which-changed-lines-ran) compares an early test batch with an independent reference run on the same commit. It reports missed statements, untaken branch exits and missing files. Use it locally or add a Markdown summary to CI.
+
+[Inspect six historical patches](https://aryansaini26.github.io/CodeAtlas/try/coverage.html) · [Reproduce the results](benchmarks/patch_audit/README.md)
+
+In those six examples, the broader test subsets reached **10 more changed statements and 13 more branch exits**. Seventeen changed statements and nine exits still went unobserved, all on the same Toolz change. These counts describe execution under Python 3.12. Keep the full suite and review what the tests actually assert.
+
 ## When It Helps
 
 On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. The [replay](https://aryansaini26.github.io/CodeAtlas/try/#evidence) separates first-file hits from changed lines visible in the 8 KiB packet. No time savings or repair success are inferred. See the [proposed field trial](docs/field-trial.md).

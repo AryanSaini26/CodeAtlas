@@ -51,6 +51,7 @@ Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option detail
 | `codeatlas coupling [--limit N]` | Tightly-coupled file pairs |
 | `codeatlas coverage-gaps [--file-filter F]` | Public symbols with no test references |
 | `stratum test-plan --base REF [--coverage-json FILE] [--ranking changed]` | [Prioritize pytest cases with prior line evidence](#choose-which-pytest-cases-to-run-first) |
+| `stratum patch-audit --base REF --full-json REPORT [--early-json REPORT]` | [Audit which changed lines ran](#audit-which-changed-lines-ran) |
 | `stratum pr-analyze --base REF --head REF [--format json]` | Review changed symbols, test hints and Python import paths |
 | `codeatlas impact <symbol>` | Transitive change-impact set |
 | `codeatlas diff --since <ref>` | Symbol-level git diff |
@@ -190,6 +191,67 @@ A selector can explain several insertions. The planner prefers the selector that
 - The original coverage totals and `new_hits` only count old lines. A branch, exception, new condition or different test input can invalidate the hint. Newly created files have no old version to compare.
 
 [Explore 102 seeded changes in the browser](https://aryansaini26.github.io/CodeAtlas/try/tests.html) or [repeat both experiments](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/anchors). Compare an unconditional early return with an input-dependent guard at exactly the same location. The test selection can stay the same while the outcome changes.
+
+### Audit which changed lines ran
+
+A green first batch can exercise every changed statement and still miss the other exit from a condition. `stratum patch-audit` compares the head side of a Git diff with **measured branch coverage on that head**. It reads local JSON and committed Git objects. The command never runs tests or imports the target.
+
+[Inspect six patches in the browser](https://aryansaini26.github.io/CodeAtlas/try/coverage.html) · [Repeat the measurements](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/patch_audit)
+
+#### Collect two independent runs
+
+Work in a clean checkout at the reviewed commit with both revisions available. Install the full Stratum CLI, pytest and pytest-cov. Replace `src` with the measured package and the first test path with a real test in your project. Use a source root so the export includes files no test imported. Use the same coverage configuration for both runs. If your project has a configuration already, add the static context to a copy of it.
+
+```sh
+set -e
+head=$(git rev-parse HEAD)
+base=$(git merge-base origin/main "$head")
+reports=$(mktemp -d)
+printf '[run]\ncontext = %s\nbranch = True\n' "$head" > "$reports/run.ini"
+
+COVERAGE_FILE="$reports/early.cov" python -m pytest tests/test_cart.py \
+  --cov=src --cov-config="$reports/run.ini" --cov-report=
+COVERAGE_FILE="$reports/early.cov" python -m coverage json \
+  --rcfile="$reports/run.ini" --show-contexts -o "$reports/early.json"
+
+COVERAGE_FILE="$reports/full.cov" python -m pytest \
+  --cov=src --cov-config="$reports/run.ini" --cov-report=
+COVERAGE_FILE="$reports/full.cov" python -m coverage json \
+  --rcfile="$reports/run.ini" --show-contexts -o "$reports/full.json"
+
+stratum patch-audit --base "$base" --head "$head" \
+  --early-json "$reports/early.json" --full-json "$reports/full.json"
+```
+
+For a single commit on main, use `HEAD^` as the base instead of the merge base. On a branch, use the real target branch. Keep the coverage files private. Dynamic contexts are optional and can include parameter values. A matching SHA is a label, so verify the clean checkout, successful test runs and intended test scope separately.
+
+#### Read the result
+
+For `--format json`, the schema is `stratum.patch-audit.v1`. Files report changed statements by line number and branch exits as `[source, destination]`. A negative destination denotes a scope exit. Only a branch **starting** on a changed line counts. A changed target of an unchanged branch can count as a statement independently.
+
+| Group | Meaning |
+| --- | --- |
+| `both` | The early and reference runs reached the location. |
+| `full_only` | The reference run reached a location the early run missed. |
+| `early_only` | Only the early run reached it. Check for different inputs, ordering or environment. This counts as a gap. |
+| `missed` | The reference run missed the location and there is no early hit. |
+| `covered` | The reference run reached it and there is no paired early report for that file. |
+
+Omit `--early-json` for a reference-only review. A missing reference file stays unmeasured. A missing early file in a paired review cannot count as a gain. The command rejects mixed labels, reports without branch data, inconsistent counts and incompatible sets of statements, exclusions or branch destinations. Exact repository-relative paths must match.
+
+The audit counts added or replaced Python source lines. Deleted files, test filenames matching `test_*.py` or `*_test.py`, `conftest.py`, non-Python changes and deletion-only edits are listed for separate review. Renames count as deletion and addition. Exclusions and physical lines that have no executable statement are counted separately. A diff with no readable hunk, such as a binary or mode-only Python change, needs manual review. Limits are 256 paths, 100,000 new lines per analyzed file and 128 MiB per export.
+
+#### Add a CI summary
+
+After the independent test jobs pass, keep their ordinary success checks. In GitHub Actions, append this optional report to the job summary using the variables above.
+
+```sh
+stratum patch-audit --base "$base" --head "$head" \
+  --early-json "$reports/early.json" --full-json "$reports/full.json" \
+  --format markdown --fail-on-gap >> "$GITHUB_STEP_SUMMARY"
+```
+
+The default is advisory. With `--fail-on-gap`, exit 1 means a reference statement or branch gap, a missing report file entry in a requested comparison, or an unreadable Python diff. Invalid reports, missing input files and invalid revisions exit 2. An empty in-scope diff has no measured gaps. No mode verifies assertions, completeness of the test suite or production safety.
 
 ### What one real change looked like
 
