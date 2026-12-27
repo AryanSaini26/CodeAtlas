@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101718'/%3E%3Cpath d='M6 11l10-5 10 5-10 5zM6 16l10 5 10-5M6 21l10 5 10-5' fill='none' stroke='%235be2be' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101718">
+<meta name="description" content="Replay one-test selections against 102 seeded changes to Toolz and JMESPath. Inspect misses and the full reference results.">
+<title>One test first · Stratum</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tests.css">
+<script defer src="tests.js"></script>
+</head>
+<body>
+<header><a class="brand" href="../"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5aa995" d="m1 21 15 8 15-8v3l-15 8-15-8z"/><path fill="#83deb9" d="m1 14 15 8 15-8v4l-15 8-15-8z"/><path fill="#adeecf" d="m1 9 15-8 15 8-15 8z"/></svg>Stratum</a>
+<nav><a href="./">Patch replay</a><a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/anchors">Method</a></nav></header>
+<main>
+<section class="intro">
+<div class="tag">Test selection / Python</div>
+<h1>Would one test catch it?</h1>
+<p>Two strategies get one test each. Explore 102 seeded changes and see when each test flags a failure.</p>
+</section>
+<noscript><p>Enable JavaScript to explore or <a href="insertions.json">read the data</a>.</p></noscript>
+<p id="status" role="status"></p>
+<div id="lab" hidden>
+<div class="controls">
+<label class="project">Project
+<select id="project">
+<option value="jmespath">JMESPath</option>
+<option value="toolz">Toolz</option>
+</select>
+</label>
+<div class="toggle" role="group" aria-label="Insertion">
+<button data-mode="early" type="button" aria-pressed="true">Early return</button>
+<button data-mode="guarded" type="button" aria-pressed="false">Guarded return</button>
+</div>
+</div>
+<section class="board" aria-label="Test comparison">
+<div>
+<div class="tag" id="scope"></div>
+<h2 id="operator"></h2>
+<p id="effect"></p>
+<div id="bars" aria-live="polite" aria-atomic="true"></div>
+<p id="denominator"></p>
+</div>
+<div>
+<h3>Inspect a source line</h3>
+<div id="sites" aria-label="Insertion sites"></div>
+<div class="legend"><span>Detected</span><span>Missed</span><span>Suite passed</span></div>
+<p>Colors show the insertion strategy. Each number marks a separate change.</p>
+</div>
+</section>
+<section id="details" aria-live="polite" aria-atomic="true">
+<div class="reading">
+<div class="tag" id="verdict"></div>
+<h2 id="function"></h2>
+<a id="source"></a>
+<p id="outcome"></p>
+</div>
+<div id="choices-made"></div>
+</section>
+</div>
+<footer>
+<h2>What did each strategy know?</h2>
+<p>Both chose from tests that passed on the original revision. Stratum looked for a test that reached the statement next to the insertion. The baseline picked the test that had covered the most lines in the same module. Ties went to the first pytest ID alphabetically.</p>
+<p>These are 51 locations in two modules, each with two artificial edits. Every changed test subset ran twice. Each selected test also ran separately. A test that misses the bug can still reach that line with a different input. Keep the full suite before merging.</p>
+<p><a href="../cli/#find-tests-around-inserted-statements">Run the planner</a> · <a href="insertions.json">Download data</a> · <a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/anchors">Reproduce the study</a></p>
+</footer>
+</main>
+</body></html>

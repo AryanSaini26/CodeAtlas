@@ -14,11 +14,12 @@ from pathlib import Path
 from typing import Any, Literal
 
 from codeatlas.revision_impact import pin
+from codeatlas.selection_anchors import Anchors, Insertion
 from codeatlas.selection_impact import MAX_SOURCE, Evidence
 
 Location = tuple[str, int]
 MAX_REPORT = 128 * 1024 * 1024
-HUNK = re.compile(rb"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,(\d+))? @@", re.MULTILINE)
+HUNK = re.compile(rb"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", re.MULTILINE)
 
 
 def _git(repo: Path, *args: str) -> bytes:
@@ -36,7 +37,7 @@ def _changes(repo: Path, base: str, head: str) -> dict[str, str]:
     return dict(zip(parts[1::2], parts[::2], strict=True))
 
 
-def _lines(repo: Path, base: str, head: str, path: str) -> tuple[set[int], int]:
+def _lines(repo: Path, base: str, head: str, path: str) -> tuple[set[int], int, list[Insertion]]:
     patch = _git(
         repo,
         "diff",
@@ -53,14 +54,16 @@ def _lines(repo: Path, base: str, head: str, path: str) -> tuple[set[int], int]:
     )
     old: set[int] = set()
     added = 0
+    insertions: list[Insertion] = []
     for match in HUNK.finditer(patch):
-        start, count, new_count = match.groups(b"1")
-        first, length = int(start), int(count)
+        first, length, start, new_count = map(int, match.groups(b"1"))
+        if not length and new_count:
+            insertions.append(Insertion(first, start, start + new_count - 1))
         if len(old) + length > 100_000:
             raise ValueError("Compare smaller changes, up to 100,000 old lines per file.")
         old.update(range(first, first + length))
-        added += int(new_count)
-    return old, added
+        added += new_count
+    return old, added, insertions
 
 
 def _contexts(report: Path, base: str) -> dict[str, dict[str, list[str]]]:
@@ -151,6 +154,8 @@ def _impact_evidence(
     direct: set[str],
     unchanged: set[str],
     evidence: Evidence,
+    anchors: Anchors | None,
+    insertions: list[Insertion],
 ) -> None:
     by_line: dict[int, set[str]] = defaultdict(set)
     same_file: set[str] = set()
@@ -170,7 +175,10 @@ def _impact_evidence(
             _git(repo, "cat-file", "blob", versions[0]),
             _git(repo, "cat-file", "blob", versions[1]),
         )
-    evidence.add(path, sources, lines, by_line, same_file, direct)
+    if lines:
+        evidence.add(path, sources, lines, by_line, same_file, direct)
+    if anchors and insertions:
+        anchors.add(path, insertions, sources, by_line)
 
 
 def plan(
@@ -180,7 +188,7 @@ def plan(
     coverage: Path | None,
     limit: int = 5,
     *,
-    ranking: Literal["greedy", "individual", "changed", "impact"] = "greedy",
+    ranking: Literal["greedy", "individual", "changed", "impact", "anchors"] = "greedy",
 ) -> dict[str, Any]:
     """Return an advisory first batch with a disjoint accounting of old lines."""
     if _git(repo, "rev-parse", "--show-prefix").strip():
@@ -200,8 +208,8 @@ def plan(
             picks=[],
             review=[path for path in changes if path not in edited],
         )
-    if ranking not in {"greedy", "individual", "impact"}:
-        raise ValueError("Choose greedy, individual, changed or impact ranking.")
+    if ranking not in {"greedy", "individual", "impact", "anchors"}:
+        raise ValueError("Choose greedy, individual, changed, impact or anchors ranking.")
     if coverage is None:
         raise ValueError("Provide --coverage-json or use --ranking changed for edited tests only.")
     contexts = _contexts(coverage, old)
@@ -212,6 +220,7 @@ def plan(
     added: dict[str, int] = {}
     review = []
     evidence = Evidence()
+    anchors = Anchors() if ranking == "anchors" else None
 
     for path in changes:
         if path in edited:
@@ -220,7 +229,7 @@ def plan(
         if not path.endswith(".py") or name == "conftest.py" or _test_file(path):
             review.append(path)
         else:
-            lines, additions = _lines(repo, old, new, path)
+            lines, additions, insertions = _lines(repo, old, new, path)
             if not lines and not additions:  # e.g. binary, mode-only or empty file
                 review.append(path)
                 continue
@@ -233,10 +242,26 @@ def plan(
                     if node:
                         candidates[node].add((path, line))
                         direct.add(node)
-            if ranking == "impact" and changes[path] == "M" and lines and source:
-                _impact_evidence(repo, old, new, path, source, lines, direct, unchanged, evidence)
+            if (
+                ranking in {"impact", "anchors"}
+                and changes[path] == "M"
+                and ((lines and source) or (anchors and insertions))
+            ):
+                _impact_evidence(
+                    repo,
+                    old,
+                    new,
+                    path,
+                    source,
+                    lines,
+                    direct,
+                    unchanged,
+                    evidence,
+                    anchors,
+                    insertions,
+                )
 
-    if ranking == "impact":
+    if ranking in {"impact", "anchors"}:
         picks, chosen = _choose(candidates, limit, "greedy")
         evidence.extend(picks, set(candidates), limit)
     else:
@@ -271,12 +296,17 @@ def plan(
         changed_tests=edited,
         review=review,
     )
-    if ranking == "impact":
+    if ranking in {"impact", "anchors"}:
         result["impact"] = {
             "observed_uses": len({site for sites in evidence.uses.values() for site in sites}),
             "selected_uses": sum(len(pick["new_uses"]) for pick in picks),
             "skipped": evidence.skipped,
         }
+    if anchors:
+        result["anchors"] = anchors.extend(picks, limit)
+        result["candidates"] = len(
+            candidates.keys() | evidence.uses.keys() | anchors.candidates.keys()
+        )
     return result
 
 
@@ -313,6 +343,16 @@ def render(result: dict[str, Any]) -> str:
         )
         for path in summary["skipped"]:
             lines.append(f"Import analysis unavailable · {path!r}")
+    if "anchors" in result:
+        sites = result["anchors"]["insertions"]
+        lines.append(
+            f"Insertion boundaries · {result['anchors']['selected']} of {len(sites)} anchored by this batch"
+        )
+        for site in sites:
+            label = f"   {site['path']!r}:{site['start']}-{site['end']}"
+            if "base_line" in site:
+                label += f" · {site['side']} statement at base line {site['base_line']}"
+            lines.append(label + " · " + site.get("selector", site["status"]))
     for path in result["changed_tests"]:
         lines.append(f"Run changed tests first · {path!r}")
     for i, pick in enumerate(result["picks"], 1):

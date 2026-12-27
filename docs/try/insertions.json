@@ -1,0 +1,1712 @@
+[
+  {
+    "name": "toolz",
+    "project": "pytoolz/toolz",
+    "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+    "source": "toolz/dicttoolz.py",
+    "tests": [
+      "toolz/tests/test_dicttoolz.py",
+      "toolz/tests/test_curried.py",
+      "toolz/tests/test_curried_doctests.py"
+    ],
+    "count": 62,
+    "cases": [
+      {
+        "line": 40,
+        "function": "merge",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_curried.py::test_curried_namespace"
+          ]
+        },
+        "early": {
+          "head": "7ec60b32d69a84c3320efa8e7479c010a0369a0b",
+          "failed": 12,
+          "failure_digest": "b073348745a0d797388084bbb88853cdeecceb3fa2bbfa8ca3fbdbc2573c9afd",
+          "hits": {
+            "widest": 1,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "2453a33ab17ab3b3d5966239d393a51ee871b3ae",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 70,
+        "function": "merge_with",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_curried.py::test_merge_with"
+          ]
+        },
+        "early": {
+          "head": "b0615e24b94dca29ca6d0d36717dc0fb96772bb8",
+          "failed": 9,
+          "failure_digest": "c9fac066637e78bd5dfc826f8c2f7d36b5da7852bd70033cb0c1d890ba59c4fe",
+          "hits": {
+            "widest": 1,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "1f8cc25ea53be5699c3597e437b8b4a100bf6616",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 86,
+        "function": "valmap",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_valmap"
+          ]
+        },
+        "early": {
+          "head": "bc7a59edfbfaeb35e16d00d338d07964b1ffb1d5",
+          "failed": 4,
+          "failure_digest": "55f79240929c9708e52814d8b668ec1bdb313023cd5eaa96ece0d66b32b72eb3",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "20331aa07c36805b7fa635e24a836128a7f8c9ce",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 102,
+        "function": "keymap",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_keymap"
+          ]
+        },
+        "early": {
+          "head": "fa14159d5f9182912d1a02a5c7dcd044eb585f83",
+          "failed": 4,
+          "failure_digest": "6f8e8691d1a326d8c34bc4875291b1346c210c2f2c1f90dd041090f265538d32",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "e6dbc70c60633203a54847027149688140cb4aaf",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 118,
+        "function": "itemmap",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_itemmap"
+          ]
+        },
+        "early": {
+          "head": "e07a07e343621f16f947d49483d7a67f65ddf7e6",
+          "failed": 4,
+          "failure_digest": "8f23e0d016454e3ac5a8ef931d474ec1d0e8cf15706174cfecf6a400c290f448",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "8c6e970e0142454a631b24ba2d4d28ca0fce914f",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 138,
+        "function": "valfilter",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_curried.py::test_curried_namespace"
+          ]
+        },
+        "early": {
+          "head": "a84bfdbb5f1dc30aaa405fa13e86217a43507ec1",
+          "failed": 3,
+          "failure_digest": "e5f806c00618598aa73bb304c5262e1dfbb2466f8c0bb16355a4ca7566a99a18",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        },
+        "guarded": {
+          "head": "ae45cde751616084ed3ee82153237144159ac4d2",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 158,
+        "function": "keyfilter",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_keyfilter"
+          ]
+        },
+        "early": {
+          "head": "12fab7cc67ce092ed19e18dace006c288fc4a3d9",
+          "failed": 3,
+          "failure_digest": "255477985cc4bd29c810b4a22e99551c109f666643dd9331fefe8f59cadc3191",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "c84feb989d825ad9bfba445b53d994c1197edab1",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 182,
+        "function": "itemfilter",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_itemfilter"
+          ]
+        },
+        "early": {
+          "head": "45b1d4142824844fe00fd09d1f8cdb9cd0f74352",
+          "failed": 3,
+          "failure_digest": "15ba6e6f4b7078107c7e0d8627e56df94b14a37904123556be11ff7ec9ff39fc",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "5e0396e59df1316f14d6393156b9e93c0cae89de",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 198,
+        "function": "assoc",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_assoc"
+          ]
+        },
+        "early": {
+          "head": "ad1cb099c4740f828ec5d6dd1c415af2e2630878",
+          "failed": 3,
+          "failure_digest": "59041ac0410c500c7540f676fe3c8fdd2b368b356e02043d66388230fc1bdaca",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "a29bfbd896407ba9292964b13ada3480a8230639",
+          "failed": 3,
+          "failure_digest": "59041ac0410c500c7540f676fe3c8fdd2b368b356e02043d66388230fc1bdaca",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        }
+      },
+      {
+        "line": 227,
+        "function": "dissoc",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_dissoc"
+          ]
+        },
+        "early": {
+          "head": "af47a6eb9fb44ae5ae1fbbccd476d873a00823a8",
+          "failed": 4,
+          "failure_digest": "e39fef8f5f3085ea80e72ca252eb03ed54816fad2011ee36942cdbcc94a70cb7",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "3e61997c7d38fb867c1906e663fa2ebe20cafd13",
+          "failed": 3,
+          "failure_digest": "8428893f5fc421bd87a653adcf7b053adfac29d40f287eb0c1227b2ac0a83ebb",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        }
+      },
+      {
+        "line": 242,
+        "function": "assoc_in",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_assoc_in"
+          ]
+        },
+        "early": {
+          "head": "2c41f9047fc2ad53df49263b6707598f5e1dedcd",
+          "failed": 3,
+          "failure_digest": "85b6cbcf4ed0c39fa18175aacd5c01e7388ce6740be352cae01c2069b4584af3",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "94856df328a3fbe28b8e0d67b764f1e821d6c610",
+          "failed": 3,
+          "failure_digest": "85b6cbcf4ed0c39fa18175aacd5c01e7388ce6740be352cae01c2069b4584af3",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        }
+      },
+      {
+        "line": 300,
+        "function": "update_in",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_assoc_in"
+          ]
+        },
+        "early": {
+          "head": "9e0f9202edc54b256cff287f95ff8a585fe03008",
+          "failed": 6,
+          "failure_digest": "fd14a1c6d891207daf0a35808e9432da88fb938125229678403e6e7dbb5888a9",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "484b13367c098a83c0e7f8bcd4f62c2d9cde6eae",
+          "failed": 3,
+          "failure_digest": "b152595811cf052e82bec3d5a61f3c9189d6e1a7558de97ad74c8c6ac9791ac6",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 335,
+        "function": "get_in",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::test_get_in_raises_when_no_default_is_set"
+          ]
+        },
+        "early": {
+          "head": "b06c8d9b9981709723a28d4eed42cae4da55869f",
+          "failed": 2,
+          "failure_digest": "5ee38c176e4d03eef8c0d93b26a72105298444b5bf3e2c8ad07de8a2f4e237cb",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "66a1844b4037207650f14a60bdcb609781a3f5b2",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 339,
+        "function": "get_in",
+        "selectors": {
+          "widest": [
+            "toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings"
+          ],
+          "impact": [],
+          "anchors": [
+            "toolz/tests/test_dicttoolz.py::test_get_in_returns_default_for_a_missing_path"
+          ]
+        },
+        "early": {
+          "head": "2c20daadb15e5cb4e277a4ab260b8743757529a6",
+          "failed": 1,
+          "failure_digest": "278a984c9a5848e22e43b4a1c1ef5de9044e80b627d9d15465018c3fbdfca8ee",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "6db830339a9291e1765d86f876ec8be24bb30a5a",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "jmespath",
+    "project": "jmespath/jmespath.py",
+    "base": "2812594e69d43098ef60f81f4efc404c071b0418",
+    "source": "jmespath/functions.py",
+    "tests": [
+      "tests/test_functions.py",
+      "tests/test_compliance.py"
+    ],
+    "count": 925,
+    "cases": [
+      {
+        "line": 166,
+        "function": "_func_abs",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given630-abs(foo)-1-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "7a6977aa03a11aeb5094751daeed019bb88fd55d",
+          "failed": 6,
+          "failure_digest": "666b0abbfdc5ced599afc018592f8183897b562635a08b1234fda998cb486bf6",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "0eba4690350f3eb3758e93451cdec33bbd9773ad",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 171,
+        "function": "_func_avg",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given636-avg(numbers)-2.75-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "553ee7dc17a753bf8d164fd982c418ded19f2703",
+          "failed": 1,
+          "failure_digest": "e133ea0a54c63291a3e5955fc769d13785b6badec2d36b0aae60246cf6ab935e",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "336125ebd246979715e59bce61d6e700545382e2",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 179,
+        "function": "_func_not_null",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given731-not_null(unknown_key, str)-Str-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "bc067a489e5bad428833d107950e8d9c32baaff7",
+          "failed": 4,
+          "failure_digest": "fc63267b42254fc638007115d50e973b11f434f2ac08c6b369ea8a0cc49abde1",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "e3674384a7d24a9380bdf29dcda077e644435553",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 184,
+        "function": "_func_to_array",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given713-to_array(`[1, 2, 3]`)-expected713-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "4606825570cd4fed5a86a36efea6216d2a3ec95c",
+          "failed": 1,
+          "failure_digest": "0c6789ad343a24c3aeb7a339a6d909f6ae45350d6e5d163ee805a2e8234962b8",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "7a0aa327080ce8eb28092e8114de62849a4e8607",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 186,
+        "function": "_func_to_array",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given710-to_array('foo')-expected710-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "0e7386d41e5584d0a40f93dc1fe1d9ec0b477df0",
+          "failed": 4,
+          "failure_digest": "574dcd7ef4d5ec38cbd81f9b99c837116ffe1ca8358552163d4a6f5dfede8c2a",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "1bfe9900c166d054edc7940b213eeb9124933a04",
+          "failed": 2,
+          "failure_digest": "f87f2973819dcb4b5be1991fb0c7d69e8ffd5bb8d130841be75e434508740fd9",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 191,
+        "function": "_func_to_string",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given715-to_string('foo')-foo-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "283116b3ad4e9b09d56e6def0d035314a80730bd",
+          "failed": 1,
+          "failure_digest": "c574b29aa6f0c7b766389ddc4cf26c908e4aeb83a150cf0462e755298689832f",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "57cdedc4f7fbe9236a47c9ca530eabd20f99f420",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 193,
+        "function": "_func_to_string",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given695-join('|', decimals[].to_string(@))-1.01|1.2|-1.5-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "ff1d4beab2dc0ca18eb05fc71f8639e41aff28de",
+          "failed": 5,
+          "failure_digest": "d482167f01ed8370f59e8d1116024452dba26d55b04dcc0ee66b348e75bae603",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "8a904e7dbbcf7e47a45d4bb61b8132f61406b710",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 203,
+        "function": "_func_to_number",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given708-sum(array[].to_number(@))-111-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "29792fef99be2490edb2eac81528e38f5c5eb1e9",
+          "failed": 2,
+          "failure_digest": "f7d67215a60fdc8ec53ee07a5768f7356d1dadb79b0b5f804560ccd201ad1a35",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "7cf770165c6a9e3df93bda47908228cb1d56588f",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 206,
+        "function": "_func_to_number",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given708-sum(array[].to_number(@))-111-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "806fae3752ff5f22b778821ea86951db85ed664d",
+          "failed": 9,
+          "failure_digest": "dacf075165e6b909a3128ef79887aec11b17e82578ee5e865a8c03d031c9738d",
+          "hits": {
+            "widest": 1,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "800613962d5cf20b8e6d767be7832d4f21e4e9ad",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 209,
+        "function": "_func_to_number",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given708-sum(array[].to_number(@))-111-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "5dea8f369ef5e527cfd46e82c0751c317e1a5cd0",
+          "failed": 3,
+          "failure_digest": "e397477ee56d6b2229a6ec013333852af8e693bf10cc2f17b9cd991b65550f0f",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        },
+        "guarded": {
+          "head": "59bcf258d54098f8756459937ecfa3900961c43d",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 215,
+        "function": "_func_contains",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given642-contains('abc', 'a')-True-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "745297af1be34b78e9a408d636305f290c65c635",
+          "failed": 5,
+          "failure_digest": "0953aee58982ad8b6d7d73f731dbc0140e0f007778ad70a791397d01d50ddc3e",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "cdd53782e11c06b1ee06821528ea6f68cd752db6",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 219,
+        "function": "_func_length",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given655-length('abc')-3-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "82ac9633e05e1f85f4befefd160ec99d03675a09",
+          "failed": 9,
+          "failure_digest": "a6c6c1f90de7cc0c8f61a085af6e7b8ad370e04163e42aefee391f73b4b4feb1",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "52a92cbdbd9cbb74b15a4c5a91142c5148ab46bf",
+          "failed": 1,
+          "failure_digest": "81e7150f5363e71461ee685f890c869af81fd98b2a333e33c17b9ff22f92201d",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 223,
+        "function": "_func_ends_with",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given647-ends_with(str, 'r')-True-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "696d10e3e9559bbe99e45e0b789ca1dd66bbf85a",
+          "failed": 5,
+          "failure_digest": "170f0faaa6caf69f758aa32f541c4416d28ae67504e560e07e1828d9578bea63",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "3146a8f94a3053bf0c544849aca39e492addf1e1",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 227,
+        "function": "_func_starts_with",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given702-starts_with(str, 'S')-True-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "8b8c39c3ff92d479ba4520105730c08a152c62ad",
+          "failed": 4,
+          "failure_digest": "6ea01489e90a6b8f18a33cf2a8dcfe7b0b9225c9777964d269e784ca9433fd4d",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "5c66f9f08028fcd815030c515826c3718150fbf1",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 232,
+        "function": "_func_reverse",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given700-reverse('')--functions.json]"
+          ]
+        },
+        "early": {
+          "head": "9c3d1dbf52e4240fdd74747bf4cf517c69ef1ae3",
+          "failed": 2,
+          "failure_digest": "9ddd3b9b6cdab1fcd4e14f5d4036e3c6c37d1e50128437b18a15c5f40754adb0",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "2043ba9db5a5c0f3c004ddd020f6f44592bf3754",
+          "failed": 1,
+          "failure_digest": "95a83b0dc55a22361dc8f60dfe1f5dfc036df5bcf8f60c85d3417df0a1a4e9bc",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        }
+      },
+      {
+        "line": 234,
+        "function": "_func_reverse",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given697-reverse(numbers)-expected697-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "474594423345481a39640b620396bfb76853c52a",
+          "failed": 3,
+          "failure_digest": "dbb0245b6ffd61f3c9dceac0c59bd1ce169bdc0eb869fdb0087fe5046070d928",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "ca499352dc93bf0cc4d4bb9a8238cf7ce93a0084",
+          "failed": 1,
+          "failure_digest": "d93606e69443ea72e7fae544cbbc200d3b457068308b91873f3fc92a24337123",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 238,
+        "function": "_func_ceil",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given638-ceil(`1.2`)-2-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "07d3afc275298509e9ffc7e0b904a9f280666dc6",
+          "failed": 4,
+          "failure_digest": "2e3ce4d63b8a92d74f7d63279b6ade6a74789689b65b649d3858479e1be964ef",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "986d8b22038b269c9048fe61d397583cc5b48bc3",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 242,
+        "function": "_func_floor",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given652-floor(`1.2`)-1-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "6ffcc54d567981242b13c8acd683f73cd3efc851",
+          "failed": 3,
+          "failure_digest": "14e752e958e054e88c08b911553808499abb6fc42e7f6879c5b5620e0cc3b3d4",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "b4d0d550f0150ddb95192c0f65bba38496679b28",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 246,
+        "function": "_func_join",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given691-join(', ', strings)-a, b, c-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "5678afe3802c727df41948369d8fb1f6ea47c735",
+          "failed": 6,
+          "failure_digest": "832c65bf5e0cdc73dd2cb97e8284571d92f834154284270304349ceec707ce46",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "e738c94de4eff760cafe7782fd7be8675321e9b0",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 253,
+        "function": "_func_map",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given753-map(&a, people)-expected753-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "a93652c7ede2db6e4e29ffb349ae3e743bf91ca5",
+          "failed": 7,
+          "failure_digest": "c739c061c9ae77660f222d5eebc9ae2e333ccb38a5621f970d491f599a16ca84",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "82e9b393571bf0a09d2696547f998a32b2bece17",
+          "failed": 1,
+          "failure_digest": "ab98d79d38db4e1fa9a7ec9669a4ad0e56d19c99557c1344f701451d8bf72fed",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 258,
+        "function": "_func_max",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given664-max(numbers)-5-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "34f6c07a0f41e81ae9d3ac2e7e3210a6299f7e0e",
+          "failed": 5,
+          "failure_digest": "48b5588686ed72098111c1064aab33d3a40aed3b3bfc0d9dcc2f26a0eeb748d2",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "e6321a93b9c20ec0cb727f8d4328b5502bf7b5cb",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 267,
+        "function": "_func_merge",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given669-merge(`{}`)-expected669-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "4dfc4e3dd78b47eeb07ab3c677d667f1cd86f544",
+          "failed": 5,
+          "failure_digest": "f4c0745c068c2e3de4769b223948d3aec0b7ef40feedf5668755697eea2402e1",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "f8a8638ce826bb79551cd36c6014e4c80ea38a1d",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 272,
+        "function": "_func_min",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given674-min(numbers)--1-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "d07959dbba45c668048fbba72a4bd92f5e7e3990",
+          "failed": 4,
+          "failure_digest": "d6bdc9fb24ef49586023a7435b80dde32565b2f8e697b0186d95a5bfc3d7d503",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "fabc604d8c8810e1005106a9df1618f477f7e3ce",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 278,
+        "function": "_func_sort",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given688-sort(keys(objects))-expected688-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "20e424c2fcb945f54f905d9d3c7df6ae1905cd6e",
+          "failed": 6,
+          "failure_digest": "15fcc689384d1794af33ddc06b3e95285340552c67843f5853f87336013da24b",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "649ae500d8e3aaba989096dbeec403cddc5018c5",
+          "failed": 1,
+          "failure_digest": "2a92681362251326a90cbc6f0e0557c07f209503109b6d361de5db102e175185",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 282,
+        "function": "_func_sum",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given68-sum([z, y, x, w, v, u, t, s, r, q, p, o, n, m, l, k, j, i, h, g, f, e, d, c, b, a])-325-benchmarks.json]"
+          ]
+        },
+        "early": {
+          "head": "a4e284825dfd49c9695256fd9527a384bd605436",
+          "failed": 6,
+          "failure_digest": "7572d649986cd20c24d344bec7f029c46eed2a28cc764f000aef1a3930e97287",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "22f42997276a7d5e7b0cb6ec8f189537e79210c1",
+          "failed": 1,
+          "failure_digest": "28f69bb3b35cbfbda3513302dd7cac4226e6c867bf0557976e7a848af774a60e",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 288,
+        "function": "_func_keys",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given688-sort(keys(objects))-expected688-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "4cd9f43b5d5afe247100f392c8e003687886088e",
+          "failed": 2,
+          "failure_digest": "7585518728fe3a934449950c205402df77ec00c71f12c7d317efc86d646c6f3f",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "eaa9e428222fe7acc9b71f91f87b0251a589341a",
+          "failed": 1,
+          "failure_digest": "0f0efe1ea680545ed36cbc83c12cabe21a24d314bd85e9f07e913ce3c9d5ab7c",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 292,
+        "function": "_func_values",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given689-sort(values(objects))-expected689-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "d7363305c87ba5c13021b914859b801303dd613a",
+          "failed": 1,
+          "failure_digest": "0687436cbf0e35dfd6987fd5721e9a5af3c6f6698cdebe85a71f496e570c3bf2",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "d9f6fdf069799b8dcd468de482ed5aa5ab5529b9",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 297,
+        "function": "_func_type",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given679-type('abc')-string-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "1a20c088a26ea3d2733a95c3686cadad312b3750",
+          "failed": 1,
+          "failure_digest": "2591ce8543dcacbb3dc47703797d346c14f5b8db4bbcb5f46df0ba4852152c9b",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "c837d69fda3193aded0f55ba15c79579e630380e",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 299,
+        "function": "_func_type",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given682-type(`true`)-boolean-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "2bace1a5ae4944767537396b7367bdf418191c11",
+          "failed": 2,
+          "failure_digest": "2971c092c33ae0e52f62dbbb49c3aa7b254f9ad05a73a7fc547d5a3ca03e0d2c",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "ad9564e8ff86ac25bac56bc72979e2f8d7703710",
+          "failed": 1,
+          "failure_digest": "f1eec96781809b040c42296cf5587b0ec3519147a94ec0655828edd5911ce12c",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 301,
+        "function": "_func_type",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given685-type(`[0]`)-array-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "597ab9cdcf962db745d5d9154b74a0cbaa38626c",
+          "failed": 1,
+          "failure_digest": "074f5db75b4297f3f440af398371a2a1e6fb3564f8c36469709c766082e56527",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "5499f583fa4e0e6487641b36028872c261261c1a",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 303,
+        "function": "_func_type",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given686-type(`{\"a\": \"b\"}`)-object-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "c6b36024452323f51ed07284597e455fae0599bd",
+          "failed": 2,
+          "failure_digest": "861ce51f22e9fb158cf4b14b7b5beb83c428e64473c4571a74053125171251f0",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "07ecf85806885a2444e484093c7c79aa180c9e72",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 305,
+        "function": "_func_type",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given680-type(`1.0`)-number-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "4c5fccb36d675e4ebd97f17666587d0d87aa7cc3",
+          "failed": 2,
+          "failure_digest": "88bb87f3972a7f7d6efc428774e80ee955e03dd3143653a9d0022b311f5631cd",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "baaf3181934addf348ed9cd767095fec432f8b57",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 307,
+        "function": "_func_type",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given684-type(`null`)-null-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "415bac6d42a186ae2bde54d0517daab5ce21ae33",
+          "failed": 1,
+          "failure_digest": "75987da0374ab6028a8ed599146123f1fed531dc1877e87cd596f93abbe2c2f6",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "aec774e7bc53c7c2c268721df70f56a8cab5d569",
+          "failed": 1,
+          "failure_digest": "75987da0374ab6028a8ed599146123f1fed531dc1877e87cd596f93abbe2c2f6",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        }
+      },
+      {
+        "line": 312,
+        "function": "_func_sort_by",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_expression[given743-sort_by(`[]`, &age)-expected743-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "bb82ea85adc695b3ca6810af65f695eb7d19afa0",
+          "failed": 1,
+          "failure_digest": "8d05d27bc871d0562bfe037dfd43d798fd71fe81dfd1cc2211f2153c6dd900a0",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "da65333ebee8dbb4d214b036950136a1c8d5ea2f",
+          "failed": 1,
+          "failure_digest": "8d05d27bc871d0562bfe037dfd43d798fd71fe81dfd1cc2211f2153c6dd900a0",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        }
+      },
+      {
+        "line": 327,
+        "function": "_func_sort_by",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_error_expression[given142-sort_by(people, &extra)-invalid-type-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "d3e4de490b93fe8e6fd3ff0a1cc708e6d30e9663",
+          "failed": 8,
+          "failure_digest": "6b166203b263cf0ba5f334e024a910a7cf931fb6601621027149ab7dcd7895c2",
+          "hits": {
+            "widest": 1,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "364e65e38eaad0ec722e81a82c5965dfdee49f85",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 335,
+        "function": "_func_min_by",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_error_expression[given148-min_by(people, &bool)-invalid-type-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "e475a8cb6891e202980498b06f85ddacea0d59ca",
+          "failed": 5,
+          "failure_digest": "a310ca7c7f1d18743343b8b373f23c040f4d2f89ef03296600dac62659380edc",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "3daf1ba700699c683123e8fac3a39ac63f82901b",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      },
+      {
+        "line": 345,
+        "function": "_func_max_by",
+        "selectors": {
+          "widest": [
+            "tests/test_compliance.py::test_expression[given740-sort_by(people, &to_number(age_str))-expected740-functions.json]"
+          ],
+          "impact": [],
+          "anchors": [
+            "tests/test_compliance.py::test_error_expression[given146-max_by(people, &bool)-invalid-type-functions.json]"
+          ]
+        },
+        "early": {
+          "head": "f465d1519e7cdbd13d537f6602a9878ad7e6869f",
+          "failed": 5,
+          "failure_digest": "eeb6f471333980cde857c18071bdd998a0b0c11b4919110e7bbf534431bcaa8f",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 1
+          }
+        },
+        "guarded": {
+          "head": "245ba93ce0b3e484faa0f374bfc6518f5bbe577a",
+          "failed": 0,
+          "failure_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "hits": {
+            "widest": 0,
+            "impact": 0,
+            "anchors": 0
+          }
+        }
+      }
+    ]
+  }
+]
