@@ -72,6 +72,27 @@ stratum investigate --file failure.txt --fixed-by HEAD --json
 
 The command searches the **parent** first, freezes the packet, then checks its leads against files touched by the fix. The summary contains only counts, a rank and flags. No filenames, hashes, tracebacks, source or telemetry. A null rank with eligible files means a miss. Zero eligible files means the case cannot be scored. Use a pre-fix report to avoid giving away the answer. A file hit alone cannot establish the cause.
 
+### Would the experimental ranker help your team?
+
+Compare the default and `--definitions` on the same fixes. Keep a private `cases.json` outside the repository. Replace these examples with original reports and distinct single-parent fixes from one project. Pin commit hashes for repeatable runs.
+
+```json
+[
+  {"fix": "HEAD~1", "report": "refund_fee() applied twice on returns"},
+  {"fix": "HEAD", "report": "tests/test_cart.py::test_tax_rounding"}
+]
+```
+
+From a Stratum checkout, run the [local comparison](tools/compare_replays.py) with Git and Python 3.11+.
+
+```sh
+python3 -IS tools/compare_replays.py ../cases.json --repo ../shop --limit 5 --bytes 8192
+```
+
+Each strategy gets the same file and byte limits. The table counts changed-file hits in the **returned leads** at each cutoff from one through five files. A tie can hide a tradeoff. If both rankers score one hit at the first file, `1 / 2` means the experiment gained case 1 and lost case 2. Case numbers start at one in input order. The tool excludes fixes with no eligible files from the denominator.
+
+Add `--json` for per-case ranks without report text, paths or commit IDs. Add `--fail-on-loss` for CI. It exits 1 if any cutoff loses a hit, even if the totals improve, and 2 for invalid input or no scorable fixes. Each fix runs two independent local investigations, so start with a small sample.
+
 ## When It Helps
 
 On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. The [replay](https://aryansaini26.github.io/CodeAtlas/try/#evidence) separates first-file hits from changed lines visible in the 8 KiB packet. No time savings or repair success are inferred. See the [proposed field trial](docs/field-trial.md).
