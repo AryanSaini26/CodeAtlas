@@ -427,3 +427,152 @@ def test_impact_finds_real_doctest_after_an_import_is_deleted(tmp_path: Path) ->
         [*command, *request["selectors"]], cwd=tmp_path, env=env, text=True, capture_output=True
     )
     assert failed.returncode == 1 and "NameError" in failed.stdout
+
+
+def anchored_change(
+    root: Path, before: str, after: str, labels: dict[int, list[str]]
+) -> tuple[Path, str, str]:
+    (root / "src").mkdir()
+    (root / "tests").mkdir()
+    git(root, "init", "-q")
+    (root / SOURCE).write_text(before)
+    (root / "tests/test_shop.py").write_text("raise RuntimeError('never run')\n")
+    base = commit(root)
+    (root / SOURCE).write_text(after)
+    head = commit(root)
+    (root / SOURCE).write_text("broken in the checkout")
+    report = root / "coverage.json"
+    contexts = {line: [f"{base}|{label}" for label in items] for line, items in labels.items()}
+    report.write_text(
+        json.dumps({"meta": {"show_contexts": True}, "files": {SOURCE: {"contexts": contexts}}})
+    )
+    return report, base, head
+
+
+def test_anchor_inside_branch_with_exact_run_only(tmp_path: Path) -> None:
+    before = "def total(x):\n    if x:\n        return x\n    return 0\n"
+    after = before.replace("return x", "if x < 0:\n            return None\n        return x")
+    report, base, head = anchored_change(
+        tmp_path,
+        before,
+        after,
+        {
+            2: [f"{A}|run"],
+            3: [f"{A}|setup", f"{B}|run", f"{C}|teardown", "untracked.py::hidden|run"],
+            4: [f"{C}|run"],
+        },
+    )
+    assert not plan(tmp_path, base, head, report, ranking="impact")["picks"]
+    result = plan(tmp_path, base, head, report, ranking="anchors")
+    assert result["old_lines"] == result["selected"] == result["observed"] == 0
+    assert result["added_lines"] == 2
+    assert result["picks"] == [dict(nodeid=B, new_hits=[])]
+    assert result["anchors"] == dict(
+        observed=1,
+        selected=1,
+        insertions=[
+            dict(
+                path=SOURCE,
+                start=3,
+                end=4,
+                base_line=3,
+                side="next",
+                status="observed",
+                candidates=1,
+                selector=B,
+            )
+        ],
+    )
+    assert "Insertion boundaries" in render(result) and "next statement at base line 3" in render(
+        result
+    )
+    cli_result = CliRunner().invoke(
+        cli,
+        [
+            "test-plan",
+            "--repo",
+            str(tmp_path),
+            "--base",
+            base,
+            "--coverage-json",
+            str(report),
+            "--ranking",
+            "anchors",
+            "--format",
+            "manifest",
+        ],
+    )
+    assert cli_result.exit_code == 0, cli_result.output
+    assert json.loads(cli_result.output) == {
+        "schema": "stratum.test-plan.v1",
+        "base": base,
+        "head": head,
+        "changed_tests": [],
+        "selectors": [B],
+    }
+
+
+def test_anchor_respects_prefix_coordinates_and_cap(tmp_path: Path) -> None:
+    before = "def total():\n    a = 1\n    b = 2\n    c = 3\n    return a+b+c\n"
+    after = (
+        before.replace("a = 1", "a = 0")
+        .replace("c = 3", "b += 1\n    c = 3")
+        .replace("return", "a += 1\n    return")
+    )
+    report, base, head = anchored_change(
+        tmp_path, before, after, {2: [f"{C}|run"], 4: [f"{A}|run", f"{B}|run"], 5: [f"{B}|run"]}
+    )
+    expected = plan(tmp_path, base, head, report, 1, ranking="impact")
+    first = plan(tmp_path, base, head, report, 1, ranking="anchors")
+    assert first["picks"] == expected["picks"]
+    assert first["anchors"]["selected"] == 0 and first["anchors"]["observed"] == 2
+    result = plan(tmp_path, base, head, report, 3, ranking="anchors")
+    assert [p["nodeid"] for p in result["picks"]] == [C, B]
+    assert result["selected"] == 1 and result["anchors"]["selected"] == 2
+    assert [(s["start"], s["base_line"]) for s in result["anchors"]["insertions"]] == [
+        (4, 4),
+        (6, 5),
+    ]
+    assert result["candidates"] == 3
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "status"),
+    [
+        ("def f():\n    pass\n", "def f():\n    # comment\n    pass\n", "unsupported"),
+        ("def f():\n    return 1\n", "def f():\n    return 1\n    dead()\n", "unsupported"),
+        (
+            "def f():\n    return (\n        1)\n",
+            "def f():\n    return (\n        2 +\n        1)\n",
+            "unsupported",
+        ),
+        ("def f():\n    pass\n", "def f():\n    def nested(): pass\n    pass\n", "unsupported"),
+        (
+            "def f():\n    pass\n",
+            "def f():\n    if False:\n        run()\n    pass\n",
+            "unobserved",
+        ),
+        ("def f():\n    pass\n", "def f():\n    badly broken\n    pass\n", "unavailable"),
+        (
+            "def f():\n    if a:\n        pass\n    return 1\n",
+            "def f():\n    if a:\n        pass\n        check()\n    return 1\n",
+            "unsupported",
+        ),
+    ],
+)
+def test_anchor_abstentions(tmp_path: Path, before: str, after: str, status: str) -> None:
+    report, base, head = anchored_change(
+        tmp_path, before, after, {1: [f"{A}|run"], 4: [f"{B}|run"]}
+    )
+    result = plan(tmp_path, base, head, report, ranking="anchors")
+    assert not result["picks"] and result["anchors"]["observed"] == 0
+    assert result["anchors"]["insertions"][0]["status"] == status
+
+
+def test_anchor_trailing_statement_after_prior_assignment(tmp_path: Path) -> None:
+    before = "class Cart:\n    async def buy(self):\n        order = create()\n"
+    after = before + "        send(order)\n"
+    report, base, head = anchored_change(tmp_path, before, after, {3: [f"{B}|run", f"{A}|run"]})
+    result = plan(tmp_path, base, head, report, ranking="anchors")
+    site = result["anchors"]["insertions"][0]
+    assert (site["base_line"], site["side"], site["selector"]) == (3, "previous", A)

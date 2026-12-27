@@ -172,6 +172,25 @@ This is a static approximation. It can miss re-exports, dynamic or wildcard impo
 
 [Reproduce the six-change comparison and packaging experiment](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/impact). The [pytest doctest guide](https://pytest.org/en/stable/how-to/doctest.html) explains how to collect examples. Python's [doctest execution context](https://docs.python.org/3/library/doctest.html#what-s-the-execution-context) explains why a deleted module import can break a docstring.
 
+### Find tests around inserted statements
+
+An early return can break working code without replacing a single line. For that change, even `impact` can return an empty batch. In a full Stratum checkout, use the coverage export above and run the following command.
+
+```sh
+stratum test-plan --base "$(cat ../baseline-revision)" --head HEAD \
+  --coverage-json ../base.json --ranking anchors --limit 1 --format json
+```
+
+The opt-in strategy keeps the entire `impact` ordering, then spends any spare slots on **pure insertions** in modified Python files. It compares the two committed syntax trees. For a new statement inside a function, the planner looks for the following unchanged statement in the same statement list. For a trailing insertion it can use a preceding assignment or expression. It checks the base line, syntax, indentation and enclosing definition names before accepting the neighbor. Only unchanged test files with a prior pytest run label on the neighbor qualify.
+
+A selector can explain several insertions. The planner prefers the selector that reaches the most remaining sites, then the first node ID alphabetically. If `impact` already picked that selector, it counts once. The same [manifest](#verify-what-ran-on-the-reviewed-commit) works with CodeTrials.
+
+- `anchors.insertions` shows the head line range, base neighbor and direction, candidate count and any chosen selector. `anchors.selected` counts represented insertion sites, including those covered by earlier picks.
+- `observed` means at least one test reached the neighbor. `unobserved` means no eligible label. `unsupported` means there was no suitable neighbor. `unavailable` means a source exceeded 1 MiB or could not be parsed.
+- The original coverage totals and `new_hits` only count old lines. A branch, exception, new condition or different test input can invalidate the hint. Newly created files have no old version to compare.
+
+[Explore 102 seeded changes in the browser](https://aryansaini26.github.io/CodeAtlas/try/tests.html) or [repeat both experiments](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/anchors). Compare an unconditional early return with an input-dependent guard at exactly the same location. The test selection can stay the same while the outcome changes.
+
 ### What one real change looked like
 
 On [Stratum PR 28](https://github.com/AryanSaini26/CodeAtlas/pull/28), 1,274 tests passed at base `5f3c216`. Comparing that coverage with `dea6c0a` yielded one eligible selector, `tests/test_demo_monorepo.py::test_demo_monorepo_blast_radius`. It had executed five of the nine replaced or removed lines in `src/codeatlas/pr_analysis.py` at lines 88, 119, 121, 126 and 128. Four old lines had no eligible observations. The patch also added 46 source lines and edited `tests/test_pr_analysis.py`. That file belongs in the next run. **Run the full suite before merging**, even when every old line has a match.
