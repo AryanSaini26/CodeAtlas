@@ -91,6 +91,10 @@ stratum index .
 stratum pr-analyze --base origin/main --head HEAD --format json
 ```
 
+When more than one symbol could match a name such as `run`, the graph can mark its choice as ambiguous. The PR report lists those matches separately in `ambiguous_dependents` and `ambiguous_tests`. They add no downstream risk points. An ambiguous test reference alone leaves a changed public symbol in `untested_changes`.
+
+If the same dependent also has a stronger link to a changed symbol, it appears once in `impacted`. The same rule applies to test files in `suggested_tests`. For example, a test file that calls a unique `submit` and an ambiguous `run` is worth running for `submit`. Its presence gives no assurance that the changed `run` is covered. These links are static hints, including when a name has a single match.
+
 For Python changes, the existing PR Action and CLI now include a `python_impact` section. It pins both commits independently of the local graph. The rest of the report still uses the index and working copy. Keep those aligned with the requested head.
 
 - `cycles` shows one shortest closing path per newly added module import, with rotations deduplicated.

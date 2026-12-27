@@ -5,6 +5,8 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from codeatlas.config import CodeAtlasConfig
 from codeatlas.graph.store import GraphStore
 from codeatlas.indexer import RepoIndexer
@@ -48,6 +50,65 @@ def test_analyze_changed_files_reports_symbols_and_render(tmp_path: Path) -> Non
     md = render_pr_markdown(analysis)
     assert "PR intelligence" in md
     assert "Changed symbols" in md
+    assert "Ambiguous matches" not in md
+
+
+def test_ambiguous_names_do_not_add_downstream_risk_or_hide_missing_tests(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    for name in ("alpha.py", "beta.py"):
+        (repo / name).write_text("def run(): pass\n")
+    (repo / "worker.py").write_text("def dispatch(job): job.run()\n")
+    (repo / "test_task.py").write_text("def test_job(job): job.run()\n")
+    with _index(repo, tmp_path / "graph.db") as store:
+        report = analyze_changed_files(store, repo, ["alpha.py", "beta.py"], base="A", head="B")
+    data = report.to_dict()
+    assert data["impacted"] == [] and data["impacted_file_count"] == 0
+    assert data["suggested_tests"] == []
+    assert data["ambiguous_dependents"] == [dict(qualified_name="dispatch", file="worker.py")]
+    assert data["ambiguous_tests"] == ["test_task.py"]
+    assert {s["file"] for s in data["untested_changes"]} == {"alpha.py", "beta.py"}
+    assert report.risk_score == 1.6  # Two changed symbols, missing test references, no impact.
+    text = render_pr_markdown(report)
+    assert "Ambiguous matches" in text and "dispatch" in text and "test_task.py" in text
+    assert "Most affected" not in text and "Relevant existing tests" not in text
+
+
+def test_stronger_evidence_wins_once_per_caller_and_test_file(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    for name in ("alpha.py", "beta.py"):
+        (repo / name).write_text("def run(): pass\n")
+    (repo / "queue.py").write_text("def submit(): pass\n")
+    (repo / "worker.py").write_text(
+        "from queue import submit\ndef dispatch(job):\n    job.run()\n    submit()\n"
+    )
+    (repo / "test_task.py").write_text(
+        "from queue import submit\ndef test_job(job): job.run()\ndef test_queue(): submit()\n"
+    )
+    files = ["alpha.py", "beta.py", "queue.py"]
+    with _index(repo, tmp_path / "graph.db") as store:
+        for order in (files, files[::-1]):
+            report = analyze_changed_files(store, repo, order, base="A", head="B")
+            assert report.impacted == [dict(qualified_name="dispatch", file="worker.py")]
+            assert report.impacted_file_count == 1 and not report.ambiguous_dependents
+            assert report.suggested_tests == ["test_task.py"] and not report.ambiguous_tests
+            assert {s["file"] for s in report.untested_changes} == {"alpha.py", "beta.py"}
+            assert report.risk_score == 2.1
+            assert "Ambiguous matches" not in render_pr_markdown(report)
+
+
+def test_relative_graph_paths_keep_same_file_calls_out_of_impact(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    (repo / "shop").mkdir(parents=True)
+    (repo / "shop/api.py").write_text("def submit(): pass\ndef main(): submit()\n")
+    monkeypatch.chdir(repo)
+    with _index(Path("."), tmp_path / "graph.db") as store:
+        report = analyze_changed_files(store, repo, ["shop/api.py"], base="A", head="B")
+    assert {s["file"] for s in report.changed_symbols} == {"shop/api.py"}
+    assert not report.impacted and not report.ambiguous_dependents
 
 
 def test_analyze_pr_uses_git_range(tmp_path: Path) -> None:
