@@ -1842,10 +1842,10 @@ def policy_check(repo_path: str, as_json: bool) -> None:
 @click.option("--limit", type=click.IntRange(1, 50), default=5, show_default=True)
 @click.option(
     "--ranking",
-    type=click.Choice(["greedy", "individual", "changed"]),
+    type=click.Choice(["greedy", "individual", "changed", "impact"]),
     default="greedy",
     show_default=True,
-    help="Add tests for distinct lines (greedy), by count (individual) or request edited files only (changed)",
+    help="Choose distinct lines, individual counts, edited tests only, or inferred import users and context diversity (impact)",
 )
 @click.option("--format", "fmt", type=click.Choice(["text", "json", "manifest"]), default="text")
 def test_plan(
@@ -1855,7 +1855,7 @@ def test_plan(
     coverage_json: Path | None,
     limit: int,
     fmt: str,
-    ranking: Literal["greedy", "individual", "changed"],
+    ranking: Literal["greedy", "individual", "changed", "impact"],
 ) -> None:
     """Plan changed pytest files first, then optional coverage-based selectors."""
     from codeatlas.coverage_plan import manifest, plan, render

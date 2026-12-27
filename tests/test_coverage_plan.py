@@ -279,3 +279,151 @@ def test_changed_only_needs_no_prior_report_and_can_abstain(change: Path) -> Non
     empty = plan(change, "HEAD", "HEAD", None, ranking="changed")
     assert "No changed test files" in render(empty) and "Prior line evidence" not in render(empty)
     assert not empty["picks"] and "old_lines" not in empty
+
+
+def test_impact_preserves_greedy_and_spends_only_spare_slots(change: Path) -> None:
+    report = change / "base.json"
+    data = json.loads(report.read_bytes())
+    base = git(change, "rev-parse", "HEAD^")
+    extra = "tests/test_shop.py::test_extra"
+    for line in ["2", "3"]:
+        data["files"][SOURCE]["contexts"][line].append(f"{base}|{extra}|run")
+    # A context line covered independently of the patch. No credit for either
+    # the duplicated edited lines or the setup phase.
+    data["files"][SOURCE]["contexts"]["1"].extend([f"{base}|{extra}|run", f"{base}|{B}|setup"])
+    report.write_text(json.dumps(data))
+    for budget in (1, 2, 3, 5):
+        old = plan(change, base, "HEAD", report, budget)
+        result = plan(change, base, "HEAD", report, budget, ranking="impact")
+        ids = [p["nodeid"] for p in result["picks"]]
+        assert ids == [A, C, extra][:budget]
+        assert ids[: len(old["picks"])] == [p["nodeid"] for p in old["picks"]]
+        assert (
+            result["selected"]
+            == old["selected"]
+            == sum(len(p["new_hits"]) for p in result["picks"])
+        )
+        assert result["files"] == old["files"]
+        assert len(ids) == len(set(ids)) <= budget
+    assert result["picks"][-1]["other_lines"] == 1
+    assert result["picks"][-1]["new_hits"] == []
+
+
+def test_impact_follows_import_aliases_without_double_counting(tmp_path: Path) -> None:
+    git(tmp_path, "init", "-q")
+    source = tmp_path / "transform.py"
+    content = (
+        "from old import normalize as tidy\n"
+        "def use(row):\n    return tidy(tidy(row))\n"
+        "def local(tidy):\n    return tidy(1)\n"
+        "def overridden():\n    from local import tidy\n    return tidy(2)\n"
+    )
+    source.write_text(content)
+    (tmp_path / "test_data.py").write_text("raise AssertionError('never run')\n")
+    base = commit(tmp_path)
+    source.write_text(content.replace("from old", "from replacement"))
+    commit(tmp_path)
+    labels = {
+        "1": [base],
+        "3": [f"{base}|test_data.py::test_{n}|run" for n in ["b", "a"]],
+        "5": [f"{base}|test_data.py::test_local|run"],
+        "8": [f"{base}|test_data.py::test_override|run"],
+    }
+    report = tmp_path / "report.json"
+    report.write_text(
+        json.dumps(
+            dict(meta=dict(show_contexts=True), files={"transform.py": dict(contexts=labels)})
+        )
+    )
+    result = plan(tmp_path, base, "HEAD", report, ranking="impact")
+    assert result["candidates"] == 2
+    assert result["observed"] == result["selected"] == 0
+    assert result["files"][0]["unobserved"] == [1]
+    assert result["impact"] == dict(observed_uses=1, selected_uses=1, skipped=[])
+    assert result["picks"] == [
+        dict(
+            nodeid="test_data.py::test_a",
+            new_hits=[],
+            other_lines=0,
+            new_uses=[dict(path="transform.py", line=3, name="tidy", kind="python")],
+        )
+    ]
+    source.write_text("def invalid(:\n")
+    git(tmp_path, "commit", "-qam", "incomplete change")
+    skipped = plan(tmp_path, base, "HEAD", report, ranking="impact")
+    assert skipped["impact"]["skipped"] == ["transform.py"]
+    assert "Import analysis unavailable" in render(skipped)
+    assert skipped["selected"] == plan(tmp_path, base, "HEAD", report)["selected"]
+
+
+def test_impact_finds_real_doctest_after_an_import_is_deleted(tmp_path: Path) -> None:
+    git(tmp_path, "init", "-q")
+    source = tmp_path / "shop.py"
+    examples = (
+        'def show(x):\n    """\n    >>> show(list(join([1], [2])))\n    [1, 2]\n    """\n    return x\n'
+        'def other(x):\n    """\n    >>> from itertools import chain as join\n'
+        '    >>> other(list(join([3])))\n    [3]\n    """\n    return x\n'
+        'def changed(x):\n    """\n    >>> changed(list(join([4])))\n    [4]\n    """\n    return x\n'
+    )
+    source.write_text("from itertools import chain as join\n" + examples)
+    base = commit(tmp_path)
+    (tmp_path / "baseline.ini").write_text(f"[run]\ncontext = {base}\n")
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith(("COV_CORE_", "COVERAGE_", "PYTEST_"))
+    }
+    env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    command = [sys.executable, "-m", "pytest", "-q", "--doctest-modules"]
+    subprocess.run(
+        [
+            *command,
+            "-p",
+            "pytest_cov.plugin",
+            "--cov=shop",
+            "--cov-context=test",
+            "--cov-config=baseline.ini",
+            "--cov-report=",
+        ],
+        cwd=tmp_path,
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [sys.executable, "-m", "coverage", "json", "--show-contexts"],
+        cwd=tmp_path,
+        env=env,
+        check=True,
+    )
+    source.write_text(examples.replace("join([4])", "[4]"))
+    git(tmp_path, "commit", "-qam", "drop the binding and update one example")
+    report = tmp_path / "coverage.json"
+    assert not plan(tmp_path, base, "HEAD", report)["picks"]
+    result = plan(tmp_path, base, "HEAD", report, ranking="impact")
+    assert result["observed"] == result["selected"] == 0
+    assert result["impact"] == dict(observed_uses=1, selected_uses=1, skipped=[])
+    assert result["picks"][0]["new_uses"] == [
+        dict(path="shop.py", line=3, name="join", kind="doctest")
+    ]
+    assert "Possible doctest use of join" in render(result)
+    args = [
+        "test-plan",
+        "--repo",
+        str(tmp_path),
+        "--base",
+        base,
+        "--coverage-json",
+        str(report),
+        "--ranking",
+        "impact",
+        "--format",
+        "manifest",
+    ]
+    run = CliRunner().invoke(cli, args)
+    assert run.exit_code == 0, run.output
+    request = json.loads(run.output)
+    assert request["changed_tests"] == [] and request["selectors"] == ["shop.py::shop.show"]
+    failed = subprocess.run(
+        [*command, *request["selectors"]], cwd=tmp_path, env=env, text=True, capture_output=True
+    )
+    assert failed.returncode == 1 and "NameError" in failed.stdout

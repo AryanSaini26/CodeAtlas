@@ -1,0 +1,2014 @@
+{
+  "budgets_ms": [
+    1000,
+    2000
+  ],
+  "selector_limit": 3,
+  "cases": [
+    {
+      "case": "click-history",
+      "base": "308cc08a711f1ec372fd7fa5acca8e8a1a04ee70",
+      "head": "4336a5d3eaf5500a6f3041b30c7887361dea5737",
+      "plain": {
+        "ms": 1041.0,
+        "tests": 84
+      },
+      "prior": {
+        "ms": 2280.4,
+        "tests": 84
+      },
+      "existing": [],
+      "methods": {
+        "normal": {
+          "request": [],
+          "found": [
+            "tests/test_formatting.py::test_wrapping_long_options_strings"
+          ],
+          "runs": [
+            {
+              "plan_ms": 0.0,
+              "ms": 768.5,
+              "tests": 85,
+              "first_ms": 533.6,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 1077.6,
+              "tests": 85,
+              "first_ms": 786.4,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 618.8,
+              "tests": 85,
+              "first_ms": 423.7,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 767.1,
+              "tests": 85,
+              "first_ms": 552.0,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 768.6,
+              "tests": 85,
+              "first_ms": 535.1,
+              "by_budget": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "changed": {
+          "request": [
+            "tests/test_formatting.py"
+          ],
+          "found": [
+            "tests/test_formatting.py::test_wrapping_long_options_strings"
+          ],
+          "runs": [
+            {
+              "plan_ms": 10.8,
+              "ms": 428.0,
+              "tests": 2,
+              "first_ms": 314.9,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 8.9,
+              "ms": 323.5,
+              "tests": 2,
+              "first_ms": 218.4,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 14.6,
+              "ms": 792.9,
+              "tests": 2,
+              "first_ms": 610.5,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 11.0,
+              "ms": 378.6,
+              "tests": 2,
+              "first_ms": 310.8,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 13.2,
+              "ms": 382.2,
+              "tests": 2,
+              "first_ms": 295.9,
+              "by_budget": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "individual": {
+          "request": [
+            "tests/test_formatting.py"
+          ],
+          "found": [
+            "tests/test_formatting.py::test_wrapping_long_options_strings"
+          ],
+          "runs": [
+            {
+              "plan_ms": 114.5,
+              "ms": 479.4,
+              "tests": 2,
+              "first_ms": 400.1,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 81.7,
+              "ms": 446.8,
+              "tests": 2,
+              "first_ms": 348.1,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 136.5,
+              "ms": 452.0,
+              "tests": 2,
+              "first_ms": 374.2,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 111.2,
+              "ms": 782.5,
+              "tests": 2,
+              "first_ms": 584.0,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 116.2,
+              "ms": 483.0,
+              "tests": 2,
+              "first_ms": 394.7,
+              "by_budget": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "greedy": {
+          "request": [
+            "tests/test_formatting.py"
+          ],
+          "found": [
+            "tests/test_formatting.py::test_wrapping_long_options_strings"
+          ],
+          "runs": [
+            {
+              "plan_ms": 103.1,
+              "ms": 1122.5,
+              "tests": 2,
+              "first_ms": 899.1,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 72.2,
+              "ms": 387.5,
+              "tests": 2,
+              "first_ms": 315.5,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 61.2,
+              "ms": 376.3,
+              "tests": 2,
+              "first_ms": 291.5,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 214.0,
+              "ms": 783.9,
+              "tests": 2,
+              "first_ms": 647.4,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 139.8,
+              "ms": 766.7,
+              "tests": 2,
+              "first_ms": 663.4,
+              "by_budget": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "impact": {
+          "request": [
+            "tests/test_formatting.py"
+          ],
+          "found": [
+            "tests/test_formatting.py::test_wrapping_long_options_strings"
+          ],
+          "runs": [
+            {
+              "plan_ms": 256.4,
+              "ms": 679.4,
+              "tests": 2,
+              "first_ms": 589.9,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 88.5,
+              "ms": 403.5,
+              "tests": 2,
+              "first_ms": 324.5,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 61.6,
+              "ms": 380.2,
+              "tests": 2,
+              "first_ms": 298.2,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 73.3,
+              "ms": 442.1,
+              "tests": 2,
+              "first_ms": 334.0,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 163.0,
+              "ms": 531.3,
+              "tests": 2,
+              "first_ms": 455.5,
+              "by_budget": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "humanize-history",
+      "base": "fb3322a74bad97cda90e601f64959a649bc33001",
+      "head": "f425205cee88d6d77021f78a92619d3f4909c8b6",
+      "plain": {
+        "ms": 1421.5,
+        "tests": 527
+      },
+      "prior": {
+        "ms": 2475.7,
+        "tests": 527
+      },
+      "existing": [],
+      "methods": {
+        "normal": {
+          "request": [],
+          "found": [
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input0-now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input1-a second ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input10-a second from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input11-30 seconds from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input12-a minute from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input13-2 minutes from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input14-an hour from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input15-23 hours from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input16-a day from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input17-1 year, 4 months from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input18-2 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input2-30 seconds ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input20-1 year, 1 month ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input21-2 years ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input22-1 year, 4 days ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input3-a minute ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input4-2 minutes ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input5-an hour ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input6-23 hours ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input7-a day ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input8-1 year, 4 months ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input9-2 years ago]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 0.0,
+              "ms": 2479.8,
+              "tests": 550,
+              "first_ms": 1755.1,
+              "by_budget": [
+                0,
+                10
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 2486.3,
+              "tests": 550,
+              "first_ms": 1586.7,
+              "by_budget": [
+                0,
+                13
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 2638.6,
+              "tests": 550,
+              "first_ms": 1899.6,
+              "by_budget": [
+                0,
+                4
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 2910.4,
+              "tests": 550,
+              "first_ms": 1915.1,
+              "by_budget": [
+                0,
+                3
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 3401.4,
+              "tests": 550,
+              "first_ms": 2015.7,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "changed": {
+          "request": [
+            "tests/test_time.py"
+          ],
+          "found": [
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input0-now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input1-a second ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input10-a second from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input11-30 seconds from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input12-a minute from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input13-2 minutes from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input14-an hour from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input15-23 hours from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input16-a day from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input17-1 year, 4 months from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input18-2 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input2-30 seconds ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input20-1 year, 1 month ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input21-2 years ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input22-1 year, 4 days ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input3-a minute ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input4-2 minutes ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input5-an hour ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input6-23 hours ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input7-a day ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input8-1 year, 4 months ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input9-2 years ago]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 10.0,
+              "ms": 2042.6,
+              "tests": 311,
+              "first_ms": 1357.9,
+              "by_budget": [
+                0,
+                23
+              ]
+            },
+            {
+              "plan_ms": 10.5,
+              "ms": 2245.0,
+              "tests": 311,
+              "first_ms": 1317.4,
+              "by_budget": [
+                0,
+                19
+              ]
+            },
+            {
+              "plan_ms": 10.3,
+              "ms": 2640.3,
+              "tests": 311,
+              "first_ms": 1709.0,
+              "by_budget": [
+                0,
+                8
+              ]
+            },
+            {
+              "plan_ms": 19.4,
+              "ms": 3019.7,
+              "tests": 311,
+              "first_ms": 1679.8,
+              "by_budget": [
+                0,
+                9
+              ]
+            },
+            {
+              "plan_ms": 27.4,
+              "ms": 3834.8,
+              "tests": 311,
+              "first_ms": 2281.7,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "individual": {
+          "request": [
+            "tests/test_time.py"
+          ],
+          "found": [
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input0-now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input1-a second ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input10-a second from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input11-30 seconds from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input12-a minute from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input13-2 minutes from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input14-an hour from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input15-23 hours from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input16-a day from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input17-1 year, 4 months from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input18-2 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input2-30 seconds ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input20-1 year, 1 month ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input21-2 years ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input22-1 year, 4 days ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input3-a minute ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input4-2 minutes ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input5-an hour ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input6-23 hours ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input7-a day ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input8-1 year, 4 months ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input9-2 years ago]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 50.5,
+              "ms": 2616.9,
+              "tests": 311,
+              "first_ms": 1802.8,
+              "by_budget": [
+                0,
+                6
+              ]
+            },
+            {
+              "plan_ms": 39.9,
+              "ms": 2228.4,
+              "tests": 311,
+              "first_ms": 1375.2,
+              "by_budget": [
+                0,
+                21
+              ]
+            },
+            {
+              "plan_ms": 45.0,
+              "ms": 2545.2,
+              "tests": 311,
+              "first_ms": 1635.9,
+              "by_budget": [
+                0,
+                11
+              ]
+            },
+            {
+              "plan_ms": 67.8,
+              "ms": 2168.5,
+              "tests": 311,
+              "first_ms": 1236.6,
+              "by_budget": [
+                0,
+                23
+              ]
+            },
+            {
+              "plan_ms": 64.0,
+              "ms": 2911.0,
+              "tests": 311,
+              "first_ms": 1586.4,
+              "by_budget": [
+                0,
+                9
+              ]
+            }
+          ]
+        },
+        "greedy": {
+          "request": [
+            "tests/test_time.py"
+          ],
+          "found": [
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input0-now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input1-a second ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input10-a second from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input11-30 seconds from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input12-a minute from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input13-2 minutes from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input14-an hour from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input15-23 hours from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input16-a day from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input17-1 year, 4 months from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input18-2 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input2-30 seconds ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input20-1 year, 1 month ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input21-2 years ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input22-1 year, 4 days ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input3-a minute ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input4-2 minutes ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input5-an hour ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input6-23 hours ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input7-a day ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input8-1 year, 4 months ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input9-2 years ago]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 40.9,
+              "ms": 3181.5,
+              "tests": 311,
+              "first_ms": 2166.9,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 37.0,
+              "ms": 2621.2,
+              "tests": 311,
+              "first_ms": 1652.0,
+              "by_budget": [
+                0,
+                10
+              ]
+            },
+            {
+              "plan_ms": 45.2,
+              "ms": 2482.9,
+              "tests": 311,
+              "first_ms": 1629.6,
+              "by_budget": [
+                0,
+                11
+              ]
+            },
+            {
+              "plan_ms": 34.4,
+              "ms": 2370.3,
+              "tests": 311,
+              "first_ms": 1457.6,
+              "by_budget": [
+                0,
+                17
+              ]
+            },
+            {
+              "plan_ms": 72.0,
+              "ms": 3828.4,
+              "tests": 311,
+              "first_ms": 2183.8,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "impact": {
+          "request": [
+            "tests/test_time.py"
+          ],
+          "found": [
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input0-now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input1-a second ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input10-a second from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input11-30 seconds from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input12-a minute from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input13-2 minutes from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input14-an hour from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input15-23 hours from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input16-a day from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input17-1 year, 4 months from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input18-2 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input2-30 seconds ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input20-1 year, 1 month ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input21-2 years ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input22-1 year, 4 days ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input3-a minute ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input4-2 minutes ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input5-an hour ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input6-23 hours ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input7-a day ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input8-1 year, 4 months ago]",
+            "tests/test_time.py::test_naturaltime_timezone_when[test_input9-2 years ago]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 46.9,
+              "ms": 2128.3,
+              "tests": 311,
+              "first_ms": 1332.5,
+              "by_budget": [
+                0,
+                23
+              ]
+            },
+            {
+              "plan_ms": 28.7,
+              "ms": 2220.3,
+              "tests": 311,
+              "first_ms": 1407.4,
+              "by_budget": [
+                0,
+                19
+              ]
+            },
+            {
+              "plan_ms": 55.1,
+              "ms": 2572.3,
+              "tests": 311,
+              "first_ms": 1656.6,
+              "by_budget": [
+                0,
+                9
+              ]
+            },
+            {
+              "plan_ms": 70.4,
+              "ms": 2868.8,
+              "tests": 311,
+              "first_ms": 1797.6,
+              "by_budget": [
+                0,
+                5
+              ]
+            },
+            {
+              "plan_ms": 78.4,
+              "ms": 4650.6,
+              "tests": 311,
+              "first_ms": 2536.9,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "more-itertools-history",
+      "base": "94b15e6794082216f3151d139b3f09422d446196",
+      "head": "20c41eae5e58e5a92edd3756c42a705a42294c19",
+      "plain": {
+        "ms": 3047.9,
+        "tests": 570
+      },
+      "prior": {
+        "ms": 5527.4,
+        "tests": 570
+      },
+      "existing": [
+        "tests/test_more.py::tests.test_more.IterOnlyRange"
+      ],
+      "methods": {
+        "normal": {
+          "request": [],
+          "found": [
+            "more_itertools/more.py::more_itertools.more.combination_index",
+            "more_itertools/more.py::more_itertools.more.nth_permutation",
+            "more_itertools/more.py::more_itertools.more.nth_product",
+            "more_itertools/more.py::more_itertools.more.permutation_index",
+            "more_itertools/more.py::more_itertools.more.product_index"
+          ],
+          "runs": [
+            {
+              "plan_ms": 0.0,
+              "ms": 3192.6,
+              "tests": 570,
+              "first_ms": 1027.5,
+              "by_budget": [
+                0,
+                5
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 4385.1,
+              "tests": 570,
+              "first_ms": 1744.7,
+              "by_budget": [
+                0,
+                5
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 2994.6,
+              "tests": 570,
+              "first_ms": 716.0,
+              "by_budget": [
+                5,
+                5
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 3567.7,
+              "tests": 570,
+              "first_ms": 1161.7,
+              "by_budget": [
+                0,
+                5
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 3613.0,
+              "tests": 570,
+              "first_ms": 1153.6,
+              "by_budget": [
+                0,
+                5
+              ]
+            }
+          ]
+        },
+        "changed": {
+          "request": [],
+          "found": [],
+          "runs": [
+            {
+              "plan_ms": 19.4,
+              "ms": 19.4,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 46.9,
+              "ms": 46.9,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 36.7,
+              "ms": 36.7,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 37.1,
+              "ms": 37.1,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 22.6,
+              "ms": 22.6,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "individual": {
+          "request": [],
+          "found": [],
+          "runs": [
+            {
+              "plan_ms": 121.5,
+              "ms": 121.5,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 114.7,
+              "ms": 114.7,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 83.1,
+              "ms": 83.1,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 78.2,
+              "ms": 78.2,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 63.2,
+              "ms": 63.2,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "greedy": {
+          "request": [],
+          "found": [],
+          "runs": [
+            {
+              "plan_ms": 313.1,
+              "ms": 313.1,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 110.4,
+              "ms": 110.4,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 59.4,
+              "ms": 59.4,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 65.6,
+              "ms": 65.6,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 58.0,
+              "ms": 58.0,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "impact": {
+          "request": [
+            "more_itertools/more.py::more_itertools.more.combination_index",
+            "more_itertools/more.py::more_itertools.more.nth_permutation",
+            "more_itertools/more.py::more_itertools.more.nth_product"
+          ],
+          "found": [
+            "more_itertools/more.py::more_itertools.more.combination_index",
+            "more_itertools/more.py::more_itertools.more.nth_permutation",
+            "more_itertools/more.py::more_itertools.more.nth_product"
+          ],
+          "runs": [
+            {
+              "plan_ms": 398.2,
+              "ms": 1785.2,
+              "tests": 3,
+              "first_ms": 1448.6,
+              "by_budget": [
+                0,
+                3
+              ]
+            },
+            {
+              "plan_ms": 531.0,
+              "ms": 1360.4,
+              "tests": 3,
+              "first_ms": 1166.5,
+              "by_budget": [
+                0,
+                3
+              ]
+            },
+            {
+              "plan_ms": 415.9,
+              "ms": 1303.7,
+              "tests": 3,
+              "first_ms": 1158.8,
+              "by_budget": [
+                0,
+                3
+              ]
+            },
+            {
+              "plan_ms": 253.8,
+              "ms": 1226.9,
+              "tests": 3,
+              "first_ms": 952.2,
+              "by_budget": [
+                2,
+                3
+              ]
+            },
+            {
+              "plan_ms": 510.0,
+              "ms": 1732.2,
+              "tests": 3,
+              "first_ms": 1576.1,
+              "by_budget": [
+                0,
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "click-seed",
+      "base": "308cc08a711f1ec372fd7fa5acca8e8a1a04ee70",
+      "head": "a84ac9b279da24a8bb974cbf7cdea50fb9128e0e",
+      "plain": {
+        "ms": 2183.4,
+        "tests": 84
+      },
+      "prior": {
+        "ms": 3158.9,
+        "tests": 84
+      },
+      "existing": [],
+      "methods": {
+        "normal": {
+          "request": [],
+          "found": [
+            "tests/test_formatting.py::test_basic_functionality",
+            "tests/test_options.py::test_multiline_help",
+            "tests/test_options.py::test_winstyle_options"
+          ],
+          "runs": [
+            {
+              "plan_ms": 0.0,
+              "ms": 1379.5,
+              "tests": 84,
+              "first_ms": 959.0,
+              "by_budget": [
+                1,
+                3
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 878.7,
+              "tests": 84,
+              "first_ms": 661.3,
+              "by_budget": [
+                3,
+                3
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 1468.2,
+              "tests": 84,
+              "first_ms": 1086.2,
+              "by_budget": [
+                0,
+                3
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 1248.4,
+              "tests": 84,
+              "first_ms": 962.1,
+              "by_budget": [
+                1,
+                3
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 1304.5,
+              "tests": 84,
+              "first_ms": 959.4,
+              "by_budget": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        "changed": {
+          "request": [],
+          "found": [],
+          "runs": [
+            {
+              "plan_ms": 12.3,
+              "ms": 12.3,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 26.0,
+              "ms": 26.0,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 23.7,
+              "ms": 23.7,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 22.0,
+              "ms": 22.0,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 24.0,
+              "ms": 24.0,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "individual": {
+          "request": [
+            "tests/test_basic.py::test_basic_functionality",
+            "tests/test_basic.py::test_basic_group",
+            "tests/test_basic.py::test_choice_option"
+          ],
+          "found": [],
+          "runs": [
+            {
+              "plan_ms": 174.4,
+              "ms": 1229.9,
+              "tests": 3,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 310.9,
+              "ms": 892.3,
+              "tests": 3,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 124.6,
+              "ms": 897.6,
+              "tests": 3,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 128.3,
+              "ms": 650.2,
+              "tests": 3,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 139.6,
+              "ms": 712.1,
+              "tests": 3,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "greedy": {
+          "request": [
+            "tests/test_basic.py::test_basic_functionality"
+          ],
+          "found": [],
+          "runs": [
+            {
+              "plan_ms": 131.4,
+              "ms": 850.4,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 243.4,
+              "ms": 764.3,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 171.3,
+              "ms": 845.0,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 141.8,
+              "ms": 811.4,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 175.9,
+              "ms": 981.4,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "impact": {
+          "request": [
+            "tests/test_basic.py::test_basic_functionality",
+            "tests/test_formatting.py::test_basic_functionality",
+            "tests/test_basic.py::test_choice_option"
+          ],
+          "found": [
+            "tests/test_formatting.py::test_basic_functionality"
+          ],
+          "runs": [
+            {
+              "plan_ms": 154.5,
+              "ms": 1089.8,
+              "tests": 3,
+              "first_ms": 909.0,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 247.1,
+              "ms": 1023.7,
+              "tests": 3,
+              "first_ms": 918.7,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 160.3,
+              "ms": 1235.2,
+              "tests": 3,
+              "first_ms": 1058.5,
+              "by_budget": [
+                0,
+                1
+              ]
+            },
+            {
+              "plan_ms": 184.5,
+              "ms": 861.4,
+              "tests": 3,
+              "first_ms": 713.5,
+              "by_budget": [
+                1,
+                1
+              ]
+            },
+            {
+              "plan_ms": 156.7,
+              "ms": 874.0,
+              "tests": 3,
+              "first_ms": 615.1,
+              "by_budget": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "humanize-seed",
+      "base": "fb3322a74bad97cda90e601f64959a649bc33001",
+      "head": "6af990ea2cd25b2198806a2106904ce2a4577349",
+      "plain": {
+        "ms": 3214.6,
+        "tests": 527
+      },
+      "prior": {
+        "ms": 7736.0,
+        "tests": 527
+      },
+      "existing": [],
+      "methods": {
+        "normal": {
+          "request": [],
+          "found": [
+            "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+            "tests/test_filesize.py::test_naturalsize[test_args8-300B]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 0.0,
+              "ms": 3162.5,
+              "tests": 527,
+              "first_ms": 1308.5,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 2331.1,
+              "tests": 527,
+              "first_ms": 832.8,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 3240.6,
+              "tests": 527,
+              "first_ms": 1380.2,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 2444.5,
+              "tests": 527,
+              "first_ms": 1025.4,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 3294.7,
+              "tests": 527,
+              "first_ms": 1065.7,
+              "by_budget": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "changed": {
+          "request": [],
+          "found": [],
+          "runs": [
+            {
+              "plan_ms": 30.7,
+              "ms": 30.7,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 16.1,
+              "ms": 16.1,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 17.6,
+              "ms": 17.6,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 23.0,
+              "ms": 23.0,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 27.5,
+              "ms": 27.5,
+              "tests": 0,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "individual": {
+          "request": [
+            "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+            "tests/test_filesize.py::test_naturalsize[test_args8-300B]",
+            "tests/test_filesize.py::test_naturalsize[test_args0-300 Bytes]"
+          ],
+          "found": [
+            "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+            "tests/test_filesize.py::test_naturalsize[test_args8-300B]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 117.6,
+              "ms": 996.5,
+              "tests": 3,
+              "first_ms": 748.6,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 97.9,
+              "ms": 573.2,
+              "tests": 3,
+              "first_ms": 474.9,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 86.3,
+              "ms": 864.4,
+              "tests": 3,
+              "first_ms": 658.4,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 65.3,
+              "ms": 1349.9,
+              "tests": 3,
+              "first_ms": 1136.2,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 128.7,
+              "ms": 964.7,
+              "tests": 3,
+              "first_ms": 776.4,
+              "by_budget": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        "greedy": {
+          "request": [
+            "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+            "tests/test_filesize.py::test_naturalsize[test_args8-300B]"
+          ],
+          "found": [
+            "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+            "tests/test_filesize.py::test_naturalsize[test_args8-300B]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 83.9,
+              "ms": 658.3,
+              "tests": 2,
+              "first_ms": 506.6,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 75.1,
+              "ms": 593.6,
+              "tests": 2,
+              "first_ms": 460.5,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 86.0,
+              "ms": 505.6,
+              "tests": 2,
+              "first_ms": 413.0,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 84.3,
+              "ms": 552.6,
+              "tests": 2,
+              "first_ms": 478.2,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 172.8,
+              "ms": 1011.5,
+              "tests": 2,
+              "first_ms": 839.3,
+              "by_budget": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        "impact": {
+          "request": [
+            "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+            "tests/test_filesize.py::test_naturalsize[test_args8-300B]",
+            "tests/test_filesize.py::test_naturalsize[test_args6-2.9 KiB]"
+          ],
+          "found": [
+            "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+            "tests/test_filesize.py::test_naturalsize[test_args8-300B]"
+          ],
+          "runs": [
+            {
+              "plan_ms": 277.9,
+              "ms": 1239.3,
+              "tests": 3,
+              "first_ms": 1057.0,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 249.0,
+              "ms": 770.2,
+              "tests": 3,
+              "first_ms": 597.8,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 106.1,
+              "ms": 1203.6,
+              "tests": 3,
+              "first_ms": 672.6,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 104.3,
+              "ms": 579.6,
+              "tests": 3,
+              "first_ms": 444.4,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 167.1,
+              "ms": 992.1,
+              "tests": 3,
+              "first_ms": 878.9,
+              "by_budget": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "more-itertools-seed",
+      "base": "94b15e6794082216f3151d139b3f09422d446196",
+      "head": "294655d52cf4fea22031d4d8fc201fb9fde5847c",
+      "plain": {
+        "ms": 2687.5,
+        "tests": 458
+      },
+      "prior": {
+        "ms": 5584.4,
+        "tests": 458
+      },
+      "existing": [],
+      "methods": {
+        "normal": {
+          "request": [],
+          "found": [
+            "tests/test_more.py::FirstTests::test_default",
+            "tests/test_more.py::LastTests::test_basic"
+          ],
+          "runs": [
+            {
+              "plan_ms": 0.0,
+              "ms": 3532.0,
+              "tests": 459,
+              "first_ms": 1474.7,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 2998.0,
+              "tests": 459,
+              "first_ms": 1365.5,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 5231.6,
+              "tests": 459,
+              "first_ms": 2195.5,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 2690.4,
+              "tests": 459,
+              "first_ms": 918.0,
+              "by_budget": [
+                1,
+                2
+              ]
+            },
+            {
+              "plan_ms": 0.0,
+              "ms": 3462.0,
+              "tests": 459,
+              "first_ms": 1495.7,
+              "by_budget": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "changed": {
+          "request": [
+            "tests/test_fallback.py"
+          ],
+          "found": [],
+          "runs": [
+            {
+              "plan_ms": 21.8,
+              "ms": 592.9,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 57.5,
+              "ms": 1040.9,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 52.8,
+              "ms": 1213.6,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 27.8,
+              "ms": 706.6,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 23.9,
+              "ms": 1029.3,
+              "tests": 1,
+              "first_ms": null,
+              "by_budget": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "individual": {
+          "request": [
+            "tests/test_fallback.py",
+            "tests/test_more.py::FirstTests::test_default",
+            "tests/test_more.py::LastTests::test_basic",
+            "tests/test_more.py::LastTests::test_default"
+          ],
+          "found": [
+            "tests/test_more.py::FirstTests::test_default",
+            "tests/test_more.py::LastTests::test_basic"
+          ],
+          "runs": [
+            {
+              "plan_ms": 44.3,
+              "ms": 1318.8,
+              "tests": 4,
+              "first_ms": 958.6,
+              "by_budget": [
+                1,
+                2
+              ]
+            },
+            {
+              "plan_ms": 97.6,
+              "ms": 3137.9,
+              "tests": 4,
+              "first_ms": 2284.5,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 87.6,
+              "ms": 1115.7,
+              "tests": 4,
+              "first_ms": 863.7,
+              "by_budget": [
+                2,
+                2
+              ]
+            },
+            {
+              "plan_ms": 67.6,
+              "ms": 2086.9,
+              "tests": 4,
+              "first_ms": 1390.3,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 55.1,
+              "ms": 1948.4,
+              "tests": 4,
+              "first_ms": 1595.6,
+              "by_budget": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "greedy": {
+          "request": [
+            "tests/test_fallback.py",
+            "tests/test_more.py::FirstTests::test_default",
+            "tests/test_more.py::LastTests::test_basic"
+          ],
+          "found": [
+            "tests/test_more.py::FirstTests::test_default",
+            "tests/test_more.py::LastTests::test_basic"
+          ],
+          "runs": [
+            {
+              "plan_ms": 89.8,
+              "ms": 1480.6,
+              "tests": 3,
+              "first_ms": 1064.4,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 115.5,
+              "ms": 1555.3,
+              "tests": 3,
+              "first_ms": 1300.2,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 71.1,
+              "ms": 1279.0,
+              "tests": 3,
+              "first_ms": 899.1,
+              "by_budget": [
+                1,
+                2
+              ]
+            },
+            {
+              "plan_ms": 73.6,
+              "ms": 2058.2,
+              "tests": 3,
+              "first_ms": 1579.7,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 125.6,
+              "ms": 1662.0,
+              "tests": 3,
+              "first_ms": 1374.2,
+              "by_budget": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        "impact": {
+          "request": [
+            "tests/test_fallback.py",
+            "tests/test_more.py::FirstTests::test_default",
+            "tests/test_more.py::LastTests::test_basic",
+            "tests/test_more.py::LastTests::test_empty"
+          ],
+          "found": [
+            "tests/test_more.py::FirstTests::test_default",
+            "tests/test_more.py::LastTests::test_basic"
+          ],
+          "runs": [
+            {
+              "plan_ms": 357.9,
+              "ms": 2748.2,
+              "tests": 4,
+              "first_ms": 2403.1,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 184.5,
+              "ms": 1359.8,
+              "tests": 4,
+              "first_ms": 1031.1,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 327.4,
+              "ms": 3072.9,
+              "tests": 4,
+              "first_ms": 2500.0,
+              "by_budget": [
+                0,
+                0
+              ]
+            },
+            {
+              "plan_ms": 200.4,
+              "ms": 2137.2,
+              "tests": 4,
+              "first_ms": 1689.7,
+              "by_budget": [
+                0,
+                2
+              ]
+            },
+            {
+              "plan_ms": 240.2,
+              "ms": 1214.3,
+              "tests": 4,
+              "first_ms": 1016.5,
+              "by_budget": [
+                0,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

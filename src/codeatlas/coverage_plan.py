@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from codeatlas.revision_impact import pin
+from codeatlas.selection_impact import MAX_SOURCE, Evidence
 
 Location = tuple[str, int]
 MAX_REPORT = 128 * 1024 * 1024
@@ -140,6 +141,38 @@ def _changed_tests(changes: dict[str, str]) -> list[str]:
     return [path for path, status in changes.items() if status != "D" and _test_file(path)]
 
 
+def _impact_evidence(
+    repo: Path,
+    old: str,
+    new: str,
+    path: str,
+    source: dict[str, list[str]],
+    lines: set[int],
+    direct: set[str],
+    unchanged: set[str],
+    evidence: Evidence,
+) -> None:
+    by_line: dict[int, set[str]] = defaultdict(set)
+    same_file: set[str] = set()
+    for number, labels in source.items():
+        for label in labels:
+            node = _selector(label, unchanged)
+            if node:
+                by_line[int(number)].add(node)
+            else:
+                doctest = _selector(label, {path})
+                if doctest:
+                    same_file.add(doctest)
+    versions = (f"{old}:{path}", f"{new}:{path}")
+    sources = None
+    if all(int(_git(repo, "cat-file", "-s", ref)) <= MAX_SOURCE for ref in versions):
+        sources = (
+            _git(repo, "cat-file", "blob", versions[0]),
+            _git(repo, "cat-file", "blob", versions[1]),
+        )
+    evidence.add(path, sources, lines, by_line, same_file, direct)
+
+
 def plan(
     repo: Path,
     base: str,
@@ -147,7 +180,7 @@ def plan(
     coverage: Path | None,
     limit: int = 5,
     *,
-    ranking: Literal["greedy", "individual", "changed"] = "greedy",
+    ranking: Literal["greedy", "individual", "changed", "impact"] = "greedy",
 ) -> dict[str, Any]:
     """Return an advisory first batch with a disjoint accounting of old lines."""
     if _git(repo, "rev-parse", "--show-prefix").strip():
@@ -167,8 +200,8 @@ def plan(
             picks=[],
             review=[path for path in changes if path not in edited],
         )
-    if ranking not in {"greedy", "individual"}:
-        raise ValueError("Choose greedy, individual or changed ranking.")
+    if ranking not in {"greedy", "individual", "impact"}:
+        raise ValueError("Choose greedy, individual, changed or impact ranking.")
     if coverage is None:
         raise ValueError("Provide --coverage-json or use --ranking changed for edited tests only.")
     contexts = _contexts(coverage, old)
@@ -178,6 +211,7 @@ def plan(
     before: dict[str, set[int]] = {}
     added: dict[str, int] = {}
     review = []
+    evidence = Evidence()
 
     for path in changes:
         if path in edited:
@@ -192,13 +226,21 @@ def plan(
                 continue
             before[path], added[path] = lines, additions
             source = contexts.get(path, {})
+            direct = set()
             for line in lines:
                 for label in source.get(str(line), []):
                     node = _selector(label, unchanged)
                     if node:
                         candidates[node].add((path, line))
+                        direct.add(node)
+            if ranking == "impact" and changes[path] == "M" and lines and source:
+                _impact_evidence(repo, old, new, path, source, lines, direct, unchanged, evidence)
 
-    picks, chosen = _choose(candidates, limit, ranking)
+    if ranking == "impact":
+        picks, chosen = _choose(candidates, limit, "greedy")
+        evidence.extend(picks, set(candidates), limit)
+    else:
+        picks, chosen = _choose(candidates, limit, ranking)
     observed = {loc for hits in candidates.values() for loc in hits}
     deferred = observed - chosen
     files = []
@@ -213,13 +255,13 @@ def plan(
                 unobserved=sorted(n for n in lines if (path, n) not in observed),
             )
         )
-    return dict(
+    result = dict(
         schema=1,
         base=old,
         head=new,
         limit=limit,
         ranking=ranking,
-        candidates=len(candidates),
+        candidates=len(candidates.keys() | evidence.uses.keys()),
         old_lines=sum(map(len, before.values())),
         observed=len(observed),
         selected=len(chosen),
@@ -229,6 +271,13 @@ def plan(
         changed_tests=edited,
         review=review,
     )
+    if ranking == "impact":
+        result["impact"] = {
+            "observed_uses": len({site for sites in evidence.uses.values() for site in sites}),
+            "selected_uses": sum(len(pick["new_uses"]) for pick in picks),
+            "skipped": evidence.skipped,
+        }
+    return result
 
 
 def manifest(result: dict[str, Any]) -> dict[str, Any]:
@@ -257,6 +306,13 @@ def render(result: dict[str, Any]) -> str:
             f"{result['old_lines'] - result['observed']} without usable observations",
             f"New-side Python lines without baseline evidence · {result['added_lines']}",
         ]
+    if "impact" in result:
+        summary = result["impact"]
+        lines.append(
+            f"Import consumers · {summary['selected_uses']} of {summary['observed_uses']} inferred uses selected"
+        )
+        for path in summary["skipped"]:
+            lines.append(f"Import analysis unavailable · {path!r}")
     for path in result["changed_tests"]:
         lines.append(f"Run changed tests first · {path!r}")
     for i, pick in enumerate(result["picks"], 1):
@@ -264,12 +320,22 @@ def render(result: dict[str, Any]) -> str:
         lines.append(
             f"{i}. {pick['nodeid']} · +{len(hits)} {'line' if len(hits) == 1 else 'lines'}"
         )
+        if "new_uses" in pick:
+            lines.append(f"   Other source lines · +{pick['other_lines']}")
+            for use in pick["new_uses"][:5]:
+                lines.append(
+                    f"   Possible {use['kind']} use of {use['name']} in {use['path']!r}:{use['line']}"
+                )
         for hit in hits[:5]:
             lines.append(f"   {hit['path']!r}:{hit['line']}")
-        if len(hits) > 5:
+        if len(hits) > 5 or len(pick.get("new_uses", [])) > 5:
             lines.append("   More evidence in --format json.")
     if not changed_only and not result["picks"]:
-        lines.append("No unchanged test selectors matched.")
+        lines.append(
+            "No impact selectors matched."
+            if "impact" in result
+            else "No unchanged test selectors matched."
+        )
     for row in result.get("files", []):
         if not row["in_report"] and row["old_lines"]:
             lines.append(f"Missing from coverage · {row['path']!r}")
