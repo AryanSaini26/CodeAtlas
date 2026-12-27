@@ -93,6 +93,16 @@ Each strategy gets the same file and byte limits. The table counts changed-file 
 
 Add `--json` for per-case ranks without report text, paths or commit IDs. Add `--fail-on-loss` for CI. It exits 1 if any cutoff loses a hit, even if the totals improve, and 2 for invalid input or no scorable fixes. Each fix runs two independent local investigations, so start with a small sample.
 
+## Which tests should I run first?
+
+[Prioritize pytest cases using a local coverage report](docs/cli.md#choose-which-pytest-cases-to-run-first) recorded at the base commit. The planner picks the test that executed the most changed lines in that revision, then adds tests that reach different lines. It shows exactly which old lines each test exercised, which observations fell outside your budget and where evidence is missing.
+
+```sh
+stratum test-plan --base origin/main --head HEAD --coverage-json ../base.json --limit 3
+```
+
+On [PR 28](https://github.com/AryanSaini26/CodeAtlas/pull/28), one unchanged test had exercised five of nine replaced or removed lines. The other four lacked usable evidence. New code and changed tests need a fresh run. Use the first batch for feedback and keep your full suite.
+
 ## When It Helps
 
 On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. The [replay](https://aryansaini26.github.io/CodeAtlas/try/#evidence) separates first-file hits from changed lines visible in the 8 KiB packet. No time savings or repair success are inferred. See the [proposed field trial](docs/field-trial.md).
