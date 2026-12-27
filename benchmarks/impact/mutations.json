@@ -1,0 +1,700 @@
+{
+  "base": "85442b8032cb7bae72866dfd7782234a98dd2fb7",
+  "tests": [
+    "tests/test_specifiers.py",
+    "tests/test_requirements.py",
+    "tests/test_markers.py"
+  ],
+  "suite_size": 8310,
+  "selector_limit": 3,
+  "cases": [
+    {
+      "module": "specifiers",
+      "binding": "abc",
+      "head": "4ee12131b32c00447a80e67a3d08000c3f45e0a6",
+      "selectors": {
+        "widest": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases",
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers[1.1-~=1.0a1-True]"
+        ],
+        "greedy": [],
+        "impact": []
+      },
+      "status": "collection_error"
+    },
+    {
+      "module": "specifiers",
+      "binding": "itertools",
+      "head": "1d38f1a978d7aa7ffa10566720a200ee01e86f30",
+      "selectors": {
+        "widest": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases",
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers[1.1-~=1.0a1-True]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers_prereleases[==2.0.*-2.0a1.dev1-False]",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 62,
+      "detected": {
+        "widest": [
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers[1.1-~=1.0a1-True]",
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers_prereleases[==2.0.*-2.0a1.dev1-False]",
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases"
+        ]
+      }
+    },
+    {
+      "module": "specifiers",
+      "binding": "re",
+      "head": "e11f25fe1ff90f0f0cf01f9a557013158c938cd2",
+      "selectors": {
+        "widest": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases",
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers[1.1-~=1.0a1-True]"
+        ],
+        "greedy": [],
+        "impact": []
+      },
+      "status": "collection_error"
+    },
+    {
+      "module": "specifiers",
+      "binding": "canonicalize_version",
+      "head": "ba841257300f7c444d47cd1fcdf5d74f5913aa0c",
+      "selectors": {
+        "widest": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases",
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers[1.1-~=1.0a1-True]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_filter[>=1.0.dev1-False-None-input10-expected10]",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifiers_combine[>2.0-<5.0->2.0,<5.0]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 2782,
+      "detected": {
+        "widest": [
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers[1.1-~=1.0a1-True]",
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_filter[>=1.0.dev1-False-None-input10-expected10]",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifiers_combine[>2.0-<5.0->2.0,<5.0]"
+        ]
+      }
+    },
+    {
+      "module": "specifiers",
+      "binding": "Version",
+      "head": "f23a2d843065d82d3a5bee84d0d3d8fbdc6e518f",
+      "selectors": {
+        "widest": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_contains_with_compatible_operator",
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases",
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers[1.1-~=1.0a1-True]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_specifiers.py::TestSpecifierSet::test_specifier_contains_installed_prereleases",
+          "tests/test_specifiers.py::TestSpecifier::test_specifiers[2.0+local.version->2-False]",
+          "tests/test_specifiers.py::TestSpecifierSet::test_comparison_ignores_local[1.0.0+local-!=1.0.0-False]"
+        ]
+      },
+      "status": "collection_error"
+    },
+    {
+      "module": "requirements",
+      "binding": "_parse_requirement",
+      "head": "a5736341b7e4cd8edba198cb13d0c56297a3fbf6",
+      "selectors": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr[; \"3.\" not in python_version--@ https://url ]",
+          "tests/test_requirements.py::TestRequirementParsing::test_error_invalid_marker_lvalue"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 5286,
+      "detected": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr[; \"3.\" not in python_version--@ https://url ]",
+          "tests/test_requirements.py::TestRequirementParsing::test_error_invalid_marker_lvalue"
+        ]
+      }
+    },
+    {
+      "module": "requirements",
+      "binding": "ParserSyntaxError",
+      "head": "0b27d71286e7b83a993f81ba40d407618f726138",
+      "selectors": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementParsing::test_error_invalid_marker_lvalue"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 26,
+      "detected": {
+        "widest": [],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementParsing::test_error_invalid_marker_lvalue"
+        ]
+      }
+    },
+    {
+      "module": "requirements",
+      "binding": "Marker",
+      "head": "90dbc88a3a9400398ddeaadca848366c05c36b7e",
+      "selectors": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr[; \"3.\" not in python_version--@ https://url ]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_compare_with_string"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 3933,
+      "detected": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr[; \"3.\" not in python_version--@ https://url ]"
+        ]
+      }
+    },
+    {
+      "module": "requirements",
+      "binding": "_normalize_extra_values",
+      "head": "882b673a73c906cf59b20267ec1a3d77a4601272",
+      "selectors": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr[; \"3.\" not in python_version--@ https://url ]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 3933,
+      "detected": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr[; \"3.\" not in python_version--@ https://url ]"
+        ]
+      }
+    },
+    {
+      "module": "requirements",
+      "binding": "SpecifierSet",
+      "head": "e8b85c2fed6742e333668f6055771b981f6732bd",
+      "selectors": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr[; \"3.\" not in python_version--@ https://url ]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_compare_with_string"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 5260,
+      "detected": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_compare_with_string",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_str_and_repr[; \"3.\" not in python_version--@ https://url ]"
+        ]
+      }
+    },
+    {
+      "module": "requirements",
+      "binding": "canonicalize_name",
+      "head": "943bd1d0d3ae9fc5ef26586e9f0bb8cf5272fc30",
+      "selectors": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equivalent_reqs_equal_hashes_unequal_strings[scikit-learn==1.0.1-scikit_learn==1.0.1]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 12,
+      "detected": {
+        "widest": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[appdirs>=1.4.4,<2; os_name==\"posix\" and extra==\"testing\"-appdirs>=1.4.4,<2; os_name == 'posix' and extra == 'docs']",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_different_reqs_different_hashes[requests[security,tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1 ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equal_reqs_equal_hashes[requests[security, tests]>=2.8.1,==2.8.*;python_version<\"2.7\"-requests [security,tests] >= 2.8.1, == 2.8.* ; python_version < \"2.7\"]",
+          "tests/test_requirements.py::TestRequirementBehaviour::test_equivalent_reqs_equal_hashes_unequal_strings[scikit-learn==1.0.1-scikit_learn==1.0.1]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "operator",
+      "head": "d9b6b17f0b8594dacedcf70d3e3ae5436a974811",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": []
+      },
+      "status": "collection_error"
+    },
+    {
+      "module": "markers",
+      "binding": "os",
+      "head": "54826e596794a99cdcb61d82b2c1fd23ffaf9822",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 32,
+      "detected": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "platform",
+      "head": "96ffeffdd598a930deb724074a29f1e66e1d567e",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 32,
+      "detected": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "sys",
+      "head": "1b0604c6af3d44d98113a98835173833f8401dd0",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 32,
+      "detected": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "MarkerAtom",
+      "head": "adc7339cb2160067151fc4848b858671373487c6",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": []
+      },
+      "status": "unaffected",
+      "new_failures": 0,
+      "detected": {
+        "widest": [],
+        "greedy": [],
+        "impact": []
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "MarkerList",
+      "head": "5b7dcc0eb3409ff0e4d032338369de30094aab52",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": []
+      },
+      "status": "unaffected",
+      "new_failures": 0,
+      "detected": {
+        "widest": [],
+        "greedy": [],
+        "impact": []
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "Op",
+      "head": "9fec12132a9de1b0a0cfcec356acf65ce79befa0",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": []
+      },
+      "status": "unaffected",
+      "new_failures": 0,
+      "detected": {
+        "widest": [],
+        "greedy": [],
+        "impact": []
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "Value",
+      "head": "ff12fb7e6489acbb88d2e1dfb563170e520d0c9c",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_extra_str_normalization",
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 129,
+      "detected": {
+        "widest": [],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_extra_str_normalization"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "Variable",
+      "head": "5284751f14c3e65520c0e59252dfb47312b28326",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_str_repr_eq_hash[(python_version == \"2.7\" and sys_platform == \"win32\")-python_version == \"2.7\" and sys_platform == \"win32\"]",
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 4841,
+      "detected": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_str_repr_eq_hash[(python_version == \"2.7\" and sys_platform == \"win32\")-python_version == \"2.7\" and sys_platform == \"win32\"]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "_parse_marker",
+      "head": "29782538ad7fa92ec530ea5cd7f021a78ebfbedd",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_str_repr_eq_hash[(python_version == \"2.7\" and sys_platform == \"win32\")-python_version == \"2.7\" and sys_platform == \"win32\"]",
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 6098,
+      "detected": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_str_repr_eq_hash[(python_version == \"2.7\" and sys_platform == \"win32\")-python_version == \"2.7\" and sys_platform == \"win32\"]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "ParserSyntaxError",
+      "head": "c121069554e0477a0ca25f233e4f2d129bf7456b",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_parses_invalid[(python_version == \"2.7\" and os_name == \"linux\"]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 6,
+      "detected": {
+        "widest": [],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_parses_invalid[(python_version == \"2.7\" and os_name == \"linux\"]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "InvalidSpecifier",
+      "head": "4a1bcf9eb6989cfd89b9364494a6f23a6f9cee2f",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 26,
+      "detected": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "Specifier",
+      "head": "4fd0e2165236aa17aed82427ebe33666bc881cab",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 30,
+      "detected": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_evaluates['2.7' in python_version-environment3-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]"
+        ]
+      }
+    },
+    {
+      "module": "markers",
+      "binding": "canonicalize_name",
+      "head": "ff8f1fbb6eb16a19e1ba1e14be5cafd2c87cfe0f",
+      "selectors": {
+        "widest": [
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment6-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment7-True]",
+          "tests/test_markers.py::TestMarker::test_evaluates[python_version ~= '2.7.0' and (os_name == 'foo' or os_name == 'bar')-environment8-False]"
+        ],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_extra_str_normalization"
+        ]
+      },
+      "status": "failed",
+      "new_failures": 129,
+      "detected": {
+        "widest": [],
+        "greedy": [],
+        "impact": [
+          "tests/test_markers.py::TestMarker::test_environment_with_extra_none",
+          "tests/test_markers.py::TestMarker::test_extra_str_normalization"
+        ]
+      }
+    }
+  ]
+}

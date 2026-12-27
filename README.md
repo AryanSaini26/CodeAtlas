@@ -108,6 +108,8 @@ Use [`--format manifest`](docs/cli.md#verify-what-ran-on-the-reviewed-commit) to
 
 In a [six-case replay](benchmarks/early_batch/README.md) across Click, Humanize and more-itertools, changed tests alone found 24 of 36 newly failing pytest IDs. Both ranking methods found 28 when allowed up to three more tests. They missed the same eight. Three cases were historical and three deliberately seeded. Keep the full suite as the release gate.
 
+The optional [`--ranking impact` strategy](docs/cli.md#follow-imports-and-diversify-overlapping-tests) keeps every greedy pick and uses spare slots for possible import users and different execution paths. In a [follow-up on the same six changes](benchmarks/impact/README.md), it found 32 of 36 failing IDs. The four extra detections cost seven more tests. Three were doctests on an edited module. One came from a deliberate spacing regression. These cases informed the design, so the follow-up also measures renamed imports on a different project.
+
 ## When It Helps
 
 On [680 historical reports](benchmarks/workspace/PATHS.md#what-does-the-actual-8-kib-packet-deliver), the command put a changed file first 370 times and in the first five 550 times. The last local path and the first suggestion disagreed on 42 reports. Stratum alone hit on 19, the path alone on 13, both on 2 and neither on 8. That is why the command shows both. On reports without paths, the original ranker led BM25 by just three first hits in 475 cases. The [replay](https://aryansaini26.github.io/CodeAtlas/try/#evidence) separates first-file hits from changed lines visible in the 8 KiB packet. No time savings or repair success are inferred. See the [proposed field trial](docs/field-trial.md).

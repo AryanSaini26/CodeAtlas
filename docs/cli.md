@@ -153,6 +153,25 @@ Run every changed test file first. The limit applies only to additional unchange
 
 The comparison accepts up to 256 changed paths, 100,000 old lines per analyzed file and a 128 MiB JSON report. For a larger report use [coverage json --include](https://coverage.readthedocs.io/en/latest/commands/cmd_json.html) to scope the export to the affected source files. Missing files have no usable observations. Renames are treated as deletion and addition.
 
+### Follow imports and diversify overlapping tests
+
+An import can disappear without a test ever recording a direct hit on the import line. Two tests can also reach exactly the same edited line through different branches. Use the optional `impact` strategy when those differences matter.
+
+```sh
+stratum test-plan --base "$(cat ../baseline-revision)" --head HEAD \
+  --coverage-json ../base.json --ranking impact --limit 3 --format json
+```
+
+1. Keep the changed files and every greedy pick in the same order. The remaining budget can be zero.
+2. For an explicit module-level import whose binding was removed or changed, parse both committed versions. Look for loads of the name on surviving lines and match those lines to prior run contexts. An unchanged doctest on the edited module can qualify if it still has the same owner and example text, references the name and has a previously observed ID. Run pytest with the same doctest options at both revisions.
+3. Spend spare slots on the most new inferred uses, breaking ties by other distinct source lines the candidate reached in that file, then lexically by node ID. A test needs a direct hit or a possible use to qualify. Stop when no additional evidence remains.
+
+Only `new_hits` contributes to direct coverage. `new_uses` records each inferred binding, source path, base line and kind once. A doctest location points to its docstring. `other_lines` counts additional context, excluding edited lines and inferred use locations. For an import-only edit, `selected` can stay at zero while the plan recommends several tests. The compact `--format manifest` uses the [same five fields](#verify-what-ran-on-the-reviewed-commit) for every strategy.
+
+This is a static approximation. It can miss re-exports, dynamic or wildcard imports, names shadowed in nested scopes, changed examples, or examples with no recorded run context. It can also flag a use that no longer depends on that binding. The planner skips import analysis on malformed or oversized sources (over 1 MiB per version) and lists them in `impact.skipped`. Test discovery remains the runner's responsibility. Use a fresh collection at the reviewed commit and keep the independent full suite.
+
+[Reproduce the six-change comparison and packaging experiment](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/impact). The [pytest doctest guide](https://pytest.org/en/stable/how-to/doctest.html) explains how to collect examples. Python's [doctest execution context](https://docs.python.org/3/library/doctest.html#what-s-the-execution-context) explains why a deleted module import can break a docstring.
+
 ### What one real change looked like
 
 On [Stratum PR 28](https://github.com/AryanSaini26/CodeAtlas/pull/28), 1,274 tests passed at base `5f3c216`. Comparing that coverage with `dea6c0a` yielded one eligible selector, `tests/test_demo_monorepo.py::test_demo_monorepo_blast_radius`. It had executed five of the nine replaced or removed lines in `src/codeatlas/pr_analysis.py` at lines 88, 119, 121, 126 and 128. Four old lines had no eligible observations. The patch also added 46 source lines and edited `tests/test_pr_analysis.py`. That file belongs in the next run. **Run the full suite before merging**, even when every old line has a match.
@@ -175,7 +194,7 @@ The `stratum.test-plan.v1` object has exactly five fields.
 | `base` | Full earlier commit ID, matching the coverage label when coverage is used |
 | `head` | Full commit ID under review |
 | `changed_tests` | Ordered repository-relative test paths to expand against a fresh collection at head |
-| `selectors` | Ordered, exact pytest node IDs from unchanged files, including parameter values |
+| `selectors` | Ordered, exact pytest node IDs, including parameter values and any qualifying unchanged doctests |
 
 Keep the manifest private if test IDs contain sensitive values. Treat each ID as one string. Do not interpolate IDs into shell commands. If either list is empty, run the other. If both are empty, proceed directly to the complete suite.
 
