@@ -50,6 +50,7 @@ Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option detail
 | `codeatlas hotspots [--limit N]` | git_churn × in_degree ranking |
 | `codeatlas coupling [--limit N]` | Tightly-coupled file pairs |
 | `codeatlas coverage-gaps [--file-filter F]` | Public symbols with no test references |
+| `stratum test-plan --base REF --coverage-json FILE [--limit 5]` | [Prioritize pytest cases with prior line evidence](#choose-which-pytest-cases-to-run-first) |
 | `stratum pr-analyze --base REF --head REF [--format json]` | Review changed symbols, test hints and Python import paths |
 | `codeatlas impact <symbol>` | Transitive change-impact set |
 | `codeatlas diff --since <ref>` | Symbol-level git diff |
@@ -103,3 +104,45 @@ For Python changes, the existing PR Action and CLI now include a `python_impact`
 - `skipped` records ambiguous, unavailable, oversized or unparsable Python files. The parser considers module-level imports and ordinary package paths with an optional `src/` root.
 
 Shadowed aliases, re-exports, dynamic imports and runtime dispatch can change these results. Review the evidence before acting. Missing references do not prove dead code or absent tests. These paths add no points to the score and never fail a build.
+
+## Choose which pytest cases to run first
+
+Use `stratum test-plan` when you have a coverage report from a clean **base commit** and a later committed change. It works without a Stratum index or a hosted service. The planner reads Git and a local report. It does not collect tests, launch a runner or decide which tests to skip.
+
+### Record a baseline once
+
+In a clean checkout of the base revision, install your project's test dependencies plus pytest-cov. From the repository root, set a static [coverage.py context](https://coverage.readthedocs.io/en/latest/contexts.html) to the full Git SHA. Keep the config and report outside your repository. Change `your_package` to the import name your tests exercise.
+
+```sh
+git rev-parse HEAD > ../baseline-revision
+printf '[run]\ncontext = %s\n' "$(cat ../baseline-revision)" > ../baseline.ini
+python -m pytest --cov=your_package --cov-context=test --cov-config=../baseline.ini --cov-report=
+python -m coverage json --show-contexts -o ../base.json
+```
+
+Export the JSON on the same checkout after the test suite passes. If your project already uses a coverage configuration, add the static context to a copy of it. [pytest-cov](https://pytest-cov.readthedocs.io/en/latest/contexts.html) records a node ID and execution phase. Parameter values can appear in those IDs, so keep the artifacts and command output private. The planner rejects missing and mixed commit labels. A matching label cannot verify a clean working tree or a successful run.
+
+### Compare a later commit
+
+From the same repository at the changed commit, with both revisions available, run the following commands using the full Stratum CLI.
+
+```sh
+stratum test-plan --base "$(cat ../baseline-revision)" --coverage-json ../base.json --limit 3
+stratum test-plan --base "$(cat ../baseline-revision)" --coverage-json ../base.json --format json
+```
+
+The default `--head` is `HEAD`. The planner reads the exact endpoint diff with zero context. Use the merge base as your recorded base for a branch comparison. It matches repository-relative file paths exactly. A selector qualifies when it ran on a replaced or removed line in the base and its test file still exists unchanged. Setup, teardown and collection alone do not qualify.
+
+The first pick reaches the most distinct old lines. Each subsequent pick must add a previously unrepresented line. Ties go to the lexically first node ID. The default is five selectors and the limit is 1–50. This greedy rule favors breadth and can return fewer tests than requested. It does not estimate runtime or predict failures.
+
+- `picks[].new_hits` lists the exact **base** file and line for each newly explained observation.
+- `files[].deferred` lists lines reached by another eligible selector outside the chosen batch.
+- `files[].unobserved` includes lines without a usable unchanged selector. These can include comments, blank lines, gaps in the report and lines exercised only by tests that changed.
+- `added_lines` counts all head-side additions in the analyzed Python files, including replacements. Only a fresh run can establish what exercises new code.
+- `changed_tests` lists added or edited `test_*.py` and `*_test.py` files to run separately. `review` lists other changes such as deleted tests, configuration and non-Python files.
+
+The comparison accepts up to 256 changed paths, 100,000 old lines per analyzed file and a 128 MiB JSON report. For a larger report use [coverage json --include](https://coverage.readthedocs.io/en/latest/commands/cmd_json.html) to scope the export to the affected source files. Missing files have no usable observations. Renames are treated as deletion and addition.
+
+### What one real change looked like
+
+On [Stratum PR 28](https://github.com/AryanSaini26/CodeAtlas/pull/28), 1,274 tests passed at base `5f3c216`. Comparing that coverage with `dea6c0a` yielded one eligible selector, `tests/test_demo_monorepo.py::test_demo_monorepo_blast_radius`. It had executed five of the nine replaced or removed lines in `src/codeatlas/pr_analysis.py` at lines 88, 119, 121, 126 and 128. Four old lines had no eligible observations. The patch also added 46 source lines and edited `tests/test_pr_analysis.py`. That file belongs in the next run. **Run the full suite before merging**, even when every old line has a match.

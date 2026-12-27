@@ -1,0 +1,196 @@
+"""Exercise the planner on Git commits, including a real pytest-cov export."""
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from click.testing import CliRunner
+
+from codeatlas.cli import cli
+from codeatlas.coverage_plan import plan, render
+
+
+def git(repo: Path, *args: str) -> str:
+    return subprocess.check_output(
+        ["git", "-c", "user.name=Unit", "-c", "user.email=unit@example.org", *args],
+        cwd=repo,
+        text=True,
+    ).strip()
+
+
+def commit(repo: Path) -> str:
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "fixture")
+    return git(repo, "rev-parse", "HEAD")
+
+
+SOURCE = "src/cart [1].py"
+A = "tests/test_shop.py::test_a[card|visa]"
+B = "tests/test_shop.py::test_b"
+C = "tests/test_shop.py::test_c"
+
+
+@pytest.fixture()
+def change(tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    (root / "src").mkdir(parents=True)
+    (root / "tests").mkdir()
+    git(root, "init", "-q")
+    (root / SOURCE).write_text("def total():\n    a = 1\n    b = 2\n    c = 3\n    return a+b+c\n")
+    (root / "other.py").write_text("flag = True\n")
+    (root / "old.py").write_text("enabled = 0\n")
+    for filename in ["test_shop.py", "test_edit.py", "gone_test.py"]:
+        (root / "tests" / filename).write_text("raise RuntimeError('do not execute')\n")
+    base = commit(root)
+    (root / SOURCE).write_text("def total():\n    return 0\n")
+    (root / "other.py").write_text("flag = False\n")
+    (root / "old.py").unlink()
+    (root / "fresh.py").write_text("price = 42\n")
+    (root / "tests/test_edit.py").write_text("def test_new(): pass\n")
+    (root / "tests/gone_test.py").unlink()
+    (root / "notes.md").write_text("notes")
+    commit(root)
+    # Neither working-tree changes nor broken local tests may affect the result.
+    (root / SOURCE).write_text("uncommitted")
+    (root / "tests/test_shop.py").unlink()
+    contexts = {
+        "1": [base],
+        "2": [f"{base}|{B}|run", f"{base}|{A}|run"],
+        "3": [f"{base}|{A}|run", f"{base}|{B}|run", f"{base}|{C}|run"],
+        "4": [f"{base}|{C}|run"],
+        "5": [
+            f"{base}|{A}|setup",
+            f"{base}|{B}|teardown",
+            base,
+            f"{base}|tests/test_edit.py::test_old|run",
+            f"{base}|tests/gone_test.py::test_gone|run",
+            f"{base}|untracked.py::test_missing|run",
+        ],
+    }
+    files = {SOURCE: {"contexts": contexts}, "old.py": {"contexts": {"1": [f"{base}|{A}|run"]}}}
+    (root / "base.json").write_text(json.dumps({"meta": {"show_contexts": True}, "files": files}))
+    return root
+
+
+def test_actual_git_hunks_and_redundant_tests(change: Path) -> None:
+    result = plan(change, "HEAD^", "HEAD", change / "base.json", 1)
+    assert result["old_lines"] == 6 and result["added_lines"] == 3
+    assert result["candidates"] == 3 and result["observed"] == 4 and result["selected"] == 3
+    assert result["picks"] == [
+        dict(
+            nodeid=A,
+            new_hits=[
+                dict(path="old.py", line=1),
+                dict(path=SOURCE, line=2),
+                dict(path=SOURCE, line=3),
+            ],
+        )
+    ]
+    by_path = {r["path"]: r for r in result["files"]}
+    assert by_path[SOURCE]["unobserved"] == [5] and by_path[SOURCE]["deferred"] == [4]
+    assert by_path["other.py"]["unobserved"] == [1]
+    assert by_path["fresh.py"]["old_lines"] == 0 and by_path["fresh.py"]["added_lines"] == 1
+    assert result["changed_tests"] == ["tests/test_edit.py"]
+    assert result["review"] == ["notes.md", "tests/gone_test.py"]
+    assert "Missing from coverage" in render(result) and "1 deferred" in render(result)
+    full = plan(change, "HEAD^", "HEAD", change / "base.json", 5)
+    assert full["picks"] == [*result["picks"], dict(nodeid=C, new_hits=[dict(path=SOURCE, line=4)])]
+    assert full["selected"] == full["observed"] == 4
+    assert all(not row["deferred"] for row in full["files"])
+
+
+def test_ties_and_insertion_only(change: Path) -> None:
+    report = change / "base.json"
+    data = json.loads(report.read_text())
+    del data["files"]["old.py"]
+    report.write_text(json.dumps(data))
+    # All three cover two lines. Context array order must not choose B.
+    assert plan(change, "HEAD^", "HEAD", report, 1)["picks"][0]["nodeid"] == A
+    base = git(change, "rev-parse", "HEAD^")
+    git(change, "checkout", "-qf", base)
+    (change / SOURCE).write_text("# comment\n" + (change / SOURCE).read_text())
+    commit(change)
+    result = plan(change, base, "HEAD", report)
+    assert result["old_lines"] == 0 and result["added_lines"] == 1
+    assert not result["picks"] and "No unchanged test selectors" in render(result)
+
+
+def test_reject_missing_mixed_and_stale_coverage(change: Path) -> None:
+    report = change / "base.json"
+    base = git(change, "rev-parse", "HEAD^")
+    with pytest.raises(ValueError, match="full --base SHA"):
+        plan(change, "HEAD", "HEAD", report)
+    with pytest.raises(ValueError, match="repository root"):
+        plan(change / "src", "HEAD^", "HEAD", report)
+    with pytest.raises(ValueError, match="limit"):
+        plan(change, base, "HEAD", report, 0)
+    data = json.loads(report.read_text())
+    for labels, message in [
+        (["different|tests/test_other.py::test_other|run"], "full --base SHA"),
+        (["tests/test_other.py::test_other|run"], "full --base SHA"),
+        (5, "Invalid coverage line"),
+    ]:
+        data["files"]["unrelated.py"] = {"contexts": {"1": labels}}
+        report.write_text(json.dumps(data))
+        with pytest.raises(ValueError, match=message):
+            plan(change, base, "HEAD", report)
+    for raw in ["{}", "{", '{"files":{}}', json.dumps(dict(meta=data["meta"], files={}))]:
+        report.write_text(raw)
+        args = ["test-plan", "--repo", str(change), "--base", base, "--coverage-json", str(report)]
+        run = CliRunner().invoke(cli, args)
+        assert run.exit_code == 1 and "Error:" in run.output and "Traceback" not in run.output
+
+
+def test_cli_uses_real_pytest_contexts(tmp_path: Path) -> None:
+    git(tmp_path, "init", "-q")
+    source = tmp_path / "calc.py"
+    source.write_text("def double(n):\n    return 2 * n\n")
+    (tmp_path / "test_calc.py").write_text(
+        "from calc import double\nimport pytest\n"
+        "@pytest.mark.parametrize('n', [1, 2])\ndef test_value(n): assert double(n) == n * 2\n"
+    )
+    base = commit(tmp_path)
+    config = tmp_path / "contexts.ini"
+    config.write_text("[run]\ncontext = " + base + "\n")
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith(("COV_CORE_", "COVERAGE_", "PYTEST_"))
+    }
+    for args in [
+        [
+            "pytest",
+            "-q",
+            "--cov=calc",
+            "--cov-config=contexts.ini",
+            "--cov-context=test",
+            "--cov-report=",
+        ],
+        ["coverage", "json", "--show-contexts"],
+    ]:
+        subprocess.run([sys.executable, "-m", *args], cwd=tmp_path, env=env, check=True)
+    source.write_text("def double(n):\n    return n + n\n")
+    git(tmp_path, "commit", "-qam", "equivalent implementation")
+    args = [
+        "test-plan",
+        "--repo",
+        str(tmp_path),
+        "--base",
+        base,
+        "--coverage-json",
+        str(tmp_path / "coverage.json"),
+        "--limit",
+        "1",
+    ]
+    run = CliRunner().invoke(cli, [*args, "--format", "json"])
+    assert run.exit_code == 0, run.output
+    data = json.loads(run.output)
+    assert data["candidates"] == 2 and data["selected"] == 1
+    assert data["picks"] == [
+        dict(nodeid="test_calc.py::test_value[1]", new_hits=[dict(path="calc.py", line=2)])
+    ]
+    text = CliRunner().invoke(cli, args)
+    assert text.exit_code == 0 and "Run the full suite" in text.output

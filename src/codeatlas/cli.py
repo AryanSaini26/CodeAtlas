@@ -1828,6 +1828,26 @@ def policy_check(repo_path: str, as_json: bool) -> None:
     console.print(f"  vendor/generated included:[cyan]{report['vendor_included']}[/cyan]")
 
 
+@cli.command(name="test-plan")
+@click.option("--base", required=True, help="Commit labelled in the coverage.py report")
+@click.option("--head", default="HEAD", show_default=True, help="Commit to compare")
+@click.option("--repo", "repo_path", type=click.Path(path_type=Path, file_okay=False), default=".")
+@click.option("--coverage-json", type=click.Path(path_type=Path, dir_okay=False), required=True)
+@click.option("--limit", type=click.IntRange(1, 50), default=5, show_default=True)
+@click.option("--format", "fmt", type=click.Choice(["text", "json"]), default="text")
+def test_plan(
+    base: str, head: str, repo_path: Path, coverage_json: Path, limit: int, fmt: str
+) -> None:
+    """Prioritize pytest cases that exercised lines changed since BASE."""
+    from codeatlas.coverage_plan import plan, render
+
+    try:
+        result = plan(repo_path, base, head, coverage_json, limit)
+    except (OSError, ValueError) as error:
+        raise click.ClickException(str(error)) from error
+    click.echo(_json.dumps(result) if fmt == "json" else render(result))
+
+
 @cli.command(name="pr-analyze")
 @click.option("--base", required=True, help="Base ref (e.g. origin/main)")
 @click.option("--head", default="HEAD", show_default=True, help="Head ref")
