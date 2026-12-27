@@ -1,0 +1,357 @@
+{
+  "codetrials": "99a88b61a90d00b363953c3b73fcf08c0c9b32a0",
+  "cases": [
+    {
+      "case": "click-history",
+      "head": "4336a5d3eaf5500a6f3041b30c7887361dea5737",
+      "elapsed_ms": 3649.2,
+      "verified_jobs": 4,
+      "comparison": {
+        "selected_tests": 2,
+        "full_tests": 85,
+        "early_failures": [
+          "tests/test_formatting.py::test_wrapping_long_options_strings"
+        ],
+        "full_failures": [
+          "tests/test_formatting.py::test_wrapping_long_options_strings"
+        ],
+        "missed_by_early": [],
+        "not_selected_failures": [],
+        "failed_every_full_attempt": [
+          "tests/test_formatting.py::test_wrapping_long_options_strings"
+        ]
+      },
+      "jobs": {
+        "early-1-1": {
+          "result_sha256": "cdca37fe2e7d608b364e9a34826950e58f04a0228d3fcb50ab9c495c844717ce",
+          "elapsed_ms": 321,
+          "first_failure_ms": 278
+        },
+        "early-1-2": {
+          "result_sha256": "6680e90f20cbf0a26ece1cfdc5fdab587882c8a05f1493fc50bb4ec112c1c9ac",
+          "elapsed_ms": 275,
+          "first_failure_ms": 237
+        },
+        "full-1-1": {
+          "result_sha256": "5de6b189129f9a0339a889383202e6a347689743bdd747a9b275669ab25dd9c3",
+          "elapsed_ms": 668,
+          "first_failure_ms": 537
+        },
+        "full-1-2": {
+          "result_sha256": "93b6bc9aae809bf5ec84131c28d107f54c31f084f2240556d2d76b30acf9cd64",
+          "elapsed_ms": 483,
+          "first_failure_ms": 337
+        }
+      }
+    },
+    {
+      "case": "humanize-history",
+      "head": "f425205cee88d6d77021f78a92619d3f4909c8b6",
+      "elapsed_ms": 10762.5,
+      "verified_jobs": 4,
+      "comparison": {
+        "selected_tests": 311,
+        "full_tests": 550,
+        "early_failures": [
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input0-now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input1-a second ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input10-a second from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input11-30 seconds from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input12-a minute from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input13-2 minutes from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input14-an hour from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input15-23 hours from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input16-a day from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input17-1 year, 4 months from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input18-2 years from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input2-30 seconds ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input20-1 year, 1 month ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input21-2 years ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input22-1 year, 4 days ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input3-a minute ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input4-2 minutes ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input5-an hour ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input6-23 hours ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input7-a day ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input8-1 year, 4 months ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input9-2 years ago]"
+        ],
+        "full_failures": [
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input0-now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input1-a second ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input10-a second from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input11-30 seconds from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input12-a minute from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input13-2 minutes from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input14-an hour from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input15-23 hours from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input16-a day from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input17-1 year, 4 months from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input18-2 years from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input2-30 seconds ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input20-1 year, 1 month ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input21-2 years ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input22-1 year, 4 days ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input3-a minute ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input4-2 minutes ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input5-an hour ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input6-23 hours ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input7-a day ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input8-1 year, 4 months ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input9-2 years ago]"
+        ],
+        "missed_by_early": [],
+        "not_selected_failures": [],
+        "failed_every_full_attempt": [
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input0-now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input1-a second ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input10-a second from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input11-30 seconds from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input12-a minute from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input13-2 minutes from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input14-an hour from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input15-23 hours from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input16-a day from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input17-1 year, 4 months from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input18-2 years from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input2-30 seconds ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input20-1 year, 1 month ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input21-2 years ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input22-1 year, 4 days ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input3-a minute ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input4-2 minutes ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input5-an hour ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input6-23 hours ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input7-a day ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input8-1 year, 4 months ago]",
+          "tests/test_time.py::test_naturaltime_timezone_when[test_input9-2 years ago]"
+        ]
+      },
+      "jobs": {
+        "early-1-1": {
+          "result_sha256": "31b6be25232710e6775850f143f858269f91f0af6992d8e4a64a8821fb024805",
+          "elapsed_ms": 2171,
+          "first_failure_ms": 1146
+        },
+        "early-1-2": {
+          "result_sha256": "8089f39354d4026dc5b3a68df949f9e3c315a477ebfb10e30d5ac30c12a369ff",
+          "elapsed_ms": 2025,
+          "first_failure_ms": 1113
+        },
+        "full-1-1": {
+          "result_sha256": "bd00ae0b0ddf867635eec19cee8ecdc06b14be2cf9b629d2ac16b7565521d9c3",
+          "elapsed_ms": 2043,
+          "first_failure_ms": 1132
+        },
+        "full-1-2": {
+          "result_sha256": "0faf0395087e580477e64d26086c4283e2159920e5cad051de39f4887861c4ab",
+          "elapsed_ms": 1912,
+          "first_failure_ms": 1181
+        }
+      }
+    },
+    {
+      "case": "more-itertools-history",
+      "head": "20c41eae5e58e5a92edd3756c42a705a42294c19",
+      "elapsed_ms": 4938.0,
+      "verified_jobs": 2,
+      "comparison": {
+        "selected_tests": 0,
+        "full_tests": 570,
+        "early_failures": [],
+        "full_failures": [
+          "more_itertools/more.py::more_itertools.more.combination_index",
+          "more_itertools/more.py::more_itertools.more.nth_permutation",
+          "more_itertools/more.py::more_itertools.more.nth_product",
+          "more_itertools/more.py::more_itertools.more.permutation_index",
+          "more_itertools/more.py::more_itertools.more.product_index",
+          "tests/test_more.py::tests.test_more.IterOnlyRange"
+        ],
+        "missed_by_early": [
+          "more_itertools/more.py::more_itertools.more.combination_index",
+          "more_itertools/more.py::more_itertools.more.nth_permutation",
+          "more_itertools/more.py::more_itertools.more.nth_product",
+          "more_itertools/more.py::more_itertools.more.permutation_index",
+          "more_itertools/more.py::more_itertools.more.product_index",
+          "tests/test_more.py::tests.test_more.IterOnlyRange"
+        ],
+        "not_selected_failures": [
+          "more_itertools/more.py::more_itertools.more.combination_index",
+          "more_itertools/more.py::more_itertools.more.nth_permutation",
+          "more_itertools/more.py::more_itertools.more.nth_product",
+          "more_itertools/more.py::more_itertools.more.permutation_index",
+          "more_itertools/more.py::more_itertools.more.product_index",
+          "tests/test_more.py::tests.test_more.IterOnlyRange"
+        ],
+        "failed_every_full_attempt": [
+          "more_itertools/more.py::more_itertools.more.combination_index",
+          "more_itertools/more.py::more_itertools.more.nth_permutation",
+          "more_itertools/more.py::more_itertools.more.nth_product",
+          "more_itertools/more.py::more_itertools.more.permutation_index",
+          "more_itertools/more.py::more_itertools.more.product_index",
+          "tests/test_more.py::tests.test_more.IterOnlyRange"
+        ]
+      },
+      "jobs": {
+        "full-1-1": {
+          "result_sha256": "22fa839e7b2a00ee02d7ea1afaf0df43d8608bfcfd680a476ef0c638d6cf0989",
+          "elapsed_ms": 1572,
+          "first_failure_ms": 265
+        },
+        "full-1-2": {
+          "result_sha256": "35189c077dc84f3403e47744a45252bc5870a363dd2ee7b3fd0322ce9c0f9ea7",
+          "elapsed_ms": 1564,
+          "first_failure_ms": 287
+        }
+      }
+    },
+    {
+      "case": "click-seed",
+      "head": "a84ac9b279da24a8bb974cbf7cdea50fb9128e0e",
+      "elapsed_ms": 3878.5,
+      "verified_jobs": 4,
+      "comparison": {
+        "selected_tests": 1,
+        "full_tests": 84,
+        "early_failures": [],
+        "full_failures": [
+          "tests/test_formatting.py::test_basic_functionality",
+          "tests/test_options.py::test_multiline_help",
+          "tests/test_options.py::test_winstyle_options"
+        ],
+        "missed_by_early": [
+          "tests/test_formatting.py::test_basic_functionality",
+          "tests/test_options.py::test_multiline_help",
+          "tests/test_options.py::test_winstyle_options"
+        ],
+        "not_selected_failures": [
+          "tests/test_formatting.py::test_basic_functionality",
+          "tests/test_options.py::test_multiline_help",
+          "tests/test_options.py::test_winstyle_options"
+        ],
+        "failed_every_full_attempt": [
+          "tests/test_formatting.py::test_basic_functionality",
+          "tests/test_options.py::test_multiline_help",
+          "tests/test_options.py::test_winstyle_options"
+        ]
+      },
+      "jobs": {
+        "early-1-1": {
+          "result_sha256": "f9f843e247fc14f9f436c3f0bcf948a5197482365209e35fd92a704acac9ab8f",
+          "elapsed_ms": 320,
+          "first_failure_ms": null
+        },
+        "early-1-2": {
+          "result_sha256": "89c30439822219a5d23b9afb9cf4e04d479d77e0be0ac10539e2ef98993b1a1e",
+          "elapsed_ms": 322,
+          "first_failure_ms": null
+        },
+        "full-1-1": {
+          "result_sha256": "569c66c7614f033665f54acf93df2dc03b956b7bba79f35267987112f918ed23",
+          "elapsed_ms": 514,
+          "first_failure_ms": 378
+        },
+        "full-1-2": {
+          "result_sha256": "cc0a61b93beb5c7f326c5164183ef73a6901e67bc997148fe67b8713f12b8de8",
+          "elapsed_ms": 477,
+          "first_failure_ms": 316
+        }
+      }
+    },
+    {
+      "case": "humanize-seed",
+      "head": "6af990ea2cd25b2198806a2106904ce2a4577349",
+      "elapsed_ms": 6426.5,
+      "verified_jobs": 4,
+      "comparison": {
+        "selected_tests": 2,
+        "full_tests": 527,
+        "early_failures": [
+          "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+          "tests/test_filesize.py::test_naturalsize[test_args8-300B]"
+        ],
+        "full_failures": [
+          "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+          "tests/test_filesize.py::test_naturalsize[test_args8-300B]"
+        ],
+        "missed_by_early": [],
+        "not_selected_failures": [],
+        "failed_every_full_attempt": [
+          "tests/test_filesize.py::test_naturalsize[test_args15-1 Byte]",
+          "tests/test_filesize.py::test_naturalsize[test_args8-300B]"
+        ]
+      },
+      "jobs": {
+        "early-1-1": {
+          "result_sha256": "b7953b25fc2272ed5a295c990135a96838dc8622ec9eddd284b2ff307383bbed",
+          "elapsed_ms": 471,
+          "first_failure_ms": 378
+        },
+        "early-1-2": {
+          "result_sha256": "32bd894d8cbd6cabd74e365a20fd24f93adbc9f11c43107eb3ea75e022d6dde9",
+          "elapsed_ms": 377,
+          "first_failure_ms": 303
+        },
+        "full-1-1": {
+          "result_sha256": "cdeee0efbac589327e497934b81dc25d242867c5d8283bdd39e868b3fb2b750d",
+          "elapsed_ms": 1388,
+          "first_failure_ms": 348
+        },
+        "full-1-2": {
+          "result_sha256": "c8c65106f7ab38fdf39f00dcc3a87596160088c22c054f6773992154e09e1ebd",
+          "elapsed_ms": 1854,
+          "first_failure_ms": 397
+        }
+      }
+    },
+    {
+      "case": "more-itertools-seed",
+      "head": "294655d52cf4fea22031d4d8fc201fb9fde5847c",
+      "elapsed_ms": 4965.6,
+      "verified_jobs": 4,
+      "comparison": {
+        "selected_tests": 3,
+        "full_tests": 459,
+        "early_failures": [
+          "tests/test_more.py::FirstTests::test_default",
+          "tests/test_more.py::LastTests::test_basic"
+        ],
+        "full_failures": [
+          "tests/test_more.py::FirstTests::test_default",
+          "tests/test_more.py::LastTests::test_basic"
+        ],
+        "missed_by_early": [],
+        "not_selected_failures": [],
+        "failed_every_full_attempt": [
+          "tests/test_more.py::FirstTests::test_default",
+          "tests/test_more.py::LastTests::test_basic"
+        ]
+      },
+      "jobs": {
+        "early-1-1": {
+          "result_sha256": "8638ce284b9ce1f80dba282141e482110e9f7d26615cfec2ba4a00530c0aef31",
+          "elapsed_ms": 345,
+          "first_failure_ms": 247
+        },
+        "early-1-2": {
+          "result_sha256": "4b8ecae3b0b40f5956c596ad50ebb406476b5d27d4d07b2eb540a3243c258458",
+          "elapsed_ms": 345,
+          "first_failure_ms": 249
+        },
+        "full-1-1": {
+          "result_sha256": "3f57429feefe16ccf499cfb51f3bcfd0932b76d91d2d969422de4818909eaebb",
+          "elapsed_ms": 1150,
+          "first_failure_ms": 248
+        },
+        "full-1-2": {
+          "result_sha256": "436cf7e2bf5d04d924aad916370045835bb4616b2a761ccf8fa538b4226cb143",
+          "elapsed_ms": 1134,
+          "first_failure_ms": 253
+        }
+      }
+    }
+  ]
+}

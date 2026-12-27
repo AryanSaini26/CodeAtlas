@@ -11,7 +11,7 @@ import re
 import subprocess
 from collections import defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from codeatlas.revision_impact import pin
 
@@ -111,48 +111,80 @@ def _selector(label: str, unchanged: set[str]) -> str | None:
 
 
 def _choose(
-    candidates: dict[str, set[Location]], limit: int
+    candidates: dict[str, set[Location]], limit: int, ranking: Literal["greedy", "individual"]
 ) -> tuple[list[dict[str, Any]], set[Location]]:
-    """A deterministic greedy cover. Repeated hits contribute no extra value."""
+    """Compare marginal gains with independent counts under the same selector cap."""
     taken: set[Location] = set()
     picks: list[dict[str, Any]] = []
-    for _ in range(limit):
-        if not candidates:
-            break
-        node = min(candidates, key=lambda key: (-len(candidates[key] - taken), key))
+    remaining = set(candidates)
+    for _ in range(min(limit, len(remaining))):
+        ignored = taken if ranking == "greedy" else set()
+        node = min(remaining, key=lambda key: (-len(candidates[key] - ignored), key))
         gain = candidates[node] - taken
-        if not gain:
+        if not gain and ranking == "greedy":
             break
+        remaining.remove(node)
         picks.append(dict(nodeid=node, new_hits=[dict(path=p, line=n) for p, n in sorted(gain)]))
         taken.update(gain)
     return picks, taken
 
 
-def plan(repo: Path, base: str, head: str, coverage: Path, limit: int = 5) -> dict[str, Any]:
+def _test_file(path: str) -> bool:
+    return path.endswith(".py") and (
+        Path(path).name.startswith("test_") or path.endswith("_test.py")
+    )
+
+
+def _changed_tests(changes: dict[str, str]) -> list[str]:
+    """Repository-relative pytest files that can still be collected at HEAD."""
+    return [path for path, status in changes.items() if status != "D" and _test_file(path)]
+
+
+def plan(
+    repo: Path,
+    base: str,
+    head: str,
+    coverage: Path | None,
+    limit: int = 5,
+    *,
+    ranking: Literal["greedy", "individual", "changed"] = "greedy",
+) -> dict[str, Any]:
     """Return an advisory first batch with a disjoint accounting of old lines."""
     if _git(repo, "rev-parse", "--show-prefix").strip():
         raise ValueError("Use the repository root for --repo.")
     if not 1 <= limit <= 50:
         raise ValueError("Choose a test limit between 1 and 50.")
     old, new = pin(repo, base), pin(repo, head)
-    contexts = _contexts(coverage, old)
     changes = _changes(repo, old, new)
+    edited = _changed_tests(changes)
+    if ranking == "changed":
+        return dict(
+            schema=1,
+            base=old,
+            head=new,
+            ranking=ranking,
+            changed_tests=edited,
+            picks=[],
+            review=[path for path in changes if path not in edited],
+        )
+    if ranking not in {"greedy", "individual"}:
+        raise ValueError("Choose greedy, individual or changed ranking.")
+    if coverage is None:
+        raise ValueError("Provide --coverage-json or use --ranking changed for edited tests only.")
+    contexts = _contexts(coverage, old)
     tracked = _git(repo, "ls-tree", "-rz", "--name-only", new).decode().split("\0")
     unchanged = set(tracked) - changes.keys() - {""}
     candidates: dict[str, set[Location]] = defaultdict(set)
     before: dict[str, set[int]] = {}
     added: dict[str, int] = {}
-    changed_tests, review = [], []
+    review = []
 
-    for path, status in changes.items():
+    for path in changes:
+        if path in edited:
+            continue
         name = Path(path).name
-        if not path.endswith(".py") or name == "conftest.py":
+        if not path.endswith(".py") or name == "conftest.py" or _test_file(path):
             review.append(path)
-        elif name.startswith("test_") or name.endswith("_test.py"):
-            if status == "D":
-                review.append(path)
-            else:
-                changed_tests.append(path)
         else:
             lines, additions = _lines(repo, old, new, path)
             if not lines and not additions:  # e.g. binary, mode-only or empty file
@@ -166,7 +198,7 @@ def plan(repo: Path, base: str, head: str, coverage: Path, limit: int = 5) -> di
                     if node:
                         candidates[node].add((path, line))
 
-    picks, chosen = _choose(candidates, limit)
+    picks, chosen = _choose(candidates, limit, ranking)
     observed = {loc for hits in candidates.values() for loc in hits}
     deferred = observed - chosen
     files = []
@@ -186,6 +218,7 @@ def plan(repo: Path, base: str, head: str, coverage: Path, limit: int = 5) -> di
         base=old,
         head=new,
         limit=limit,
+        ranking=ranking,
         candidates=len(candidates),
         old_lines=sum(map(len, before.values())),
         observed=len(observed),
@@ -193,19 +226,39 @@ def plan(repo: Path, base: str, head: str, coverage: Path, limit: int = 5) -> di
         added_lines=sum(added.values()),
         picks=picks,
         files=files,
-        changed_tests=changed_tests,
+        changed_tests=edited,
         review=review,
     )
 
 
+def manifest(result: dict[str, Any]) -> dict[str, Any]:
+    """Export only the ordered execution request, never a claim of completion."""
+    return {
+        "schema": "stratum.test-plan.v1",
+        "base": result["base"],
+        "head": result["head"],
+        "changed_tests": result["changed_tests"],
+        "selectors": [pick["nodeid"] for pick in result["picks"]],
+    }
+
+
 def render(result: dict[str, Any]) -> str:
-    lines = [
-        f"Prior line evidence · {result['base'][:12]} → {result['head'][:12]}",
-        f"{result['selected']} of {result['old_lines']} replaced or removed lines in this batch · "
-        f"{result['observed'] - result['selected']} deferred · "
-        f"{result['old_lines'] - result['observed']} without usable observations",
-        f"New-side Python lines without baseline evidence · {result['added_lines']}",
-    ]
+    revisions = f"{result['base'][:12]} → {result['head'][:12]}"
+    changed_only = result.get("ranking") == "changed"
+    if changed_only:
+        lines = [f"Changed tests only · {revisions}"]
+        if not result["changed_tests"]:
+            lines.append("No changed test files. Proceed to the full suite.")
+    else:
+        lines = [
+            f"Prior line evidence · {revisions}",
+            f"{result['selected']} of {result['old_lines']} replaced or removed lines in this batch · "
+            f"{result['observed'] - result['selected']} deferred · "
+            f"{result['old_lines'] - result['observed']} without usable observations",
+            f"New-side Python lines without baseline evidence · {result['added_lines']}",
+        ]
+    for path in result["changed_tests"]:
+        lines.append(f"Run changed tests first · {path!r}")
     for i, pick in enumerate(result["picks"], 1):
         hits = pick["new_hits"]
         lines.append(
@@ -215,13 +268,11 @@ def render(result: dict[str, Any]) -> str:
             lines.append(f"   {hit['path']!r}:{hit['line']}")
         if len(hits) > 5:
             lines.append("   More evidence in --format json.")
-    if not result["picks"]:
+    if not changed_only and not result["picks"]:
         lines.append("No unchanged test selectors matched.")
-    for row in result["files"]:
+    for row in result.get("files", []):
         if not row["in_report"] and row["old_lines"]:
             lines.append(f"Missing from coverage · {row['path']!r}")
-    for path in result["changed_tests"]:
-        lines.append(f"Also run changed tests · {path!r}")
     for path in result["review"]:
         lines.append(f"Review separately · {path!r}")
     lines.append("Run the full suite before merging. Earlier execution does not prove correctness.")
