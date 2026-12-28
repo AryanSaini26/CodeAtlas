@@ -276,3 +276,16 @@ def test_audit_bounds_and_empty_patch(checkout: Path) -> None:
     report = export(checkout, "new", {"price.py": file_data(sha)})
     with pytest.raises(ValueError, match="100,000"):
         audit(checkout, "HEAD^", "HEAD", report)
+
+
+def test_deletion_only_diff_has_no_new_locations_to_measure(checkout: Path) -> None:
+    # Removing a block from a surviving file yields a readable zero-length
+    # head hunk. An omitted source entry should not turn it into a binary diff.
+    (checkout / "price.py").write_text("def price(sale):\n    cost = 4\n    return cost\n")
+    sha = commit(checkout)
+    report = export(checkout, "deletion", {"other.py": file_data(sha)})
+    result = audit(checkout, "HEAD^", "HEAD", report)
+    assert not result["has_gaps"] and not result["files"]
+    assert result["review"] == ["price.py"]
+    assert result["counts"]["added_lines"] == result["counts"]["unreadable_files"] == 0
+    assert invoke(checkout, report, "--fail-on-gap").exit_code == 0
