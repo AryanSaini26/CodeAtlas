@@ -10,6 +10,7 @@ import json
 import re
 import subprocess
 from collections import defaultdict
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Literal
 
@@ -37,7 +38,7 @@ def _changes(repo: Path, base: str, head: str) -> dict[str, str]:
     return dict(zip(parts[1::2], parts[::2], strict=True))
 
 
-def _lines(repo: Path, base: str, head: str, path: str) -> tuple[set[int], int, list[Insertion]]:
+def _hunks(repo: Path, base: str, head: str, path: str) -> Iterator[tuple[int, int, int, int]]:
     patch = _git(
         repo,
         "diff",
@@ -52,11 +53,16 @@ def _lines(repo: Path, base: str, head: str, path: str) -> tuple[set[int], int, 
         "--",
         path,
     )
+    for match in HUNK.finditer(patch):
+        first, length, start, new_count = map(int, match.groups(b"1"))
+        yield first, length, start, new_count
+
+
+def _lines(repo: Path, base: str, head: str, path: str) -> tuple[set[int], int, list[Insertion]]:
     old: set[int] = set()
     added = 0
     insertions: list[Insertion] = []
-    for match in HUNK.finditer(patch):
-        first, length, start, new_count = map(int, match.groups(b"1"))
+    for first, length, start, new_count in _hunks(repo, base, head, path):
         if not length and new_count:
             insertions.append(Insertion(first, start, start + new_count - 1))
         if len(old) + length > 100_000:
@@ -66,7 +72,7 @@ def _lines(repo: Path, base: str, head: str, path: str) -> tuple[set[int], int, 
     return old, added, insertions
 
 
-def _contexts(report: Path, base: str) -> dict[str, dict[str, list[str]]]:
+def _load_report(report: Path) -> dict[str, Any]:
     with report.open("rb") as stream:
         raw = stream.read(MAX_REPORT + 1)
     if len(raw) > MAX_REPORT:
@@ -81,6 +87,11 @@ def _contexts(report: Path, base: str) -> dict[str, dict[str, list[str]]]:
     if not isinstance(meta, dict) or meta.get("show_contexts") is not True:
         raise ValueError("Export coverage json --show-contexts with pytest --cov-context=test.")
 
+    return data
+
+
+def _contexts(report: Path, base: str) -> dict[str, dict[str, list[str]]]:
+    data = _load_report(report)
     # Validate every label, including files outside the patch. A mixed report
     # could otherwise silently assign one commit's line numbers to another.
     result: dict[str, dict[str, list[str]]] = {}

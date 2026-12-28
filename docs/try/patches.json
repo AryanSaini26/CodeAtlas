@@ -1,0 +1,601 @@
+[
+  {
+    "name": "empty",
+    "project": "pytoolz/toolz",
+    "base": "55ce42dc3b6f786ed9d4e38633cc5cfe3622a526",
+    "head": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+    "early": "toolz/tests/test_itertoolz.py::test_interpose_empty",
+    "reference": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "passed": {
+      "early": 1,
+      "full": 51
+    },
+    "files": [
+      {
+        "path": "toolz/itertoolz.py",
+        "added_lines": 6,
+        "status": "compared",
+        "excluded": [],
+        "statements": {
+          "both": [
+            529,
+            530,
+            531,
+            532
+          ],
+          "full_only": [],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "branches": {
+          "both": [],
+          "full_only": [],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "non_statement_lines": 2
+      }
+    ],
+    "counts": {
+      "statements": {
+        "both": 4,
+        "full_only": 0,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "branches": {
+        "both": 0,
+        "full_only": 0,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "added_lines": 6,
+      "excluded_lines": 0,
+      "non_statement_lines": 2,
+      "unreported_lines": 0,
+      "missing_full_files": 0,
+      "missing_early_files": 0,
+      "unreadable_files": 0
+    }
+  },
+  {
+    "name": "length",
+    "project": "pytoolz/toolz",
+    "base": "1fb2b9f1b69ab664a264944f4eafc290acce127d",
+    "head": "5a7e078c941c990dcaca53ac6920e5d5c0b1475f",
+    "early": "toolz/tests/test_itertoolz.py::test_partition_all",
+    "reference": [
+      "toolz/tests/test_itertoolz.py"
+    ],
+    "passed": {
+      "early": 1,
+      "full": 50
+    },
+    "files": [
+      {
+        "path": "toolz/itertoolz.py",
+        "added_lines": 6,
+        "status": "compared",
+        "excluded": [],
+        "statements": {
+          "both": [
+            735,
+            736,
+            737,
+            740
+          ],
+          "full_only": [],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "branches": {
+          "both": [
+            [
+              736,
+              737
+            ],
+            [
+              736,
+              740
+            ]
+          ],
+          "full_only": [],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "non_statement_lines": 2
+      }
+    ],
+    "counts": {
+      "statements": {
+        "both": 4,
+        "full_only": 0,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "branches": {
+        "both": 2,
+        "full_only": 0,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "added_lines": 6,
+      "excluded_lines": 0,
+      "non_statement_lines": 2,
+      "unreported_lines": 0,
+      "missing_full_files": 0,
+      "missing_early_files": 0,
+      "unreadable_files": 0
+    }
+  },
+  {
+    "name": "annotations",
+    "project": "pytoolz/toolz",
+    "base": "80ddcb3e104eda18838a2e7f7a10b9dc4e8086a8",
+    "head": "a1e25cbd2c398b534f0736f5838e416202b0cb28",
+    "early": "toolz/tests/test_functoolz.py::test_compose_annotations",
+    "reference": [
+      "toolz/tests/test_functoolz.py"
+    ],
+    "passed": {
+      "early": 1,
+      "full": 39
+    },
+    "files": [
+      {
+        "path": "toolz/functoolz.py",
+        "added_lines": 94,
+        "status": "compared",
+        "excluded": [],
+        "statements": {
+          "both": [
+            10,
+            476,
+            483,
+            485,
+            486,
+            488,
+            489,
+            578,
+            595,
+            596,
+            597,
+            602,
+            603,
+            604,
+            605,
+            606,
+            607,
+            608,
+            613,
+            616,
+            617,
+            618,
+            620,
+            621,
+            622,
+            623,
+            624,
+            625,
+            626,
+            630,
+            632
+          ],
+          "full_only": [],
+          "early_only": [],
+          "missed": [
+            11,
+            599,
+            600,
+            609,
+            610,
+            611,
+            612,
+            633,
+            634,
+            635,
+            636,
+            639,
+            642,
+            643,
+            644,
+            645,
+            651
+          ],
+          "covered": []
+        },
+        "branches": {
+          "both": [
+            [
+              10,
+              13
+            ],
+            [
+              595,
+              596
+            ],
+            [
+              603,
+              604
+            ],
+            [
+              603,
+              605
+            ],
+            [
+              616,
+              617
+            ],
+            [
+              616,
+              618
+            ],
+            [
+              624,
+              625
+            ],
+            [
+              624,
+              626
+            ],
+            [
+              632,
+              -492
+            ]
+          ],
+          "full_only": [],
+          "early_only": [],
+          "missed": [
+            [
+              10,
+              11
+            ],
+            [
+              595,
+              599
+            ],
+            [
+              610,
+              611
+            ],
+            [
+              610,
+              612
+            ],
+            [
+              632,
+              633
+            ],
+            [
+              636,
+              639
+            ],
+            [
+              636,
+              642
+            ],
+            [
+              642,
+              643
+            ],
+            [
+              642,
+              644
+            ]
+          ],
+          "covered": []
+        },
+        "non_statement_lines": 46
+      }
+    ],
+    "counts": {
+      "statements": {
+        "both": 31,
+        "full_only": 0,
+        "early_only": 0,
+        "missed": 17,
+        "covered": 0
+      },
+      "branches": {
+        "both": 9,
+        "full_only": 0,
+        "early_only": 0,
+        "missed": 9,
+        "covered": 0
+      },
+      "added_lines": 94,
+      "excluded_lines": 0,
+      "non_statement_lines": 46,
+      "unreported_lines": 0,
+      "missing_full_files": 0,
+      "missing_early_files": 0,
+      "unreadable_files": 0
+    }
+  },
+  {
+    "name": "cache",
+    "project": "jmespath/jmespath.py",
+    "base": "1f27c7de9c6c156611c6bf4abc2a02f3ac885b84",
+    "head": "9d91fa0e6d64f3ca7f11c96fbe4cbe55a35202ac",
+    "early": "tests/test_parser.py::TestParser::test_field",
+    "reference": [
+      "tests/test_parser.py",
+      "tests/test_compliance.py"
+    ],
+    "passed": {
+      "early": 1,
+      "full": 962
+    },
+    "files": [
+      {
+        "path": "jmespath/parser.py",
+        "added_lines": 18,
+        "status": "compared",
+        "excluded": [],
+        "statements": {
+          "both": [
+            83,
+            84,
+            85,
+            86,
+            88
+          ],
+          "full_only": [
+            89,
+            90,
+            91,
+            101
+          ],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "branches": {
+          "both": [
+            [
+              88,
+              102
+            ]
+          ],
+          "full_only": [
+            [
+              88,
+              89
+            ]
+          ],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "non_statement_lines": 9
+      }
+    ],
+    "counts": {
+      "statements": {
+        "both": 5,
+        "full_only": 4,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "branches": {
+        "both": 1,
+        "full_only": 1,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "added_lines": 18,
+      "excluded_lines": 0,
+      "non_statement_lines": 9,
+      "unreported_lines": 0,
+      "missing_full_files": 0,
+      "missing_early_files": 0,
+      "unreadable_files": 0
+    }
+  },
+  {
+    "name": "comparison",
+    "project": "jmespath/jmespath.py",
+    "base": "0cb65901fa987684764190d7146a398a7d5c584c",
+    "head": "9eb120d75cab800117c2e6649f27e3a37a9b7748",
+    "early": "tests/test_search.py::TestPythonSpecificCases::test_can_compare_strings",
+    "reference": [
+      "tests/test_search.py",
+      "tests/test_compliance.py"
+    ],
+    "passed": {
+      "early": 1,
+      "full": 910
+    },
+    "files": [
+      {
+        "path": "jmespath/visitor.py",
+        "added_lines": 6,
+        "status": "compared",
+        "excluded": [],
+        "statements": {
+          "both": [
+            15,
+            54
+          ],
+          "full_only": [
+            9,
+            32,
+            34,
+            260
+          ],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "branches": {
+          "both": [
+            [
+              54,
+              56
+            ]
+          ],
+          "full_only": [
+            [
+              9,
+              10
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              32,
+              33
+            ],
+            [
+              32,
+              34
+            ],
+            [
+              34,
+              -15
+            ],
+            [
+              34,
+              35
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              260,
+              263
+            ],
+            [
+              260,
+              264
+            ]
+          ],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "non_statement_lines": 0
+      }
+    ],
+    "counts": {
+      "statements": {
+        "both": 2,
+        "full_only": 4,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "branches": {
+        "both": 1,
+        "full_only": 9,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "added_lines": 6,
+      "excluded_lines": 0,
+      "non_statement_lines": 0,
+      "unreported_lines": 0,
+      "missing_full_files": 0,
+      "missing_early_files": 0,
+      "unreadable_files": 0
+    }
+  },
+  {
+    "name": "wrapping",
+    "project": "jquast/wcwidth",
+    "base": "92f8930f194f2f5016505e766351118a07631f7f",
+    "head": "dfe8a44bed5c95d62be48dfc7a5e057d1b2d842a",
+    "early": "tests/test_textwrap.py::test_wrap_mandatory_breaks",
+    "reference": [
+      "tests/test_textwrap.py"
+    ],
+    "passed": {
+      "early": 22,
+      "full": 415
+    },
+    "files": [
+      {
+        "path": "wcwidth/textwrap.py",
+        "added_lines": 12,
+        "status": "compared",
+        "excluded": [],
+        "statements": {
+          "both": [
+            357
+          ],
+          "full_only": [
+            406,
+            407
+          ],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "branches": {
+          "both": [
+            [
+              357,
+              371
+            ]
+          ],
+          "full_only": [
+            [
+              357,
+              360
+            ],
+            [
+              406,
+              407
+            ],
+            [
+              406,
+              410
+            ]
+          ],
+          "early_only": [],
+          "missed": [],
+          "covered": []
+        },
+        "non_statement_lines": 9
+      }
+    ],
+    "counts": {
+      "statements": {
+        "both": 1,
+        "full_only": 2,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "branches": {
+        "both": 1,
+        "full_only": 3,
+        "early_only": 0,
+        "missed": 0,
+        "covered": 0
+      },
+      "added_lines": 12,
+      "excluded_lines": 0,
+      "non_statement_lines": 9,
+      "unreported_lines": 0,
+      "missing_full_files": 0,
+      "missing_early_files": 0,
+      "unreadable_files": 0
+    }
+  }
+]

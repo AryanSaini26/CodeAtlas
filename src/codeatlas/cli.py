@@ -1870,6 +1870,49 @@ def test_plan(
         click.echo(_json.dumps(result) if fmt == "json" else render(result))
 
 
+@cli.command(name="patch-audit")
+@click.option("--base", required=True, help="Earlier revision for the Git diff")
+@click.option("--head", default="HEAD", show_default=True, help="Revision measured by both reports")
+@click.option("--repo", type=click.Path(path_type=Path, file_okay=False), default=".")
+@click.option(
+    "--full-json",
+    type=click.Path(path_type=Path, dir_okay=False),
+    required=True,
+    help="Reference branch coverage JSON with HEAD contexts",
+)
+@click.option(
+    "--early-json",
+    type=click.Path(path_type=Path, dir_okay=False),
+    help="Optional independent first-batch report on the same HEAD",
+)
+@click.option("--format", "fmt", type=click.Choice(["text", "json", "markdown"]), default="text")
+@click.option(
+    "--fail-on-gap", is_flag=True, help="Exit 1 for missing evidence or gaps in the reference run"
+)
+def patch_audit(
+    base: str,
+    head: str,
+    repo: Path,
+    full_json: Path,
+    early_json: Path | None,
+    fmt: str,
+    fail_on_gap: bool,
+) -> None:
+    """Review changed statements and branch exits in coverage.py reports."""
+    from codeatlas.patch_audit import audit, markdown, render
+
+    try:
+        result = audit(repo, base, head, full_json, early_json)
+    except (OSError, ValueError) as error:
+        raise click.UsageError(str(error)) from error
+    if fmt == "json":
+        click.echo(_json.dumps(result))
+    else:
+        click.echo(markdown(result) if fmt == "markdown" else render(result))
+    if fail_on_gap and result["has_gaps"]:
+        raise click.exceptions.Exit(1)
+
+
 @cli.command(name="pr-analyze")
 @click.option("--base", required=True, help="Base ref (e.g. origin/main)")
 @click.option("--head", default="HEAD", show_default=True, help="Head ref")
