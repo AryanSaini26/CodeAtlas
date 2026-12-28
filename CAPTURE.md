@@ -8,6 +8,8 @@ stratum capture-patch --base HEAD^ --source src/codeatlas \
   --reference tests/test_patch_audit.py --out /tmp/patch-example
 ```
 
+For a first run, append `--check` to this command. It resolves both revisions, checks installed pytest and coverage versions, and verifies both sets of paths against the committed archive before running any tests. It leaves the output directory uncreated. Check the displayed HEAD against the intended commit, then remove `--check` to capture. This check does not collect node IDs, import project dependencies or verify that tests will pass. An uncommitted test file will be absent from HEAD.
+
 For your project replace the source and test paths. Repeat either selection flag for additional paths or pytest node IDs. Use a new output directory. Add `--fail-on-gap` to exit 1 for missing evidence or gaps in the reference selection. Advisory mode prints the same report on success. Standard error and a nonzero status indicate a failed or incomplete capture. Only a completed pair produces `capture.json`. Inspect the logs before retrying into a new directory.
 
 ## In a GitHub Actions step

@@ -1926,7 +1926,11 @@ def patch_audit(
 )
 @click.option("--timeout", type=click.IntRange(1, 86400), default=600, show_default=True)
 @click.option("--fail-on-gap", is_flag=True)
+@click.option(
+    "--check", is_flag=True, help="Check revisions, snapshot and paths without executing tests."
+)
 def capture_patch(
+    check: bool,
     base: str,
     repo: Path,
     source: str,
@@ -1940,7 +1944,16 @@ def capture_patch(
     from codeatlas.capture_patch import capture
 
     try:
-        result = capture(repo, base, source, early, reference, out, timeout)
+        result = capture(repo, base, source, early, reference, out, timeout, check=check)
+        if check:
+            click.echo(
+                f"Checked {result['base']}..{result['head']} · {result['files']} Python files"
+            )
+            click.echo(
+                f"pytest {result['dependencies']['pytest']} · coverage {result['dependencies']['coverage']}"
+            )
+            click.echo("Paths verified. Node IDs and outcomes require execution. No tests ran.")
+            return
         click.echo((out / "summary.md").read_text(encoding="utf8"), nl=False)
     except (OSError, ValueError, tarfile.TarError) as error:
         raise click.UsageError(str(error)) from error

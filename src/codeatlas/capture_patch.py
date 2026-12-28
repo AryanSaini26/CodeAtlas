@@ -82,6 +82,8 @@ def capture(
     reference: tuple[str, ...],
     out: Path,
     timeout: int,
+    *,
+    check: bool = False,
 ) -> dict[str, Any]:
     """Run two selections in fresh trees at HEAD without changing a checkout."""
     try:
@@ -94,7 +96,8 @@ def capture(
         raise ValueError("Run from the Git root.")
     before, head = pin(repo, base), pin(repo, "HEAD")
     out = out.resolve()
-    out.mkdir(parents=True, exist_ok=False)
+    if out.exists():
+        raise ValueError(f"Choose a new evidence directory. Already exists: {out}")
     archive = _git(repo, "archive", "--format=tar", head)
     manifest: dict[str, Any] = dict(
         schema="stratum.capture.v1",
@@ -109,9 +112,6 @@ def capture(
         shards=1,
         runs={},
     )
-    config = out / "coverage.ini"
-    config.write_text(f"[run]\nbranch = True\ncontext = {head}\n", encoding="utf8")
-    manifest["configuration_sha256"] = _fingerprint(config)
     for name, selectors in (("early", early), ("full", reference)):
         with tempfile.TemporaryDirectory() as scratch:
             tmp = Path(scratch)
@@ -123,8 +123,12 @@ def capture(
             src = _file(root, source)
             if not src.is_dir():
                 raise ValueError("Specify a source directory.")
-            for arg in selectors:
-                _file(root, arg)
+            # Validate both selections before executing even the first test.
+            for arg in (*early, *reference):
+                try:
+                    _file(root, arg)
+                except ValueError as exc:
+                    raise ValueError(f"Invalid test path at HEAD: {arg}. {exc}") from exc
             initial = _python_files(root)
             if not initial:
                 raise ValueError("No Python sources.")
@@ -138,6 +142,9 @@ def capture(
                 meta, filename = entry.split("\t", 1)
                 if filename.endswith(".py"):
                     expected[filename] = meta.split()[2]
+            missing = sorted(set(expected) - set(initial))
+            if missing:
+                raise ValueError(f"Python file absent from Git archive: {missing[0]}")
             for file, oid in expected.items():
                 data = (root / file).read_bytes()
                 blob = b"blob " + str(len(data)).encode() + b"\0" + data
@@ -145,6 +152,20 @@ def capture(
                     raise ValueError("Exported Python differs from Git.")
             if set(initial) != set(expected):
                 raise ValueError("Snapshot differs from Git.")
+            if not any(src.rglob("*.py")):
+                raise ValueError(f"No Python files in source directory at HEAD: {source}")
+            if check:
+                return {
+                    "head": head,
+                    "base": before,
+                    "dependencies": packages,
+                    "files": len(expected),
+                }
+            config = out / "coverage.ini"
+            if name == "early":
+                out.mkdir(parents=True, exist_ok=False)
+                config.write_text(f"[run]\nbranch = True\ncontext = {head}\n", encoding="utf8")
+                manifest["configuration_sha256"] = _fingerprint(config)
             (tmp / "stratum_inventory.py").write_text(HOOK, encoding="utf8")
             inventory = out / f"{name}.tests.json"
             report = out / f"{name}.json"

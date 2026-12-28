@@ -117,3 +117,35 @@ def test_gap_returns_a_reviewable_packet(project: Path, tmp_path: Path) -> None:
     assert code == 1, text
     assert (out / "capture.json").is_file()
     assert json.loads((out / "patch.json").read_text())["has_gaps"]
+
+
+def test_check_validates_head_without_collecting_or_writing(
+    project: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from codeatlas import capture_patch
+
+    def forbidden(*args: object, **kwargs: object) -> None:
+        pytest.fail("preflight started a test")
+
+    monkeypatch.setattr(capture_patch, "_command", forbidden)
+    out = tmp_path / "packet"
+    code, message = run(project, out, "tests/test_math.py::test_not_collected", "--check")
+    assert code == 0, message
+    assert "2 Python files" in message and "No tests ran" in message
+    assert not out.exists()
+    (project / "tests/local.py").touch()
+    code, message = run(project, out, "tests/local.py", "--check")
+    assert code == 2 and "tests/local.py" in message
+    assert not out.exists()
+
+
+def test_bad_reference_rejected_before_early_execution(project: Path, tmp_path: Path) -> None:
+    out = tmp_path / "packet"
+    code, message = run(project, out, "tests/test_math.py", "--reference", "missing")
+    assert code == 2 and "missing" in message
+    assert not out.exists()
+
+
+def test_preflight_preserves_existing_output(project: Path, tmp_path: Path) -> None:
+    code, message = run(project, tmp_path, "tests", "--check")
+    assert code == 2 and "new evidence directory" in message
