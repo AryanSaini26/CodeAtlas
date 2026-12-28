@@ -149,3 +149,39 @@ def test_bad_reference_rejected_before_early_execution(project: Path, tmp_path: 
 def test_preflight_preserves_existing_output(project: Path, tmp_path: Path) -> None:
     code, message = run(project, tmp_path, "tests", "--check")
     assert code == 2 and "new evidence directory" in message
+
+
+@pytest.mark.parametrize(
+    ("filename", "content", "expected"),
+    [
+        (".gitattributes", "src/mathdemo.py export-ignore\n", "absent from Git archive"),
+        ("src/readme.txt", "Documentation only\n", "No Python files in source directory"),
+    ],
+)
+def test_preflight_detects_incomplete_source_tree(
+    project: Path, tmp_path: Path, filename: str, content: str, expected: str
+) -> None:
+    if filename.endswith(".txt"):
+        (project / "src/mathdemo.py").unlink()
+    else:
+        (project / "src/kept.py").write_text("value = 42\n")
+    (project / filename).write_text(content)
+    subprocess.run(["git", "add", "-A"], cwd=project, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.org",
+            "commit",
+            "-m",
+            "archive fixture",
+        ],
+        cwd=project,
+        check=True,
+    )
+    out = tmp_path / "packet"
+    code, message = run(project, out, "tests", "--check")
+    assert code == 2 and expected in message, message
+    assert not out.exists()
