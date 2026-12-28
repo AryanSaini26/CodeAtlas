@@ -1913,6 +1913,41 @@ def patch_audit(
         raise click.exceptions.Exit(1)
 
 
+@cli.command(name="capture-patch")
+@click.option("--base", required=True)
+@click.option("--repo", type=click.Path(path_type=Path, exists=True, file_okay=False), default=".")
+@click.option("--source", required=True, help="Tracked Python source directory")
+@click.option("--early", multiple=True, required=True, help="Pytest path or node ID (repeatable)")
+@click.option(
+    "--reference", multiple=True, required=True, help="Broader pytest path or node ID (repeatable)"
+)
+@click.option(
+    "--out", type=click.Path(path_type=Path), required=True, help="New evidence directory"
+)
+@click.option("--timeout", type=click.IntRange(1, 86400), default=600, show_default=True)
+@click.option("--fail-on-gap", is_flag=True)
+def capture_patch(
+    base: str,
+    repo: Path,
+    source: str,
+    early: tuple[str, ...],
+    reference: tuple[str, ...],
+    out: Path,
+    timeout: int,
+    fail_on_gap: bool,
+) -> None:
+    """Execute trusted HEAD tests in two clean snapshots and audit their coverage."""
+    from codeatlas.capture_patch import capture
+
+    try:
+        result = capture(repo, base, source, early, reference, out, timeout)
+        click.echo((out / "summary.md").read_text(encoding="utf8"), nl=False)
+    except (OSError, ValueError, tarfile.TarError) as error:
+        raise click.UsageError(str(error)) from error
+    if result["has_gaps"] and fail_on_gap:
+        raise click.exceptions.Exit(1)
+
+
 @cli.command(name="pr-analyze")
 @click.option("--base", required=True, help="Base ref (e.g. origin/main)")
 @click.option("--head", default="HEAD", show_default=True, help="Head ref")

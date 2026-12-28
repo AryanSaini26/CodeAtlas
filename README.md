@@ -14,6 +14,8 @@ For a separate replay on 680 SWE-bench issues, run `python benchmarks/workspace/
 
 Stratum is the product name. The GitHub repository and original Python package retain the CodeAtlas name for compatibility.
 
+[Capture both test runs and generate a patch coverage summary](CAPTURE.md) with one command on a trusted checkout.
+
 ## Run a Local Example
 
 Try the lightweight investigator with Git and Python 3.11+ with SQLite FTS5. It has no third-party runtime dependencies. The demo creates two temporary Git revisions, ranks the original files, shows the actual patch and cleans up after itself. You can run it outside a repository.
