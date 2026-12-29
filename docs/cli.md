@@ -2,6 +2,14 @@
 
 Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option details.
 
+## Verify a search release
+
+`stratum fingerprint BASE HEAD --out plan.json` searches two Git snapshots under two SQLite BM25 configurations. Supply `--queries terms.txt` for your own workload. `stratum select-probes pool.json --out plan.json` starts from recorded top results from another search engine.
+
+`stratum observe-search plan.json --ref HEAD --scorer weighted --out run.json` executes the selected queries on a fresh local index. For a service, capture its replies and build information separately. `stratum rollout run.json --expect both` exits 2 for incomplete data, a conflicting reply, a different build or a missing build label. The unqualified command prints the analysis without gating.
+
+[Try the recorded example](https://aryansaini.dev/stratum/rollout/?plan=release) · [Collect your own results](https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/rollout#check-two-git-revisions)
+
 ## Check a pytest version cap
 
 `stratum cap-sites pyproject.toml requirements.txt` finds literal pytest caps, xdist constraints and nearby explanations. Confirm each reason with the original change.

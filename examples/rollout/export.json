@@ -1,0 +1,12 @@
+{
+  "format": "stratum.rankings.v1",
+  "commits": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],
+  "depth": 2,
+  "queries": ["q10","q11","q12","q13"],
+  "ranks": [
+    [["A","B"],["B","A"],["C","A"],["C","B"]],
+    [["A","D"],["B","D"],["D","B"],["C","D"]],
+    [["D","C"],["B","C"],["A","C"],["A","D"]],
+    [["A","B"],["A","B"],["A","B"],["A","B"]]
+  ]
+}

@@ -2,6 +2,8 @@
 
 **Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
+**[Did the index or scorer change?](https://aryansaini.dev/stratum/rollout/?plan=release)** Replay a wrong result and an unexpected build. On two Git snapshots, three queries out of 312 separated four SQLite search configurations even with one wrong reply. On 14 intervening commits, 36 of 84 comparisons matched a planned configuration exactly. [Check your build ID and rankings together](examples/rollout/README.md#check-two-git-revisions) or [bring an existing search export](examples/rollout/README.md#use-a-different-search-engine).
+
 **[Which shards kept the old ranking?](https://aryansaini.dev/stratum/rollout/)** Replay a search deployment across 16 shards. Four queries distinguish all 65,536 binary assignments on one frozen SciFact index. [Remove a response](https://aryansaini.dev/stratum/rollout/?plan=full&omit=15) or [calibrate an offline reference and check a local capture](examples/rollout/README.md).
 
 **[Should we upgrade ONNX Runtime?](https://aryansaini.dev/stratum/runtime/)** Compare repeated CPU measurements and check the noise on the same host. In a 16-session study, four of 16 comparisons crossed the 10% slowdown limit even with identical binaries. [Capture your own upgrade or isolate a synthetic FP16 Gemm](examples/runtime/README.md) with output checks, per-worker build evidence and a repeatability gate.

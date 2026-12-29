@@ -150,6 +150,16 @@ function describe({count,index,incomplete,unverified},queries) {
 
 function render() {
   const local = mode === "local", full = mode === "full";
+  const release = data.format === FINGERPRINT;
+  get("route").hidden = !release;
+  get("shard-review").hidden = release;
+  get("release").setAttribute("aria-pressed",String(release));
+  document.querySelector("h1").textContent = release ? "Did the index or scorer change?" : "Which shards kept the old ranking?";
+  for (const block of get("method").children) block.hidden = release !== block.classList.contains("release-guide");
+  if (release) {
+    renderRelease(data, local);
+    return;
+  }
   const {queries,shards} = data.plan || data;
   const observed = data.observed.results;
   let report;
@@ -193,13 +203,19 @@ function publicLink() {
     link.searchParams.set("plan","full");
     if (omit !== null) link.searchParams.set("omit",omit);
     if (mask !== 7) link.searchParams.set("state",mask);
+  } else if (mode === "release") {
+    link.searchParams.set("plan","release");
+    if (get("depth").value !== "3") link.searchParams.set("depth",get("depth").value);
+    if (get("deployed").value !== "3") link.searchParams.set("deployed",get("deployed").value);
+    if (get("fault").value !== "stale") link.searchParams.set("fault",get("fault").value);
   } else if (mode !== "start" && mode !== "local") link.searchParams.set("probe",mode);
   return link;
 }
 
 function replay(step, user = true) {
   mode = step;
-  if (mode === "full") data = simulate(references.full.plan,mask,omit);
+  if (mode === "release") data = releaseRun();
+  else if (mode === "full") data = simulate(references.full.plan,mask,omit);
   else if (mode === "guard" || mode === "203") data = simulate(references.guard.plan,7,mode === "guard" ? 203 : null);
   else {
     data = validate(structuredClone(simulation));
@@ -224,7 +240,14 @@ for (let i=0;i<16;i++) {
 omission.onchange = () => {omit = omission.value ? Number(omission.value) : null; replay("full");};
 get("guided").onclick = () => replay("start");
 get("full").onclick = () => replay("full");
+get("release").onclick = () => replay("release");
+for (const id of ["depth","deployed","fault"]) get(id).onchange = () => replay("release");
 next.onclick = () => {
+  if (mode === "release") {
+    get("fault").value = get("fault").value === "clean" ? "build" : "clean";
+    replay("release");
+    return;
+  }
   if (mode === "full") {
     omit = omit === null ? 15 : null;
     replay("full");
@@ -257,7 +280,7 @@ file.onchange = async () => {
     requireValid(item.size <= 1048576);
     const raw = new TextDecoder("utf-8",{fatal:true}).decode(await item.arrayBuffer());
     const input = JSON.parse(raw);
-    const parsed = input?.format === PLAN ? validatePlan(input) : validate(input);
+    const parsed = input?.format === FINGERPRINT ? validateRelease(input) : input?.format === PLAN ? validatePlan(input) : validate(input);
     const keys = s => (s.match(/"(?:[^"\\]|\\.)*"\s*:/g) || []).length;
     requireValid(keys(raw) === keys(JSON.stringify(parsed)));
     data = parsed;
@@ -271,7 +294,13 @@ file.onchange = async () => {
   } finally { get("open").disabled = false; }
 };
 const params = new URLSearchParams(location.search);
-if (params.get("plan") === "full") {
+if (params.get("plan") === "release") {
+  for (const id of ["depth","deployed","fault"]) {
+    const select = get(id);
+    if ([...select.options].some(item => item.value === params.get(id))) select.value=params.get(id);
+  }
+  replay("release",false);
+} else if (params.get("plan") === "full") {
   const input = params.get("state");
   if (/^\d{1,5}$/.test(input) && Number(input) < 65536) mask = Number(input);
   const q = Number(params.get("omit"));
