@@ -111,3 +111,42 @@ def test_cli_gate_and_missing_target(tmp_path):
     extra.write_text('{"a":1,"a":2}')
     assert "Duplicate JSON field" in run(extra).output
     assert "at most 16" in run(*([RUN1] * 17)).output
+
+
+def test_noise_controls_match_both_workers_and_refuse_reverse_noise(tmp_path):
+    def control(which, label):
+        raw = data()
+        raw["format"] = "stratum.control.v1"
+        raw["old"] = raw["new"] = raw[which]
+        for c in raw["checks"]:
+            c.update(old_ms=[1.0] * 30, new_ms=[1.01] * 30)
+        return raw, tmp_path / label
+
+    def review(*args):
+        return CliRunner().invoke(
+            cli, ["runtime", "--limit", "30", "--strict", "--calibrated", *map(str, args)]
+        )
+
+    a, ap = control("old", "aa.json")
+    b, bp = control("new", "bb.json")
+    ap.write_text(json.dumps(a))
+    bp.write_text(json.dumps(b))
+    assert "missing control" in review(RUN1).output
+    assert "missing control" in review(RUN1, ap).output
+    assert "Include an upgrade" in review(ap, bp).output
+    assert review(bp, RUN1, ap).exit_code == 0
+    a["checks"][0]["new_ms"] = [0.5] * 30
+    ap.write_text(json.dumps(a))
+    result = review(ap, RUN1, bp)
+    assert result.exit_code == 1 and "noisy control" in result.output
+    a["cpu"] = "other machine"
+    ap.write_text(json.dumps(a))
+    assert "does not match" in review(RUN1, ap).output
+    raw = data()
+    raw["format"] = "stratum.control.v1"
+    with pytest.raises(ValidationError):
+        Capture.model_validate(raw)
+    other = data()
+    other["old"]["version"] = "1.25.0"
+    ap.write_text(json.dumps(other))
+    assert "versions must match" in review(RUN1, ap).output

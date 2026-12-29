@@ -44,6 +44,8 @@ def main():
             page.on("request", lambda req: requests.append(req.url))
             page.goto(url)
             page.evaluate("document.fonts.ready")
+            if os.environ.get("STRATUM_SNAP"):
+                page.screenshot(path=f"{os.environ['STRATUM_SNAP']}/{width}.png")
             finding = page.locator("#finding")
             expect(finding).to_have_text("The runs disagree")
             expect(page.locator(".measurement")).to_have_count(4)
@@ -67,7 +69,7 @@ def main():
             expect(page.locator("#select")).to_have_value("3")
             page.locator("#pair").press("Home")
             expect(page.locator("#pairValue")).to_have_text("Pair 1 of 60")
-            page.locator("summary").nth(1).click()
+            page.locator(".inspect summary").nth(1).click()
             expect(page.locator("#evidence")).to_contain_text("Extension SHA-256")
             fits()
             with page.expect_download() as d:
@@ -99,6 +101,25 @@ def main():
             fits()
             page.locator("#reset").click()
             expect(page.locator("#source")).to_contain_text("Recorded example")
+            page.locator("[value=median]").check()
+            limit = page.locator("#limit")
+            limit.press("Home")
+            for _ in range(29):
+                limit.press("ArrowRight")
+            expect(finding).to_have_text("The runs disagree")
+            limit.press("ArrowRight")
+            expect(finding).to_have_text("Within budget")
+            expect(finding).to_be_in_viewport()
+            expect(limit).to_be_focused()
+            limit.press("Home")
+            for _ in range(10):
+                limit.press("ArrowRight")
+            page.locator("#study").click()
+            expect(finding).to_have_text("Retest on an idle machine")
+            expect(page.locator("#reason")).to_contain_text("6 of 16")
+            expect(page.locator("#controlReport")).to_contain_text("4 of 16 upgrade")
+            fits()
+            page.locator("#reset").click()
             assert not errors, errors
             assert not requests, requests
             print(f"Chromium {width}px passed")
