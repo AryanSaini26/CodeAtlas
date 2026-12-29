@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101718">
+<meta name="description" content="Identify pytest checks that change eligibility between revisions on each backend. Explore a real vLLM repair or review your own Stratum report locally.">
+<link rel="canonical" href="https://aryansaini.dev/stratum/coverage/">
+<title>Compare backend tests · Stratum</title>
+<style>
+:root {
+  color-scheme: dark;
+  --base:#101718; --ink:#f3f5ef; --quiet:#b4c3c0; --line:#344542;
+  --mint:#9aebc5; --paper:#f2f4ee; --dark:#152726; --link:#12634f;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  scrollbar-color:#647b76 var(--base);
+  font:100%/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0 auto; background:var(--base); color:var(--ink); max-width:1200px; padding:0 32px; font-variant-numeric:tabular-nums }
+main { max-width:1052px; margin:0 auto }
+header, nav, .brand, .row, .intro, footer, .controls, .summary, #pager { display:flex; align-items:center; justify-content:space-between; gap:20px }
+header { border-bottom:1px solid var(--line); padding:18px 0 }
+nav { gap:26px }
+.brand { gap:10px; font-size:1.36rem; font-weight:650; letter-spacing:-.035em; color:var(--ink) }
+a { color:var(--mint); text-underline-offset:4px }
+header a { text-decoration:none }
+a:hover { color:white; text-decoration:underline }
+h1,h2,p,h3 { margin:0; text-wrap:pretty }
+h1,h2 { line-height:1.13; letter-spacing:-.035em; text-wrap:balance }
+h1 { font-size:2.5rem; margin-bottom:9px }
+h2 { font-size:1.65rem }
+h3 { font-size:1.06rem }
+p { color:var(--quiet); max-width:73ch }
+code,pre { font: .9rem/1.5 var(--mono); overflow-wrap:anywhere }
+pre { white-space:pre-wrap; color:var(--ink); background:#192625; padding:16px; margin:12px 0; border-radius:6px }
+button,select,input,summary { font:inherit; touch-action:manipulation; color:inherit; cursor:pointer }
+button,select { display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius:7px; border:1px solid #647d78; background:#1a2727; min-height:44px; padding:5px 14px; transition:background-color 150ms,border-color 150ms }
+select { padding-right:7px; min-width:0; max-width:100% }
+button { font-weight:600 }
+button:active { transform:translateY(1px) }
+button:hover,select:hover { border-color:var(--mint); background:#233231 }
+button:disabled { cursor:default; opacity:.55 }
+:focus-visible { outline:3px solid #ffbd74; outline-offset:4px }
+article :focus-visible { outline-color:#176957 }
+::selection { color:var(--dark); background:var(--mint) }
+.intro { margin:36px 0 26px; align-items:flex-start }
+.intro p { font-size:1.05rem; max-width:58ch }
+.open { display:grid; justify-items:end; gap:7px; flex:none }
+.open p { font-size:.875rem }
+#open { color:#132824; background:var(--mint); border-color:var(--mint) }
+#open:hover { background:#b9fbdc }
+#error { color:#ffbc9d; padding:0 0 18px }
+.controls { border-block:1px solid var(--line); padding:14px 0; flex-wrap:wrap }
+.controls label,.controls .group { display:flex; gap:12px; align-items:center; min-width:0 }
+.tabs { display:flex; gap:5px; flex-wrap:wrap; min-width:0 }
+.tabs button { white-space:normal; max-width:100%; overflow-wrap:anywhere; background:transparent; border-color:transparent; color:var(--quiet) }
+.tabs button[aria-pressed="true"] { background:#23483d; border-color:var(--mint); color:#c0f7de }
+.tabs button:hover { border-color:var(--mint) }
+#reset { color:var(--mint); background:none }
+#run { margin-top:14px; overflow-wrap:anywhere }
+article { color-scheme:light; margin:24px 0; background:var(--paper); color:var(--dark); border-radius:14px; padding:24px 30px 14px; overflow-wrap:anywhere }
+article p { color:#465854 }
+article button { border:1px solid #819490; color:var(--dark); background:transparent; min-height:40px; font-size:.925rem }
+article button:hover { border-color:#15634f; background:#deece4 }
+.summary { padding-bottom:18px; align-items:flex-start }
+.summary p { margin-top:6px }
+.summary label { flex:none; display:flex; gap:8px; align-items:center; cursor:pointer; min-height:40px }
+input[type=checkbox] { width:19px; height:19px; accent-color:var(--link) }
+table { width:100%; border-collapse:collapse; table-layout:fixed; text-align:left }
+th,td { border-top:1px solid #cad5ce; padding:15px 10px 15px 0; vertical-align:middle }
+th:last-child,td:last-child { padding-right:0 }
+thead th { font-weight:500; color:#415653; padding-block:12px; font-size:.91rem }
+th:first-child { width:42% }
+th:last-child { width:21% }
+tbody th { font-weight:600 }
+td { font-size:.96rem }
+td span { display:inline-flex; align-items:center; gap:6px; line-height:1.4 }
+td svg { flex:none }
+td small, th small { display:block; font-size:.82rem; color:#4e615f; margin-top:4px; font-weight:400 }
+[data-state="eligible"] { color:#0a5f4a }
+[data-state="skipped"] { color:#9a391a }
+[data-state="unknown"] { color:#7a490d }
+td.changed { font-weight:700 }
+tr[data-changed] th { color:#0d463a }
+#list summary { font:inherit; display:flex; align-items:center; gap:10px; min-height:32px; list-style:none }
+#list details[open] summary { color:var(--link) }
+#list summary::before { content:""; width:6px; height:6px; border:solid currentColor; border-width:2px 2px 0 0; flex:none; transform:rotate(45deg); margin:0 4px }
+summary::-webkit-details-marker { display:none }
+#list details[open] summary::before { transform:rotate(135deg) }
+#list code { display:block; margin:9px 0; font-size:.81rem; color:#314945; font-weight:400 }
+#list a { font-size:.86rem; color:var(--link); font-weight:500; margin-right:10px }
+#pager,.count { border-top:1px solid #cad5ce; padding:12px 0 0 }
+.count { font-size:.89rem }
+#pager { margin-top:12px }
+#empty { padding:20px 0 }
+#plan { padding:5px 0 26px }
+#plan h2 { font-size:1.32rem; margin-bottom:6px }
+#plan .row { align-items:flex-start }
+#plan p { margin-top:5px }
+#selectors { margin-top:16px; color:var(--mint) }
+summary { font-weight:600; min-height:38px }
+#contract { margin:20px 0 }
+#contract p { margin:10px 0; overflow-wrap:anywhere }
+#contract pre { font-size:.84rem }
+#method { border-block:1px solid var(--line); padding:17px 0 10px }
+#method summary { color:var(--mint) }
+#method p { margin:7px 0 16px }
+footer { padding:20px 0 38px; font-size:.92rem; flex-wrap:wrap }
+#feedback { color:var(--mint); overflow-wrap:anywhere }
+.enter { animation:emerge 180ms cubic-bezier(.16,1,.3,1) }
+@keyframes emerge { from { opacity:.75; transform:translateY(3px) } }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important } }
+@media(max-width:800px) {
+  body { padding:0 20px }
+  .intro { flex-direction:column; margin:27px 0 20px; gap:18px }
+  .open { display:flex; align-items:center; gap:12px }
+  article { padding:20px 16px 12px }
+  .summary { flex-wrap:wrap; gap:5px }
+  h1 { font-size:2.05rem }
+  .controls { gap:10px }
+  .controls label { flex:1 1 330px; justify-content:space-between }
+  .controls .group { width:100%; justify-content:space-between }
+  #plan .row { align-items:flex-start; flex-direction:column; gap:12px }
+  nav { gap:16px }
+}
+@media(max-width:650px) {
+  body { padding:0 15px }
+  header { padding:14px 0; gap:10px }
+  nav { font-size:.95rem; gap:12px }
+  .brand { font-size:1.2rem; gap:6px }
+  .brand svg { width:24px }
+  .open { flex-wrap:wrap; justify-content:flex-start; gap:8px 13px }
+  .intro p { font-size:1rem }
+  .open p { font-size:.85rem }
+  h1 { font-size:1.88rem }
+  h2 { font-size:1.33rem }
+  .controls label,.controls .group { flex-wrap:wrap; gap:7px }
+  article { margin:16px -3px 20px; padding-inline:14px }
+  .summary { padding-bottom:7px }
+  table,tbody,th,td { display:block; width:100% }
+  thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  tr { display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; padding:10px 0 14px; border-top:1px solid #cad5ce }
+  th:first-child { grid-column:1/-1; width:auto }
+  th,td { border:0; padding:0; min-width:0 }
+  td::before { display:block; content:attr(data-label); font-size:.81rem; font-weight:400; color:#485b56; margin-bottom:3px }
+  td:last-child { grid-column:1/-1; display:flex; align-items:baseline; gap:6px; font-size:.88rem; color:#485b56; flex-wrap:wrap }
+  #list summary { min-height:38px }
+  .count { font-size:.85rem }
+  #pager { gap:10px; flex-wrap:wrap }
+  .tabs button { padding-inline:11px }
+  footer { gap:12px }
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://aryansaini.dev/work/stratum/">
+<svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32"><path fill="#5aa995" d="m1 21 15 8 15-8v3l-15 8-15-8z"/><path fill="#83deb9" d="m1 14 15 8 15-8v4l-15 8-15-8z"/><path fill="#adeecf" d="m1 9 15-8 15 8-15 8z"/></svg>Stratum</a>
+<nav aria-label="Stratum"><a href="#method">How it works</a><a href="https://github.com/AryanSaini26/CodeAtlas">GitHub</a></nav>
+</header>
+<main>
+<section class="intro" aria-labelledby="heading">
+<div><h1 id="heading">Compare backend tests</h1><p>See which pytest cases a change would skip, then check what actually ran on each backend.</p></div>
+<div class="open"><button id="open" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12v4h14v-4M10 12V3m-4 4 4-4"/></svg>Open local report</button><input type="file" accept=".json,application/json" id="file" hidden><p>Files stay in this tab.</p></div>
+</section>
+<p id="error" role="alert" hidden></p>
+<p id="loading">Loading the comparison. Enable JavaScript or <a href="https://aryansaini26.github.io/CodeAtlas/cli/#compare-backend-tests">use the CLI</a>.</p>
+<div id="app" hidden>
+<div class="controls">
+<label id="example">vLLM change
+<select id="step"><option value="repair">#78542 · Repair the skip</option><option value="before">#75470 · Add a test</option></select></label>
+<label id="local" hidden>Compare with <select id="against"></select></label>
+<button id="reset" type="button" hidden>Reset to vLLM</button>
+<div class="group"><span id="backend-label">Backend</span><div class="tabs" role="group" aria-labelledby="backend-label" id="tabs"></div></div>
+</div>
+<p id="run" hidden></p>
+<article aria-labelledby="verdict">
+<div class="summary">
+<div role="status"><h2 id="verdict"></h2><p id="explain"></p></div>
+<label><input type="checkbox" id="only">Changes only</label>
+</div>
+<table aria-labelledby="verdict"><thead><tr><th scope="col">Test</th><th scope="col" id="old"></th><th scope="col" id="new"></th><th scope="col">Run evidence</th></tr></thead><tbody id="list"></tbody></table>
+<p id="empty" hidden>No eligibility changes here. Clear “Changes only” to see all tests.</p>
+<p class="count" id="count"></p>
+<div id="pager" hidden><button id="prev" type="button">Previous</button><span id="pages"></span><button id="next" type="button">Next</button></div>
+</article>
+<section id="plan" aria-labelledby="job">
+<div class="row"><div><h2 id="job"></h2><p id="why"></p></div><button id="save" type="button">Download review</button></div>
+<details id="selectors"><summary>Show test selectors</summary><pre id="names"></pre></details>
+<p id="feedback" role="status"></p>
+</section>
+</div>
+<section id="contract" aria-labelledby="contract-title" hidden>
+<div class="row"><h2 id="contract-title">Cross-file merge review</h2><button type="button" id="back">Reset to vLLM</button></div>
+<p id="contract-count" role="status"></p>
+<div id="findings"></div>
+<p>Compare the annotated return type with the actual values and run the caller’s tests. A custom object may still support unpacking.</p>
+</section>
+<details id="method">
+<summary>How it works and how to compare your own tests</summary>
+<p>The vLLM example compares three source revisions of <code>test_render_multimodal.py</code>. The <a href="https://github.com/vllm-project/vllm/blob/a870fdfe89641d4a27b560c70d9d6d88a19d98d1/tests/entrypoints/e2e/conftest.py#L16-L26">pytest hook</a> reads <code>skip_rust_frontend</code> during setup. In <a href="https://github.com/vllm-project/vllm/pull/75470">#75470</a> a new test inherited the marker. <a href="https://github.com/vllm-project/vllm/pull/78542">#78542</a> moved it back. Open a test name to inspect its source.</p>
+<p>Eligible means this policy found no exclusion. Dynamic conditions, hooks and fixtures can still change what runs. No vLLM code was executed for this example.</p>
+<h3>Use your own Git repository</h3>
+<p>With the full <a href="https://github.com/AryanSaini26/CodeAtlas">Stratum CLI</a> installed, run this from the root of a repository with changed tests. Replace the backend names and marker with your project’s policy.</p>
+<pre>stratum backend-diff --base HEAD~1 --head HEAD \
+  --backend Rust=skip_rust_frontend --backend Python \
+  --format json &gt; comparison.json</pre>
+<p>Open <code>comparison.json</code> above. For a merge, add <code>--peer HEAD^2</code>. To include actual collection, skips, retries or results, <a href="https://aryansaini26.github.io/CodeAtlas/cli/#compare-backend-tests">record a trusted pytest run</a>. Only open reports you trust. Reports include internal paths, revisions and test names. Review them before sharing.</p>
+<h3>Check a merge across different files</h3>
+<p>One branch may return objects where a second branch expects pairs. At a local two-parent merge, use this companion check for Python functions with tuple annotations. It reads both parents and the merge without running code.</p>
+<pre>stratum merge-contracts --base HEAD^1 --peer HEAD^2 \
+  --head HEAD --format json &gt; merge.json</pre>
+<p>Open <code>merge.json</code> above to review each caller and the return annotation it expected. This is a narrow check for direct imports. Keep your type checker and full test suite.</p>
+</details>
+</main>
+<footer><a href="https://aryansaini.dev/work/stratum/">Stratum case study</a><a href="https://aryansaini.dev/demo/stratum/">Explore a dependency</a></footer>
+<script type="application/json" id="snapshots">
+{
+  "path": "tests/entrypoints/e2e/scale_out/render/test_render_multimodal.py",
+  "snapshots": {
+    "9d233f178fb84c3ae668a9f3b350ceb920d5a3e3": {
+      "source": "688b1835db3fb1dea796355f27e693483831bf85",
+      "nodes": {
+        "test_chat_completion_render_with_base64_image_url": [
+          45
+        ],
+        "test_chat_completion_render_rejects_local_file_when_disabled": [
+          111,
+          "skip_rust_frontend"
+        ],
+        "test_tokenize_matches_render_for_multimodal_input": [
+          141
+        ]
+      }
+    },
+    "a870fdfe89641d4a27b560c70d9d6d88a19d98d1": {
+      "source": "033e7597c9c9a329bd348187463e0d25845aa5ff",
+      "nodes": {
+        "test_chat_completion_render_with_base64_image_url": [
+          47
+        ],
+        "test_chat_completion_render_allowed_media_domains_ignore_case": [
+          113,
+          "skip_rust_frontend"
+        ],
+        "test_chat_completion_render_rejects_local_file_when_disabled": [
+          145
+        ],
+        "test_tokenize_matches_render_for_multimodal_input": [
+          175
+        ]
+      }
+    },
+    "9e755498934071aca9a85bec6e66616e000c5186": {
+      "source": "6120fcd82e835ccb30720528cdefe3a808742b2d",
+      "nodes": {
+        "test_chat_completion_render_with_base64_image_url": [
+          47
+        ],
+        "test_chat_completion_render_allowed_media_domains_ignore_case": [
+          110
+        ],
+        "test_chat_completion_render_rejects_local_file_when_disabled": [
+          145,
+          "skip_rust_frontend"
+        ],
+        "test_tokenize_matches_render_for_multimodal_input": [
+          175
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const sample = JSON.parse($("snapshots").textContent);
+const texts = {
+  test_chat_completion_render_allowed_media_domains_ignore_case:"Case-insensitive domains",
+  test_chat_completion_render_rejects_local_file_when_disabled:"Local file rejection",
+  test_chat_completion_render_with_base64_image_url:"Base64 images",
+  test_tokenize_matches_render_for_multimodal_input:"Multimodal tokenization"
+};
+const marks = {eligible:"Eligible",skipped:"Skip",absent:"Absent",unknown:"Unknown"};
+const paths = {eligible:"M3.5 9.5l3.3 3.2L14.5 5",skipped:"M5 5l8 8M13 5l-8 8",absent:"M4 9h10",unknown:"M6 6a3 3 0 1 1 4 3l-1 1v1M9 14h.1"};
+const make = (tag,text) => { const el=document.createElement(tag); el.textContent=text; return el; };
+const noun = n => n===1?"test":"tests";
+const dataKeys = Object.keys(sample.snapshots);
+const pageSize=40;
+let report, local=false, backend, offset=0;
+
+function example() {
+  const i=$("step").value==="repair"?1:0;
+  const refs={base:dataKeys[i],head:dataKeys[i+1]};
+  const before=sample.snapshots[refs.base], after=sample.snapshots[refs.head];
+  const data={schema:"stratum.backend-diff.v1",refs,backends:{Rust:["skip_rust_frontend"],Python:[]},
+    environment:null,runs:{},rows:[],jobs:[],sources:{base:{[sample.path]:before.source},head:{[sample.path]:after.source}}};
+  for(const name of Object.keys(data.backends)) {
+    const selectors=[];
+    for(const test of Object.keys(texts)) {
+      const row={node:sample.path+"::"+test,backend:name,states:{},markers:{},lines:{},result:"missing",history:[]};
+      for(const key of ["base","head"]) {
+        const value=sample.snapshots[refs[key]].nodes[test];
+        row.lines[key]=value?.[0]??null;
+        row.markers[key]=value?.slice(1)??[];
+        row.states[key]=!value?"absent":row.markers[key].some(m=>data.backends[name].includes(m))?"skipped":"eligible";
+      }
+      const {base,head}=row.states;
+      const change=base===head?"unchanged":base==="absent"?(head==="skipped"?"added skipped":"added"):head==="eligible"?"enabled":"excluded";
+      row.changes={base:change};
+      row.action=change==="unchanged"?"none":"collect";
+      data.rows.push(row);
+      if(row.action==="collect") selectors.push(row.node);
+    }
+    if(selectors.length) data.jobs.push({backend:name,stage:"collect",selectors});
+  }
+  return data;
+}
+
+function validate(data) {
+  const ok=value=>{ if(!value) throw new Error("Invalid comparison"); };
+  const label=s=>typeof s==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9_.+-]{0,99}$/.test(s);
+  const obj=v=>v && typeof v==="object" && !Array.isArray(v);
+  ok(data?.schema==="stratum.backend-diff.v1" && obj(data.refs) && obj(data.backends) && obj(data.runs));
+  const parents=Object.keys(data.refs);
+  ok(parents.includes("base") && parents.includes("head") && parents.every(k=>["base","head","peer"].includes(k)&&typeof data.refs[k]==="string"&&/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(data.refs[k])));
+  const keys=Object.keys(data.backends);
+  ok(keys.length>0 && keys.length<=16 && keys.every(k=>label(k)&&Array.isArray(data.backends[k])));
+  ok(data.environment===null || label(data.environment));
+  for (const [name,run] of Object.entries(data.runs)) {
+    ok(keys.includes(name)&&label(run.run)&&typeof run.interrupted==="boolean"&&Array.isArray(run.missing)&&run.missing.length<1000&&run.missing.every(Number.isInteger));
+  }
+  ok(Array.isArray(data.rows) && data.rows.length>0 && data.rows.length<=10000);
+  const nodes=new Set(), actual=new Set();
+  for(const row of data.rows) {
+    ok(keys.includes(row.backend)&&typeof row.node==="string"&&row.node.length<=2000&&row.node.includes("::")&&!/[\x00-\x1f\x7f]/.test(row.node));
+    const key=row.backend+"\n"+row.node;
+    ok(!nodes.has(key)); nodes.add(key); actual.add(row.backend);
+    ok(parents.every(k=>Object.hasOwn(marks,row.states[k]) && typeof row.states[k]==="string" && (row.lines[k]===null||Number.isSafeInteger(row.lines[k])) && Array.isArray(row.markers[k])&&row.markers[k].every(m=>typeof m==="string"&&m.length<100)));
+    ok(["missing","collected","passed","skipped","failed","retry","partial","xfail","xpass"].includes(row.result));
+    ok(["collect","run","observed","none","review removal","review rule","review run","review skip"].includes(row.action));
+    ok(Array.isArray(row.history)&&row.history.length<=100&&row.history.every(s=>typeof s==="string"&&s.length<20));
+  }
+  ok(actual.size===keys.length);
+  return data;
+}
+
+function use(data,isLocal) {
+  report=data; local=isLocal; offset=0;
+  $("contract").hidden=true; $("findings").replaceChildren(); $("contract-count").textContent=""; $("app").hidden=false;
+  $("reset").hidden=$("local").hidden=!local;
+  $("example").hidden=local; $("error").hidden=true;
+  $("only").checked=false; $("selectors").open=false;
+  $("against").replaceChildren(...Object.keys(data.refs).filter(k=>k!=="head")
+    .map(k=>new Option((k==="base"?"Base ":"Peer ")+data.refs[k].slice(0,8),k)));
+  const names=Object.keys(data.backends);
+  backend=names[0];
+  $("tabs").replaceChildren(...names.map(name=>{
+    const el=make("button",name);
+    el.type="button";
+    el.onclick=()=>{ backend=name; offset=0; render(); };
+    return el;
+  }));
+  render();
+}
+
+function stateCell(row,key,label,changed) {
+  const value=row.states[key], td=document.createElement("td"), span=make("span",marks[value]);
+  span.dataset.state=value; td.dataset.label=label;
+  const ns="http://www.w3.org/2000/svg", icon=document.createElementNS(ns,"svg");
+  const path=document.createElementNS(ns,"path");
+  icon.setAttribute("viewBox","0 0 18 18");icon.setAttribute("width",18);icon.setAttribute("height",18);
+  icon.setAttribute("aria-hidden","true");
+  path.setAttribute("d",paths[value]);path.setAttribute("stroke","currentColor");path.setAttribute("stroke-width","2");path.setAttribute("stroke-linecap","round");path.setAttribute("fill","none");
+  icon.append(path);span.prepend(icon);td.append(span);
+  if(changed) td.className="changed";
+  return td;
+}
+
+function testRow(row,parent) {
+  const tr=document.createElement("tr"), th=document.createElement("th");
+  th.scope="row";
+  const title=row.node.split("::").slice(1).join("::");
+  const changed=row.states[parent]!==row.states.head;
+  if(changed) tr.dataset.changed="true";
+  const detail=document.createElement("details");
+  detail.append(make("summary",local?title:texts[title]),make("code",row.node));
+  for(const k of [parent,"head"]) {
+    if(!row.lines[k]) continue;
+    const part=make(local?"small":"a",k+" L"+row.lines[k]);
+    if(!local) part.href="https://github.com/vllm-project/vllm/blob/"+report.refs[k]+"/"+sample.path+"#L"+row.lines[k];
+    detail.append(part);
+    if(row.markers[k].length) detail.append(make("code",k+" · "+row.markers[k].join(", ")));
+  }
+  th.append(detail);
+  const result=make("td",row.result==="missing"?"No result":row.result);
+  result.dataset.label="Run evidence";
+  if(row.history.length>1 || row.result==="partial") result.append(make("small",row.history.join(" → ")));
+  tr.append(th,stateCell(row,parent,$("old").textContent,false),stateCell(row,"head",$("new").textContent,changed),result);
+  return tr;
+}
+
+function render() {
+  const parent=$("against").value;
+  const rows=report.rows.filter(r=>r.backend===backend);
+  const changed=rows.filter(r=>r.states[parent]!==r.states.head);
+  const display=$("only").checked?changed:rows;
+  const source=report.refs[parent].slice(0,8), target=report.refs.head.slice(0,8);
+  const run=Object.hasOwn(report.runs,backend)?report.runs[backend]:null;
+  const repair=$("step").value==="repair";
+  $("run").hidden=!local;
+  $("run").textContent=run?"Local report · "+backend+" · "+run.run+" · "+report.environment+
+    (run.missing.length?" · Missing shards "+run.missing.join(", "):"")+(run.interrupted?" · Interrupted":"")
+    :"Local report · No run attached for "+backend;
+  for(const btn of $("tabs").children) btn.setAttribute("aria-pressed",String(btn.textContent===backend));
+  $("old").textContent=local?(parent==="base"?"Base ":"Peer ")+source:repair?"#75470":"#73018";
+  $("new").textContent=local?"Head "+target:repair?"#78542":"#75470";
+  if (local) {
+    $("verdict").textContent=changed.length===0?"No change in eligibility":changed.length+" "+noun(changed.length)+(changed.length===1?" changes":" change")+" eligibility";
+    const unknown=rows.filter(r=>r.states.head==="unknown").length;
+    $("explain").textContent=backend+" · "+source+" to "+target+". "+(unknown?unknown+" unresolved at the candidate revision. ":"")+"Check the run evidence separately.";
+  } else {
+    $("verdict").textContent=backend==="Rust"?(repair?"The skip moves back to the file test":"The new test inherits the file skip"):(repair?"All four tests stay eligible":"The new domain test is eligible");
+    $("explain").textContent=backend==="Rust"?(repair?"One skip in each revision, but Rust can now check domain names.":"The marker now excludes the domain check. Rust can run the file test instead."):"The Rust exclusion has no effect on the Python frontend.";
+  }
+  $("list").replaceChildren(...display.slice(offset,offset+pageSize).map(r=>testRow(r,parent)));
+  $("empty").hidden=display.length!==0;
+  $("pager").hidden=display.length<=pageSize;
+  $("prev").disabled=!offset;
+  $("next").disabled=offset+pageSize>=display.length;
+  $("pages").textContent=(offset+1)+"–"+Math.min(offset+pageSize,display.length)+" of "+display.length;
+  $("count").textContent=display.length+" of "+rows.length+" shown · "+changed.length+" changed · Eligibility comes from source. Only a run confirms execution.";
+  const actions=rows.filter(r=>r.action!=="none"&&r.action!=="observed");
+  const jobs=actions.filter(r=>r.action==="collect"||r.action==="run");
+  const reviews=actions.length-jobs.length;
+  const toCollect=jobs.filter(r=>r.action==="collect").length;
+  $("job").textContent=toCollect?"Collect "+toCollect+" "+noun(toCollect)+" on "+backend:jobs.length?"Run "+jobs.length+" "+noun(jobs.length)+" on "+backend:reviews?"Review "+reviews+" "+noun(reviews):"No extra job suggested";
+  $("why").textContent=(toCollect?"Confirm the selectors in a trusted checkout. Collection alone cannot show a runtime skip. ":jobs.length?"Collection found these tests. Check their actual outcomes. ":"")+
+    (reviews&&jobs.length?reviews+" more to review. ":"")+(jobs.length>toCollect&&toCollect?(jobs.length-toCollect)+" ready to run. ":"")+
+    (report.refs.peer?"This plan covers both parents. ":"")+"Keep required CI in place.";
+  $("selectors").hidden=!actions.length;
+  $("names").textContent=actions.map(r=>r.action+" · "+r.node).join("\n");
+  $("feedback").textContent="";
+  const list=$("list");
+  list.classList.remove("enter"); void list.offsetHeight; list.classList.add("enter");
+}
+
+function contracts(data) {
+  const refs=["base","peer","head"];
+  const short=s=>typeof s==="string"&&s.length<=5000;
+  const parent=k=>k==="base"||k==="peer";
+  const line=n=>Number.isSafeInteger(n)&&n>0;
+  if(!Array.isArray(data.warnings)||data.warnings.length>10000||
+     !refs.every(k=>short(data.refs[k])&&/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(data.refs[k])))
+    throw new Error("Bad merge");
+  const findings=document.createDocumentFragment();
+  for(const w of data.warnings) {
+    if(![w.api,w.before,w.after,w.caller,w.producer].every(short)||
+       ![w.width,w.line,w.definition].every(line)||!parent(w.consumer_parent)||
+       !parent(w.producer_parent)||w.consumer_parent===w.producer_parent) throw new Error("Bad warning");
+    const note=make("pre",w.api+" · "+w.before+" → "+w.after+"\n"+
+      w.caller+":"+w.line+" ("+w.consumer_parent+") unpacks "+w.width+" fields.\n"+
+      w.producer+":"+w.definition+" ("+w.producer_parent+") changed the return annotation.");
+    findings.append(note);
+  }
+  use(example(),false);
+  $("contract-count").textContent="Head "+data.refs.head.slice(0,8)+" · "+data.warnings.length+
+      (data.warnings.length===1?" possible conflict":" possible conflicts")+" in the selected files.";
+  $("findings").replaceChildren(findings);
+  $("app").hidden=true; $("contract").hidden=false;
+}
+$("back").onclick=()=>{ $("step").value="repair";use(example(),false);$("step").focus(); };
+$("open").onclick=()=>$("file").click();
+$("file").onchange=async event=>{
+  const input=event.target, file=input.files[0];
+  if(!file) return;
+  input.value=""; $("open").disabled=true;
+  $("error").hidden=true; $("app").setAttribute("aria-busy","true");
+  try {
+    if(file.size>16*1024*1024) throw new Error("Report too large");
+    const data=JSON.parse(await file.text());
+    if(data?.schema==="stratum.merge-contracts.v1") contracts(data);
+    else use(validate(data),true);
+  } catch {
+    $("error").textContent="Couldn’t open this file. Choose a backend-diff or merge-contracts JSON report under 16 MiB. The previous comparison is still visible.";
+    $("error").hidden=false;
+  } finally { $("app").removeAttribute("aria-busy"); $("open").disabled=false; }
+};
+$("reset").onclick=()=>{ $("step").value="repair"; use(example(),false); $("step").focus(); };
+$("step").onchange=()=>{ report=example();offset=0;render(); };
+$("against").onchange=$("only").onchange=()=>{offset=0;render();};
+function turn(amount) {
+  offset+=amount;
+  render();
+  $("verdict").tabIndex=-1;
+  $("verdict").focus();
+}
+$("prev").onclick=()=>turn(-pageSize);
+$("next").onclick=()=>turn(pageSize);
+$("save").onclick=()=>{
+  const parent=$("against").value;
+  const notes=["Stratum backend test review",local?"User-supplied report":"vLLM source replay · no execution",
+    "Backend "+backend,"Compared "+parent+" "+report.refs[parent],"Head "+report.refs.head,
+    "Environment "+(report.environment??"not supplied"),$("run").hidden?"":$("run").textContent,
+    "The plan considers all supplied parents. Keep required CI.",""];
+  for(const r of report.rows.filter(r=>r.backend===backend)) {
+    notes.push(r.node,"  "+Object.entries(r.states).filter(([k])=>["base","peer","head"].includes(k)).map(([k,v])=>k+" "+v).join(" · "),
+      "  Evidence "+r.result+(r.history.length?" ("+r.history.join(", ")+")":"")+" · Next "+r.action,"");
+  }
+  const url=URL.createObjectURL(new Blob([notes.join("\n")],{type:"text/plain;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="stratum-review-"+report.refs.head.slice(0,8)+".txt";
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("feedback").textContent="Prepared the full "+backend+" review. Check test names and paths before sharing.";
+};
+$("method").addEventListener("toggle",()=>{if($("method").open&&location.hash==="#method") $("method").scrollIntoView();});
+document.querySelector('a[href="#method"]').onclick=()=>{ $("method").open=true; };
+if(location.hash==="#method") $("method").open=true;
+use(example(),false);
+$("loading").hidden=true;$("app").hidden=false;
+</script>
+</body>
+</html>

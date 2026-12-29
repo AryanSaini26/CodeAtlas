@@ -1992,6 +1992,88 @@ def downstream(
         click.echo("\n\n".join(render(result, fmt == "markdown") for result in reports))
 
 
+@cli.command(name="merge-contracts")
+@click.option("--base", required=True, help="First parent")
+@click.option("--peer", required=True, help="Second parent")
+@click.option("--head", default="HEAD", show_default=True, help="Proposed merge commit")
+@click.option(
+    "--file",
+    "files",
+    multiple=True,
+    help="Select a Python file. Repeat for consumers and providers. Defaults to changed Python files.",
+)
+@click.option("--repo", "repo_path", type=click.Path(path_type=Path, file_okay=False), default=".")
+@click.option("--format", "fmt", type=click.Choice(["text", "json"]), default="text")
+def merge_contracts(
+    base: str, peer: str, head: str, files: tuple[str, ...], repo_path: Path, fmt: str
+) -> None:
+    """Find a new caller unpacking a tuple API changed by the other parent."""
+    from codeatlas.merge_contracts import inspect_merge, render
+
+    try:
+        report = inspect_merge(repo_path, base, peer, head, files)
+    except (OSError, ValueError) as error:
+        raise click.ClickException(str(error)[:1000]) from error
+    click.echo(_json.dumps(report) if fmt == "json" else render(report))
+
+
+@cli.command(name="backend-diff")
+@click.option("--base", required=True, help="First comparison parent")
+@click.option("--peer", help="Optional second parent of a proposed merge")
+@click.option("--head", default="HEAD", show_default=True, help="Candidate or merge commit")
+@click.option(
+    "--backend",
+    "backends",
+    multiple=True,
+    required=True,
+    help="NAME or NAME=SKIP_MARK[,MARK]. Repeat for each target.",
+)
+@click.option(
+    "--file",
+    "files",
+    multiple=True,
+    help="Explicit test module relative to the root. Defaults to changed pytest files.",
+)
+@click.option("--environment", help="Immutable environment ID, required with --log")
+@click.option(
+    "--log",
+    "logs",
+    multiple=True,
+    type=click.Path(path_type=Path, dir_okay=False),
+    help="pytest backend_probe JSON, one per shard",
+)
+@click.option("--repo", "repo_path", type=click.Path(path_type=Path, file_okay=False), default=".")
+@click.option("--format", "fmt", type=click.Choice(["text", "json"]), default="text")
+def backend_diff(
+    base: str,
+    peer: str | None,
+    head: str,
+    backends: tuple[str, ...],
+    files: tuple[str, ...],
+    environment: str | None,
+    logs: tuple[Path, ...],
+    repo_path: Path,
+    fmt: str,
+) -> None:
+    """Find pytest tests that change eligibility on each backend. Never runs them."""
+    from codeatlas.backend_diff import compare, render
+
+    try:
+        report = compare(
+            repo_path,
+            base,
+            head,
+            backends,
+            peer=peer,
+            files=files,
+            logs=logs,
+            environment=environment,
+        )
+    except (OSError, ValueError) as error:
+        raise click.ClickException(str(error)[:1000]) from error
+    click.echo(_json.dumps(report) if fmt == "json" else render(report))
+
+
 @cli.command(name="test-plan")
 @click.option(
     "--base", required=True, help="Earlier commit matching the coverage label when supplied"
