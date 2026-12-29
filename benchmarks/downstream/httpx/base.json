@@ -1,0 +1,436 @@
+{
+  "runs": [
+    {
+      "attempt": 1,
+      "consumer": "starlette-0.36.3",
+      "wheel": "13d429aa93a61dc40bf503e8c801db1f1bca3dc706b10ef2434a36123568f044",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 696,
+      "checks": [
+        {
+          "name": "client-headers",
+          "ms": 2,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 429
+            }
+          ]
+        },
+        {
+          "name": "strict-warnings",
+          "ms": 1,
+          "state": "fail",
+          "signature": "DeprecationWarning-b624102121f6",
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 429
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "consumer": "starlette-0.37.2",
+      "wheel": "6fe59f29268538e5d0d182f2791a479a0c64638e6935d1c6989e63fb2699c6ee",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 599,
+      "checks": [
+        {
+          "name": "client-headers",
+          "ms": 4,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 455
+            }
+          ]
+        },
+        {
+          "name": "strict-warnings",
+          "ms": 1,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 455
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "consumer": "openai-1.55.2",
+      "wheel": "3027c7fa4a33ed759f4a3d076093fcfa1c55658660c889bec33f651e2dc77922",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 1182,
+      "checks": [
+        {
+          "name": "default-client",
+          "ms": 12,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "openai._base_client",
+              "line": 755
+            }
+          ]
+        },
+        {
+          "name": "async-client",
+          "ms": 101,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.AsyncClient.__init__",
+              "caller": "openai._base_client",
+              "line": 1335
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "consumer": "openai-1.55.3",
+      "wheel": "2a235d0e1e312cd982f561b18c27692e253852f4e5fb6ccf08cb13540a9bdaa1",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 1152,
+      "checks": [
+        {
+          "name": "default-client",
+          "ms": 11,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "openai._base_client",
+              "line": 755
+            }
+          ]
+        },
+        {
+          "name": "async-client",
+          "ms": 44,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.AsyncClient.__init__",
+              "caller": "openai._base_client",
+              "line": 1337
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "consumer": "starlette-0.36.3",
+      "wheel": "13d429aa93a61dc40bf503e8c801db1f1bca3dc706b10ef2434a36123568f044",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 576,
+      "checks": [
+        {
+          "name": "client-headers",
+          "ms": 1,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 429
+            }
+          ]
+        },
+        {
+          "name": "strict-warnings",
+          "ms": 1,
+          "state": "fail",
+          "signature": "DeprecationWarning-b624102121f6",
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 429
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "consumer": "starlette-0.37.2",
+      "wheel": "6fe59f29268538e5d0d182f2791a479a0c64638e6935d1c6989e63fb2699c6ee",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 527,
+      "checks": [
+        {
+          "name": "client-headers",
+          "ms": 1,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 455
+            }
+          ]
+        },
+        {
+          "name": "strict-warnings",
+          "ms": 1,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 455
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "consumer": "openai-1.55.2",
+      "wheel": "3027c7fa4a33ed759f4a3d076093fcfa1c55658660c889bec33f651e2dc77922",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 1206,
+      "checks": [
+        {
+          "name": "default-client",
+          "ms": 11,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "openai._base_client",
+              "line": 755
+            }
+          ]
+        },
+        {
+          "name": "async-client",
+          "ms": 36,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.AsyncClient.__init__",
+              "caller": "openai._base_client",
+              "line": 1335
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "consumer": "openai-1.55.3",
+      "wheel": "2a235d0e1e312cd982f561b18c27692e253852f4e5fb6ccf08cb13540a9bdaa1",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 1161,
+      "checks": [
+        {
+          "name": "default-client",
+          "ms": 12,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "openai._base_client",
+              "line": 755
+            }
+          ]
+        },
+        {
+          "name": "async-client",
+          "ms": 34,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.AsyncClient.__init__",
+              "caller": "openai._base_client",
+              "line": 1337
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "consumer": "starlette-0.36.3",
+      "wheel": "13d429aa93a61dc40bf503e8c801db1f1bca3dc706b10ef2434a36123568f044",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 486,
+      "checks": [
+        {
+          "name": "client-headers",
+          "ms": 2,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 429
+            }
+          ]
+        },
+        {
+          "name": "strict-warnings",
+          "ms": 1,
+          "state": "fail",
+          "signature": "DeprecationWarning-b624102121f6",
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 429
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "consumer": "starlette-0.37.2",
+      "wheel": "6fe59f29268538e5d0d182f2791a479a0c64638e6935d1c6989e63fb2699c6ee",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 537,
+      "checks": [
+        {
+          "name": "client-headers",
+          "ms": 2,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 455
+            }
+          ]
+        },
+        {
+          "name": "strict-warnings",
+          "ms": 1,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "starlette.testclient",
+              "line": 455
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "consumer": "openai-1.55.2",
+      "wheel": "3027c7fa4a33ed759f4a3d076093fcfa1c55658660c889bec33f651e2dc77922",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 1183,
+      "checks": [
+        {
+          "name": "default-client",
+          "ms": 14,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "openai._base_client",
+              "line": 755
+            }
+          ]
+        },
+        {
+          "name": "async-client",
+          "ms": 48,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.AsyncClient.__init__",
+              "caller": "openai._base_client",
+              "line": 1335
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "consumer": "openai-1.55.3",
+      "wheel": "2a235d0e1e312cd982f561b18c27692e253852f4e5fb6ccf08cb13540a9bdaa1",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+      "startup_ms": 1266,
+      "checks": [
+        {
+          "name": "default-client",
+          "ms": 16,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.Client.__init__",
+              "caller": "openai._base_client",
+              "line": 755
+            }
+          ]
+        },
+        {
+          "name": "async-client",
+          "ms": 45,
+          "state": "pass",
+          "signature": null,
+          "calls": [
+            {
+              "symbol": "httpx._client.AsyncClient.__init__",
+              "caller": "openai._base_client",
+              "line": 1337
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

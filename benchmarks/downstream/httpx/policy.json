@@ -1,0 +1,56 @@
+{
+  "schema": "stratum.downstream.v1",
+  "package": "httpx",
+  "base": "7bb2708e112d8fdd7829cd4243970f0c223274051cb35ee80c03301ee29a3df0",
+  "head": "dc0b419a0cfeb6e8b34e85167c0da2671206f5095f1baa9663d23bcfd6b535fc",
+  "symbols": [
+    "httpx._client.Client.__init__",
+    "httpx._client.AsyncClient.__init__"
+  ],
+  "consumers": {
+    "starlette-0.36.3": {
+      "package": "starlette",
+      "version": "0.36.3",
+      "wheel": "13d429aa93a61dc40bf503e8c801db1f1bca3dc706b10ef2434a36123568f044",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "priority": 4,
+      "tests": [
+        "client-headers",
+        "strict-warnings"
+      ]
+    },
+    "starlette-0.37.2": {
+      "package": "starlette",
+      "version": "0.37.2",
+      "wheel": "6fe59f29268538e5d0d182f2791a479a0c64638e6935d1c6989e63fb2699c6ee",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "priority": 3,
+      "tests": [
+        "client-headers",
+        "strict-warnings"
+      ]
+    },
+    "openai-1.55.2": {
+      "package": "openai",
+      "version": "1.55.2",
+      "wheel": "3027c7fa4a33ed759f4a3d076093fcfa1c55658660c889bec33f651e2dc77922",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "priority": 2,
+      "tests": [
+        "default-client",
+        "async-client"
+      ]
+    },
+    "openai-1.55.3": {
+      "package": "openai",
+      "version": "1.55.3",
+      "wheel": "2a235d0e1e312cd982f561b18c27692e253852f4e5fb6ccf08cb13540a9bdaa1",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "priority": 1,
+      "tests": [
+        "default-client",
+        "async-client"
+      ]
+    }
+  }
+}
