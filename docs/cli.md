@@ -2,6 +2,12 @@
 
 Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option details.
 
+## Downstream test order
+
+`stratum downstream policy.json base.json --budget-ms 300000 --format markdown` ranks checks across approved Python packages. Add `--candidate head.json` to score the order against recorded outcomes or `--strategy all` to compare five strategies. Use `--also-base` and repeat `--candidate` for separate captures.
+
+[Try the budget replay](https://aryansaini26.github.io/CodeAtlas/downstream/) · [Set up the pytest recorder](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/downstream)
+
 ## Setup
 
 | Command | Purpose |

@@ -1,0 +1,1369 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "system": "Linux",
+    "dependencies": {
+      "MarkupSafe": "3.0.4",
+      "shellingham": "1.5.4",
+      "rich": "15.0.0",
+      "typing_extensions": "4.16.0"
+    },
+    "script_sha256": "6a6b7f4d1710c191e3f5bad689d670fd7a11390c2d4aee72437a6dcb90058eff"
+  },
+  "rows": [
+    {
+      "case": "cli-help",
+      "upstream": "click",
+      "consumer": "typer",
+      "version": "0.15.3",
+      "dependencies": {},
+      "base": {
+        "version": "8.1.8",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 266676,
+            "warm": {
+              "state": "pass",
+              "probe_us": 4290
+            },
+            "process_us": 452951
+          },
+          {
+            "state": "pass",
+            "probe_us": 173677,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6024
+            },
+            "process_us": 447359
+          },
+          {
+            "state": "pass",
+            "probe_us": 213186,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7953
+            },
+            "process_us": 464917
+          }
+        ]
+      },
+      "head": {
+        "version": "8.2.0",
+        "attempts": [
+          {
+            "state": "TypeError.TyperArgument.make_metavar",
+            "probe_us": 143785,
+            "warm": {
+              "state": "TypeError.TyperArgument.make_metavar",
+              "probe_us": 581
+            },
+            "process_us": 326608
+          },
+          {
+            "state": "TypeError.TyperArgument.make_metavar",
+            "probe_us": 325313,
+            "warm": {
+              "state": "TypeError.TyperArgument.make_metavar",
+              "probe_us": 696
+            },
+            "process_us": 556491
+          },
+          {
+            "state": "TypeError.TyperArgument.make_metavar",
+            "probe_us": 111232,
+            "warm": {
+              "state": "TypeError.TyperArgument.make_metavar",
+              "probe_us": 626
+            },
+            "process_us": 254197
+          }
+        ]
+      }
+    },
+    {
+      "case": "cli-help",
+      "upstream": "click",
+      "consumer": "typer",
+      "version": "0.16.0",
+      "dependencies": {},
+      "base": {
+        "version": "8.1.8",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 190416,
+            "warm": {
+              "state": "pass",
+              "probe_us": 10719
+            },
+            "process_us": 388319
+          },
+          {
+            "state": "pass",
+            "probe_us": 100315,
+            "warm": {
+              "state": "pass",
+              "probe_us": 4474
+            },
+            "process_us": 245473
+          },
+          {
+            "state": "pass",
+            "probe_us": 109115,
+            "warm": {
+              "state": "pass",
+              "probe_us": 4666
+            },
+            "process_us": 245980
+          }
+        ]
+      },
+      "head": {
+        "version": "8.2.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 109952,
+            "warm": {
+              "state": "pass",
+              "probe_us": 5187
+            },
+            "process_us": 240438
+          },
+          {
+            "state": "pass",
+            "probe_us": 133311,
+            "warm": {
+              "state": "pass",
+              "probe_us": 4500
+            },
+            "process_us": 277951
+          },
+          {
+            "state": "pass",
+            "probe_us": 172406,
+            "warm": {
+              "state": "pass",
+              "probe_us": 5863
+            },
+            "process_us": 518226
+          }
+        ]
+      }
+    },
+    {
+      "case": "template",
+      "upstream": "jinja2",
+      "consumer": "flask",
+      "version": "1.1.2",
+      "dependencies": {
+        "click": "8.0.3",
+        "itsdangerous": "2.0.1",
+        "werkzeug": "2.0.3"
+      },
+      "base": {
+        "version": "3.0.3",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 473833,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 702287
+          },
+          {
+            "state": "pass",
+            "probe_us": 127989,
+            "warm": {
+              "state": "pass",
+              "probe_us": 5
+            },
+            "process_us": 295617
+          },
+          {
+            "state": "pass",
+            "probe_us": 125152,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 342089
+          }
+        ]
+      },
+      "head": {
+        "version": "3.1.0",
+        "attempts": [
+          {
+            "state": "ImportError.escape",
+            "probe_us": 118261,
+            "warm": {
+              "state": "ImportError.escape",
+              "probe_us": 207
+            },
+            "process_us": 233882
+          },
+          {
+            "state": "ImportError.escape",
+            "probe_us": 29867,
+            "warm": {
+              "state": "ImportError.escape",
+              "probe_us": 244
+            },
+            "process_us": 200351
+          },
+          {
+            "state": "ImportError.escape",
+            "probe_us": 37471,
+            "warm": {
+              "state": "ImportError.escape",
+              "probe_us": 245
+            },
+            "process_us": 263003
+          }
+        ]
+      }
+    },
+    {
+      "case": "template",
+      "upstream": "jinja2",
+      "consumer": "flask",
+      "version": "2.0.2",
+      "dependencies": {
+        "click": "8.0.3",
+        "itsdangerous": "2.0.1",
+        "werkzeug": "2.0.3"
+      },
+      "base": {
+        "version": "3.0.3",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 356197,
+            "warm": {
+              "state": "pass",
+              "probe_us": 9
+            },
+            "process_us": 568912
+          },
+          {
+            "state": "pass",
+            "probe_us": 157158,
+            "warm": {
+              "state": "pass",
+              "probe_us": 10
+            },
+            "process_us": 381328
+          },
+          {
+            "state": "pass",
+            "probe_us": 174079,
+            "warm": {
+              "state": "pass",
+              "probe_us": 5
+            },
+            "process_us": 420341
+          }
+        ]
+      },
+      "head": {
+        "version": "3.1.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 133213,
+            "warm": {
+              "state": "pass",
+              "probe_us": 9
+            },
+            "process_us": 330970
+          },
+          {
+            "state": "pass",
+            "probe_us": 199108,
+            "warm": {
+              "state": "pass",
+              "probe_us": 5
+            },
+            "process_us": 433913
+          },
+          {
+            "state": "pass",
+            "probe_us": 122558,
+            "warm": {
+              "state": "pass",
+              "probe_us": 5
+            },
+            "process_us": 329119
+          }
+        ]
+      }
+    },
+    {
+      "case": "template",
+      "upstream": "jinja2",
+      "consumer": "flask",
+      "version": "2.0.3",
+      "dependencies": {
+        "click": "8.0.3",
+        "itsdangerous": "2.0.1",
+        "werkzeug": "2.0.3"
+      },
+      "base": {
+        "version": "3.0.3",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 298624,
+            "warm": {
+              "state": "pass",
+              "probe_us": 11
+            },
+            "process_us": 523281
+          },
+          {
+            "state": "pass",
+            "probe_us": 128775,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 331627
+          },
+          {
+            "state": "pass",
+            "probe_us": 153291,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 314959
+          }
+        ]
+      },
+      "head": {
+        "version": "3.1.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 157771,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 330864
+          },
+          {
+            "state": "pass",
+            "probe_us": 132755,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 283219
+          },
+          {
+            "state": "pass",
+            "probe_us": 113906,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 278308
+          }
+        ]
+      }
+    },
+    {
+      "case": "signing",
+      "upstream": "itsdangerous",
+      "consumer": "flask",
+      "version": "1.1.2",
+      "dependencies": {
+        "click": "8.0.3",
+        "jinja2": "3.0.3",
+        "werkzeug": "2.0.3"
+      },
+      "base": {
+        "version": "2.0.1",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 151558,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 312013
+          },
+          {
+            "state": "pass",
+            "probe_us": 376981,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 664412
+          },
+          {
+            "state": "pass",
+            "probe_us": 135797,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 294152
+          }
+        ]
+      },
+      "head": {
+        "version": "2.1.0",
+        "attempts": [
+          {
+            "state": "ImportError.json",
+            "probe_us": 134136,
+            "warm": {
+              "state": "ImportError.json",
+              "probe_us": 2272
+            },
+            "process_us": 307564
+          },
+          {
+            "state": "ImportError.json",
+            "probe_us": 138290,
+            "warm": {
+              "state": "ImportError.json",
+              "probe_us": 548
+            },
+            "process_us": 429489
+          },
+          {
+            "state": "ImportError.json",
+            "probe_us": 103765,
+            "warm": {
+              "state": "ImportError.json",
+              "probe_us": 410
+            },
+            "process_us": 245382
+          }
+        ]
+      }
+    },
+    {
+      "case": "signing",
+      "upstream": "itsdangerous",
+      "consumer": "flask",
+      "version": "2.0.3",
+      "dependencies": {
+        "click": "8.0.3",
+        "jinja2": "3.0.3",
+        "werkzeug": "2.0.3"
+      },
+      "base": {
+        "version": "2.0.1",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 146704,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 366069
+          },
+          {
+            "state": "pass",
+            "probe_us": 184284,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 373283
+          },
+          {
+            "state": "pass",
+            "probe_us": 177141,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 710329
+          }
+        ]
+      },
+      "head": {
+        "version": "2.1.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 158326,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 325578
+          },
+          {
+            "state": "pass",
+            "probe_us": 159833,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 330267
+          },
+          {
+            "state": "pass",
+            "probe_us": 106479,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 278988
+          }
+        ]
+      }
+    },
+    {
+      "case": "wrappers",
+      "upstream": "werkzeug",
+      "consumer": "flask",
+      "version": "1.1.2",
+      "dependencies": {
+        "click": "8.0.3",
+        "jinja2": "3.0.3",
+        "itsdangerous": "2.0.1"
+      },
+      "base": {
+        "version": "2.0.3",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 115933,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 274774
+          },
+          {
+            "state": "pass",
+            "probe_us": 126300,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 298728
+          },
+          {
+            "state": "pass",
+            "probe_us": 117972,
+            "warm": {
+              "state": "pass",
+              "probe_us": 5
+            },
+            "process_us": 273852
+          }
+        ]
+      },
+      "head": {
+        "version": "2.1.0",
+        "attempts": [
+          {
+            "state": "ImportError.BaseResponse",
+            "probe_us": 534038,
+            "warm": {
+              "state": "ImportError.BaseResponse",
+              "probe_us": 3685
+            },
+            "process_us": 740268
+          },
+          {
+            "state": "ImportError.BaseResponse",
+            "probe_us": 164986,
+            "warm": {
+              "state": "ImportError.BaseResponse",
+              "probe_us": 866
+            },
+            "process_us": 370808
+          },
+          {
+            "state": "ImportError.BaseResponse",
+            "probe_us": 178108,
+            "warm": {
+              "state": "ImportError.BaseResponse",
+              "probe_us": 838
+            },
+            "process_us": 418762
+          }
+        ]
+      }
+    },
+    {
+      "case": "wrappers",
+      "upstream": "werkzeug",
+      "consumer": "flask",
+      "version": "2.0.3",
+      "dependencies": {
+        "click": "8.0.3",
+        "jinja2": "3.0.3",
+        "itsdangerous": "2.0.1"
+      },
+      "base": {
+        "version": "2.0.3",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 277796,
+            "warm": {
+              "state": "pass",
+              "probe_us": 9
+            },
+            "process_us": 527419
+          },
+          {
+            "state": "pass",
+            "probe_us": 196968,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 492164
+          },
+          {
+            "state": "pass",
+            "probe_us": 332960,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 670645
+          }
+        ]
+      },
+      "head": {
+        "version": "2.1.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 148956,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 406115
+          },
+          {
+            "state": "pass",
+            "probe_us": 107802,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 269674
+          },
+          {
+            "state": "pass",
+            "probe_us": 105971,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 266285
+          }
+        ]
+      }
+    },
+    {
+      "case": "login-security",
+      "upstream": "werkzeug",
+      "consumer": "flask_login",
+      "version": "0.5.0",
+      "dependencies": {
+        "click": "8.0.3",
+        "jinja2": "3.0.3",
+        "itsdangerous": "2.0.1",
+        "flask": "2.0.3"
+      },
+      "base": {
+        "version": "2.0.3",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 150639,
+            "warm": {
+              "state": "pass",
+              "probe_us": 9
+            },
+            "process_us": 366831
+          },
+          {
+            "state": "pass",
+            "probe_us": 137894,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 322560
+          },
+          {
+            "state": "pass",
+            "probe_us": 363257,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 519996
+          }
+        ]
+      },
+      "head": {
+        "version": "2.1.0",
+        "attempts": [
+          {
+            "state": "ImportError.safe_str_cmp",
+            "probe_us": 176991,
+            "warm": {
+              "state": "ImportError.safe_str_cmp",
+              "probe_us": 472
+            },
+            "process_us": 400341
+          },
+          {
+            "state": "ImportError.safe_str_cmp",
+            "probe_us": 245975,
+            "warm": {
+              "state": "ImportError.safe_str_cmp",
+              "probe_us": 695
+            },
+            "process_us": 517343
+          },
+          {
+            "state": "ImportError.safe_str_cmp",
+            "probe_us": 124394,
+            "warm": {
+              "state": "ImportError.safe_str_cmp",
+              "probe_us": 540
+            },
+            "process_us": 289415
+          }
+        ]
+      }
+    },
+    {
+      "case": "login-security",
+      "upstream": "werkzeug",
+      "consumer": "flask_login",
+      "version": "0.6.2",
+      "dependencies": {
+        "click": "8.0.3",
+        "jinja2": "3.0.3",
+        "itsdangerous": "2.0.1",
+        "flask": "2.0.3"
+      },
+      "base": {
+        "version": "2.0.3",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 161974,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 312373
+          },
+          {
+            "state": "pass",
+            "probe_us": 142888,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 309684
+          },
+          {
+            "state": "pass",
+            "probe_us": 317325,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 580522
+          }
+        ]
+      },
+      "head": {
+        "version": "2.1.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 149986,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 357321
+          },
+          {
+            "state": "pass",
+            "probe_us": 170867,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 467729
+          },
+          {
+            "state": "pass",
+            "probe_us": 237412,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 465395
+          }
+        ]
+      }
+    },
+    {
+      "case": "url-quote",
+      "upstream": "werkzeug",
+      "consumer": "flask",
+      "version": "2.2.2",
+      "dependencies": {
+        "click": "8.1.7",
+        "jinja2": "3.1.2",
+        "itsdangerous": "2.1.2",
+        "blinker": "1.6.2"
+      },
+      "base": {
+        "version": "2.3.7",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 404076,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 567090
+          },
+          {
+            "state": "pass",
+            "probe_us": 185504,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 495655
+          },
+          {
+            "state": "pass",
+            "probe_us": 157509,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 580228
+          }
+        ]
+      },
+      "head": {
+        "version": "3.0.0",
+        "attempts": [
+          {
+            "state": "ImportError.url_quote",
+            "probe_us": 231155,
+            "warm": {
+              "state": "ImportError.url_quote",
+              "probe_us": 2331
+            },
+            "process_us": 400850
+          },
+          {
+            "state": "ImportError.url_quote",
+            "probe_us": 140862,
+            "warm": {
+              "state": "ImportError.url_quote",
+              "probe_us": 1262
+            },
+            "process_us": 311253
+          },
+          {
+            "state": "ImportError.url_quote",
+            "probe_us": 142977,
+            "warm": {
+              "state": "ImportError.url_quote",
+              "probe_us": 900
+            },
+            "process_us": 362694
+          }
+        ]
+      }
+    },
+    {
+      "case": "url-quote",
+      "upstream": "werkzeug",
+      "consumer": "flask",
+      "version": "2.2.5",
+      "dependencies": {
+        "click": "8.1.7",
+        "jinja2": "3.1.2",
+        "itsdangerous": "2.1.2",
+        "blinker": "1.6.2"
+      },
+      "base": {
+        "version": "2.3.7",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 226451,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 494167
+          },
+          {
+            "state": "pass",
+            "probe_us": 460884,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 685246
+          },
+          {
+            "state": "pass",
+            "probe_us": 118919,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 305189
+          }
+        ]
+      },
+      "head": {
+        "version": "3.0.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 163998,
+            "warm": {
+              "state": "pass",
+              "probe_us": 9
+            },
+            "process_us": 452039
+          },
+          {
+            "state": "pass",
+            "probe_us": 183051,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 380064
+          },
+          {
+            "state": "pass",
+            "probe_us": 398636,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 750839
+          }
+        ]
+      }
+    },
+    {
+      "case": "url-quote",
+      "upstream": "werkzeug",
+      "consumer": "flask",
+      "version": "2.3.3",
+      "dependencies": {
+        "click": "8.1.7",
+        "jinja2": "3.1.2",
+        "itsdangerous": "2.1.2",
+        "blinker": "1.6.2"
+      },
+      "base": {
+        "version": "2.3.7",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 218814,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 541130
+          },
+          {
+            "state": "pass",
+            "probe_us": 257373,
+            "warm": {
+              "state": "pass",
+              "probe_us": 9
+            },
+            "process_us": 512133
+          },
+          {
+            "state": "pass",
+            "probe_us": 128221,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 310605
+          }
+        ]
+      },
+      "head": {
+        "version": "3.0.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 138850,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 328652
+          },
+          {
+            "state": "pass",
+            "probe_us": 119354,
+            "warm": {
+              "state": "pass",
+              "probe_us": 5
+            },
+            "process_us": 283034
+          },
+          {
+            "state": "pass",
+            "probe_us": 121950,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 282052
+          }
+        ]
+      }
+    },
+    {
+      "case": "login-urls",
+      "upstream": "werkzeug",
+      "consumer": "flask_login",
+      "version": "0.6.2",
+      "dependencies": {
+        "click": "8.1.7",
+        "jinja2": "3.1.2",
+        "itsdangerous": "2.1.2",
+        "blinker": "1.6.2",
+        "flask": "2.3.3"
+      },
+      "base": {
+        "version": "2.3.7",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 288428,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 450949
+          },
+          {
+            "state": "pass",
+            "probe_us": 174434,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 430985
+          },
+          {
+            "state": "pass",
+            "probe_us": 182075,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 523552
+          }
+        ]
+      },
+      "head": {
+        "version": "3.0.0",
+        "attempts": [
+          {
+            "state": "ImportError.url_decode",
+            "probe_us": 330021,
+            "warm": {
+              "state": "ImportError.url_decode",
+              "probe_us": 1163
+            },
+            "process_us": 639445
+          },
+          {
+            "state": "ImportError.url_decode",
+            "probe_us": 128034,
+            "warm": {
+              "state": "ImportError.url_decode",
+              "probe_us": 474
+            },
+            "process_us": 260779
+          },
+          {
+            "state": "ImportError.url_decode",
+            "probe_us": 127570,
+            "warm": {
+              "state": "ImportError.url_decode",
+              "probe_us": 490
+            },
+            "process_us": 264100
+          }
+        ]
+      }
+    },
+    {
+      "case": "login-urls",
+      "upstream": "werkzeug",
+      "consumer": "flask_login",
+      "version": "0.6.3",
+      "dependencies": {
+        "click": "8.1.7",
+        "jinja2": "3.1.2",
+        "itsdangerous": "2.1.2",
+        "blinker": "1.6.2",
+        "flask": "2.3.3"
+      },
+      "base": {
+        "version": "2.3.7",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 145946,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 286084
+          },
+          {
+            "state": "pass",
+            "probe_us": 177413,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 410894
+          },
+          {
+            "state": "pass",
+            "probe_us": 203102,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 399698
+          }
+        ]
+      },
+      "head": {
+        "version": "3.0.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 146395,
+            "warm": {
+              "state": "pass",
+              "probe_us": 8
+            },
+            "process_us": 368117
+          },
+          {
+            "state": "pass",
+            "probe_us": 220268,
+            "warm": {
+              "state": "pass",
+              "probe_us": 6
+            },
+            "process_us": 649562
+          },
+          {
+            "state": "pass",
+            "probe_us": 224766,
+            "warm": {
+              "state": "pass",
+              "probe_us": 7
+            },
+            "process_us": 433820
+          }
+        ]
+      }
+    },
+    {
+      "case": "test-client",
+      "upstream": "werkzeug",
+      "consumer": "flask",
+      "version": "2.2.5",
+      "dependencies": {
+        "click": "8.1.7",
+        "jinja2": "3.1.2",
+        "itsdangerous": "2.1.2",
+        "blinker": "1.6.2"
+      },
+      "base": {
+        "version": "3.0.6",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 291785,
+            "warm": {
+              "state": "pass",
+              "probe_us": 1922
+            },
+            "process_us": 496593
+          },
+          {
+            "state": "pass",
+            "probe_us": 131175,
+            "warm": {
+              "state": "pass",
+              "probe_us": 3451
+            },
+            "process_us": 323325
+          },
+          {
+            "state": "pass",
+            "probe_us": 123996,
+            "warm": {
+              "state": "pass",
+              "probe_us": 1663
+            },
+            "process_us": 289689
+          }
+        ]
+      },
+      "head": {
+        "version": "3.1.0",
+        "attempts": [
+          {
+            "state": "AttributeError.__version__",
+            "probe_us": 287084,
+            "warm": {
+              "state": "AttributeError.__version__",
+              "probe_us": 983
+            },
+            "process_us": 547680
+          },
+          {
+            "state": "AttributeError.__version__",
+            "probe_us": 193959,
+            "warm": {
+              "state": "AttributeError.__version__",
+              "probe_us": 1245
+            },
+            "process_us": 510938
+          },
+          {
+            "state": "AttributeError.__version__",
+            "probe_us": 301339,
+            "warm": {
+              "state": "AttributeError.__version__",
+              "probe_us": 1309
+            },
+            "process_us": 812353
+          }
+        ]
+      }
+    },
+    {
+      "case": "test-client",
+      "upstream": "werkzeug",
+      "consumer": "flask",
+      "version": "2.3.3",
+      "dependencies": {
+        "click": "8.1.7",
+        "jinja2": "3.1.2",
+        "itsdangerous": "2.1.2",
+        "blinker": "1.6.2"
+      },
+      "base": {
+        "version": "3.0.6",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 178803,
+            "warm": {
+              "state": "pass",
+              "probe_us": 1018
+            },
+            "process_us": 411883
+          },
+          {
+            "state": "pass",
+            "probe_us": 147782,
+            "warm": {
+              "state": "pass",
+              "probe_us": 1543
+            },
+            "process_us": 345912
+          },
+          {
+            "state": "pass",
+            "probe_us": 139019,
+            "warm": {
+              "state": "pass",
+              "probe_us": 1345
+            },
+            "process_us": 349572
+          }
+        ]
+      },
+      "head": {
+        "version": "3.1.0",
+        "attempts": [
+          {
+            "state": "pass",
+            "probe_us": 159766,
+            "warm": {
+              "state": "pass",
+              "probe_us": 848
+            },
+            "process_us": 385011
+          },
+          {
+            "state": "pass",
+            "probe_us": 184564,
+            "warm": {
+              "state": "pass",
+              "probe_us": 939
+            },
+            "process_us": 433128
+          },
+          {
+            "state": "pass",
+            "probe_us": 151557,
+            "warm": {
+              "state": "pass",
+              "probe_us": 1594
+            },
+            "process_us": 480791
+          }
+        ]
+      }
+    }
+  ]
+}

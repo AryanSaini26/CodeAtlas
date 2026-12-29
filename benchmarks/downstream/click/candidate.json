@@ -1,0 +1,148 @@
+{
+  "runs": [
+    {
+      "attempt": 1,
+      "consumer": "typer-0.17.4",
+      "wheel": "015534a6edaa450e7007eba705d5c18c3349dcea50a6ad79a5ed530967575824",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "9b9f285302c6e3064f4330c05f05b81945b2a39544279343e6e7c5f27a9baddc",
+      "startup_ms": 426,
+      "checks": [
+        {
+          "name": "argument-missing",
+          "ms": 3,
+          "state": "fail",
+          "signature": "AssertionError-77add289dcd7",
+          "calls": []
+        },
+        {
+          "name": "argument-present",
+          "ms": 2,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "consumer": "typer-0.18.0",
+      "wheel": "e0f91cc4bc0761f739c74ffd92aab3c8df279c4cab271b0dba1f302afa0b5a84",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "9b9f285302c6e3064f4330c05f05b81945b2a39544279343e6e7c5f27a9baddc",
+      "startup_ms": 752,
+      "checks": [
+        {
+          "name": "argument-missing",
+          "ms": 161,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        },
+        {
+          "name": "argument-present",
+          "ms": 3,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "consumer": "typer-0.17.4",
+      "wheel": "015534a6edaa450e7007eba705d5c18c3349dcea50a6ad79a5ed530967575824",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "9b9f285302c6e3064f4330c05f05b81945b2a39544279343e6e7c5f27a9baddc",
+      "startup_ms": 554,
+      "checks": [
+        {
+          "name": "argument-missing",
+          "ms": 3,
+          "state": "fail",
+          "signature": "AssertionError-77add289dcd7",
+          "calls": []
+        },
+        {
+          "name": "argument-present",
+          "ms": 2,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "consumer": "typer-0.18.0",
+      "wheel": "e0f91cc4bc0761f739c74ffd92aab3c8df279c4cab271b0dba1f302afa0b5a84",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "9b9f285302c6e3064f4330c05f05b81945b2a39544279343e6e7c5f27a9baddc",
+      "startup_ms": 536,
+      "checks": [
+        {
+          "name": "argument-missing",
+          "ms": 179,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        },
+        {
+          "name": "argument-present",
+          "ms": 2,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "consumer": "typer-0.17.4",
+      "wheel": "015534a6edaa450e7007eba705d5c18c3349dcea50a6ad79a5ed530967575824",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "9b9f285302c6e3064f4330c05f05b81945b2a39544279343e6e7c5f27a9baddc",
+      "startup_ms": 684,
+      "checks": [
+        {
+          "name": "argument-missing",
+          "ms": 4,
+          "state": "fail",
+          "signature": "AssertionError-77add289dcd7",
+          "calls": []
+        },
+        {
+          "name": "argument-present",
+          "ms": 3,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "consumer": "typer-0.18.0",
+      "wheel": "e0f91cc4bc0761f739c74ffd92aab3c8df279c4cab271b0dba1f302afa0b5a84",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "upstream": "9b9f285302c6e3064f4330c05f05b81945b2a39544279343e6e7c5f27a9baddc",
+      "startup_ms": 476,
+      "checks": [
+        {
+          "name": "argument-missing",
+          "ms": 158,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        },
+        {
+          "name": "argument-present",
+          "ms": 3,
+          "state": "pass",
+          "signature": null,
+          "calls": []
+        }
+      ]
+    }
+  ]
+}

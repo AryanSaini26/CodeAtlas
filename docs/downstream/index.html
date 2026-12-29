@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101718">
+<meta name="description" content="Choose a CI budget and compare five ways to order downstream checks. Inspect observed Python call sites, baseline warnings and missed failures.">
+<title>Downstream test replay · Stratum</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="records.js" defer></script>
+<script src="replay.js" defer></script>
+</head>
+<body>
+<header>
+<a class="brand" href="https://aryansaini26.github.io/CodeAtlas/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5aa995" d="m1 21 15 8 15-8v3l-15 8-15-8z"/><path fill="#83deb9" d="m1 14 15 8 15-8v4l-15 8-15-8z"/><path fill="#adeecf" d="m1 9 15-8 15 8-15 8z"/></svg>Stratum</a>
+<nav><a href="#method">Method</a><a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/downstream">GitHub</a></nav>
+</header>
+<main>
+<h1>Which tests catch the break?</h1>
+<p class="lede">Set a time budget and compare five ways to order real Python checks. See what each would have missed.</p>
+<p id="loading" role="status">Loading recorded results. If the controls don’t appear, check that JavaScript is enabled or <a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/downstream">open the raw data</a>.</p>
+<section id="workspace" hidden aria-label="Recorded test replay">
+<div class="settings">
+<div><label for="family">Dependency update</label>
+<select id="family"><option value="httpx">HTTPX 0.27.2 → 0.28.0</option><option value="click">Click 8.2.1 → 8.3.0</option></select></div>
+<div><label for="budget">Time budget <output id="time" for="budget"></output></label>
+<input id="budget" type="range" min="100" max="5000" value="2200" step="100" aria-describedby="cost"></div>
+</div>
+<div class="paper">
+<div class="intro">
+<h2 id="finding"></h2>
+<p id="diagnosis"></p>
+<button id="expand" type="button">Try full budget</button>
+</div>
+<div>
+<div class="columns" aria-hidden="true"><span>Test order</span><span>Failures caught</span><span>First alert</span></div>
+<div id="strategies" role="group" aria-label="Select a test order"></div>
+</div>
+</div>
+<p class="note" id="cost">Times include one fresh process per release. Select an order to inspect its queue. Each result comes from a recorded replay.</p>
+<section class="evidence" aria-labelledby="queue">
+<h2 id="queue"></h2>
+<p id="methodLabel"></p>
+<div class="line"><span id="count"></span><span id="duration"></span></div>
+<div class="track"><div id="used"></div></div>
+<p role="status" class="sr" id="spoken"></p>
+<div id="picked"></div>
+<h3>Outside the queue</h3>
+<div id="excluded"></div>
+<p id="qualifier" class="note"></p>
+</section>
+</section>
+<section id="method">
+<h2>Behind the replay</h2>
+<p>Each check ran three times per version. Stratum uses earlier call sites and median timings to plan the order. It then scores the queue using recorded timings from the update. A check must pass repeatedly before the update and fail consistently afterward to count.</p>
+<p>These are small, selected examples. They include fixed releases as controls, even when a fix came later. A larger budget can change the order. Keep the full suite running.</p>
+<details><summary>Replay this order locally</summary>
+<p>From a checkout with the full Stratum CLI installed, run this command. Planning reads local evidence only.</p>
+<pre><code id="command"></code></pre>
+<a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/downstream">Inspect the checks and recording method</a>
+</details>
+</section>
+</main>
+<footer><a href="https://aryansaini26.github.io/CodeAtlas/try/">Investigate a Python failure</a><a href="https://github.com/AryanSaini26/CodeAtlas">Stratum on GitHub</a></footer>
+</body>
+</html>

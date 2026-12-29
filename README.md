@@ -2,6 +2,8 @@
 
 **Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
+**[Compare downstream test orders](https://aryansaini26.github.io/CodeAtlas/downstream/)** on recorded HTTPX and Click upgrades. Adjust the CI budget to see the failures an order missed. [Record your own consumer tests](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/downstream).
+
 **[Try three real fixes in your browser](https://aryansaini26.github.io/CodeAtlas/try/)** · [Download the portable Python CLI](https://aryansaini26.github.io/CodeAtlas/try/#local)
 
 On [680 SWE-bench issues](https://github.com/AryanSaini26/CodeAtlas/actions/runs/51716163019/job/159873196493), the optional definition ranker put a changed file first on **390 of 680** reports. The default ranked 367 first and weighted BM25 ranked 319 first. The optional strategy gained 38 first hits and lost 15 against the default.
