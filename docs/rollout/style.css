@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+:root{--paper:#f6f8f1;--pine:#102b27;--ink:#152f2a;--muted:#4e655e;--line:#ced9d0;--accent:#bded9d;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:var(--pine);color:var(--paper);font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:.28em}
+nav a,.brand{text-decoration:none}
+a:hover{text-decoration:underline}
+.skip{position:absolute;top:-8em;background:var(--paper);color:var(--pine);padding:12px}
+.skip:focus{top:0}
+:focus-visible{outline:3px solid #d98435;outline-offset:4px}
+header,main{width:min(1060px,92%);margin:auto}
+header,.brand,nav,.intro,.tools,.action,.key,footer{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,.intro,.action,.key{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid #45605a}
+.brand{font-size:1.18rem;font-weight:680;gap:.55rem}
+nav{gap:1.5rem;font-size:.92rem}
+nav a,.brand{display:inline-flex;min-height:44px;align-items:center}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(1.8rem,3.35vw,2.8rem);letter-spacing:-.04em;font-weight:570}
+h2{font-size:clamp(1.48rem,2.6vw,2rem);letter-spacing:-.03em;font-weight:620}
+h3{font-size:1rem;font-weight:680}
+.intro{padding:36px 0 29px}
+#source{color:var(--accent);margin-bottom:.55rem;font-weight:550}
+button{cursor:pointer;font:inherit;font-size:.95rem;font-weight:620;line-height:1.35;background:transparent;color:inherit;border:1px solid #79918b;border-radius:7px;padding:11px 16px;min-height:44px}
+.tools button:hover{background:#26463d}
+#error{padding:1em 0;color:#ffd1ae}
+.sheet{background:var(--paper);color:var(--ink);border-radius:13px;padding:clamp(1rem,3.25vw,2.5rem)}
+.action{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.action div{flex:1 1 360px}
+#detail{max-width:64ch;color:var(--muted);margin-top:9px}
+#next{background:#15583f;border-color:#15583f;color:white;padding:14px 22px}
+#next:hover{background:#0b402d}
+.key{padding:22px 0 12px;gap:.4rem}
+#total,.hint,.observations p{color:var(--muted);font-size:.93rem}
+.matrix{display:grid;gap:5px}
+.row{display:grid;grid-template-columns:minmax(7em,1fr) repeat(16,minmax(0,1fr));align-items:center;gap:5px;font:500 .94rem/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.row span{text-align:center;padding:9px 0;background:#e2eae3;border-radius:3px}
+.row span.old{background:#17523f;color:white;font-weight:bold}
+.row:first-child span{background:none;color:var(--muted);font-size:.86rem;padding:3px 0}
+.row b{font-weight:600}
+.hint{margin-top:14px}
+.observations{border-top:1px solid var(--line);margin-top:25px;padding-top:20px}
+#ids{margin-top:12px}
+.result{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;font: .95rem/1.45 var(--mono);padding:7px 0}
+.result strong{min-width:7rem}
+.result span{word-spacing:.4rem}
+#diff{margin-top:10px;font-weight:560}
+footer{margin-top:22px;gap:10px}
+footer button:hover{background:#e1eee0}
+#message{font-size:.9rem;overflow-wrap:anywhere;min-width:0}
+#method{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:52px 0}
+#method h2{font-size:1.44rem}
+#method p{margin:14px 0;color:#c9dbd5;line-height:1.65}
+#method a,code{color:var(--accent)}
+@media(max-width:760px){
+  header{gap:8px;padding:9px 0}
+  nav{gap:14px;font-size:.875rem}
+  .intro{padding:21px 0;gap:13px}
+  .brand{font-size:1rem}
+  .brand img{width:24px;height:24px}
+  .tools{gap:8px}
+  .tools button,footer button{font-size:.9rem;padding:9px 12px}
+  .action{gap:14px;padding-bottom:17px}
+  .key{padding:17px 0 10px}
+  #next{width:100%;padding:12px}
+  .matrix{gap:0}
+  .row,.matrix.compact .row{display:block;padding:7px 0;border-bottom:1px solid var(--line)}
+  .row span,.row:first-child,.matrix.compact .row:first-child{display:none}
+  .row b::before{content:"Shards ";font:normal .94rem system-ui}
+  #method{grid-template-columns:1fr;gap:24px;padding:34px 0}
+  .result{gap:.25rem 1rem;font-size:.875rem}
+  .result span{word-spacing:normal}
+}
+.matrix.compact .row{display:block;padding:7px 0;border-bottom:1px solid var(--line)}
+.matrix.compact .row:first-child{display:none}
+@media(forced-colors:active){.row span.old{outline:2px solid CanvasText;outline-offset:-2px}button{border:1px solid ButtonText}}
