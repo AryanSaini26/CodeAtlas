@@ -1,0 +1,33 @@
+{
+  "schema": "stratum.downstream.v1",
+  "package": "click",
+  "base": "61a3265b914e850b85317d0b3109c7f8cd35a670f963866005d6ef1d5175a12b",
+  "head": "9b9f285302c6e3064f4330c05f05b81945b2a39544279343e6e7c5f27a9baddc",
+  "symbols": [
+    "click.core.Parameter.value_is_missing"
+  ],
+  "consumers": {
+    "typer-0.17.4": {
+      "package": "typer",
+      "version": "0.17.4",
+      "wheel": "015534a6edaa450e7007eba705d5c18c3349dcea50a6ad79a5ed530967575824",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "priority": 2,
+      "tests": [
+        "argument-missing",
+        "argument-present"
+      ]
+    },
+    "typer-0.18.0": {
+      "package": "typer",
+      "version": "0.18.0",
+      "wheel": "e0f91cc4bc0761f739c74ffd92aab3c8df279c4cab271b0dba1f302afa0b5a84",
+      "environment": "7bb95a91579d448d2177ba1ed75fe4bcc87ecaabb82cf0a457acd923551132d7",
+      "priority": 1,
+      "tests": [
+        "argument-missing",
+        "argument-present"
+      ]
+    }
+  }
+}

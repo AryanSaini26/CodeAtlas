@@ -1833,8 +1833,15 @@ def policy_check(repo_path: str, as_json: bool) -> None:
 @click.argument("baseline", type=click.Path(path_type=Path, exists=True, dir_okay=False))
 @click.option(
     "--candidate",
+    multiple=True,
     type=click.Path(path_type=Path, exists=True, dir_okay=False),
     help="Replay a recorded candidate after freezing the order.",
+)
+@click.option(
+    "--also-base",
+    multiple=True,
+    type=click.Path(path_type=Path, exists=True, dir_okay=False),
+    help="Include another baseline capture.",
 )
 @click.option("--budget-ms", type=click.IntRange(1, 86400000), default=300000, show_default=True)
 @click.option(
@@ -1847,7 +1854,8 @@ def policy_check(repo_path: str, as_json: bool) -> None:
 def downstream(
     policy_file: Path,
     baseline: Path,
-    candidate: Path | None,
+    candidate: tuple[Path, ...],
+    also_base: tuple[Path, ...],
     budget_ms: int,
     strategy: str,
     fmt: str,
@@ -1855,10 +1863,20 @@ def downstream(
     """Order approved consumer checks from prior traces. Never execute an input."""
     from codeatlas.downstream import STRATEGIES, Evidence, Policy, load, plan, render, replay
 
+    def combine(paths: tuple[Path, ...]) -> Evidence:
+        if len(paths) > 256:
+            raise ValueError("Use at most 256 evidence files per side.")
+        rows = []
+        for path in paths:
+            rows.extend(Evidence.model_validate(load(path)).runs)
+            if len(rows) > 2048:
+                raise ValueError("At most 2048 runs per side.")
+        return Evidence(runs=rows)
+
     try:
         approved = Policy.model_validate(load(policy_file))
-        before = Evidence.model_validate(load(baseline))
-        after = Evidence.model_validate(load(candidate)) if candidate else None
+        before = combine((baseline, *also_base))
+        after = combine(candidate) if candidate else None
         reports = [
             replay(approved, before, after, budget_ms, rank)
             if after

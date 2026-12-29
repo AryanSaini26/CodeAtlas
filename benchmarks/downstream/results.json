@@ -1,0 +1,417 @@
+{
+  "diverse": {
+    "found": 11,
+    "known": 12,
+    "compatible": 10,
+    "unresolved": 1,
+    "planned_ms": 8517,
+    "replayed_ms": 7592,
+    "releases": {
+      "click-8.2.0": {
+        "first_ms": 327,
+        "elapsed_ms": 327,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "jinja2-3.1.0": {
+        "first_ms": 209,
+        "elapsed_ms": 848,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "itsdangerous-2.1.0": {
+        "first_ms": 307,
+        "elapsed_ms": 637,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-2.1.0": {
+        "first_ms": 384,
+        "elapsed_ms": 1054,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.0.0": {
+        "first_ms": 266,
+        "elapsed_ms": 1338,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.1.0": {
+        "first_ms": 604,
+        "elapsed_ms": 1012,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "httpx": {
+        "first_ms": 1815,
+        "elapsed_ms": 1817,
+        "found": 2,
+        "known": 3,
+        "missed": [
+          {
+            "consumer": "starlette-0.36.3",
+            "reason": "new-fail",
+            "signature": "TypeError-b9d7fc3a8898"
+          }
+        ],
+        "unknown": 1
+      },
+      "click": {
+        "first_ms": 559,
+        "elapsed_ms": 559,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      }
+    }
+  },
+  "fastest": {
+    "found": 10,
+    "known": 12,
+    "compatible": 10,
+    "unresolved": 1,
+    "planned_ms": 7852,
+    "replayed_ms": 6877,
+    "releases": {
+      "click-8.2.0": {
+        "first_ms": 327,
+        "elapsed_ms": 327,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "jinja2-3.1.0": {
+        "first_ms": 209,
+        "elapsed_ms": 848,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "itsdangerous-2.1.0": {
+        "first_ms": 307,
+        "elapsed_ms": 637,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-2.1.0": {
+        "first_ms": 384,
+        "elapsed_ms": 1054,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.0.0": {
+        "first_ms": 266,
+        "elapsed_ms": 1338,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.1.0": {
+        "first_ms": 604,
+        "elapsed_ms": 1012,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "httpx": {
+        "first_ms": 1102,
+        "elapsed_ms": 1102,
+        "found": 1,
+        "known": 3,
+        "missed": [
+          {
+            "consumer": "openai-1.55.2",
+            "reason": "new-fail",
+            "signature": "TypeError-aa5a84fd72a6"
+          },
+          {
+            "consumer": "openai-1.55.2",
+            "reason": "new-fail",
+            "signature": "TypeError-b5cb86283810"
+          }
+        ],
+        "unknown": 1
+      },
+      "click": {
+        "first_ms": 559,
+        "elapsed_ms": 559,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      }
+    }
+  },
+  "coverage": {
+    "found": 11,
+    "known": 12,
+    "compatible": 10,
+    "unresolved": 1,
+    "planned_ms": 8517,
+    "replayed_ms": 7592,
+    "releases": {
+      "click-8.2.0": {
+        "first_ms": 327,
+        "elapsed_ms": 327,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "jinja2-3.1.0": {
+        "first_ms": 209,
+        "elapsed_ms": 848,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "itsdangerous-2.1.0": {
+        "first_ms": 307,
+        "elapsed_ms": 637,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-2.1.0": {
+        "first_ms": 384,
+        "elapsed_ms": 1054,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.0.0": {
+        "first_ms": 266,
+        "elapsed_ms": 1338,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.1.0": {
+        "first_ms": 604,
+        "elapsed_ms": 1012,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "httpx": {
+        "first_ms": 1815,
+        "elapsed_ms": 1817,
+        "found": 2,
+        "known": 3,
+        "missed": [
+          {
+            "consumer": "starlette-0.36.3",
+            "reason": "new-fail",
+            "signature": "TypeError-b9d7fc3a8898"
+          }
+        ],
+        "unknown": 1
+      },
+      "click": {
+        "first_ms": 559,
+        "elapsed_ms": 559,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      }
+    }
+  },
+  "keyword": {
+    "found": 10,
+    "known": 12,
+    "compatible": 10,
+    "unresolved": 1,
+    "planned_ms": 7852,
+    "replayed_ms": 6877,
+    "releases": {
+      "click-8.2.0": {
+        "first_ms": 327,
+        "elapsed_ms": 327,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "jinja2-3.1.0": {
+        "first_ms": 209,
+        "elapsed_ms": 848,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "itsdangerous-2.1.0": {
+        "first_ms": 307,
+        "elapsed_ms": 637,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-2.1.0": {
+        "first_ms": 384,
+        "elapsed_ms": 1054,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.0.0": {
+        "first_ms": 266,
+        "elapsed_ms": 1338,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.1.0": {
+        "first_ms": 604,
+        "elapsed_ms": 1012,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "httpx": {
+        "first_ms": 1101,
+        "elapsed_ms": 1102,
+        "found": 1,
+        "known": 3,
+        "missed": [
+          {
+            "consumer": "openai-1.55.2",
+            "reason": "new-fail",
+            "signature": "TypeError-aa5a84fd72a6"
+          },
+          {
+            "consumer": "openai-1.55.2",
+            "reason": "new-fail",
+            "signature": "TypeError-b5cb86283810"
+          }
+        ],
+        "unknown": 1
+      },
+      "click": {
+        "first_ms": 557,
+        "elapsed_ms": 559,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      }
+    }
+  },
+  "priority": {
+    "found": 10,
+    "known": 12,
+    "compatible": 10,
+    "unresolved": 1,
+    "planned_ms": 7852,
+    "replayed_ms": 6877,
+    "releases": {
+      "click-8.2.0": {
+        "first_ms": 327,
+        "elapsed_ms": 327,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "jinja2-3.1.0": {
+        "first_ms": 209,
+        "elapsed_ms": 848,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "itsdangerous-2.1.0": {
+        "first_ms": 307,
+        "elapsed_ms": 637,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-2.1.0": {
+        "first_ms": 384,
+        "elapsed_ms": 1054,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.0.0": {
+        "first_ms": 313,
+        "elapsed_ms": 1338,
+        "found": 2,
+        "known": 2,
+        "missed": [],
+        "unknown": 0
+      },
+      "werkzeug-3.1.0": {
+        "first_ms": 604,
+        "elapsed_ms": 1012,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      },
+      "httpx": {
+        "first_ms": 564,
+        "elapsed_ms": 1102,
+        "found": 1,
+        "known": 3,
+        "missed": [
+          {
+            "consumer": "openai-1.55.2",
+            "reason": "new-fail",
+            "signature": "TypeError-aa5a84fd72a6"
+          },
+          {
+            "consumer": "openai-1.55.2",
+            "reason": "new-fail",
+            "signature": "TypeError-b5cb86283810"
+          }
+        ],
+        "unknown": 1
+      },
+      "click": {
+        "first_ms": 559,
+        "elapsed_ms": 559,
+        "found": 1,
+        "known": 1,
+        "missed": [],
+        "unknown": 0
+      }
+    }
+  }
+}

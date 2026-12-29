@@ -5,7 +5,7 @@ import re
 import sys
 from collections import defaultdict
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from math import ceil
 from pathlib import Path
 from statistics import median
@@ -61,7 +61,7 @@ class Policy(Record):
 
 class Observation(Record):
     symbol: Symbol
-    caller: Symbol
+    caller: Annotated[str, Field(pattern=r"^[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)*$", max_length=200)]
     line: int = Field(ge=1, le=10_000_000)
 
 
@@ -115,8 +115,10 @@ def trace_calls(symbols: list[str], consumer_module: str) -> Iterator[list[Obser
         line = back.f_lineno
         site = (name, caller, line)
         if site not in seen and line > 0:
-            calls.append(Observation(symbol=name, caller=caller, line=line))
-            seen.add(site)
+            # A generated module can have an unreportable name. Leave the test untouched.
+            with suppress(ValueError):
+                calls.append(Observation(symbol=name, caller=caller, line=line))
+                seen.add(site)
 
     sys.setprofile(profile)
     try:
@@ -363,8 +365,10 @@ def render(result: dict[str, Any], markdown: bool = False) -> str:
         for row in rows[:50]:
             label = row["excluded"] or f"+{row['cost_ms']} ms"
             line = f"- {row['consumer']} · {row['version']} / {row['name']} · {label}"
-            if row.get("verdict"):
+            if row.get("verdict") and row["verdict"] != label:
                 line += f" · {row['verdict']}"
+            if row.get("actual_end_ms") and row["actual_end_ms"] > result["budget_ms"]:
+                line += " · finished over budget"
             if row["calls"]:
                 call = row["calls"][0]
                 line += f" · {call['caller']}:{call['line']} → {call['symbol']}"
