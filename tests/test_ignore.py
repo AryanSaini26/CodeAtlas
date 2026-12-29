@@ -1,6 +1,8 @@
 """Tests for .codeatlas-ignore pattern matching."""
 
+import os
 from pathlib import Path
+from unittest.mock import patch
 
 from codeatlas.ignore import IgnoreMatcher, load_ignore_file
 
@@ -28,6 +30,10 @@ def test_directory_pattern() -> None:
     m = IgnoreMatcher(["build/"])
     assert m.is_ignored("build", is_dir=True)
     assert not m.is_ignored("build", is_dir=False)
+    assert m.is_ignored("build/output.py")
+    assert m.is_ignored("src/build/nested/output.py")
+    assert not m.is_ignored("src/build")
+    assert not m.is_ignored("src/rebuild/output.py")
 
 
 def test_nested_path_pattern() -> None:
@@ -96,18 +102,32 @@ def test_negation_without_positive_match() -> None:
     assert not m.is_ignored("anything.py")
 
 
-def test_suffix_path_match() -> None:
-    """A pattern with a slash matches any suffix of the path."""
+def test_internal_slash_anchors_at_root_unless_globstar() -> None:
     m = IgnoreMatcher(["dist/bundle.js"])
     assert m.is_ignored("dist/bundle.js")
-    assert m.is_ignored("app/dist/bundle.js")
+    assert not m.is_ignored("app/dist/bundle.js")
+    assert IgnoreMatcher(["**/dist/bundle.js"]).is_ignored("app/dist/bundle.js")
 
 
-def test_leading_slash_stripped(tmp_path: Path) -> None:
-    """A gitignore-style ``/build`` pattern is treated like ``build``."""
+def test_leading_slash_anchors_directory_at_root() -> None:
     m = IgnoreMatcher(["/build/"])
     assert m.is_ignored("build", is_dir=True)
-    assert m.is_ignored("src/build", is_dir=True)
+    assert m.is_ignored("build/output.py")
+    assert not m.is_ignored("src/build", is_dir=True)
+    assert not m.is_ignored("src/build/output.py")
+
+
+def test_last_matching_pattern_wins() -> None:
+    m = IgnoreMatcher(["*.py", "!src/*.py", "src/private.py"])
+    assert not m.is_ignored("src/main.py")
+    assert m.is_ignored("src/private.py")
+    assert m.is_ignored("src/nested/main.py")
+
+
+def test_invalid_patterns_do_not_cancel_valid_exclusions() -> None:
+    m = IgnoreMatcher(["*.log", "!", "[z-a]", "hidden/"])
+    assert m.is_ignored("debug.log")
+    assert m.is_ignored("hidden/test.py")
 
 
 def test_load_gitignore_only(tmp_path: Path) -> None:
@@ -165,3 +185,55 @@ def test_indexer_respects_codeatlas_ignore(tmp_path: Path) -> None:
     names = {f.name for f in files}
     assert "app.py" in names
     assert "generated.py" not in names
+
+
+def test_full_index_prunes_ignored_directories_and_excludes_symbols(tmp_path: Path) -> None:
+    from codeatlas.config import CodeAtlasConfig
+    from codeatlas.graph.store import GraphStore
+    from codeatlas.indexer import RepoIndexer
+
+    for path in ("hidden", "src/hidden", "generated", "src/generated"):
+        directory = tmp_path / path
+        directory.mkdir(parents=True)
+        symbol = "allowed" if path == "src/generated" else "ignored"
+        (directory / "module.py").write_text(f"def {symbol}(): pass\n")
+    (tmp_path / ".gitignore").write_text("hidden/\n/generated/\n")
+    with GraphStore(":memory:") as store:
+        indexer = RepoIndexer(CodeAtlasConfig(repo_root=tmp_path), store)
+        with patch("os.scandir", wraps=os.scandir) as scandir:
+            assert indexer.index_full()["parsed"] == 1
+        visited = {Path(call.args[0]) for call in scandir.call_args_list}
+        assert visited == {tmp_path, tmp_path / "src", tmp_path / "src/generated"}
+        assert [f.path for f in store.list_files()] == [str(tmp_path / "src/generated/module.py")]
+        assert store.search("allowed")
+        assert not store.search("ignored")
+
+
+def test_incremental_index_removes_ignored_symbols_and_honors_exceptions(tmp_path: Path) -> None:
+    from codeatlas.config import CodeAtlasConfig
+    from codeatlas.graph.store import GraphStore
+    from codeatlas.indexer import RepoIndexer
+
+    generated = tmp_path / "src/generated"
+    generated.mkdir(parents=True)
+    (generated / "private.py").write_text("def internal(): pass\n")
+    (generated / "manifest.py").write_text("def manifest(): pass\n")
+    with GraphStore(":memory:") as store:
+        indexer = RepoIndexer(CodeAtlasConfig(repo_root=tmp_path), store)
+        assert indexer.index_full()["parsed"] == 2
+        assert store.search("internal")
+        (tmp_path / ".gitignore").write_text("src/generated/\n")
+        override = tmp_path / ".codeatlas-ignore"
+        override.write_text("!src/generated/manifest.py\n")
+        assert indexer.index_incremental()["removed"] == 1
+        assert [f.path for f in store.list_files()] == [str(generated / "manifest.py")]
+        assert store.search("manifest")
+        assert not store.search("internal")
+        override.unlink()
+        assert indexer.index_incremental()["removed"] == 1
+        assert not store.list_files()
+        assert not store.search("manifest")
+        override.write_text("!src/generated/manifest.py\n")
+        assert indexer.index_incremental()["parsed"] == 1
+        assert store.search("manifest")
+        assert not store.search("internal")

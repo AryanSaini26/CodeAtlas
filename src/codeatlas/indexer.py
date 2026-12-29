@@ -123,12 +123,17 @@ class RepoIndexer:
 
         result: list[Path] = []
         for parent, dirs, names in os.walk(root, onerror=stop):
-            dirs[:] = [d for d in dirs if d not in exclude]
+            relative_parent = Path(parent).relative_to(root)
+            dirs[:] = [
+                d
+                for d in dirs
+                if d not in exclude and not ignore.can_prune((relative_parent / d).as_posix())
+            ]
             for name in names:
                 path = Path(parent) / name
                 if path.suffix.lower() not in extensions or name in exclude:
                     continue
-                if ignore.is_ignored(path.relative_to(root).as_posix()):
+                if ignore.is_ignored((relative_parent / name).as_posix()):
                     continue
                 try:
                     info = path.stat()

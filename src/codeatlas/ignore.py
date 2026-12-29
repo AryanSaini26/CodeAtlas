@@ -1,97 +1,42 @@
-"""Support for `.codeatlas-ignore` and `.gitignore` files (gitignore-style syntax).
+"""Match root .gitignore rules, followed by .codeatlas-ignore overrides.
 
-Patterns are matched against repo-relative paths (using forward slashes).
-Supports:
-- `#` comment lines (full-line only)
-- Blank lines ignored
-- Glob patterns: `*`, `**`, `?`
-- Directory-only patterns ending in `/`
-- Negation patterns starting with `!`
-- Leading `/` on a pattern (anchor at repo root) is stripped; the pattern
-  still matches at any depth.
-
-Patterns from `.gitignore` are loaded first; `.codeatlas-ignore` patterns
-(when present) are appended and may negate/override gitignore rules.
-
-Does NOT implement the full gitignore spec (e.g. character classes beyond
-basic glob, per-directory `.gitignore` files nested in subfolders).
+Patterns with a leading or internal slash anchor at the repository root.
+Directory rules match descendants. Unlike Git's pruned walk, Stratum permits
+explicitly restoring a file inside an ignored directory with a later rule.
+Nested ignore files are not loaded.
 """
 
 from __future__ import annotations
 
-import fnmatch
+import re
 from pathlib import Path
+
+from pathspec import PathSpec
+from pathspec.patterns.gitignore import GitIgnorePatternError
+from pathspec.patterns.gitignore.basic import GitIgnoreBasicPattern
 
 
 class IgnoreMatcher:
-    """Matches repo-relative paths against a set of ignore patterns."""
+    """Match repository-relative paths in rule order, including exceptions."""
 
     def __init__(self, patterns: list[str]) -> None:
-        self._positive: list[tuple[str, bool]] = []
-        self._negative: list[tuple[str, bool]] = []
-        for raw in patterns:
-            pattern = raw.strip()
-            if not pattern or pattern.startswith("#"):
+        rules = []
+        for pattern in patterns:
+            try:
+                rules.append(GitIgnoreBasicPattern(pattern))
+            except (GitIgnorePatternError, re.error):
+                # A malformed rule must not discard the other exclusions.
                 continue
-            negated = pattern.startswith("!")
-            if negated:
-                pattern = pattern[1:]
-            # Leading "/" anchors the pattern at the repo root in gitignore;
-            # we strip it and let the matcher treat the remaining glob as
-            # "match at any depth." Close enough for the common cases.
-            if pattern.startswith("/"):
-                pattern = pattern[1:]
-            dir_only = pattern.endswith("/")
-            if dir_only:
-                pattern = pattern[:-1]
-            entry = (pattern, dir_only)
-            if negated:
-                self._negative.append(entry)
-            else:
-                self._positive.append(entry)
+        self._spec = PathSpec(rules)
+        self._has_exceptions = any(rule.include is False for rule in rules)
 
     def is_ignored(self, rel_path: str, is_dir: bool = False) -> bool:
-        """Return True when ``rel_path`` matches an ignore pattern and no
-        subsequent negation rescues it."""
         rel = rel_path.replace("\\", "/")
-        matched = False
-        for pattern, dir_only in self._positive:
-            if dir_only and not is_dir:
-                continue
-            if _matches(rel, pattern):
-                matched = True
-                break
-        if not matched:
-            return False
-        # Negation: if a later `!pattern` matches, un-ignore
-        for pattern, dir_only in self._negative:
-            if dir_only and not is_dir:
-                continue
-            if _matches(rel, pattern):
-                return False
-        return True
+        return self._spec.match_file(rel.rstrip("/") + "/" if is_dir else rel)
 
-
-def _matches(rel_path: str, pattern: str) -> bool:
-    """Match ``rel_path`` against ``pattern`` using fnmatch semantics.
-
-    Additionally, a pattern without a slash matches any path segment
-    (`foo` matches `foo`, `a/foo`, `a/b/foo`).
-    """
-    if fnmatch.fnmatchcase(rel_path, pattern):
-        return True
-    # Match any trailing segment if pattern contains no slash
-    if "/" not in pattern:
-        for segment in rel_path.split("/"):
-            if fnmatch.fnmatchcase(segment, pattern):
-                return True
-    # Match pattern against any suffix of rel_path (e.g. "build" matches "src/build/out.txt")
-    parts = rel_path.split("/")
-    for i in range(len(parts)):
-        sub = "/".join(parts[i:])
-        if fnmatch.fnmatchcase(sub, pattern):
-            return True
-    return False
+    def can_prune(self, rel_dir: str) -> bool:
+        """Skip traversal only when a descendant cannot be re-included."""
+        return not self._has_exceptions and self.is_ignored(rel_dir, is_dir=True)
 
 
 def _read_pattern_file(path: Path) -> list[str]:
