@@ -24,6 +24,7 @@ from codeatlas.benchmark_reports import _render_bench_markdown as _render_bench_
 from codeatlas.benchmark_reports import _render_bench_suite_markdown as _render_bench_suite_markdown
 from codeatlas.benchmark_reports import _render_perf_markdown as _render_perf_markdown
 from codeatlas.benchmark_reports import _render_perf_payload as _render_perf_payload
+from codeatlas.child_origin import children
 from codeatlas.config import CodeAtlasConfig
 from codeatlas.graph.export import (
     ExportOptions,
@@ -59,6 +60,7 @@ def cli() -> None:
     """CodeAtlas - real-time code knowledge graphs for AI coding agents."""
 
 
+cli.add_command(children)
 cli.add_command(runtime)
 
 _COMPLETION_SCRIPTS = {
