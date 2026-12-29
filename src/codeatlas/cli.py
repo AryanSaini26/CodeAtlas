@@ -1828,6 +1828,106 @@ def policy_check(repo_path: str, as_json: bool) -> None:
     console.print(f"  vendor/generated included:[cyan]{report['vendor_included']}[/cyan]")
 
 
+@cli.command(name="release-pairs")
+@click.argument(
+    "files", nargs=-1, required=True, type=click.Path(path_type=Path, exists=True, dir_okay=False)
+)
+@click.option("--json", "as_json", is_flag=True)
+@click.option("--require-verified", is_flag=True, help="Exit 1 if a required path lacks evidence.")
+def release_pairs(files: tuple[Path, ...], as_json: bool, require_verified: bool) -> None:
+    """Compare pinned consumer/dependency pairs using local evidence. Never execute an input."""
+    import json
+
+    from codeatlas.downstream import load
+    from codeatlas.release_pairs import Comparison, review
+
+    if len(files) > 32:
+        raise click.ClickException("Choose up to 32 comparisons.")
+    try:
+        reports = [review(Comparison.model_validate(load(f))) for f in files]
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    if as_json:
+        click.echo(json.dumps(reports, sort_keys=True))
+    else:
+        for report in reports:
+            status = "Probe verified" if report["verified"] else "Hold"
+            click.echo(
+                f"{report['consumer']} / {report['dependency']} · {report['failure']} · {status}"
+            )
+            for path in report["paths"]:
+                versions = ", ".join(f"{k} {'/'.join(v)}" for k, v in path["versions"].items())
+                click.echo(f"  {path['path']} · {versions}")
+                for issue in path["issues"]:
+                    click.echo(f"    {issue}")
+            for issue in report["issues"]:
+                click.echo(f"  {issue}")
+    if require_verified and any(not r["verified"] for r in reports):
+        raise click.exceptions.Exit(1)
+
+
+@cli.command(name="cap-sites")
+@click.argument(
+    "files", nargs=-1, required=True, type=click.Path(path_type=Path, exists=True, dir_okay=False)
+)
+@click.option("--json", "as_json", is_flag=True)
+def cap_sites(files: tuple[Path, ...], as_json: bool) -> None:
+    """Locate literal pytest<9.2 caps and paired xdist constraints. Hints only."""
+    from codeatlas.workarounds import scan_sites
+
+    if len(files) > 64:
+        raise click.ClickException("Select at most 64 manifests.")
+    results: list[dict[str, Any]] = []
+    try:
+        for file in files:
+            if not file.is_file():
+                raise ValueError("Use regular text files.")
+            with file.open("rb") as stream:
+                data = stream.read(1_048_577)
+            if len(data) > 1_048_576:
+                raise ValueError("Manifest exceeds 1 MiB.")
+            results.extend({"file": str(file), **r} for r in scan_sites(data.decode("utf-8")))
+    except (OSError, ValueError) as error:
+        raise click.ClickException(str(error)[:1000]) from error
+    if as_json:
+        click.echo(_json.dumps(results))
+    else:
+        for row in results:
+            click.echo(
+                f"{_json.dumps(row['file'])} line {row['line']} · {row['constraint']} · {row['hint']}"
+            )
+        click.echo(
+            "Check the reason and every install path manually. A text match cannot authorize removal."
+        )
+
+
+@cli.command(name="workarounds")
+@click.argument("policy", type=click.Path(path_type=Path, exists=True, dir_okay=False))
+@click.argument("captures", nargs=-1, type=click.Path(path_type=Path, exists=True, dir_okay=False))
+@click.option("--run", required=True, help="Expected comparison ID from CI.")
+@click.option("--revision", required=True, help="Expected full consumer commit SHA.")
+@click.option("--format", "fmt", type=click.Choice(["text", "json", "markdown"]), default="text")
+@click.option("--require-ready", is_flag=True, help="Exit 1 if evidence is insufficient.")
+def workarounds(
+    policy: Path, captures: tuple[Path, ...], run: str, revision: str, fmt: str, require_ready: bool
+) -> None:
+    """Review pytest version caps from trusted worker captures. Never run code."""
+    from codeatlas.downstream import load
+    from codeatlas.workarounds import Capture, Policy, compare, render
+
+    try:
+        approved = Policy.model_validate(load(policy))
+        if len(captures) > 3 * len(approved.paths):
+            raise ValueError("Too many captures for the approved paths.")
+        rows = [Capture.model_validate(load(p)) for p in captures]
+        result = compare(approved, rows, run, revision)
+    except (OSError, ValueError) as error:
+        raise click.ClickException(str(error)[:1000]) from error
+    click.echo(_json.dumps(result) if fmt == "json" else render(result, fmt == "markdown"))
+    if require_ready and not result["ready"]:
+        raise click.exceptions.Exit(1)
+
+
 @cli.command(name="downstream")
 @click.argument("policy_file", type=click.Path(path_type=Path, exists=True, dir_okay=False))
 @click.argument("baseline", type=click.Path(path_type=Path, exists=True, dir_okay=False))

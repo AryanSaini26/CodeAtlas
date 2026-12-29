@@ -101,3 +101,5 @@ label{margin-bottom:3px}
 footer{align-items:flex-start;font-size:.86rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:480px){header{flex-wrap:wrap}nav{flex-wrap:wrap}}

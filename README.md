@@ -2,6 +2,10 @@
 
 **Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
+**[Review a pytest version cap](https://aryansaini26.github.io/CodeAtlas/workarounds/)** across two Linux installs. All 144 synthetic probe calls passed, yet the known broken pair split the group on all six runs. [Collect your own evidence](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/workarounds).
+
+**[Replay four package upgrades](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/release_pairs)** with `stratum release-pairs`. Compare the working, broken and repaired versions of Starlette, Flask, Typer and requests-toolbelt across 36 isolated runs.
+
 **[Compare downstream test orders](https://aryansaini26.github.io/CodeAtlas/downstream/)** on recorded HTTPX and Click upgrades. Adjust the CI budget to see the failures an order missed. [Record your own consumer tests](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/downstream).
 
 **[Try three real fixes in your browser](https://aryansaini26.github.io/CodeAtlas/try/)** · [Download the portable Python CLI](https://aryansaini26.github.io/CodeAtlas/try/#local)

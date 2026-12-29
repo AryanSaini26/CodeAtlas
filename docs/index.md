@@ -2,6 +2,8 @@
 
 Start from a failed Python test, stack trace or bug report. Compare the last local file with other leads in the same commit. Stratum also provides the CodeAtlas graph explorer for navigation and impact queries.
 
+**[Review a pytest version cap](https://aryansaini26.github.io/CodeAtlas/workarounds/)** across two Linux installs. All 144 synthetic probe calls passed, yet the known broken pair split the group on all six runs. [Collect your own evidence](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/workarounds).
+
 **[Compare downstream test orders](https://aryansaini26.github.io/CodeAtlas/downstream/)** on recorded HTTPX and Click upgrades. Adjust the CI budget to see the failures an order missed. [Record your own consumer tests](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/downstream).
 
 **[Try three real fixes in your browser](https://aryansaini26.github.io/CodeAtlas/try/)** · [Download the portable Python CLI](https://aryansaini26.github.io/CodeAtlas/try/#local)

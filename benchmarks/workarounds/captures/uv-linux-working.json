@@ -1,0 +1,191 @@
+{
+  "environment": "5ecfdc683fd697f1ff038fb1cef156d25ac6e6d5bcdb8bb046a84aa0d6eb85b1",
+  "machine": "x86_64",
+  "path": "uv-linux",
+  "probe": "53315be43d25c40c3393b2208ad434123926c56ff69116dfb992b96440845e54",
+  "probes": [
+    {
+      "checks": [
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[0]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[1]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[2]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[3]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[0]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[1]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[2]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[3]",
+          "worker": "gw0"
+        }
+      ],
+      "code": 0,
+      "pytest": "9.1.1",
+      "xdist": "3.8.0"
+    },
+    {
+      "checks": [
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[0]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[1]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[0]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[1]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[2]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[3]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[3]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[2]",
+          "worker": "gw1"
+        }
+      ],
+      "code": 0,
+      "pytest": "9.1.1",
+      "xdist": "3.8.0"
+    },
+    {
+      "checks": [
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[0]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[1]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[0]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[1]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[2]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[2]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_free[3]",
+          "worker": "gw1"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_probe.py::test_shared[3]",
+          "worker": "gw0"
+        }
+      ],
+      "code": 0,
+      "pytest": "9.1.1",
+      "xdist": "3.8.0"
+    }
+  ],
+  "python": "3.12.16",
+  "revision": "21214ab4405018f8cdece99d728b188ad3e26a7a",
+  "run": "local-20261228-final",
+  "schema": "stratum.workers.v1",
+  "stage": "working",
+  "suite": [
+    {
+      "checks": [
+        {
+          "outcome": "passed",
+          "test": "test_consumer.py::test_same_owner[1]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_consumer.py::test_same_owner[2]",
+          "worker": "gw0"
+        }
+      ],
+      "code": 0,
+      "pytest": "9.1.1",
+      "xdist": "3.8.0"
+    },
+    {
+      "checks": [
+        {
+          "outcome": "passed",
+          "test": "test_consumer.py::test_same_owner[1]",
+          "worker": "gw0"
+        },
+        {
+          "outcome": "passed",
+          "test": "test_consumer.py::test_same_owner[2]",
+          "worker": "gw0"
+        }
+      ],
+      "code": 0,
+      "pytest": "9.1.1",
+      "xdist": "3.8.0"
+    }
+  ],
+  "system": "linux"
+}

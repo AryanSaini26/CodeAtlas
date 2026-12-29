@@ -1,0 +1,78 @@
+{
+  "consumer": "starlette",
+  "dependency": "httpx",
+  "failure": "client-argument",
+  "fixture": "758f7e021d26cee50986ce32534ed4b9ee90d1f47746f26ac034011f65d1c068",
+  "paths": [
+    "linux"
+  ],
+  "runs": [
+    {
+      "fixture": "758f7e021d26cee50986ce32534ed4b9ee90d1f47746f26ac034011f65d1c068",
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "packages": {
+        "anyio": "4.7.0",
+        "certifi": "2024.12.14",
+        "h11": "0.14.0",
+        "httpcore": "1.0.7",
+        "httpx": "0.27.2",
+        "idna": "3.10",
+        "sniffio": "1.3.1",
+        "starlette": "0.36.3",
+        "typing-extensions": "4.12.2"
+      },
+      "path": "linux",
+      "platform": "Linux-x86_64-3.12.16",
+      "stage": "working"
+    },
+    {
+      "fixture": "758f7e021d26cee50986ce32534ed4b9ee90d1f47746f26ac034011f65d1c068",
+      "outcomes": [
+        "client-argument",
+        "client-argument",
+        "client-argument"
+      ],
+      "packages": {
+        "anyio": "4.7.0",
+        "certifi": "2024.12.14",
+        "h11": "0.14.0",
+        "httpcore": "1.0.7",
+        "httpx": "0.28.0",
+        "idna": "3.10",
+        "sniffio": "1.3.1",
+        "starlette": "0.36.3",
+        "typing-extensions": "4.12.2"
+      },
+      "path": "linux",
+      "platform": "Linux-x86_64-3.12.16",
+      "stage": "broken"
+    },
+    {
+      "fixture": "758f7e021d26cee50986ce32534ed4b9ee90d1f47746f26ac034011f65d1c068",
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "packages": {
+        "anyio": "4.7.0",
+        "certifi": "2024.12.14",
+        "h11": "0.14.0",
+        "httpcore": "1.0.7",
+        "httpx": "0.28.0",
+        "idna": "3.10",
+        "sniffio": "1.3.1",
+        "starlette": "0.37.2",
+        "typing-extensions": "4.12.2"
+      },
+      "path": "linux",
+      "platform": "Linux-x86_64-3.12.16",
+      "stage": "candidate"
+    }
+  ],
+  "schema": "stratum.release-pair.v1"
+}
