@@ -1,0 +1,349 @@
+"use strict";
+
+// All imported values are text or bounded numbers. Model files never enter this page.
+const el = id => document.getElementById(id);
+const element = (name, text, css) => {
+  const n = document.createElement(name);
+  if (text != null) n.textContent = text;
+  if (css) n.className = css;
+  return n;
+};
+const graphic = (tag, attrs) => {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+};
+const token = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$/;
+const version = /^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$/;
+const digest = /^[a-f0-9]{64}$/;
+const size = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+const finite = (n, max = 1e9) => Number.isFinite(n) && n >= 0 && n <= max;
+const matches = (v, pattern) => typeof v === "string" && pattern.test(v);
+function expect(ok, message = "Invalid runtime capture. Use JSON from the local capture script.") {
+  if (!ok) throw new Error(message);
+}
+function exact(obj, fields) {
+  const keys = fields.split(" ");
+  expect(obj && typeof obj === "object" && !Array.isArray(obj));
+  expect(Object.keys(obj).length === keys.length && keys.every(k=>Object.hasOwn(obj,k)));
+}
+function parse(raw) {
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error("The file is not valid JSON. Open the generated runtime capture.");
+  }
+  // JSON.parse keeps the last value for repeated keys. Count key tokens as well
+  // as surviving keys to catch duplicates, including escaped spellings.
+  let fields = 0;
+  const queue = [parsed];
+  while (queue.length) {
+    const item = queue.pop();
+    if (item && typeof item === "object") {
+      if (!Array.isArray(item)) fields += Object.keys(item).length;
+      for (const value of Object.values(item)) queue.push(value);
+    }
+  }
+  expect((raw.match(/"(?:[^"\\]|\\.)*"\s*:/g) || []).length === fields, "Repeated JSON fields are not allowed.");
+  return parsed;
+}
+function checkCapture(r) {
+  exact(r,"format target cpu flags provider threads warmups old new checks");
+  expect(r.format === "stratum.runtime.v1" && r.provider === "CPUExecutionProvider");
+  expect(matches(r.target,token) && matches(r.cpu,/^[a-zA-Z0-9().,+@_ -]{1,120}$/));
+  expect(Array.isArray(r.flags) && r.flags.length<=24 && r.flags.every(f=>matches(f,version)));
+  expect(size(r.threads,1,64) && size(r.warmups,1,100));
+  for (const w of [r.old,r.new]) {
+    exact(w,"version python module native build origin");
+    expect(matches(w.version,version) && matches(w.python,version));
+    expect([w.native,w.module,w.build].every(s=>matches(s,digest)));
+    expect(["distribution","unverified"].includes(w.origin));
+  }
+  expect(r.old.version!==r.new.version && r.old.native!==r.new.native && r.old.python===r.new.python,
+    "Capture two different runtime builds with the same Python version.");
+  expect(Array.isArray(r.checks) && r.checks.length===2);
+  for (const c of r.checks) {
+    exact(c,"name model inputs batch old_ms new_ms max_error reference_error normalized rankings_match old_hot_op new_hot_op");
+    expect(matches(c.model,digest) && matches(c.inputs,digest) && size(c.batch,1,1024));
+    expect(finite(c.max_error) && [c.old_hot_op,c.new_hot_op].every(s=>s===null||matches(s,token)));
+    for (const xs of [c.old_ms,c.new_ms]) {
+      expect(Array.isArray(xs) && size(xs.length,5,200) && xs.length===r.checks[0].old_ms.length &&
+        xs.every(n=>finite(n,600000)&&n>0), "Each workload needs the same 5–200 pairs of positive timings.");
+    }
+  }
+  const [a,b] = r.checks;
+  if (a.name === "plain" && b.name === "transposed") {
+    expect(a.inputs===b.inputs && a.model!==b.model &&
+      r.checks.every(c=>c.batch===16 && finite(c.reference_error) && c.normalized===null && c.rankings_match===null));
+  } else {
+    expect(a.name==="single" && b.name==="batch" && a.batch===1 && b.batch>=3);
+    expect(a.model===b.model && a.inputs!==b.inputs && a.rankings_match===null && typeof b.rankings_match==="boolean");
+    expect(r.checks.every(c=>c.reference_error===null && typeof c.normalized==="boolean"));
+  }
+}
+function validate(items) {
+  items.forEach(checkCapture);
+  const key = r => JSON.stringify([r.old.version,r.new.version,r.old.python,r.threads,
+    r.checks.map(c=>[c.name,c.model,c.inputs,c.batch])]);
+  expect(new Set(items.map(key)).size===1, "Versions, Python, threads, models and inputs must agree across captures.");
+  const stable = x => x && typeof x==="object" ? (Array.isArray(x) ? x.map(stable) :
+    Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])]))) : x;
+  expect(new Set(items.map(x=>JSON.stringify(stable(x)))).size===items.length, "An identical capture cannot count twice.");
+}
+function good(c) {
+  return c.reference_error===null ? c.max_error<=0.001 && c.normalized && c.rankings_match!==false :
+    Math.max(c.max_error,c.reference_error)<=0.005;
+}
+const label = c => ({plain:"Standard",transposed:"Transposed",single:"Single query",batch:"Batch of "+c.batch})[c.name];
+const readout = n => n < .001 ? n.toExponential(1) : n.toFixed(n<100 ? 3 : 1);
+const metric = () => document.querySelector("[name=metric]:checked").value;
+function quantile(xs) {
+  const sorted=[...xs].sort((a,b)=>a-b);
+  const mid=Math.floor(xs.length/2);
+  if (metric()==="p95") return sorted[Math.ceil(xs.length*.95)-1];
+  return xs.length%2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
+}
+const percent = n => (n>0 ? "+" : "") + (Math.abs(n)>999 ? n.toPrecision(3) : n.toFixed(1)) + "%";
+const limit = () => Number(el("limit").value);
+const requested = () => [...el("targets").querySelectorAll("input:checked:not(:disabled)")].map(i=>i.value);
+const targetName = s => ({"Linux-x86_64":"Linux x86-64", "Linux-aarch64":"Linux ARM64",
+  "Windows-x86_64":"Windows x64","Darwin-aarch64":"macOS ARM64"})[s] || s;
+const validOrigin = r => [r.old,r.new].every(w=>w.origin==="distribution");
+let runs=samples;
+let selected=1;
+const selectedRun = () => runs[Math.floor(selected/2)];
+const selectedCheck = () => selectedRun().checks[selected%2];
+
+function calculate() {
+  const missing=requested();
+  const rows=runs.map(r=>r.checks.map(c=>{
+    const old=quantile(c.old_ms), next=quantile(c.new_ms);
+    const max=old*(1+limit()/100);
+    const reason=!good(c) ? "output mismatch" : !validOrigin(r) ? "unknown origin" :
+      metric()==="p95" && c.old_ms.length<20 ? "insufficient samples" : "";
+    return {name:label(c), old, next, max, delta:(next/old-1)*100, reason, over:next>max};
+  }));
+  let title, reason;
+  const list=rows.flat(), failed=rows.filter(group=>group.some(row=>row.over));
+  const worst=list.reduce((a,b)=>a.delta>b.delta?a:b);
+  if (list.some(x=>x.reason==="output mismatch")) {
+    title="Outputs differ";
+    reason="Review numerical error, vector normalization or ranking before comparing speed.";
+  } else if (list.some(x=>x.reason==="unknown origin")) {
+    title="Check the loaded build";
+    reason="A worker could not match the loaded files to its installed distribution. Recapture in a clean environment.";
+  } else if (list.some(x=>x.reason)) {
+    title="More samples needed";
+    reason="Capture at least 20 paired timings per workload to use the 95th percentile.";
+  } else if (failed.length) {
+    title=failed.length===runs.length ? "Over budget" : "The runs disagree";
+    reason=worst.name+" took "+worst.delta.toFixed(1)+"% longer in run "+(Math.floor(list.indexOf(worst)/2)+1)+". "+
+      (failed.length===runs.length ? "Check the slower workload before upgrading." : "Repeat on an idle machine before deciding.");
+  } else if (missing.length) {
+    title="Missing evidence";
+    reason="All supplied timings fit the budget.";
+  } else {
+    title="Within budget";
+    reason="All "+list.length+" output checks passed and the selected timings fit the limit. This verdict applies only to the measured configurations.";
+  }
+  if (missing.length) reason+=" Still needed: "+missing.map(targetName).join(", ")+".";
+  return {title,reason,rows,missing};
+}
+
+function showTargets() {
+  const supplied=new Set(runs.map(r=>r.target));
+  el("targets").replaceChildren();
+  for (const name of new Set([...supplied,"Windows-x86_64","Linux-aarch64","Darwin-aarch64","Linux-x86_64"])) {
+    const input=element("input");
+    input.type="checkbox"; input.value=name; input.checked=input.disabled=supplied.has(name);
+    const badge=element("small",input.checked ? "Measured" : "Optional");
+    input.addEventListener("change",()=>{badge.textContent=input.checked?"Missing":"Optional";renderDecision();});
+    const row=element("label");
+    row.append(input,document.createTextNode(targetName(name)),badge);
+    el("targets").append(row);
+  }
+}
+
+function renderDecision() {
+  const {title,reason,rows}=calculate();
+  el("finding").textContent=title;
+  el("reason").textContent=reason;
+  el("budget").textContent=limit()+"%";
+  el("limit").setAttribute("aria-valuetext",limit()+" percent");
+  el("unit").textContent=(metric()==="p95" ? "p95" : "Median")+" in ms";
+  const scale=Math.max(...rows.flat().flatMap(r=>[r.next,r.max]))*1.05;
+  const groups=rows.map((group,i)=>{
+    const section=element("div",null,"group");
+    section.append(element("h3","Run "+(i+1)+" · "+targetName(runs[i].target)+" · "+runs[i].checks[0].old_ms.length+" pairs each"));
+    group.forEach((r,j)=>{
+      const index=i*2+j;
+      const button=element("button",null,"measurement");
+      button.setAttribute("aria-pressed",String(selected===index));
+      button.setAttribute("aria-label","Run "+(i+1)+" "+r.name+", "+readout(r.old)+" to "+readout(r.next)+" milliseconds, "+
+        (r.reason || (percent(r.delta)+(r.over?", over budget":", within budget"))));
+      const svg=graphic("svg",{viewBox:"0 0 300 30",preserveAspectRatio:"none","aria-hidden":"true"});
+      const width=n=>n/scale*300;
+      svg.append(graphic("rect",{x:0,y:4,width:width(r.old),height:8,rx:2,class:"oldbar"}),
+        graphic("rect",{x:0,y:18,width:width(r.next),height:8,rx:2,class:"newbar"}),
+        graphic("line",{x1:width(r.max),x2:width(r.max),y1:0,y2:30,class:"marker"}));
+      const values=element("span",readout(r.old),"numbers");
+      values.append(element("span",readout(r.next)));
+      const suffix=element("span",r.reason ? "Check" : percent(r.delta),"delta"+(r.over||r.reason?" bad":""));
+      button.append(element("span",r.name,"name"),svg,values,suffix);
+      button.addEventListener("click",()=>choose(index,true));
+      section.append(button);
+    });
+    return section;
+  });
+  el("runs").replaceChildren(...groups);
+}
+
+function choose(index,jump=false) {
+  selected=index;
+  el("select").value=String(index);
+  document.querySelectorAll(".measurement").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+  const r=selectedRun(), c=selectedCheck();
+  el("hardware").textContent=r.cpu+" · "+r.threads+" CPU thread"+(r.threads===1?"":"s")+" · "+r.warmups+" warmups · "+c.old_ms.length+" paired timings";
+  const evidence=el("evidence");
+  evidence.replaceChildren();
+  const info=(what,detail)=>evidence.append(element("dt",what),element("dd",detail));
+  info("Platform",r.target+" · Python "+r.old.python+" · "+r.provider);
+  info("CPU flags",r.flags.join(", ")||"No listed flags");
+  info("Model SHA-256",c.model);
+  info("Input ID",c.inputs);
+  for (const build of [r.old,r.new]) {
+    info("Version "+build.version,build.origin==="distribution"?"Module and extension found in installed file list":"Unverified origin");
+    for (const [key,keyLabel] of [["module","Python SHA-256"],["native","Extension SHA-256"],["build","Build info SHA-256"]]) info(keyLabel,build[key]);
+  }
+  const result=good(c)?"Matched. ":"Review required. ";
+  el("outputs").textContent=result+"Maximum absolute change "+c.max_error.toPrecision(3)+". "+
+    (c.reference_error!==null ? "Largest error against FP32 was "+c.reference_error.toPrecision(3)+" (limit 0.005).":
+     "Maximum allowed change 0.001. "+(c.normalized?"Vectors normalized.":"Normalization failed.")+
+     (c.rankings_match===null?"":c.rankings_match?" Top document order matched.":" Top document order changed."));
+  el("profile").textContent=(c.old_hot_op||c.new_hot_op) ?
+    "Highest accumulated operator time in separate profiles: "+(c.old_hot_op||"unknown")+" before, "+(c.new_hot_op||"unknown")+" after. Operator names do not identify the underlying kernel." :
+    "No separate operator profile was recorded.";
+  el("pair").max=c.old_ms.length;
+  el("pair").value=c.old_ms.indexOf(Math.max(...c.old_ms))+1;
+  draw();
+  if(jump) {
+    el("select").focus({preventScroll:true});
+    document.querySelector(".inspect").scrollIntoView({block:"start"});
+  }
+}
+
+const left=55, topY=13, bottomY=185;
+function plotY(c,value) {
+  const max=Math.max(...c.old_ms,...c.new_ms);
+  return bottomY-(bottomY-topY)*value/max;
+}
+function pointX(i,n) {return left+8+i*(el("trace").clientWidth-left-16)/(n-1);}
+function draw() {
+  if (!runs.length) return;
+  const c=selectedCheck(), svg=el("trace");
+  const max=Math.max(...c.old_ms,...c.new_ms);
+  svg.replaceChildren();
+  for (const pct of [0,.25,.5,.75,1]) {
+    const y=plotY(c,max*pct);
+    const axis=graphic("text",{x:left-4,y:y+4,"text-anchor":"end",class:"axis"});
+    axis.textContent=Number((max*pct).toPrecision(2)).toString();
+    svg.append(axis,graphic("line",{x1:left,y1:y,x2:svg.clientWidth,y2:y,class:"gridline"}));
+  }
+  for (const key of ["old","new"]) {
+    const points=c[key+"_ms"].map((n,i,arr)=>pointX(i,arr.length)+","+plotY(c,n)).join(" ");
+    svg.append(graphic("polyline",{points,class:"plot "+key}));
+  }
+  svg.append(graphic("g",{id:"cursor"}));
+  drawPair();
+}
+function drawPair() {
+  const c=selectedCheck(), i=Number(el("pair").value)-1, x=pointX(i,c.old_ms.length);
+  const g=el("cursor");
+  g.replaceChildren(graphic("line",{x1:x,x2:x,y1:topY,y2:bottomY,class:"cursor"}));
+  el("pairValue").textContent="Pair "+(i+1)+" of "+c.old_ms.length;
+  for (const key of ["old","new"]) {
+    const ms=c[key+"_ms"][i];
+    g.append(graphic("circle",{cx:x,cy:plotY(c,ms),r:5,class:"dot "+key}));
+    el(key+"Value").textContent=selectedRun()[key].version+" · "+readout(ms)+" ms";
+  }
+  el("pair").setAttribute("aria-valuetext",document.querySelector(".readout").innerText);
+}
+
+function apply(items) {
+  validate(items);
+  runs=items;
+  const first=runs[0], fixture=runs===samples, count=items.length;
+  el("reset").hidden=fixture;
+  el("versions").textContent=first.old.version+" → "+first.new.version;
+  el("source").textContent=(fixture?"Recorded example":"Local captures")+" · "+count+" run"+(count===1?"":"s")+" · "+
+    (first.checks[0].name==="plain"?"FP16 matrix multiplication":"384-dimensional embeddings");
+  el("oldKey").textContent=first.old.version;
+  el("newKey").textContent=first.new.version;
+  el("select").replaceChildren(...runs.flatMap((r,i)=>r.checks.map((c,j)=>{
+    const option=element("option","Run "+(i+1)+" · "+label(c));
+    option.value=String(2*i+j);
+    return option;
+  })));
+  showTargets();
+  renderDecision();
+  choose(1);
+}
+
+const input=el("input");
+el("open").addEventListener("click",()=>input.click());
+el("reset").addEventListener("click",()=>{el("error").hidden=true;apply(samples);});
+input.addEventListener("change",async()=>{
+  if (!input.files.length) return;
+  const files=Array.from(input.files);
+  input.value="";
+  el("open").disabled=el("reset").disabled=true;
+  try {
+    expect(files.length<=16 && files.every(f=>f.size<=128*1024),"Open up to 16 JSON files of 128 KiB each.");
+    const items=await Promise.all(files.map(async file=>parse(await file.text())));
+    apply(items);
+    el("error").hidden=true;
+  } catch(error) {
+    el("error").textContent=error.message+" Previous review retained.";
+    el("error").hidden=false;
+  } finally {
+    el("open").disabled=el("reset").disabled=false;
+  }
+});
+document.querySelectorAll("[name=metric]").forEach(n=>n.addEventListener("change",renderDecision));
+el("limit").addEventListener("input",renderDecision);
+el("select").addEventListener("change",()=>choose(Number(el("select").value)));
+el("pair").addEventListener("input",drawPair);
+function scrub(event) {
+  const plot=el("trace"), n=selectedCheck().old_ms.length;
+  const fraction=(event.clientX-plot.getBoundingClientRect().left-left-8)/(plot.clientWidth-left-16);
+  el("pair").value=1+Math.round((n-1)*Math.max(0,Math.min(1,fraction)));
+  drawPair();
+}
+el("trace").addEventListener("pointermove",scrub);
+el("trace").addEventListener("pointerdown",scrub);
+new ResizeObserver(draw).observe(el("trace"));
+function download(content,name,type) {
+  const anchor=element("a");
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  anchor.download=name;
+  anchor.href=url;
+  anchor.click();
+  window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+el("save").addEventListener("click",()=>download(JSON.stringify(selectedRun(),null,2),"stratum-run-"+(Math.floor(selected/2)+1)+".json","application/json"));
+el("download").addEventListener("click",()=>{
+  const {title,reason,rows}=calculate();
+  const lines=["## ONNX Runtime "+runs[0].old.version+" → "+runs[0].new.version,"",
+    "**"+title+"**. "+reason,"",
+    (runs===samples?"Recorded Stratum example":"Local captures")+" · "+metric()+" · +"+limit()+"% allowed",""];
+  rows.forEach((set,i)=>{
+    const r=runs[i];
+    lines.push("### Run "+(i+1)+" · "+r.target,r.cpu+" · "+r.threads+" CPU thread(s) · "+r.warmups+" warmups · "+r.checks[0].old_ms.length+" pairs each","");
+    for(const x of set) lines.push("- "+x.name+" · "+readout(x.old)+" → "+readout(x.next)+" ms · "+percent(x.delta)+" · "+(x.reason||(x.over?"over budget":"within budget")));
+    lines.push("","Python "+r.old.python+" · "+r.provider,"","Extension SHA-256","",r.old.native+" → "+r.new.native,"");
+  });
+  lines.push("Results describe these inputs and machines only. Package paths were checked against the worker's installation metadata. The report is user-supplied evidence.");
+  download(lines.join("\n")+"\n","stratum-review.md","text/markdown");
+});
+apply(samples);

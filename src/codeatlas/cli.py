@@ -37,6 +37,7 @@ from codeatlas.graph.export import (
 from codeatlas.graph.snapshot import backup_graph, inspect_graph
 from codeatlas.graph.store import GraphStore
 from codeatlas.indexer import RepoIndexer
+from codeatlas.runtime import runtime
 from codeatlas.sync.watcher import FileWatcher
 
 console = Console()
@@ -57,6 +58,8 @@ def _get_store(db_path: Path, *, writable: bool = False) -> GraphStore:
 def cli() -> None:
     """CodeAtlas - real-time code knowledge graphs for AI coding agents."""
 
+
+cli.add_command(runtime)
 
 _COMPLETION_SCRIPTS = {
     "bash": {
