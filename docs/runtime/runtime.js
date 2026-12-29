@@ -50,7 +50,7 @@ function parse(raw) {
 }
 function checkCapture(r) {
   exact(r,"format target cpu flags provider threads warmups old new checks");
-  expect(r.format === "stratum.runtime.v1" && r.provider === "CPUExecutionProvider");
+  expect(["stratum.runtime.v1","stratum.control.v1"].includes(r.format) && r.provider === "CPUExecutionProvider");
   expect(matches(r.target,identifierPattern) && matches(r.cpu,/^[a-zA-Z0-9().,+@_ -]{1,120}$/));
   expect(Array.isArray(r.flags) && r.flags.length<=24 && r.flags.every(f=>matches(f,version)));
   expect(size(r.threads,1,64) && size(r.warmups,1,100));
@@ -60,7 +60,8 @@ function checkCapture(r) {
     expect([w.native,w.module,w.build].every(s=>matches(s,digest)));
     expect(["distribution","unverified"].includes(w.origin));
   }
-  expect(r.old.version!==r.new.version && r.old.native!==r.new.native && r.old.python===r.new.python,
+  if (isControl(r)) expect(buildKey(r.old)===buildKey(r.new),"Control workers must be identical.");
+  else expect(r.old.version!==r.new.version && r.old.native!==r.new.native && r.old.python===r.new.python,
     "Capture two different runtime builds with the same Python version.");
   expect(Array.isArray(r.checks) && r.checks.length===2);
   for (const c of r.checks) {
@@ -82,9 +83,20 @@ function checkCapture(r) {
     expect(r.checks.every(c=>c.reference_error===null && typeof c.normalized==="boolean"));
   }
 }
+const isControl=r=>r.format==="stratum.control.v1";
+const buildKey=b=>JSON.stringify([b.version,b.python,b.module,b.native,b.build,b.origin]);
+const hostKey=r=>JSON.stringify([r.target,r.cpu,r.threads,r.warmups,r.flags.slice().sort()]);
+const groupKey=r=>JSON.stringify([hostKey(r),buildKey(r.old),buildKey(r.new)]);
+const matchesControl=(c,r,b)=>hostKey(c)===hostKey(r) && buildKey(c.old)===buildKey(b);
 function validate(items) {
   items.forEach(checkCapture);
-  const key = r => JSON.stringify([r.old.version,r.new.version,r.old.python,r.threads,
+  const upgrades=items.filter(r=>!isControl(r));
+  expect(upgrades.length>0,"Include an upgrade measurement with your controls.");
+  expect(upgrades.every(r=>r.old.version===upgrades[0].old.version && r.new.version===upgrades[0].new.version),"Upgrade versions must agree.");
+  for (const c of items.filter(isControl)) {
+    expect(upgrades.some(r=>[r.old,r.new].some(b=>matchesControl(c,r,b))),"Control has no matching machine and build.");
+  }
+  const key = r => JSON.stringify([r.old.python,r.threads,
     r.checks.map(c=>[c.name,c.model,c.inputs,c.batch])]);
   expect(new Set(items.map(key)).size===1, "Versions, Python, threads, models and inputs must agree across captures.");
   const stable = x => x && typeof x==="object" ? (Array.isArray(x) ? x.map(stable) :
@@ -98,7 +110,14 @@ function good(c) {
 const label = c => ({plain:"Standard",transposed:"Transposed",single:"Single query",batch:"Batch of "+c.batch})[c.name];
 const readout = n => n < .001 ? n.toExponential(1) : n.toFixed(n<100 ? 3 : 1);
 const metric = () => document.querySelector("[name=metric]:checked").value;
+const cached=new WeakMap();
 function quantile(xs) {
+  if (!cached.has(xs)) cached.set(xs,{});
+  const bucket=cached.get(xs);
+  if (metric() in bucket) return bucket[metric()];
+  return bucket[metric()]=measure(xs);
+}
+function measure(xs) {
   const sorted=[...xs].sort((a,b)=>a-b);
   const mid=Math.floor(xs.length/2);
   if (metric()==="p95") return sorted[Math.ceil(xs.length*.95)-1];
@@ -110,7 +129,31 @@ const requested = () => [...el("targets").querySelectorAll("input:checked:not(:d
 const targetName = s => ({"Linux-x86_64":"Linux x86-64", "Linux-aarch64":"Linux ARM64",
   "Windows-x86_64":"Windows x64","Darwin-aarch64":"macOS ARM64"})[s] || s;
 const validOrigin = r => [r.old,r.new].every(w=>w.origin==="distribution");
-let runs=samples;
+let runs=samples, controls=[], studyActive=false, groups=[];
+function controlCheck() {
+  const counts={bad:0,forward:0,total:0,missing:0,matched:[]};
+  if (!controls.length) return counts;
+  for (const g of groups) {
+    const r=runs[g[0]];
+    for (const b of [r.old,r.new]) {
+      const matches=controls.filter(c=>matchesControl(c,r,b));
+      if (!matches.length) counts.missing++;
+      matches.forEach(c=>{
+        const deltas=[];
+        for (const check of c.checks) {
+          const a=quantile(check.old_ms), b=quantile(check.new_ms);
+          const noisy=Math.max(a,b)>Math.min(a,b)*(1+limit()/100);
+          counts.total++;
+          if(b>a*(1+limit()/100)) counts.forward++;
+          if (noisy) counts.bad++;
+          deltas.push(label(check)+" "+percent((b/a-1)*100)+(noisy?" (unstable)":""));
+        }
+        counts.matched.push(c.target+" · "+c.cpu+" · "+c.old.version+" · "+deltas.join(", "));
+      });
+    }
+  }
+  return counts;
+}
 let selected=1;
 const selectedRun = () => runs[Math.floor(selected/2)];
 const selectedCheck = () => selectedRun().checks[selected%2];
@@ -126,16 +169,28 @@ function calculate() {
   }));
   let title, reason;
   const list=rows.flat(), failed=rows.filter(group=>group.some(row=>row.over));
+  const ctrl=controlCheck();
+  const groupResults=groups.map(g=>g.filter(i=>rows[i].some(x=>x.over)).length);
   const worst=list.reduce((a,b)=>a.delta>b.delta?a:b);
-  if (list.some(x=>x.reason==="output mismatch")) {
+  if (list.some(x=>x.reason==="output mismatch") || controls.some(r=>r.checks.some(c=>!good(c)))) {
     title="Outputs differ";
     reason="Review numerical error, vector normalization or ranking before comparing speed.";
   } else if (list.some(x=>x.reason==="unknown origin")) {
     title="Check the loaded build";
     reason="A worker could not match the loaded files to its installed distribution. Recapture in a clean environment.";
-  } else if (list.some(x=>x.reason)) {
+  } else if (list.some(x=>x.reason) || (metric()==="p95" && controls.some(r=>r.checks[0].old_ms.length<20))) {
     title="More samples needed";
     reason="Capture at least 20 paired timings per workload to use the 95th percentile.";
+  } else if (ctrl.bad) {
+    title="Retest on an idle machine";
+    reason=ctrl.bad+" of "+ctrl.total+" same-build comparisons exceed the limit in at least one direction. Timing noise could explain the upgrade result.";
+  } else if (ctrl.missing) {
+    title="Missing controls";
+    reason=ctrl.missing+" build and machine combinations need a matching same-build run.";
+  } else if (groups.length>1 && failed.length) {
+    const unstable=groups.some((g,i)=>groupResults[i]>0 && groupResults[i]<g.length);
+    title=unstable?"Repeated runs disagree":failed.length===runs.length?"Over budget":"Machines or builds differ";
+    reason=unstable?"Repeat the inconsistent group on an idle machine.":"Check each configuration separately before deciding.";
   } else if (failed.length) {
     title=failed.length===runs.length ? "Over budget" : "The runs disagree";
     reason=worst.name+" took "+worst.delta.toFixed(1)+"% longer in run "+(Math.floor(list.indexOf(worst)/2)+1)+". "+
@@ -148,7 +203,8 @@ function calculate() {
     reason="All "+list.length+" output checks passed and the selected timings fit the limit. This verdict applies only to the measured configurations.";
   }
   if (missing.length) reason+=" Still needed: "+missing.map(targetName).join(", ")+".";
-  return {title,reason,rows,missing};
+  const breakdown=groups.map((g,i)=>"Group "+(i+1)+" · "+targetName(runs[g[0]].target)+" · "+runs[g[0]].cpu+" · "+groupResults[i]+" of "+g.length+" runs over budget");
+  return {title,reason,rows,missing,ctrl,breakdown};
 }
 
 function showTargets() {
@@ -166,16 +222,46 @@ function showTargets() {
 }
 
 function renderDecision() {
-  const {title,reason,rows}=calculate();
+  const {title,reason,rows,ctrl,breakdown}=calculate();
   el("finding").textContent=title;
   el("reason").textContent=reason;
   el("budget").textContent=limit()+"%";
   el("limit").setAttribute("aria-valuetext",limit()+" percent");
   el("unit").textContent=(metric()==="p95" ? "p95" : "Median")+" in ms";
-  const scale=Math.max(...rows.flat().flatMap(r=>[r.next,r.max]))*1.05;
-  const groups=rows.map((group,i)=>{
+  const controlReport=el("controlReport");
+  controlReport.hidden=!ctrl.total && groups.length===1;
+  const keepExpanded=controlReport.querySelector("details")?.open;
+  controlReport.replaceChildren();
+  if (ctrl.total) {
+    const count=rows.flat().filter(r=>r.over).length;
+    controlReport.append(element("strong",count+" of "+rows.flat().length+" upgrade comparisons over budget"),
+      element("p",ctrl.forward+" of "+ctrl.total+" same-build pairs slowed down. The noise check also counts large speedups."));
+    const details=element("details");
+    details.open=Boolean(keepExpanded);
+    details.append(element("summary","Check "+controls.length+" controls"),...ctrl.matched.map(s=>element("p",s)));
+    controlReport.append(details);
+  }
+  if(groups.length>1) controlReport.append(...breakdown.map(s=>element("p",s)));
+  const scale=Math.max(10,limit(),...rows.flat().map(r=>Math.abs(r.delta)))*1.04;
+  const current=el("runs").querySelectorAll(".measurement");
+  if(current.length===rows.length*2 && el("runs").dataset.metric===metric()){
+    rows.flat().forEach((r,index)=>{
+      const b=current[index],end=150+r.delta/scale*150;
+      b.setAttribute("aria-label","Run "+(1+Math.floor(index/2))+" "+r.name+", "+readout(r.old)+" to "+readout(r.next)+" milliseconds, "+
+        (r.reason || (percent(r.delta)+(r.over?", over budget":", within budget"))));
+      const bar=b.querySelector("rect"), mark=b.querySelector(".marker");
+      bar.setAttribute("x",Math.min(150,end));
+      bar.setAttribute("width",Math.abs(end-150));
+      bar.setAttribute("class",r.over?"slow":"newbar");
+      for(const k of ["x1","x2"])mark.setAttribute(k,150+limit()/scale*150);
+      b.querySelector(".delta").classList.toggle("bad",!!(r.over||r.reason));
+    });
+    return;
+  }
+  el("runs").dataset.metric=metric();
+  const sections=rows.map((group,i)=>{
     const section=element("div",null,"group");
-    section.append(element("h3","Run "+(i+1)+" · "+targetName(runs[i].target)+" · "+runs[i].checks[0].old_ms.length+" pairs each"));
+    section.append(element("h3",(groups.length>1?"Group "+(groups.findIndex(g=>g.includes(i))+1)+" · ":"")+"Run "+(i+1)+" · "+targetName(runs[i].target)+" · "+runs[i].checks[0].old_ms.length+" pairs each"));
     group.forEach((r,j)=>{
       const index=i*2+j;
       const button=element("button",null,"measurement");
@@ -183,10 +269,10 @@ function renderDecision() {
       button.setAttribute("aria-label","Run "+(i+1)+" "+r.name+", "+readout(r.old)+" to "+readout(r.next)+" milliseconds, "+
         (r.reason || (percent(r.delta)+(r.over?", over budget":", within budget"))));
       const svg=graphic("svg",{viewBox:"0 0 300 30",preserveAspectRatio:"none","aria-hidden":"true"});
-      const width=n=>n/scale*300;
-      svg.append(graphic("rect",{x:0,y:4,width:width(r.old),height:8,rx:2,class:"oldbar"}),
-        graphic("rect",{x:0,y:18,width:width(r.next),height:8,rx:2,class:"newbar"}),
-        graphic("line",{x1:width(r.max),x2:width(r.max),y1:0,y2:30,class:"marker"}));
+      const end=150+r.delta/scale*150;
+      svg.append(graphic("line",{x1:150,x2:150,y1:0,y2:30,class:"zero"}),
+        graphic("rect",{x:Math.min(150,end),y:6,width:Math.abs(end-150),height:18,rx:2,class:r.over?"slow":"newbar"}),
+        graphic("line",{x1:150+limit()/scale*150,x2:150+limit()/scale*150,y1:0,y2:30,class:"marker"}));
       const values=element("span",readout(r.old),"numbers");
       values.append(element("span",readout(r.next)));
       const suffix=element("span",r.reason ? "Check" : percent(r.delta),"delta"+(r.over||r.reason?" bad":""));
@@ -196,7 +282,9 @@ function renderDecision() {
     });
     return section;
   });
-  el("runs").replaceChildren(...groups);
+  el("runs").replaceChildren(...sections);
+  el("noise").hidden=studyActive || controls.length>0 || runs!==samples;
+  el("calibrationNote").textContent=ctrl.total?"A control compares identical builds in both directions.":"No same-build controls included. "+(runs===samples?"Try the recorded study to see timing noise.":"Add matching controls to check timing noise.");
 }
 
 function choose(index,jump=false) {
@@ -272,11 +360,21 @@ function drawPair() {
 
 function apply(items) {
   validate(items);
-  runs=items;
-  const first=runs[0], fixture=runs===samples, count=items.length;
+  studyActive=items===recordedStudy;
+  controls=items.filter(isControl);
+  runs=controls.length?items.filter(r=>!isControl(r)):items;
+  const buckets=new Map();
+  runs.forEach((r,i)=>{
+    const key=groupKey(r);
+    if(!buckets.has(key)) buckets.set(key,[]);
+    buckets.get(key).push(i);
+  });
+  groups=Array.from(buckets.values());
+  el("study").hidden=studyActive;
+  const first=runs[0], fixture=runs===samples, count=runs.length;
   el("reset").hidden=fixture;
   el("versions").textContent=first.old.version+" → "+first.new.version;
-  el("source").textContent=(fixture?"Recorded example":"Local captures")+" · "+count+" run"+(count===1?"":"s")+" · "+
+  el("source").textContent=(fixture?"Recorded example":studyActive?"Recorded controls":"Local captures")+" · "+count+" run"+(count===1?"":"s")+" · "+
     (first.checks[0].name==="plain"?"FP16 matrix multiplication":"384-dimensional embeddings");
   el("oldKey").textContent=first.old.version;
   el("newKey").textContent=first.new.version;
@@ -285,11 +383,18 @@ function apply(items) {
     option.value=String(2*i+j);
     return option;
   })));
+  el("runs").replaceChildren();
   showTargets();
   renderDecision();
   choose(1);
 }
 
+for(const id of ["noise","study"]) el(id).addEventListener("click",()=>{
+  el("error").hidden=true;
+  apply(recordedStudy);
+  el("limit").focus({preventScroll:true});
+  el("limit").scrollIntoView({block:"center"});
+});
 const input=el("input");
 el("open").addEventListener("click",()=>input.click());
 el("reset").addEventListener("click",()=>{el("error").hidden=true;apply(samples);});
@@ -297,7 +402,7 @@ input.addEventListener("change",async()=>{
   if (!input.files.length) return;
   const files=Array.from(input.files);
   input.value="";
-  el("open").disabled=el("reset").disabled=true;
+  el("noise").disabled=el("study").disabled=el("open").disabled=el("reset").disabled=true;
   try {
     expect(files.length<=16 && files.every(f=>f.size<=128*1024),"Open up to 16 JSON files of 128 KiB each.");
     const items=await Promise.all(files.map(async file=>parse(await file.text())));
@@ -307,7 +412,7 @@ input.addEventListener("change",async()=>{
     el("error").textContent=error.message+" Previous review retained.";
     el("error").hidden=false;
   } finally {
-    el("open").disabled=el("reset").disabled=false;
+    el("noise").disabled=el("study").disabled=el("open").disabled=el("reset").disabled=false;
   }
 });
 document.querySelectorAll("[name=metric]").forEach(n=>n.addEventListener("change",renderDecision));
@@ -333,10 +438,11 @@ function download(content,name,type) {
 }
 el("save").addEventListener("click",()=>download(JSON.stringify(selectedRun(),null,2),"stratum-run-"+(Math.floor(selected/2)+1)+".json","application/json"));
 el("download").addEventListener("click",()=>{
-  const {title,reason,rows}=calculate();
+  const {title,reason,rows,ctrl,breakdown}=calculate();
   const lines=["## ONNX Runtime "+runs[0].old.version+" → "+runs[0].new.version,"",
     "**"+title+"**. "+reason,"",
-    (runs===samples?"Recorded Stratum example":"Local captures")+" · "+metric()+" · +"+limit()+"% allowed",""];
+    (runs===samples?"Recorded Stratum example":studyActive?"Recorded noise study":"Local captures")+" · "+metric()+" · +"+limit()+"% allowed",""];
+  lines.push(...breakdown,"",ctrl.total?"Same-build controls · "+ctrl.bad+" of "+ctrl.total+" unstable · "+ctrl.missing+" unmatched":"No controls supplied.",...ctrl.matched,"");
   rows.forEach((set,i)=>{
     const r=runs[i];
     lines.push("### Run "+(i+1)+" · "+r.target,r.cpu+" · "+r.threads+" CPU thread(s) · "+r.warmups+" warmups · "+r.checks[0].old_ms.length+" pairs each","");

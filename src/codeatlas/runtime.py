@@ -65,7 +65,7 @@ class Check(Record):
 
 
 class Capture(Record):
-    format: Literal["stratum.runtime.v1"]
+    format: Literal["stratum.runtime.v1", "stratum.control.v1"]
     target: Token
     cpu: Annotated[str, Field(pattern=r"^[A-Za-z0-9().,+@_ -]{1,120}$")]
     flags: list[Label] = Field(max_length=24)
@@ -76,10 +76,21 @@ class Capture(Record):
     new: Build
     checks: list[Check] = Field(min_length=2, max_length=2)
 
+    @property
+    def is_control(self) -> bool:
+        return self.format == "stratum.control.v1"
+
+    @property
+    def environment(self) -> tuple[str, str, tuple[str, ...], int, int]:
+        return self.target, self.cpu, tuple(sorted(self.flags)), self.threads, self.warmups
+
     @model_validator(mode="after")
     def paired(self) -> Self:
         a, b = self.checks
-        if self.old.version == self.new.version or self.old.native == self.new.native:
+        if self.is_control:
+            if self.old != self.new:
+                raise ValueError("A control must use the identical runtime in both workers.")
+        elif self.old.version == self.new.version or self.old.native == self.new.native:
             raise ValueError("Use two distinct runtime versions and native extensions.")
         if self.old.python != self.new.python:
             raise ValueError("Use the same Python release in both workers.")
@@ -121,9 +132,46 @@ def assess(capture: Capture, limit: int, tail: bool = False) -> str:
         return "insufficient samples"
     for check in capture.checks:
         base, new = check.metrics(tail)
-        if new > base * (1 + limit / 100):
+        if new > base * (1 + limit / 100) or (
+            capture.is_control and base > new * (1 + limit / 100)
+        ):
             return "over budget"
     return "within budget"
+
+
+def calibrate(runs: list[Capture], limit: int, tail: bool, required: bool) -> list[str]:
+    """Match controls by workload, host configuration and exact build, in either order."""
+    upgrades = [r for r in runs if not r.is_control]
+    controls = [r for r in runs if r.is_control]
+    if not upgrades:
+        raise ValueError("Include an upgrade capture with your controls.")
+    if len({(r.old.version, r.new.version) for r in upgrades}) != 1:
+        raise ValueError("Upgrade versions must match.")
+    groups = {}
+    for r in upgrades:
+        key = (r.environment, r.old.model_dump_json(), r.new.model_dump_json())
+        groups[key] = r
+    used = set()
+    problems = []
+    for number, r in enumerate(groups.values(), 1):
+        for version in [r.old, r.new]:
+            matches = [
+                i
+                for i, c in enumerate(controls)
+                if c.environment == r.environment and c.old == version
+            ]
+            used.update(matches)
+            name = f"Group {number} · {r.target} · {r.cpu} · {version.version}"
+            if (required or controls) and not matches:
+                problems.append(f"{name} · missing control")
+            for i in matches:
+                state = assess(controls[i], limit, tail)
+                if state != "within budget":
+                    detail = "noisy control" if state == "over budget" else state
+                    problems.append(f"{name} · {detail}")
+    if len(used) != len(controls):
+        raise ValueError("A control does not match a measured machine and build.")
+    return problems
 
 
 @click.command("runtime")
@@ -141,24 +189,33 @@ def assess(capture: Capture, limit: int, tail: bool = False) -> str:
 @click.option(
     "--require", multiple=True, help="Additional required OS-architecture, e.g. Windows-x86_64."
 )
+@click.option(
+    "--calibrated",
+    is_flag=True,
+    help="Require a stable same-build control for both versions on every machine.",
+)
 @click.option("--strict", is_flag=True, help="Exit 1 for missing, inconclusive or blocked targets.")
 def runtime(
-    files: tuple[Path, ...], limit: int, p95: bool, require: tuple[str, ...], strict: bool
+    files: tuple[Path, ...],
+    limit: int,
+    p95: bool,
+    require: tuple[str, ...],
+    strict: bool,
+    calibrated: bool,
 ) -> None:
     """Check matched ONNX Runtime captures. No model files or network access needed."""
     try:
         if len(files) > 16:
             raise ValueError("Use at most 16 captures.")
         runs = [load(path, Capture) for path in files]
-        seen = {r.target for r in runs}
+        upgrades = [r for r in runs if not r.is_control]
+        seen = {r.target for r in upgrades}
         if len({r.model_dump_json() for r in runs}) != len(runs):
             raise ValueError("Do not count an identical capture twice.")
         if (
             len(
                 {
                     (
-                        r.old.version,
-                        r.new.version,
                         r.old.python,
                         r.threads,
                         tuple((c.name, c.model, c.inputs, c.batch) for c in r.checks),
@@ -171,6 +228,7 @@ def runtime(
             raise ValueError(
                 "The versions, Python release, threads, model and inputs must match across targets."
             )
+        problems = calibrate(runs, limit, p95, calibrated)
         if any(
             not value
             or len(value) > 80
@@ -183,20 +241,29 @@ def runtime(
         raise click.ClickException(f"Invalid capture. {exc}") from exc
 
     missing = sorted(set(require).difference(seen))
-    ok = not missing
+    ok = not missing and not problems
     click.echo(
-        f"ONNX Runtime {runs[0].old.version} → {runs[0].new.version} · {'p95' if p95 else 'median'} · +{limit}% budget"
+        f"ONNX Runtime {upgrades[0].old.version} → {upgrades[0].new.version} · {'p95' if p95 else 'median'} · +{limit}% budget"
     )
     for index, run in enumerate(runs, 1):
         state = assess(run, limit, p95)
         ok &= state == "within budget"
         unit = "thread" if run.threads == 1 else "threads"
-        click.echo(f"Run {index} · {run.target} · {run.cpu} · {run.threads} {unit} · {state}")
+        kind = f"Control {run.old.version}" if run.is_control else "Run"
+        click.echo(f"{kind} {index} · {run.target} · {run.cpu} · {run.threads} {unit} · {state}")
         for case in run.checks:
             old, new = case.metrics(p95)
             click.echo(
                 f"  {case.name}: {old:.4f} → {new:.4f} ms ({(new / old - 1) * 100:+.1f}%) · output {'matched' if case.correct else 'failed'}"
             )
+    for problem in problems:
+        click.echo(problem)
+    if problems:
+        click.echo("Repeat on an idle machine before attributing any slowdown to the upgrade.")
+    elif len(upgrades) == len(runs):
+        click.echo("Timing comparison only. No same-build controls supplied.")
+    else:
+        click.echo("Same-build controls within budget for both versions in each group.")
     for target in missing:
         click.echo(f"{target} · missing capture")
     click.echo("All supplied checks within budget." if ok else "Hold for review.")

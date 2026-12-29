@@ -64,13 +64,12 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def gemm():
+def gemm(m=16, k=1024, n=768):
     import onnx
     from onnx import TensorProto, helper, numpy_helper
 
     # Non-square B. Toggle transB AND transpose the stored weights.
     rng = np.random.default_rng(SEED)
-    m, k, n = 16, 1024, 768
     a, b, c = [
         (rng.standard_normal(shape) * 0.03).astype("float16") for shape in ((m, k), (k, n), (n,))
     ]
@@ -140,7 +139,7 @@ def reply(proc, operation=None):
 
 
 def quality(outputs, reference, size):
-    expected_shape = (size, 768 if reference is not None else 384)
+    expected_shape = (size, reference.shape[1] if reference is not None else 384)
     if not all(
         v.shape == expected_shape and v.dtype.kind == "f" and np.all(np.isfinite(v))
         for v in outputs
@@ -215,6 +214,9 @@ def main():
     parser.add_argument("report", type=Path, help="New JSON report")
     parser.add_argument("--rounds", type=int, default=40)
     parser.add_argument("--warmups", type=int, default=8)
+    parser.add_argument(
+        "--control", action="store_true", help="Run an identical build twice for a noise check."
+    )
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument(
         "--profile", action="store_true", help="Collect a separate profile after timed runs"
@@ -249,7 +251,7 @@ def main():
             checks.append(check)
         report = Capture.model_validate(
             {
-                "format": "stratum.runtime.v1",
+                "format": "stratum.control.v1" if args.control else "stratum.runtime.v1",
                 "threads": args.threads,
                 "warmups": args.warmups,
                 "provider": "CPUExecutionProvider",

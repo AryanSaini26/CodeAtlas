@@ -57,3 +57,31 @@ The check compares finite output tensors, unit norms and cross-version maximum a
 Run `python -m pytest tests/test_runtime.py --no-cov` with the development dependencies. For the optional browser regression suite install Python Playwright and Chromium, then use `python examples/runtime/check_viewer.py`. Set `CHROMIUM_PATH` to choose a local Chromium executable. The checks exercise imports, malformed reports, exports, controls, keyboard focus, local file privacy and five viewport widths.
 
 Further background is available in the [upstream CPU regression discussion](https://github.com/microsoft/onnxruntime/issues/35063) and [ONNX Runtime profiling guide](https://onnxruntime.ai/docs/performance/tune-performance/profiling-tools.html).
+
+## Check timing noise before deciding
+
+Capture both builds twice on the same machine with matching settings. Use fresh output paths.
+
+```sh
+python examples/runtime/capture.py .venv/old/bin/python .venv/old/bin/python aa.json --control --rounds 60
+python examples/runtime/capture.py .venv/new/bin/python .venv/new/bin/python bb.json --control --rounds 60
+python examples/runtime/capture.py .venv/old/bin/python .venv/new/bin/python ab.json --rounds 60
+stratum runtime aa.json ab.json bb.json --strict --calibrated
+```
+
+The browser accepts those three files together. Controls use `stratum.control.v1` and require the entire worker identity to match. A comparison without controls is descriptive. Supply at least one control or use `--calibrated` to require coverage of both builds per CPU, platform, flags, thread count, warmup count and model/input configuration. `--strict` returns 1 on a missing or unstable control. Upgrade comparisons are directional. For controls, the larger latency divided by the smaller must fit the same allowance. This catches suspicious speedups too. Match CPU allocation and power settings yourself. Metadata cannot identify a physical machine.
+
+“Try noise check” in the viewer uses `docs/runtime/controls.js`. The 16 measured sessions ran on a shared AMD EPYC 9V74 Linux x86-64 host with the default FP16 fixture, one thread, eight warmups and 60 paired timings per layout. Worker launch order was AB, AA, BA, BB, AA, AA, AB, BA, BB, BB, AA, BB, AB, AB, BA, BA. A was 1.28.0 and B was 1.32.0. BA captures are reoriented to compare B against A. Four of sixteen control comparisons exceeded +10% in the forward direction. Two additional speedups triggered the two-sided noise check. Four of sixteen upgrade comparisons exceeded +10%. This fixture illustrates a reason to retest, without establishing that the versions are equivalent.
+
+## Isolate a synthetic FP16 Gemm
+
+For a trusted local ONNX graph, specify a zero-based node index. The optional script reads the declaration with external data disabled. It creates a new graph and seeded inputs using only the selected matrix dimensions and transposition. Only that synthetic graph runs.
+
+```sh
+python examples/runtime/check_isolation.py
+python examples/runtime/isolate.py local.onnx 3 .venv/old/bin/python .venv/new/bin/python reproduction --limit 10
+```
+
+Supported cases are standard FP16 Gemm with static 2-D activation, constant weights, vector bias, no transA, and unit alpha and beta. Graph declarations must fit 64 MiB. M is at most 128, K and N at most 4096 and K × N at most 4,194,304. The tool runs two same-build controls and two fresh upgrade trials, using the default output tolerance. An inconclusive result exits without writing a bundle. Export requires a repeated slowdown, both stable controls, matching outputs, verified worker origins and Gemm as the busiest profiled operator in every worker. A change in fusion or in surrounding operations may remove the original issue. A successful probe demonstrates the isolated operation only.
+
+Review the generated model, inputs and `evidence.json` before sharing. They expose matrix dimensions and machine metadata. No automatic upload occurs. The evidence bundle is independent of the two-layout viewer format.
