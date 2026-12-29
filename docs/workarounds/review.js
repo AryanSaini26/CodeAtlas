@@ -118,6 +118,7 @@
       const label = {together: "Together", split: "Split", incomplete: "Check", missing: "Missing"}[state] || "Check";
       states.push(label);
       const row = element("div", undefined, "trace");
+      row.dataset.stage = stage.stage;
       const left = element("div");
       left.append(element("h3", labels[i]), element("span", installed(probe), "pair"));
       row.append(left, mapWorkers(probe), element("strong", label, "result " + state));

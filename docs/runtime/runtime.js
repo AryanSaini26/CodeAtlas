@@ -207,14 +207,16 @@ function calculate() {
   return {title,reason,rows,missing,ctrl,breakdown};
 }
 
+const standardTargets=["Windows-x86_64","Linux-aarch64","Darwin-aarch64","Linux-x86_64"];
+const requirements=new Set();
 function showTargets() {
   const supplied=new Set(runs.map(r=>r.target));
   el("targets").replaceChildren();
-  for (const name of new Set([...supplied,"Windows-x86_64","Linux-aarch64","Darwin-aarch64","Linux-x86_64"])) {
+  for (const name of new Set([...supplied,...standardTargets])) {
     const input=element("input");
-    input.type="checkbox"; input.value=name; input.checked=input.disabled=supplied.has(name);
-    const badge=element("small",input.checked ? "Measured" : "Optional");
-    input.addEventListener("change",()=>{badge.textContent=input.checked?"Missing":"Optional";renderDecision();});
+    input.type="checkbox"; input.value=name; input.disabled=supplied.has(name); input.checked=input.disabled || requirements.has(name);
+    const badge=element("small",input.disabled ? "Measured" : input.checked ? "Missing" : "Optional");
+    input.addEventListener("change",()=>{if(input.checked) requirements.add(name);else requirements.delete(name);badge.textContent=input.checked?"Missing":"Optional";renderDecision();});
     const row=element("label");
     row.append(input,document.createTextNode(targetName(name)),badge);
     el("targets").append(row);
@@ -224,7 +226,9 @@ function showTargets() {
 function renderDecision() {
   const {title,reason,rows,ctrl,breakdown}=calculate();
   el("finding").textContent=title;
-  el("reason").textContent=reason;
+  el("copied").textContent="";
+  const summary=runs===samples && rows.length===2 ? "Transposed timings changed by "+percent(rows[0][1].delta)+" and "+percent(rows[1][1].delta)+". " : "";
+  el("reason").textContent=summary+reason;
   el("budget").textContent=limit()+"%";
   el("limit").setAttribute("aria-valuetext",limit()+" percent");
   el("unit").textContent=(metric()==="p95" ? "p95" : "Median")+" in ms";
@@ -373,6 +377,7 @@ function apply(items) {
   el("study").hidden=studyActive;
   const first=runs[0], fixture=runs===samples, count=runs.length;
   el("reset").hidden=fixture;
+  el("share").hidden=!fixture && !studyActive;
   el("versions").textContent=first.old.version+" → "+first.new.version;
   el("source").textContent=(fixture?"Recorded example":studyActive?"Recorded controls":"Local captures")+" · "+count+" run"+(count===1?"":"s")+" · "+
     (first.checks[0].name==="plain"?"FP16 matrix multiplication":"384-dimensional embeddings");
@@ -452,4 +457,34 @@ el("download").addEventListener("click",()=>{
   lines.push("Results describe these inputs and machines only. Package paths were checked against the worker's installation metadata. The report is user-supplied evidence.");
   download(lines.join("\n")+"\n","stratum-review.md","text/markdown");
 });
-apply(samples);
+
+function restoreReview() {
+  const q=new URLSearchParams(location.search);
+  const budget=q.get("limit");
+  if (/^(?:[0-9]{1,2}|100)$/.test(budget)) el("limit").value=budget;
+  if(q.get("metric")==="p95") document.querySelector("[value=p95]").checked=true;
+  for(const target of q.getAll("require")){
+    if (standardTargets.includes(target)) requirements.add(target);
+  }
+  apply(q.get("study")==="1" ? recordedStudy : samples);
+  const index=Number(q.get("measurement"));
+  if(q.has("measurement") && Number.isInteger(index) && index>=0 && index<runs.length*2) choose(index);
+}
+el("share").addEventListener("click",async()=>{
+  if (runs!==samples && !studyActive) return;
+  const url=new URL(location.pathname,location.origin);
+  url.searchParams.set("limit",String(limit()));
+  url.searchParams.set("metric",metric());
+  url.searchParams.set("measurement",String(selected));
+  if(studyActive) url.searchParams.set("study","1");
+  for(const target of requirements){
+    if (standardTargets.includes(target)) url.searchParams.append("require",target);
+  }
+  try {
+    await navigator.clipboard.writeText(url.href);
+    el("copied").textContent="Example link copied";
+  } catch {
+    el("copied").textContent=url.href;
+  }
+});
+restoreReview();
