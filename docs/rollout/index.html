@@ -10,6 +10,8 @@
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="sample.js"></script>
+  <script defer src="reference.js"></script>
+  <script defer src="plans.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -29,29 +31,41 @@
       <h1>Which shards kept the old ranking?</h1>
     </div>
     <div class="tools">
-      <input hidden type="file" accept=".json,application/json" id="file">
+      <input hidden name="file" type="file" accept=".json,application/json" id="file">
       <button type="button" id="open">Open local file</button>
       <button type="button" id="reset" hidden>Back to example</button>
     </div>
+  </div>
+  <div class="modes" role="group" aria-label="Simulation" id="modes">
+    <button type="button" id="guided" aria-pressed="true">Guided example</button>
+    <button type="button" id="full" aria-pressed="false">All 65,536 cases</button>
   </div>
   <noscript>JavaScript is required to inspect query results. You can also use the Stratum CLI.</noscript>
   <p id="error" role="alert" hidden></p>
   <section class="sheet" aria-labelledby="finding">
     <div class="action">
       <div aria-live="polite" aria-atomic="true">
-        <h2 id="finding">Comparing results…</h2>
+        <h2 tabindex="-1" id="finding">Comparing results…</h2>
         <p id="detail"></p>
+        <p id="diff" hidden></p>
       </div>
       <button id="next" type="button" hidden>Test query 739</button>
     </div>
+    <div id="controls" hidden>
+      <div class="key">
+        <h3 id="setup">Simulate stale shards</h3>
+        <label for="omit">Missing query <select id="omit" name="omit"><option value="">None</option></select></label>
+      </div>
+      <div class="shards" id="shards" role="group" aria-labelledby="setup"></div>
+    </div>
     <div class="key"><h3>Possible stale shards</h3><span id="total"></span></div>
+    <p id="common" hidden></p>
     <div class="matrix" id="matrix"></div>
     <p class="hint" id="hint"></p>
     <div class="observations">
       <h3>Returned documents</h3>
       <p>Top five, sorted by ID. Rank changes don’t count here.</p>
       <div id="ids"></div>
-      <p id="diff" hidden></p>
     </div>
     <footer>
       <button id="save" type="button">Download capture</button>
@@ -61,15 +75,16 @@
   </section>
   <section id="method">
     <div>
-      <h2>Why two queries can mislead</h2>
+      <h2>What can the results tell us?</h2>
       <p>Each shard serves part of a frozen index. In this simulation, an older ranker gives extra weight to titles. The updated ranker uses plain BM25. Both search the same 5,183 SciFact documents.</p>
       <p>We selected two queries that distinguished all 137 cases with at most two stale shards. Then we tried 560 cases with three. Of those, 97 looked like simpler cases. We chose query 739 after seeing the tie.</p>
+      <p>All 65,536 cases cover every way 16 shards can run two rankers. Queries 1096, 15, 509 and 422 distinguish every case on this layout. We chose them using this index. Moving documents or adding another scorer can invalidate the result.</p>
       <p><a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/rollout">Reproduce the simulation</a></p>
     </div>
     <div>
       <h2>Try your own rollout</h2>
       <p>Start with worker build IDs when available. Compare responses from the route people actually use against predictions from the same frozen layout. Rebuild the predictions whenever placement, documents or scoring change.</p>
-      <p>Download the example JSON as a template. Replace the predictions and observations, then reopen it here. Files stay in this tab. The CLI also recommends which query leaves the fewest indistinguishable pairs.</p>
+      <p>Download the example JSON as a template. Replace the predictions and observations, then reopen it here. Files stay in this tab. The CLI can check a compact plan against the route, index, placement, cache generation and allowed scorer versions.</p>
       <code>stratum rollout capture.json</code>
     </div>
   </section>

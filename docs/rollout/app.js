@@ -71,39 +71,32 @@ function compare(data) {
   return {matches,index};
 }
 
-let local = false;
-let data;
 const next = get("next");
-function render() {
-  const {matches,index} = compare(data);
-  const count = matches.length, observed = data.observed.results;
-  const measured = observed.filter(Boolean).length;
-  get("source").textContent = local ? "Local file · "+data.layout : "Search rollout · SciFact simulation";
-  get("reset").hidden = !local;
-  get("link").hidden = local;
-  get("message").textContent = "";
-  get("finding").textContent = count === 1 ? "One configuration fits" : !count ? "No configuration fits" :
-    (count === 5 ? "Five" : count.toLocaleString())+" explanations fit";
-  get("detail").textContent = !count ? "Check the index snapshot and shard layout. Don’t infer a version from these results." :
-    count === 1 ? "Only one modeled configuration matches. Verify the actual worker versions before acting." :
-    index === -1 ? "These queries cannot separate the candidates. Check worker versions or capture a different query." :
-    local ? "Run query "+data.queries[index]+" on the same route. Add its five IDs to the file and reopen it." :
-    "Two queries returned the same five documents across these configurations. A third can tell them apart.";
-  next.hidden = local;
-  next.textContent = index === -1 ? "Replay from start" : "Test query "+data.queries[index];
-  get("total").textContent = measured+" queries tested · "+data.states.length.toLocaleString()+" configurations";
+const omission = get("omit");
+let mode, data, mask = 7, omit = null;
+
+function renderGrid({matches,count},shards) {
   const grid = get("matrix");
-  grid.classList.toggle("compact",data.shards !== 16);
+  const common = get("common");
+  const small = mode === "start";
+  common.hidden = !small;
+  if (small) {
+    const label = node("span","Always stale"), extra = node("span","Possible extra shard");
+    common.replaceChildren(label,node("b","0"),node("b","1"),extra);
+    for (const shard of [2,4,5,13,"None"]) common.append(node("span",shard,"candidate"));
+  }
+  grid.classList.toggle("guided",small);
+  grid.classList.toggle("compact",shards !== 16);
   grid.replaceChildren();
   const header = node("div",undefined,"row");
   header.setAttribute("aria-hidden","true");
   header.append(node("b","Shard IDs"));
-  if (data.shards === 16) for (let i=0;i<16;i++) header.append(node("span",i));
-  grid.append(header);
+  if (shards === 16) for (let i=0;i<16;i++) header.append(node("span",i));
+  if (count) grid.append(header);
   for (const state of matches.slice(0,16)) {
     const row = node("div",undefined,"row");
     row.append(node("b",state.stale.join(", ") || "None"));
-    if (data.shards === 16) for (let i=0;i<16;i++) {
+    if (shards === 16) for (let i=0;i<16;i++) {
       const stale = state.stale.includes(i);
       const cell = node("span",stale ? "×" : "·",stale ? "old" : "");
       cell.setAttribute("aria-hidden","true");
@@ -111,33 +104,136 @@ function render() {
     }
     grid.append(row);
   }
-  get("hint").textContent = (count>16 ? "Showing the first 16 of "+count+". " : "")+
-    (!count ? "No matching shard set." : count === 1 ? "The listed shards may still use the old ranking." :
+  get("hint").textContent = (count>16 ? "Showing the first 16 of "+count.toLocaleString("en-US")+". " : "")+
+    (!count ? "No matching shard set to display." : count === 1 ? "Confirm the result against the worker versions." :
       "Each row shows one possible set of shards using the old ranking.");
+}
+
+function describe({count,index,incomplete,unverified},queries) {
+  const finding = get("finding"), diff = get("diff"), detail = get("detail");
+  finding.textContent = unverified ? "Layout unverified" : incomplete ? "One partial match" :
+    count === 1 ? "One configuration fits" : !count ? "No configuration fits" :
+    (count === 5 ? "Five" : count === 2 ? "Two" : count.toLocaleString("en-US"))+" explanations fit";
+  diff.textContent = "";
+  if (mode === "start") {
+    detail.textContent = "Two queries gave identical results in five cases. Try a third to separate them.";
+    next.textContent = "Test query 739";
+  } else if (mode === "739") {
+    detail.textContent = "Only shards 0, 1 and 2 fit if at most three shards are stale.";
+    diff.append("Query 739 returned ",node("strong","1314 and 2530")," in place of 1194 and 4224. What if four shards are stale?");
+    next.textContent = "Check all 65,536 cases";
+  } else if (mode === "guard") {
+    detail.textContent = "Shard 13 can also be stale. All three queries return the same IDs either way.";
+    diff.textContent = "Query 203 can tell these two cases apart.";
+    next.textContent = "Test query 203";
+  } else if (mode === "203") {
+    detail.textContent = "Shards 0, 1 and 2 fit. Query 203 rules out shard 13.";
+    diff.append("The response included ",node("strong","2689 and 3696"),". With shard 13 it would include 845 and 1549 instead.");
+    next.textContent = "Replay from start";
+  } else if (mode === "full") {
+    const coverage = references.full.coverage;
+    detail.textContent = omit === null ? "All four responses agree on this layout. Change a shard or remove a response." :
+      "One response is missing. Restore query "+omit+" to cross-check this case.";
+    const unique = omit === null ? coverage.unique : coverage.without[omit];
+    diff.textContent = (omit === null ? "All four queries" : "The three remaining queries")+
+      " distinguish "+unique.toLocaleString("en-US")+" of 65,536 cases on this index.";
+    next.textContent = omit === null ? "Remove query 15" : "Restore query "+omit;
+  } else {
+    detail.textContent = unverified ? "Check placement, snapshot, route, cache, tie order and ranker versions before comparing." :
+      !count ? "Check the index snapshot and shard layout before inferring worker versions." :
+      index >= 0 ? "Run query "+queries[index]+" on the same route. Add its five IDs to the file and reopen it." :
+      count === 1 ? "Only one modeled configuration matches. Verify the actual worker versions before acting." :
+      "These queries cannot separate the candidates. Check worker versions or capture a different query.";
+  }
+  diff.hidden = !diff.textContent;
+}
+
+function render() {
+  const local = mode === "local", full = mode === "full";
+  const {queries,shards} = data.plan || data;
+  const observed = data.observed.results;
+  let report;
+  if (data.format === PLAN) report = inspectPlan(data);
+  else {
+    report = compare(data);
+    report.count = report.matches.length;
+    report.modeled = data.states.length;
+  }
+  get("source").textContent = local ? "Local capture · "+ (data.layout || data.plan.layout.route) : "Search rollout · SciFact simulation";
+  get("reset").hidden = !local;
+  get("link").hidden = local;
+  get("modes").hidden = local;
+  get("full").setAttribute("aria-pressed",String(full));
+  get("guided").setAttribute("aria-pressed",String(!full));
+  get("controls").hidden = !full;
+  if (full) {
+    omission.value = omit === null ? "" : String(omit);
+    [...get("shards").children].forEach((button,i)=>button.setAttribute("aria-pressed",String(Boolean(mask & (1<<i)))));
+  }
+  get("message").textContent = "";
+  next.hidden = local;
+  describe(report,queries);
+  get("total").textContent = observed.filter(Boolean).length+" of "+queries.length+
+    " queries · "+report.modeled.toLocaleString("en-US")+" configurations";
+  renderGrid(report,shards);
   get("ids").replaceChildren();
   observed.forEach((xs,i) => {
-    if (!xs) return;
     const row = node("div",undefined,"result");
-    row.append(node("strong","Query "+data.queries[i]),node("span",xs.join("  ")));
+    row.append(node("strong","Query "+queries[i]),node("span",xs ? xs.join("  ") : "No response"));
+    if (!local && (mode === "739" || mode === "203") && queries[i] === Number(mode)) row.classList.add("changed");
     get("ids").append(row);
   });
-  if (!measured) get("ids").append(node("p","No observations yet."));
-  get("diff").hidden = local || !observed[2];
-  get("diff").textContent = "If only shards 0 and 1 were stale, query 739 would include 1194 and 4224 instead of 1314 and 2530.";
 }
-function replay(reveal) {
-  data = validate(structuredClone(simulation));
-  if (reveal) data.observed.results[2] = data.states.find(s=>s.stale.join()==="0,1,2").results[2];
-  local = false;
+
+function publicLink() {
+  const link = new URL(location.href);
+  link.search = "";
+  link.hash = "";
+  if (mode === "full") {
+    link.searchParams.set("plan","full");
+    if (omit !== null) link.searchParams.set("omit",omit);
+    if (mask !== 7) link.searchParams.set("state",mask);
+  } else if (mode !== "start" && mode !== "local") link.searchParams.set("probe",mode);
+  return link;
+}
+
+function replay(step, user = true) {
+  mode = step;
+  if (mode === "full") data = simulate(references.full.plan,mask,omit);
+  else if (mode === "guard" || mode === "203") data = simulate(references.guard.plan,7,mode === "guard" ? 203 : null);
+  else {
+    data = validate(structuredClone(simulation));
+    if (mode === "739") data.observed.results[2] = data.states.find(s=>s.stale.join()==="0,1,2").results[2];
+  }
   get("error").hidden = true;
   render();
+  if (user) {
+    if (/^https?:$/.test(location.protocol)) history.replaceState(null,"",publicLink());
+    const top = get("finding").getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight-125) get("finding").scrollIntoView({block:"center"});
+  }
 }
-next.onclick = () => replay(!data.observed.results[2]);
-get("reset").onclick = () => replay(false);
+for (const q of references.full.plan.queries) omission.add(new Option(String(q),String(q)));
+for (let i=0;i<16;i++) {
+  const b = node("button",String(i));
+  b.type = "button";
+  b.setAttribute("aria-label","Shard "+i+" stale");
+  b.onclick = () => {mask ^= 1<<i;replay("full");};
+  get("shards").append(b);
+}
+omission.onchange = () => {omit = omission.value ? Number(omission.value) : null; replay("full");};
+get("guided").onclick = () => replay("start");
+get("full").onclick = () => replay("full");
+next.onclick = () => {
+  if (mode === "full") {
+    omit = omit === null ? 15 : null;
+    replay("full");
+  } else replay({start:"739","739":"guard",guard:"203","203":"start"}[mode]);
+};
+get("reset").onclick = () => {replay("start");get("guided").focus();};
 get("link").onclick = async () => {
-  if (local) return;
-  const link = new URL(location.pathname,location.origin);
-  if (data.observed.results[2]) link.searchParams.set("probe","739");
+  if (mode === "local") return;
+  const link = publicLink();
   try {
     await navigator.clipboard.writeText(link.href);
     get("message").textContent = "Example link copied";
@@ -160,15 +256,25 @@ file.onchange = async () => {
   try {
     requireValid(item.size <= 1048576);
     const raw = new TextDecoder("utf-8",{fatal:true}).decode(await item.arrayBuffer());
-    const parsed = validate(JSON.parse(raw));
-    requireValid((raw.match(/"(?:[^"\\]|\\.)*"\s*:/g) || []).length === 8+2*parsed.states.length);
+    const input = JSON.parse(raw);
+    const parsed = input?.format === PLAN ? validatePlan(input) : validate(input);
+    const keys = s => (s.match(/"(?:[^"\\]|\\.)*"\s*:/g) || []).length;
+    requireValid(keys(raw) === keys(JSON.stringify(parsed)));
     data = parsed;
-    local = true;
+    mode = "local";
     get("error").hidden = true;
     render();
+    get("finding").focus();
   } catch {
     get("error").textContent = "Couldn’t load this capture. Check the layout, IDs and 1 MiB limit. The previous review is unchanged.";
     get("error").hidden = false;
   } finally { get("open").disabled = false; }
 };
-replay(new URLSearchParams(location.search).get("probe") === "739");
+const params = new URLSearchParams(location.search);
+if (params.get("plan") === "full") {
+  const input = params.get("state");
+  if (/^\d{1,5}$/.test(input) && Number(input) < 65536) mask = Number(input);
+  const q = Number(params.get("omit"));
+  if (references.full.plan.queries.includes(q)) omit = q;
+  replay("full",false);
+} else replay(["739","guard","203"].includes(params.get("probe")) ? params.get("probe") : "start",false);
