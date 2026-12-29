@@ -64,6 +64,8 @@ Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option detail
 | `codeatlas hotspots [--limit N]` | git_churn × in_degree ranking |
 | `codeatlas coupling [--limit N]` | Tightly-coupled file pairs |
 | `codeatlas coverage-gaps [--file-filter F]` | Public symbols with no test references |
+| `stratum backend-diff --base REF --backend NAME[=MARK]` | [Compare pytest eligibility and owner-supplied evidence](#compare-backend-tests) |
+| `stratum merge-contracts --base REF --peer REF` | [Inspect tuple consumers across branches](#compare-a-caller-and-a-return-annotation-across-branches) |
 | `stratum test-plan --base REF [--coverage-json FILE] [--ranking changed]` | [Prioritize pytest cases with prior line evidence](#choose-which-pytest-cases-to-run-first) |
 | `stratum patch-audit --base REF --full-json REPORT [--early-json REPORT]` | [Audit which changed lines ran](#audit-which-changed-lines-ran) |
 | `stratum pr-analyze --base REF --head REF [--format json]` | Review changed symbols, test hints and Python import paths |
@@ -119,6 +121,58 @@ For Python changes, the existing PR Action and CLI now include a `python_impact`
 - `skipped` records ambiguous, unavailable, oversized or unparsable Python files. The parser considers module-level imports and ordinary package paths with an optional `src/` root.
 
 Shadowed aliases, re-exports, dynamic imports and runtime dispatch can change these results. Review the evidence before acting. Missing references do not prove dead code or absent tests. These paths add no points to the score and never fail a build.
+
+## Compare backend tests
+
+[Open the interactive vLLM comparison](https://aryansaini.dev/stratum/coverage/) to see a skip move to another test while the totals stay constant. [Reproduce the source check](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/backend) without running the target package.
+
+Use the full Stratum CLI from a local Git root. A backend name identifies a particular build target, hardware, version or runtime. Give each target the unconditional custom markers that exclude a test there. The caller defines this policy. Stratum does not infer it from arbitrary hooks.
+
+```sh
+stratum backend-diff --base HEAD~1 --head HEAD \
+  --backend Rust=skip_rust_frontend --backend Python \
+  --format json > ../comparison.json
+```
+
+For a proposed two-parent merge that already exists in Git, use `--base HEAD^1 --peer HEAD^2 --head HEAD`. The command reads committed objects without changing the working tree, importing Python modules or running tests. It compares the candidate separately with each parent. Jobs cover both comparisons. A new eligible test, a changed exclusion or an unresolved rule gets a collection suggestion. Deleted tests need human review. Check the `rows` in the JSON to distinguish these outcomes.
+
+By default the comparison uses all changed `test_*.py` and `*_test.py` files between the candidate and either supplied parent. Use repeated `--file` options to replace that scope. Explicitly include affected modules when only a hook, fixture, build setting or dependency changed. Use [the line and import planner](#choose-which-pytest-cases-to-run-first) to find other tests whose eligibility stayed the same.
+
+The model uses top-level tests, test methods on top-level `Test*` classes, direct pytest marks, literal `pytestmark` assignments and a single parameterization with simple unique explicit IDs. It distinguishes absent, eligible, skipped and unknown. Conditions other than literal booleans, unfamiliar decorators, unresolved IDs and dynamic test generation can require inspection. A custom marker declared for another backend has no effect here unless also declared for this backend. Fixture behavior, inherited tests, imported aliases, generated IDs and custom collection rules can escape this model. The JSON records definition lines, policy and source blob IDs. Eligible means the declared source policy permits a test. Run outcomes come only from supplied logs.
+
+### Confirm a trusted run
+
+**Test collection executes project code.** Use the recorder only inside a trusted runner with the project’s normal configuration and dependencies. Install the full Stratum package there, use a clean checkout and write logs outside the tree. Set the actual backend separately using the project's regular command or environment. Recorder labels identify the runner and do not configure it.
+
+```sh
+python -B -m pytest -p codeatlas.backend_probe --collect-only \
+  --stratum-backend Python --stratum-environment py312-linux-lock7 \
+  --stratum-run build17 --stratum-log ../collected.json
+
+stratum backend-diff --base HEAD~1 --head HEAD \
+  --backend Python --environment py312-linux-lock7 \
+  --log ../collected.json --format json > ../selection.json
+```
+
+The sample environment and run IDs are illustrative. Choose an immutable environment label covering hardware, runner, dependencies and flags, plus a unique run label. For execution, review the selected test IDs, run the trusted command without `--collect-only` and choose a new log and run ID. Pass the execution log instead of the collection log. The viewer accepts the **comparison JSON**, which can include either type of evidence. Never pipe selectors from another person's report into a shell.
+
+A node observed only at collection can advance to a focused run. A clean pass on an eligible test is observed. A skip, failed run, retry, unexpected pass, unresolved removal or contradiction between outcome and policy still calls for review. No supplied observation means missing evidence. Review intentional changes with the responsible engineer before changing CI.
+
+For an existing sharded run, identify each shard with `--stratum-shard 1/3`, `2/3` or `3/3`. This flag labels a shard, it does not partition tests. Keep the run label identical for its shards and repeat `--log` once per file. Mixed runs, overlapping nodes and duplicate shard IDs are rejected. Missing shards and interrupted sessions cannot supply a clean pass. Recollect after any change to the candidate commit or environment. Logs contain test IDs and results. Owners supply the environment and backend names. The files are unauthenticated and may expose internal names or parameter values.
+
+The viewer works offline from `docs/coverage/index.html` and can export a text review for the selected backend. The planner accepts 1–16 targets, up to 128 files of 512 KiB each, 8 MiB of source per revision, 10,000 test/target pairs and 8 MiB of logs. Narrow the scope for reports above the viewer’s 16 MiB limit. Preserve required jobs and the independent full suite.
+
+### Compare a caller and a return annotation across branches
+
+```sh
+stratum merge-contracts --base HEAD^1 --peer HEAD^2 --head HEAD \
+  --format json > ../merge.json
+```
+
+One branch can add `for key, value in rows()` while another changes `rows` from returning a list of pairs to returning a list of objects. At the merge commit, this check looks for a caller present on only one parent, its original fixed-width tuple annotation and the new return annotation from the opposite parent. Open `merge.json` in the same viewer or omit `--format json` for terminal output.
+
+The default scope is changed Python files on either side. Include both files when using `--file`. The check follows direct absolute `from` imports, including aliases, for annotated top-level functions. It handles direct assignment, iteration and comprehensions. It can miss dynamic dispatch, string annotations, re-exports, methods and starred unpacking. Shadowed names or objects supporting iteration can produce false alarms. Review both locations, run a type checker and keep normal CI.
+
 
 ## Choose which pytest cases to run first
 
