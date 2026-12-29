@@ -13,7 +13,7 @@ const graphic = (tag, attrs) => {
   for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, v);
   return n;
 };
-const token = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$/;
+const identifierPattern = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$/;
 const version = /^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,63}$/;
 const digest = /^[a-f0-9]{64}$/;
 const size = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
@@ -51,7 +51,7 @@ function parse(raw) {
 function checkCapture(r) {
   exact(r,"format target cpu flags provider threads warmups old new checks");
   expect(r.format === "stratum.runtime.v1" && r.provider === "CPUExecutionProvider");
-  expect(matches(r.target,token) && matches(r.cpu,/^[a-zA-Z0-9().,+@_ -]{1,120}$/));
+  expect(matches(r.target,identifierPattern) && matches(r.cpu,/^[a-zA-Z0-9().,+@_ -]{1,120}$/));
   expect(Array.isArray(r.flags) && r.flags.length<=24 && r.flags.every(f=>matches(f,version)));
   expect(size(r.threads,1,64) && size(r.warmups,1,100));
   for (const w of [r.old,r.new]) {
@@ -66,7 +66,7 @@ function checkCapture(r) {
   for (const c of r.checks) {
     exact(c,"name model inputs batch old_ms new_ms max_error reference_error normalized rankings_match old_hot_op new_hot_op");
     expect(matches(c.model,digest) && matches(c.inputs,digest) && size(c.batch,1,1024));
-    expect(finite(c.max_error) && [c.old_hot_op,c.new_hot_op].every(s=>s===null||matches(s,token)));
+    expect(finite(c.max_error) && [c.old_hot_op,c.new_hot_op].every(s=>s===null||matches(s,identifierPattern)));
     for (const xs of [c.old_ms,c.new_ms]) {
       expect(Array.isArray(xs) && size(xs.length,5,200) && xs.length===r.checks[0].old_ms.length &&
         xs.every(n=>finite(n,600000)&&n>0), "Each workload needs the same 5–200 pairs of positive timings.");
