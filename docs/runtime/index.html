@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101718">
+  <meta name="description" content="Compare ONNX Runtime versions with measured CPU latency, output checks and per-process build evidence. Review your captures locally.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Runtime comparison · Stratum</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="samples.js" defer></script>
+  <script src="runtime.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to comparison</a>
+<header>
+  <a class="brand" href="https://aryansaini26.github.io/CodeAtlas/"><img src="mark.svg" alt="" width="30" height="30">Stratum</a>
+  <nav aria-label="Resources">
+    <a href="#method">Method</a>
+    <a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/runtime">GitHub</a>
+    <a href="https://aryansaini.dev/">Portfolio</a>
+  </nav>
+</header>
+<main id="content">
+  <noscript>Enable JavaScript for the local comparison, or use the Stratum runtime CLI.</noscript>
+  <section class="mast" aria-labelledby="title">
+    <div>
+      <h1 id="title" class="ts-title">ONNX Runtime <span id="versions"></span></h1>
+      <p id="source"></p>
+    </div>
+    <div class="tools">
+      <button class="quiet" id="reset" hidden>Use example</button>
+      <input type="file" id="input" hidden multiple accept="application/json,.json">
+      <button id="open" class="primary">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg>Open captures
+      </button>
+    </div>
+  </section>
+  <p class="error" role="alert" id="error" hidden></p>
+
+  <section class="review" aria-labelledby="finding">
+    <div class="decision">
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <h2 id="finding" class="ts-title"></h2>
+        <p id="reason"></p>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span class="linekey old" id="oldKey"></span>
+        <span class="linekey new" id="newKey"></span>
+        <span class="limitkey">Limit</span>
+        <span id="unit"></span>
+      </div>
+      <div id="runs"></div>
+      <p class="hint">Choose a measurement to inspect its individual timings below.</p>
+    </div>
+
+    <aside aria-label="Review settings">
+      <fieldset class="metric">
+        <legend>Compare latency</legend>
+        <div class="switch">
+          <label><input name="metric" type="radio" value="median" checked><span>Median</span></label>
+          <label><input name="metric" type="radio" value="p95"><span>95th percentile</span></label>
+        </div>
+      </fieldset>
+      <div class="budget">
+        <label for="limit">Allowed slowdown</label><output id="budget" for="limit">10%</output>
+        <input type="range" min="0" max="100" value="10" id="limit" step="1">
+        <small>0%</small><small>100%</small>
+      </div>
+      <fieldset id="coverage">
+        <legend>Required machines</legend>
+        <div id="targets"></div>
+      </fieldset>
+      <div class="export">
+        <button id="download" class="primary">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l4 4v14H5V3h1m8 0v5h5M9 12h6m-6 4h4"/></svg>Save review
+        </button>
+        <p>Markdown for a pull request</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="inspect" aria-labelledby="traceTitle">
+    <div class="topline">
+      <h2 class="ts-title" id="traceTitle">Individual timings</h2>
+      <select id="select" aria-label="Inspect a measurement"></select>
+    </div>
+    <p id="hardware"></p>
+    <div class="readout">
+      <output for="pair" id="pairValue"></output>
+      <span class="linekey old" id="oldValue"></span>
+      <span class="linekey new" id="newValue"></span>
+    </div>
+    <div id="graph">
+      <svg id="trace" width="100%" height="200" aria-hidden="true"></svg>
+      <input type="range" id="pair" min="1" max="60" value="1" step="1" aria-label="Paired timing">
+    </div>
+    <p class="hint">Move across the plot or use the slider to compare a pair. Shorter times are faster.</p>
+    <details open>
+      <summary>Output checks and profiling</summary>
+      <p id="outputs"></p>
+      <p id="profile"></p>
+    </details>
+    <details>
+      <summary>Worker identity and model files</summary>
+      <dl id="evidence"></dl>
+    </details>
+    <button class="quiet" id="save">Download selected run as JSON</button>
+  </section>
+
+  <section id="method" aria-labelledby="methodTitle">
+    <h2 class="ts-title" id="methodTitle">Check your own upgrade</h2>
+    <div class="columns">
+      <div>
+        <h3>Capture on the target machine</h3>
+        <p>Use two Python environments and a trusted local model or the built-in matrix benchmark. Each process records its runtime and compares the loaded files with the installed package.</p>
+        <p><a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/runtime">Get the capture instructions</a></p>
+      </div>
+      <div>
+        <h3>Review the evidence</h3>
+        <p>Open up to 16 matching JSON captures together. Files stay in this tab. The review checks every required machine, both workloads and both runtime versions. A missing target stays unresolved.</p>
+        <p>Inspect repeat runs on an idle machine before acting. A shared host can produce noisy results.</p>
+      </div>
+    </div>
+  </section>
+  <details class="context">
+    <summary>Why compare two layouts?</summary>
+    <p>The built-in test multiplies the same matrices twice. It rearranges the weights and changes the transpose flag together, so both graphs should compute the same result. Each is checked against an FP32 reference.</p>
+    <p>A <a href="https://github.com/microsoft/onnxruntime/issues/35063">reported ARM64 slowdown</a> varied with the weight layout. The Linux x86-64 example here is a separate measurement. It cannot establish what happened on ARM64 or which kernel ran there.</p>
+  </details>
+</main>
+<footer><span>Stratum</span><a href="https://aryansaini.dev/stratum/origin/">Check Python package origins</a><a href="#content">Back to comparison</a></footer>
+</body>
+</html>

@@ -24,6 +24,7 @@ from codeatlas.benchmark_reports import _render_bench_markdown as _render_bench_
 from codeatlas.benchmark_reports import _render_bench_suite_markdown as _render_bench_suite_markdown
 from codeatlas.benchmark_reports import _render_perf_markdown as _render_perf_markdown
 from codeatlas.benchmark_reports import _render_perf_payload as _render_perf_payload
+from codeatlas.child_origin import children
 from codeatlas.config import CodeAtlasConfig
 from codeatlas.graph.export import (
     ExportOptions,
@@ -37,6 +38,7 @@ from codeatlas.graph.export import (
 from codeatlas.graph.snapshot import backup_graph, inspect_graph
 from codeatlas.graph.store import GraphStore
 from codeatlas.indexer import RepoIndexer
+from codeatlas.runtime import runtime
 from codeatlas.sync.watcher import FileWatcher
 
 console = Console()
@@ -57,6 +59,9 @@ def _get_store(db_path: Path, *, writable: bool = False) -> GraphStore:
 def cli() -> None:
     """CodeAtlas - real-time code knowledge graphs for AI coding agents."""
 
+
+cli.add_command(children)
+cli.add_command(runtime)
 
 _COMPLETION_SCRIPTS = {
     "bash": {

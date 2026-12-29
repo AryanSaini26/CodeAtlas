@@ -29,6 +29,32 @@ reports out of that directory. The optional [CodeTrials handoff](https://aryansa
 uses `bridge.json`. It carries a release alias, attempt number, origin verdict and
 counts only. Keep test outcomes separate. A matched origin can still fail a test.
 
+## Does a passing child use the intended file?
+
+In a trusted local environment with Stratum installed, try
+
+```sh
+python examples/origin/children.py child-runs
+stratum children child-runs/plan.json child-runs/correct.json child-runs/shadowed.json
+stratum children child-runs/plan.json child-runs/correct.json --json --strict
+```
+
+Both Python processes return 42. The first uses the expected source. The second uses byte-identical code at a different location. The final command omits the second receipt on purpose. It returns 1 because a passing child cannot cover a missing sibling.
+
+For your own workflow, keep the plan local. The parent should write a unique parent test and attempt alias, a separate check ID per process, the module and qualified symbol names, an expected source path relative to the plan, and a SHA-256 file digest from the **intended revision**. See [the example](children.py) for the format. Give each trusted child its own output path and wrap its task.
+
+```python
+from pathlib import Path
+from codeatlas.child_origin import observe_child
+
+with observe_child(Path("plan.json"), "retrieval", Path("retrieval.json")):
+    verify_ranking()
+```
+
+The child records the chosen call on its current thread. It compares the observed code object to definitions compiled from the expected file at call time. Different roots or a verified file with the wrong digest cause a mismatch. Missing calls, stale bytecode, conflicting observations, an existing profiler, or more than 64 calls remain unknown. Native functions, work on a different thread and other processes are outside the probe. Use a separate check ID for an intentionally different source location. The context outcome describes the wrapped task, so preserve the child’s exit code and parent test outcome independently.
+
+Only the expected source is read. Receipts omit paths, source text and call arguments. They contain local identity digests and a random process alias. Treat receipts as trusted test output. The parent checks that their plan and labels agree and rejects duplicates. It never launches code from an imported report. Use `--strict` to require both matching source and successful execution for every planned child.
+
 ## Check your own job
 
 Install Stratum from this checkout into the same environment as pytest. Save a local
