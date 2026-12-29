@@ -2,6 +2,8 @@
 
 **Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
+**[Which copy did pytest run?](https://aryansaini.dev/stratum/origin/)** In a recorded example, both tests pass even when the checkout shadows the installed wheel. [Trace your own definitions](https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/origin) and check whether any eligible CI job still runs them.
+
 **[Compare backend tests](https://aryansaini.dev/stratum/coverage/)** on three vLLM revisions. A single marker moved between two tests. [Check your merge](docs/cli.md#compare-backend-tests) against both parents, then compare the plan with actual pytest outcomes. The browser viewer reads local reports without uploads.
 
 **[Review a pytest version cap](https://aryansaini26.github.io/CodeAtlas/workarounds/)** across two Linux installs. All 144 synthetic probe calls passed, yet the known broken pair split the group on all six runs. [Collect your own evidence](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/workarounds).

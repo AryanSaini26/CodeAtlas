@@ -53,8 +53,10 @@ def report(rows):
 def replay():
     cases = json.loads(Path(__file__).with_name("title_cases.json").read_text())
     rows = []
-    with tempfile.TemporaryDirectory() as folder:
-        for case in cases:
+    for case in cases:
+        # A depth-limited fetch mutates Git's shallow boundary for the entire repo.
+        # Give each fix its own boundary, even for consecutive fixes in one project.
+        with tempfile.TemporaryDirectory() as folder:
             repo, fix = case["repo"], case["fix"]
             if repo not in {
                 "pallets/click",
@@ -63,16 +65,14 @@ def replay():
                 "python-attrs/attrs",
             } or not re.fullmatch("[0-9a-f]{40}", fix):
                 raise ValueError("Invalid source")
-            root = Path(folder) / repo.replace("/", "-")
+            root = Path(folder)
 
             def git(*args):
                 return (
                     subprocess.check_output(["git", *args], cwd=root, timeout=180).decode().strip()
                 )
 
-            if not root.exists():
-                root.mkdir()
-                git("init", "--bare", "-q")
+            git("init", "--bare", "-q")
             git("fetch", "--no-tags", "--depth=2", "-q", f"https://github.com/{repo}.git", fix)
             base = git("rev-parse", fix + "^")
             with closing(sqlite3.connect(":memory:")) as db:
