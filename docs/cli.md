@@ -2,6 +2,14 @@
 
 Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option details.
 
+## Check a pytest version cap
+
+`stratum cap-sites pyproject.toml requirements.txt` finds literal pytest caps, xdist constraints and nearby explanations. Confirm each reason with the original change.
+
+`stratum workarounds policy.json captures/*.json --run "$RUN_ID" --revision "$REVISION" --format markdown` compares approved worker evidence across installation jobs. Add `--require-ready` for exit code 1 on incomplete or conflicting evidence. Use `--format json` for the local file viewer. These commands never run consumer tests. The separate recorder runs explicit test IDs in trusted environments.
+
+[Inspect the recorded example](https://aryansaini26.github.io/CodeAtlas/workarounds/) · [Collect worker evidence](https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/workarounds)
+
 ## Downstream test order
 
 `stratum downstream policy.json base.json --budget-ms 300000 --format markdown` ranks checks across approved Python packages. Add `--candidate head.json` to score the order against recorded outcomes or `--strategy all` to compare five strategies. Use `--also-base` and repeat `--candidate` for separate captures.

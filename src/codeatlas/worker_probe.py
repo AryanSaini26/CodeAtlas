@@ -13,6 +13,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+from importlib import import_module
 from importlib.metadata import distributions, version
 from pathlib import Path
 from typing import Any
@@ -71,7 +72,8 @@ class Results:
 
 def _child(destination: Path, tests: list[str]) -> None:
     import pytest
-    import xdist  # type: ignore[import-not-found]
+
+    xdist = import_module("xdist")
 
     if (pytest.__version__, xdist.__version__) != (version("pytest"), version("pytest-xdist")):
         raise RuntimeError("Imported modules disagree with installed distributions.")

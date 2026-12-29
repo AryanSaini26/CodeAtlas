@@ -1,0 +1,92 @@
+# Opt-in example for the Stratum checkout. Copy to .github/workflows/ to enable.
+# A consumer replaces provisioning and the test node IDs, keeping its own CI.
+name: Check a pytest workaround
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+env:
+  REVISION: ${{ github.sha }}
+  RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        path: [uv-linux, pip-linux]
+        stage: [working, broken, candidate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.path == 'uv-linux' && '3.12' || '3.13' }}
+      - uses: astral-sh/setup-uv@v6
+        if: matrix.path == 'uv-linux'
+        with:
+          version: "0.9.18"
+      - name: Provision the controlled example
+        env:
+          INSTALL_PATH: ${{ matrix.path }}
+          STAGE: ${{ matrix.stage }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          envdir="$RUNNER_TEMP/consumer"
+          version=9.2.0
+          plugin=3.8.0
+          if [[ "$STAGE" == working ]]; then version=9.1.1; fi
+          if [[ "$STAGE" == candidate ]]; then plugin=3.9.0; fi
+          if [[ "$INSTALL_PATH" == uv-linux ]]; then
+            uv venv --python "$(command -v python)" "$envdir"
+            uv pip install --python "$envdir/bin/python" "pytest==$version" "pytest-xdist==$plugin"
+          else
+            python -m venv "$envdir"
+            "$envdir/bin/python" -m pip install "pytest==$version" "pytest-xdist==$plugin"
+          fi
+          mkdir "$RUNNER_TEMP/captures"
+          sh benchmarks/workarounds/record.sh "$INSTALL_PATH" "$STAGE" "$envdir/bin/python" "$RUNNER_TEMP/captures"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worker-${{ matrix.path }}-${{ matrix.stage }}
+          path: ${{ runner.temp }}/captures/*.json
+          if-no-files-found: error
+          retention-days: 7
+  report:
+    needs: record
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: worker-*
+          merge-multiple: true
+          path: captures
+      - name: Record missing paths as holds
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          args=(benchmarks/workarounds/policy.json captures/*.json --run "$RUN_ID" --revision "$REVISION")
+          stratum workarounds "${args[@]}" --format markdown >> "$GITHUB_STEP_SUMMARY"
+          stratum workarounds "${args[@]}" --format json --require-ready > report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workaround-report
+          path: report.json
+          if-no-files-found: warn
+          retention-days: 7

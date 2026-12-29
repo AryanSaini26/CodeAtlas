@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101718">
+  <meta name="description" content="Compare a working pair, a known break and a candidate fix for pytest worker grouping. Replay measured results or open your own local Stratum report.">
+  <title>Review a pytest version cap · Stratum</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="review.css">
+  <script defer src="records.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://aryansaini26.github.io/CodeAtlas/"><img src="mark.svg" width="29" height="29" alt="">Stratum</a>
+  <nav aria-label="Stratum"><a href="https://aryansaini26.github.io/CodeAtlas/downstream/">Test replay</a><a href="#method">Method</a><a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/workarounds">GitHub</a></nav>
+</header>
+<main>
+  <div class="title">
+    <div>
+      <h1>Can we lift the pytest cap?</h1>
+      <p>Four tests share a resource. They can all pass even when pytest splits them across workers.</p>
+    </div>
+    <div class="open">
+      <button id="open" type="button" hidden>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 12v4h14v-4M10 12V3m-4 4 4-4 4 4"/></svg>
+        Open local report
+      </button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <p role="alert" id="error" hidden></p>
+  <p id="loading">Loading the recorded runs. If controls don’t appear, enable JavaScript or <a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/workarounds/captures">read the captures on GitHub</a>.</p>
+  <div id="workspace" hidden>
+    <div class="controls">
+      <label>Evidence
+        <select id="scenario">
+          <option value="recorded">Recorded example</option>
+          <option value="missing">What if a run is missing?</option>
+          <option value="locked">What if the lock stays old?</option>
+          <option value="unrelated">What if the cap has another cause?</option>
+        </select>
+      </label>
+      <label>Install path
+        <select id="path"></select>
+      </label>
+      <div class="picker">
+        <span>Repetition</span>
+        <div id="repeats" role="group" aria-label="Repetition">
+          <button type="button" data-trial="0" aria-pressed="true">1</button>
+          <button type="button" data-trial="1" aria-pressed="false">2</button>
+          <button type="button" data-trial="2" aria-pressed="false">3</button>
+        </div>
+      </div>
+    </div>
+    <section class="paper" aria-labelledby="verdict">
+      <div class="context">
+        <code id="cap"></code>
+        <h2 id="verdict"></h2>
+        <p id="summary"></p>
+        <button type="button" id="switch"></button>
+      </div>
+      <div class="figure">
+        <div class="cols" aria-hidden="true"><span>Installed versions</span><span>Four shared tests by worker</span><span>Group</span></div>
+        <div id="traces"></div>
+        <p id="hint"></p>
+      </div>
+    </section>
+    <div class="caption">
+      <p id="provenance"></p>
+      <button id="download" type="button" class="text">Save example JSON</button>
+    </div>
+    <p role="status" class="sr" id="status"></p>
+    <section class="evidence" aria-labelledby="checks">
+      <h2 id="checks">Install paths</h2>
+      <p id="scope"></p>
+      <div id="paths"></div>
+      <p id="action"></p>
+    </section>
+  </div>
+  <section id="method">
+    <h2>How the check works</h2>
+    <p><a href="https://github.com/pytest-dev/pytest/issues/15303">pytest 9.2 changed test IDs.</a> Older versions of pytest-xdist could lose the instruction to keep a group together. <a href="https://pytest-xdist.readthedocs.io/en/latest/changelog.html">xdist 3.9.0 addressed the problem.</a> Stratum checks where tests actually ran.</p>
+    <p>On each install path, Stratum runs a fresh two-worker probe three times per version pair. Four independent tests keep both workers busy. The four marked tests must stay together before and after the break, and split on the broken pair. The working and proposed environments must also pass the selected consumer tests twice.</p>
+    <p>A missing worker, an unstable result or a different installed version blocks review. An unrelated reason for the cap needs its own check.</p>
+    <details>
+      <summary>Run the recorded example locally</summary>
+      <p>From a checkout with the full Stratum CLI installed, run this read-only comparison.</p>
+      <pre><code id="command">stratum workarounds benchmarks/workarounds/policy.json benchmarks/workarounds/captures/*.json --run local-20261228-final --revision 21214ab4405018f8cdece99d728b188ad3e26a7a --format json &gt; report.json</code></pre>
+      <p>Use <strong>Open local report</strong> to view the resulting JSON in this tab. Your file stays on this device. The viewer displays the CLI’s conclusions and cannot authenticate a report.</p>
+    </details>
+    <a class="guide" href="https://github.com/AryanSaini26/CodeAtlas/tree/main/benchmarks/workarounds">Collect your own worker evidence</a>
+  </section>
+</main>
+<footer><a href="https://aryansaini26.github.io/CodeAtlas/try/">Investigate a Python failure</a><a href="https://github.com/AryanSaini26/CodeAtlas">Stratum on GitHub</a></footer>
+</body>
+</html>

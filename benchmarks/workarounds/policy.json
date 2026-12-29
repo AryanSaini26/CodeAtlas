@@ -1,0 +1,50 @@
+{
+  "schema": "stratum.workaround.v1",
+  "restriction": "pytest<9.2",
+  "reason": "loadgroup",
+  "source": "pytest-dev/pytest#15303",
+  "versions": {
+    "working": {
+      "pytest": "9.1.1",
+      "xdist": "3.8.0"
+    },
+    "broken": {
+      "pytest": "9.2.0",
+      "xdist": "3.8.0"
+    },
+    "candidate": {
+      "pytest": "9.2.0",
+      "xdist": "3.9.0"
+    }
+  },
+  "paths": {
+    "uv-linux": {
+      "system": "linux",
+      "python": "3.12",
+      "tests": [
+        "test_consumer.py::test_same_owner[1]",
+        "test_consumer.py::test_same_owner[2]"
+      ],
+      "groups": {
+        "shared-scratch": [
+          "test_consumer.py::test_same_owner[1]",
+          "test_consumer.py::test_same_owner[2]"
+        ]
+      }
+    },
+    "pip-linux": {
+      "system": "linux",
+      "python": "3.13",
+      "tests": [
+        "test_consumer.py::test_same_owner[1]",
+        "test_consumer.py::test_same_owner[2]"
+      ],
+      "groups": {
+        "shared-scratch": [
+          "test_consumer.py::test_same_owner[1]",
+          "test_consumer.py::test_same_owner[2]"
+        ]
+      }
+    }
+  }
+}

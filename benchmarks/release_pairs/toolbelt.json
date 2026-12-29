@@ -1,0 +1,69 @@
+{
+  "consumer": "requests-toolbelt",
+  "dependency": "urllib3",
+  "failure": "appengine-import",
+  "fixture": "758f7e021d26cee50986ce32534ed4b9ee90d1f47746f26ac034011f65d1c068",
+  "paths": [
+    "linux"
+  ],
+  "runs": [
+    {
+      "fixture": "758f7e021d26cee50986ce32534ed4b9ee90d1f47746f26ac034011f65d1c068",
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "packages": {
+        "certifi": "2024.12.14",
+        "charset-normalizer": "3.4.3",
+        "idna": "3.10",
+        "requests": "2.31.0",
+        "requests-toolbelt": "0.10.1",
+        "urllib3": "1.26.20"
+      },
+      "path": "linux",
+      "platform": "Linux-x86_64-3.12.16",
+      "stage": "working"
+    },
+    {
+      "fixture": "758f7e021d26cee50986ce32534ed4b9ee90d1f47746f26ac034011f65d1c068",
+      "outcomes": [
+        "appengine-import",
+        "appengine-import",
+        "appengine-import"
+      ],
+      "packages": {
+        "certifi": "2024.12.14",
+        "charset-normalizer": "3.4.3",
+        "idna": "3.10",
+        "requests": "2.31.0",
+        "requests-toolbelt": "0.10.1",
+        "urllib3": "2.0.7"
+      },
+      "path": "linux",
+      "platform": "Linux-x86_64-3.12.16",
+      "stage": "broken"
+    },
+    {
+      "fixture": "758f7e021d26cee50986ce32534ed4b9ee90d1f47746f26ac034011f65d1c068",
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "packages": {
+        "certifi": "2024.12.14",
+        "charset-normalizer": "3.4.3",
+        "idna": "3.10",
+        "requests": "2.31.0",
+        "requests-toolbelt": "1.0.0",
+        "urllib3": "2.0.7"
+      },
+      "path": "linux",
+      "platform": "Linux-x86_64-3.12.16",
+      "stage": "candidate"
+    }
+  ],
+  "schema": "stratum.release-pair.v1"
+}
