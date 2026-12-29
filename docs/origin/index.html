@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101718">
+  <meta name="description" content="See which Python definition your passing tests ran. Compare a real wheel with its checkout, review runner eligibility, or open your own local Stratum report.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Release evidence · Stratum</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sample.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<header>
+  <a href="https://aryansaini26.github.io/CodeAtlas/" class="brand"><img src="mark.svg" alt="" width="29" height="29">Stratum</a>
+  <nav aria-label="Stratum"><a href="#method">How it works</a><a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/origin">GitHub</a></nav>
+</header>
+<main>
+  <section class="mast">
+    <div><h1>Which copy did pytest run?</h1>
+    <p>Trace a passing test to the Python definition it actually called.</p></div>
+    <div class="picker">
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="open" class="primary"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 13V2M6 6l4-4 4 4M3 12v5h14v-5"/></svg>Open report</button>
+      <span>Files stay on this device</span>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to compare these recorded tests locally.</noscript>
+  <p role="alert" id="error" hidden></p>
+  <div class="switch">
+    <div class="choices" role="group" aria-label="Recorded example">
+      <button data-sample="checkout" aria-pressed="true">Checkout first</button>
+      <button data-sample="isolated" aria-pressed="false">Install only</button>
+      <button data-sample="unseen" aria-pressed="false">Missing trace</button>
+    </div>
+    <button id="plan" aria-pressed="false">Runner plan</button>
+    <button id="close" hidden>Close report</button>
+  </div>
+  <p class="meta" id="context"></p>
+  <section class="paper" aria-label="Evidence">
+    <div class="answer" role="status" aria-live="polite" aria-atomic="true">
+      <p id="count"></p>
+      <h2 id="verdict"></h2>
+      <p id="why"></p>
+      <button id="try" class="ink">Try install only</button>
+    </div>
+    <div id="map" aria-hidden="true">
+      <div class="origin"><strong id="node"></strong><code id="methodName"></code></div>
+      <svg viewBox="0 0 360 72" preserveAspectRatio="none">
+        <path id="local" d="M180 0V8Q180 35 153 35H112Q88 35 88 59V72"/>
+        <path id="dist" d="M180 0V8Q180 35 207 35H248Q272 35 272 59V72"/>
+      </svg>
+      <div class="destinations">
+        <div id="source"><strong>Checkout</strong><span></span></div>
+        <div id="install"><strong>Installed</strong><span></span></div>
+      </div>
+    </div>
+    <div id="runner" hidden>
+      <label for="cuda">CPU toolkit</label>
+      <select id="cuda">
+        <option value="12">CUDA 12.9</option>
+        <option value="13">CUDA 13.4</option>
+        <option value="dynamic">Version unknown</option>
+      </select>
+      <label class="check"><input type="checkbox" id="gpu" checked> Include an SM100 job</label>
+      <p>Compare with a previous plan that had CUDA 13.4 and an SM100 job.</p>
+    </div>
+  </section>
+  <section class="review" id="review">
+    <div class="bar">
+      <h2 id="heading">Definition evidence</h2>
+      <div class="actions">
+        <button id="save">Save JSON</button>
+        <button id="handoff">Export for CodeTrials</button>
+      </div>
+    </div>
+    <p id="hint"></p>
+    <div id="rows"></div>
+    <div class="bar" id="pages" hidden>
+      <button id="prev">Previous</button>
+      <p id="page" role="status"></p>
+      <button id="next">Next</button>
+    </div>
+    <p id="confirmation" role="status"></p>
+    <p id="bridge">The <a href="https://aryansaini.dev/codetrials/trace/">CodeTrials handoff</a> includes the release, attempt and origin counts. Test outcomes stay separate.</p>
+  </section>
+  <section id="method">
+    <h2>Read the evidence</h2>
+    <details>
+      <summary>Where did these examples come from?</summary>
+      <p>We built a tiny fictional package called Rankkit and ran two real pytest assertions in three separate processes. Moving the checkout ahead of the installed wheel changed the copy Python used. Both files contained the same source. In the third run, the policy asked for different method names.</p>
+      <p>The runner plan is a separate, hypothetical example. It evaluates declared requirements, without running a GPU job.</p>
+      <a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/origin">Reproduce the runs</a>
+    </details>
+    <details>
+      <summary>What does a match mean?</summary>
+      <p>The recorder compares the entered Python definition with a fresh compilation of the file in the expected location. Wheel checks also compare the file with the matching archive member. An unknown result means the evidence is incomplete, including calls made only in another worker. A match says nothing about native kernels, the rest of the distribution or the integrity of the runner.</p>
+    </details>
+    <details>
+      <summary>How do I check my own project?</summary>
+      <p>Start with a <a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/origin">local policy</a> and one trusted, serial test process. Keep a separate file per attempt. Load a run or runner plan above. Reports contain aliases and may include internal module names.</p>
+      <pre><code>python -m pytest -p codeatlas.origin_pytest --stratum-origin policy.json --origin-out run.json
+stratum origin run.json --strict
+stratum runners jobs.json --base previous.json --observed run.json --out plan.json</code></pre>
+      <p>Files must be new, valid JSON and at most 4 MiB. The viewer summarizes your records. It cannot verify their source.</p>
+    </details>
+  </section>
+</main>
+<footer><a href="https://aryansaini.dev/stratum/coverage/">Compare backend tests</a><a href="https://aryansaini.dev/#projects">All projects</a></footer>
+</body>
+</html>

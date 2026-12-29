@@ -64,6 +64,8 @@ Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option detail
 | `codeatlas hotspots [--limit N]` | git_churn × in_degree ranking |
 | `codeatlas coupling [--limit N]` | Tightly-coupled file pairs |
 | `codeatlas coverage-gaps [--file-filter F]` | Public symbols with no test references |
+| `stratum origin RUN [--strict] [--handoff FILE]` | [Verify which Python definitions pytest called](https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/origin) |
+| `stratum runners JOBS [--base PREVIOUS] [--observed RUN]` | [Compare CI job eligibility with recorded calls](https://aryansaini.dev/stratum/origin/) |
 | `stratum backend-diff --base REF --backend NAME[=MARK]` | [Compare pytest eligibility and owner-supplied evidence](#compare-backend-tests) |
 | `stratum merge-contracts --base REF --peer REF` | [Inspect tuple consumers across branches](#compare-a-caller-and-a-return-annotation-across-branches) |
 | `stratum test-plan --base REF [--coverage-json FILE] [--ranking changed]` | [Prioritize pytest cases with prior line evidence](#choose-which-pytest-cases-to-run-first) |

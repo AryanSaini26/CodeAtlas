@@ -1,0 +1,55 @@
+{
+  "release": "v1",
+  "cases": [
+    {
+      "id": "scale",
+      "module": "rankkit.score",
+      "symbol": "Scale.apply",
+      "mode": "wheel"
+    },
+    {
+      "id": "normalize",
+      "module": "rankkit.score",
+      "symbol": "normalize",
+      "mode": "wheel"
+    },
+    {
+      "id": "attention",
+      "module": "rankkit.layers",
+      "symbol": "attention",
+      "mode": "wheel",
+      "requires": [
+        "sm100"
+      ],
+      "min_cuda": "13.0"
+    }
+  ],
+  "jobs": [
+    {
+      "job": "cpu",
+      "image": "python312",
+      "attempt": 1,
+      "selects": [
+        "scale",
+        "normalize"
+      ],
+      "provides": [],
+      "trusted": true,
+      "cost": 1
+    },
+    {
+      "job": "gpu",
+      "image": "blackwell",
+      "attempt": 1,
+      "selects": [
+        "attention"
+      ],
+      "provides": [
+        "sm100"
+      ],
+      "cuda": "13.4",
+      "trusted": true,
+      "cost": 10
+    }
+  ]
+}

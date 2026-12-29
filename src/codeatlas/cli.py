@@ -2017,6 +2017,74 @@ def merge_contracts(
     click.echo(_json.dumps(report) if fmt == "json" else render(report))
 
 
+@cli.command(name="origin")
+@click.argument("run", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option(
+    "--handoff",
+    type=click.Path(dir_okay=False, path_type=Path),
+    help="Write alias-free CodeTrials counts to a new file.",
+)
+@click.option("--json", "as_json", is_flag=True, help="Print the compact origin handoff.")
+@click.option("--strict", is_flag=True, help="Exit 1 unless all origins match and tests passed.")
+def origin(run: Path, handoff: Path | None, as_json: bool, strict: bool) -> None:
+    """Review where a trusted pytest worker ran the requested definitions."""
+    from codeatlas.origin import Report, load, write
+
+    try:
+        report = load(run, Report)
+        summary = report.handoff()
+        if handoff:
+            write(handoff, summary)
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)[:500]) from exc
+    if as_json:
+        click.echo(_json.dumps(summary))
+    else:
+        click.echo(
+            f"## {report.release} · {report.job} · {report.image} · attempt {report.attempt}"
+        )
+        click.echo("| Check | Test | Expected | Loaded | Origin |\n| --- | --- | --- | --- | --- |")
+        for c in report.checks:
+            click.echo(f"| {c.id} | {c.outcome} | {c.mode} | {c.location} | {c.state} |")
+    if strict and any(c.state != "match" or c.outcome != "passed" for c in report.checks):
+        raise click.exceptions.Exit(1)
+
+
+@cli.command(name="runners")
+@click.argument("inventory", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--base", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option(
+    "--observed", multiple=True, type=click.Path(exists=True, dir_okay=False, path_type=Path)
+)
+@click.option(
+    "--out",
+    type=click.Path(dir_okay=False, path_type=Path),
+    help="New JSON report for the local viewer.",
+)
+@click.option("--strict", is_flag=True, help="Require a confirmed result for every case.")
+def runners(
+    inventory: Path, base: Path | None, observed: tuple[Path, ...], out: Path | None, strict: bool
+) -> None:
+    """Find missing CI runners and reconcile matching observations."""
+    from codeatlas.origin import Report, load, write
+    from codeatlas.runner_plan import Inventory, compare, render
+
+    try:
+        current = load(inventory, Inventory)
+        if len(observed) > len(current.jobs):
+            raise ValueError("Too many reports for this matrix")
+        plan = compare(
+            current, load(base, Inventory) if base else None, [load(p, Report) for p in observed]
+        )
+        if out:
+            write(out, plan.model_dump())
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(str(exc)[:500]) from exc
+    click.echo(render(plan))
+    if strict and any(row.evidence != "confirmed" for row in plan.rows):
+        raise click.exceptions.Exit(1)
+
+
 @cli.command(name="backend-diff")
 @click.option("--base", required=True, help="First comparison parent")
 @click.option("--peer", help="Optional second parent of a proposed merge")
