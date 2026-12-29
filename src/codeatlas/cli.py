@@ -26,6 +26,7 @@ from codeatlas.benchmark_reports import _render_perf_markdown as _render_perf_ma
 from codeatlas.benchmark_reports import _render_perf_payload as _render_perf_payload
 from codeatlas.child_origin import children
 from codeatlas.config import CodeAtlasConfig
+from codeatlas.fingerprint import fingerprint, observe_search, select_probes
 from codeatlas.graph.export import (
     ExportOptions,
     export_csv,
@@ -62,6 +63,9 @@ def cli() -> None:
 
 
 cli.add_command(children)
+cli.add_command(fingerprint)
+cli.add_command(observe_search)
+cli.add_command(select_probes)
 cli.add_command(rollout)
 cli.add_command(runtime)
 

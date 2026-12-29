@@ -92,3 +92,64 @@ The example models a specific BM25 scorer and title bonus. Each candidate query 
 The `stratum.rollout.v2` file includes `plan` and `observed`. The plan stores `shards` (1–16), `queries` (1–8 distinct numeric IDs), `layout` and `ranks`. Each rank table is a globally sorted merge of the two candidate lists, using descending score and a deterministic tie break. Entries are `[document ID, shard ID, version]`, where 0 is current and 1 is old. Include each retained document once for each scorer on the same shard. Retain at least the union of each shard's top five for both versions, unless you can prove a tighter bound. The per-query limit is 256 entries. A plan assumes scores merge comparably and each document belongs to one shard.
 
 Both layouts identify `snapshot`, `placement`, `current`, `old`, `route`, `tie_break` and `cache`. Each label is 1–80 ASCII letters, digits, underscores, dots or hyphens. The generator computes snapshot and placement fingerprints from the source bytes and assignment. It cannot certify mislabeled observations. Mismatched metadata or unknown rankers yield `layout_unverified`, with no inferred version. A third unreported scorer can produce an apparently valid answer. Omit user data, credentials and sensitive identifiers.
+
+## Check two Git revisions
+
+[Replay a conflicting result](https://aryansaini.dev/stratum/rollout/?plan=release). A release changes both the indexed files and the ranking weights. If a query unexpectedly returns a different file, would you hold the release? Repeat the query, then [try an intermediate build](https://aryansaini.dev/stratum/rollout/?plan=release&fault=build).
+
+Use the full Stratum package in a trusted checkout with both revisions present. The following runs are local. They create new files and leave the Git working tree alone apart from those outputs.
+
+```sh
+stratum fingerprint 924fae8 65b2df2 --out plan.json
+stratum observe-search plan.json --ref 65b2df2 --scorer weighted --out run.json
+stratum rollout run.json --expect both
+
+stratum observe-search plan.json --ref 0ed8c6a --scorer weighted --out earlier.json
+stratum rollout earlier.json --expect both
+```
+
+The first check should pass. The second intentionally exits 2. On the recorded engine, the same three queries returned identical rankings even though the index came from an earlier revision. Open either JSON capture in the browser to inspect the paths. The local run records the commit it actually indexed. When testing a deployed service, collect the worker identity and results on the same serving route.
+
+For your repository, substitute the two revisions and pass `--repo /path/to/repo` to the first two commands. By default, the planner takes up to 512 distinct public declaration names containing an underscore, 7–64 ASCII characters, from the base revision in sorted order. These queries exercise code search. For a representative workload, use `--queries terms.txt`, one term per line. The matcher uses Stratum’s literal prose and identifier queries. Each Git archive supplies package Python files up to 2 MB each and 64 MiB in total. SQLite FTS5 ranks paths, source and declarations with BM25 weights (1, 1, 1) or (3, 1, 4). Ties break by path. SQLite versions and repository attributes can affect the result.
+
+Use `--depth 1` through `--depth 5` to control the number of ordered paths in each response. Compare `--errors 0` for exact matching with the default `--errors 1` for diagnosis with a conflicting reply. When the pool cannot separate two alternatives, the planner reports the limiting pair. Collect different queries or increase the depth.
+
+### Use a different search engine
+
+```sh
+stratum select-probes examples/rollout/export.json --out selected.json
+stratum rollout selected.json
+```
+
+The [synthetic pool](export.json) has four probes. The planner retains the first three. Each row contains four ordered result lists for the same query. The four columns must follow this order.
+
+| Case | Indexed revision | Scorer label |
+| --- | --- | --- |
+| base | First | plain |
+| scorer | First | weighted |
+| index | Second | plain |
+| both | Second | weighted |
+
+Use real commit IDs for both snapshots and map the two scorer versions consistently to these labels. Freeze routing, data, permissions and tie breaking. Use the same stable, redacted document IDs across columns. The pool takes 1–512 unique query labels and up to five distinct IDs per result. Labels and IDs are printable ASCII of 1–240 characters. Keep the input below 4 MiB. Use private files in a trusted workspace. Exports may contain query terms, code paths and commit IDs.
+
+1. Run the selected queries on the route under test. Keep the reference rankings unchanged. Fill `observed` in query order. An empty list means zero hits. A null entry means a missing response.
+2. Record the build independently in `build`, for example `{"commit":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","scorer":"weighted"}` for the synthetic candidate. Never copy the expected revision into this field. If workers disagree or identities are unknown, leave it null.
+3. Save as `observed.json`. Run `stratum rollout observed.json --expect both`. Use a different case name for a rollback or a staged release. The command exits 0 only for a complete, conflict-free match with agreeing build labels. Invalid input exits 1. Inconclusive or unexpected results exit 2. Omit `--expect` to examine a valid capture without gating. `--require-complete` is reserved for the separate v2 shard model.
+
+The browser and CLI accept captures up to 1 MiB. The reference export and worker labels are trusted inputs. The tool cannot authenticate worker identity, detect a mislabeled deployment or prove that a result is relevant. An unmodeled build can look identical over the chosen probes.
+
+### How many probes?
+
+Two snapshots and two scorers yield six pairs of configurations. A query separates a pair if its ordered result lists differ. With one arbitrary incorrect reply, every pair must differ on at least three queries. Otherwise the same observation can be one edit away from both alternatives. Three differences suffice because one error leaves the other configuration at least two edits away.
+
+A dynamic program tracks each pair’s separation count, capped at 1 or 3. It keeps the shortest query subset reaching each vector and breaks ties by input order. There are at most 4⁶ states. Repeated separation patterns need at most three copies. All claims of minimality apply only to the supplied query pool and matching rule.
+
+| Rank depth | Fewest queries if clean | Fewest with one incorrect reply |
+| --- | ---: | ---: |
+| 1 | 2 | 6 |
+| 2 | 2 | 4 |
+| 3 | 1 | 3 |
+
+Rebuild the example with `python examples/rollout/release.py` in a full checkout. The two pinned indexes included 144 and 195 files and 312 base queries. The experiment checked all 12 clean combinations of depth, scorer and revision. It then substituted one different answer from another profile at a time. All 122 substitutions retained the expected diagnosis but blocked a clean result. Some profiles share individual replies, so these cases are not independent.
+
+A second control used 14 intervening first-parent commits, both scorers and three depths. In 36 of 84 comparisons the results were identical to a planned case. Another 40 conflicted on one reply and eight had no match within the error budget. Requiring the build label blocked all 84. These results concern one repository and these two weightings. They do not estimate real rollout failure rates.

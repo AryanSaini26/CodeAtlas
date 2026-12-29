@@ -10,7 +10,7 @@ from typing import Any
 
 import click
 
-from codeatlas import probe_plan
+from codeatlas import fingerprint, probe_plan
 
 LIMIT = 2**20
 FORMAT = "stratum.rollout.v1"
@@ -38,6 +38,8 @@ def analyze(raw: bytes) -> dict[str, Any]:
     """Plan one additional query, minimizing unresolved pairs without assuming a prior."""
     _require(len(raw) <= LIMIT)
     data = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique)
+    if isinstance(data, dict) and data.get("format") == fingerprint.FORMAT:
+        return fingerprint.verify(data)
     if isinstance(data, dict) and data.get("format") == probe_plan.FORMAT:
         return probe_plan.verify(data)
     _require(
@@ -116,8 +118,13 @@ def analyze(raw: bytes) -> dict[str, Any]:
     is_flag=True,
     help="Exit 2 unless a v2 plan has all responses and one candidate.",
 )
-def rollout(capture: Path, require_complete: bool) -> None:
-    """Compare a routed top-five capture with modeled worker configurations."""
+@click.option(
+    "--expect",
+    type=click.Choice(fingerprint.CASES),
+    help="Require a complete, conflict-free fingerprint and matching build labels.",
+)
+def rollout(capture: Path, require_complete: bool, expect: str | None) -> None:
+    """Compare a routed search capture with the modeled configurations."""
     try:
         with capture.open("rb") as stream:
             report = analyze(stream.read(LIMIT + 1))
@@ -126,5 +133,7 @@ def rollout(capture: Path, require_complete: bool) -> None:
             "Invalid rollout capture. Check the layout, query and result IDs."
         ) from exc
     click.echo(json.dumps(report, indent=2))
+    if expect and (not report.get("ready") or report["matches"] != [expect]):
+        raise click.exceptions.Exit(2)
     if require_complete and (report["status"] != "verify_workers" or report.get("missing", True)):
         raise click.exceptions.Exit(2)
