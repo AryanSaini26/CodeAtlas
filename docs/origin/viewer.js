@@ -229,17 +229,17 @@
   $("file").onchange=async()=>{
     const file=$("file").files[0]; if(!file) return;
     $("file").value="";
-    const token=++generation;
+    const readGeneration=++generation;
     $("open").disabled=true;
     try{
       if(file.size>4*1024*1024) throw new Error("This file exceeds 4 MiB. Split the checks across smaller jobs.");
       const raw=await file.text();
-      if(token!==generation) return;
+      if(readGeneration!==generation) return;
       const record=JSON.parse(raw);
       guard(record && typeof record === "object");
       render(record);
     }catch(err){
-      if(token===generation){
+      if(readGeneration===generation){
         text("error",err instanceof SyntaxError?"Cannot read this JSON. Choose a complete run or runner plan.":err.message);
         $("error").hidden=false;
       }
