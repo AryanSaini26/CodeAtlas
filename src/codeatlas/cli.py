@@ -39,6 +39,7 @@ from codeatlas.graph.export import (
 from codeatlas.graph.snapshot import backup_graph, inspect_graph
 from codeatlas.graph.store import GraphStore
 from codeatlas.indexer import RepoIndexer
+from codeatlas.rank_history import rank_history
 from codeatlas.rollout import rollout
 from codeatlas.runtime import runtime
 from codeatlas.sync.watcher import FileWatcher
@@ -64,6 +65,7 @@ def cli() -> None:
 
 cli.add_command(children)
 cli.add_command(fingerprint)
+cli.add_command(rank_history)
 cli.add_command(observe_search)
 cli.add_command(select_probes)
 cli.add_command(rollout)

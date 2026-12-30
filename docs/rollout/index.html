@@ -14,6 +14,8 @@
   <script defer src="plans.js"></script>
   <script defer src="releases.js"></script>
   <script defer src="release.js"></script>
+  <script defer src="histories.js"></script>
+  <script defer src="history.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -39,6 +41,7 @@
     </div>
   </div>
   <div class="modes" role="group" aria-label="Search examples" id="modes">
+    <button type="button" id="history-tab" aria-pressed="false">Rank history</button>
     <button type="button" id="guided" aria-pressed="true">Guided example</button>
     <button type="button" id="full" aria-pressed="false">All 65,536 cases</button>
     <button type="button" id="release" aria-pressed="false">Git release</button>
@@ -53,6 +56,42 @@
         <p id="diff" hidden></p>
       </div>
       <button id="next" type="button" hidden>Test query 739</button>
+    </div>
+    <div id="history-view" hidden>
+      <div class="key">
+        <h3 id="track-title">Inspect a commit</h3>
+        <label id="project-label">Repository <select id="project">
+          <option value="humanize">humanize</option><option value="toolz">toolz</option>
+        </select></label>
+      </div>
+      <div class="timeline">
+        <div class="axis" aria-hidden="true"><span>First</span><span>Below</span></div>
+        <div class="plot">
+          <div id="ticks" aria-hidden="true"></div>
+          <input type="range" min="1" id="cursor" aria-labelledby="track-title">
+        </div>
+      </div>
+      <div id="position"></div>
+      <div id="replays" class="comparison">
+        <div>
+          <h3 id="trial-title">Restore one edit</h3>
+          <p id="file-note"></p>
+          <div id="edits"></div>
+        </div>
+        <div>
+          <h3 id="commit-title"></h3>
+          <div id="ranking" aria-live="polite"></div>
+          <details id="file-details">
+            <summary id="file-title"></summary>
+            <div id="files"></div>
+          </details>
+        </div>
+      </div>
+      <details>
+        <summary id="names-title"></summary>
+        <p id="name-note">Names with a gap moved, disappeared or became ambiguous. Run again with one name to replay its first loss.</p>
+        <div id="names" role="region" aria-labelledby="names-title" tabindex="0"></div>
+      </details>
     </div>
     <div id="route" hidden>
       <div id="settings">
@@ -92,6 +131,19 @@
     </footer>
   </section>
   <section id="method">
+    <div class="history-guide" hidden>
+      <h2>Why does an unrelated edit matter?</h2>
+      <p>Stratum searches Python source with SQLite FTS5. BM25 weighs words in paths, bodies and declaration labels. Document length also affects the score, so adding text can change which file comes first.</p>
+      <p>The example replays restore one file or one contiguous edit at a time in memory. A change that restores first place is sufficient in this index. Other combinations may work too.</p>
+      <p><a href="https://github.com/AryanSaini26/CodeAtlas/blob/main/examples/rollout/history.py">Reproduce the eight-repository study</a></p>
+    </div>
+    <div class="history-guide" hidden>
+      <h2>Trace your own repository</h2>
+      <p>Run this in a local Python repository with at least 65 first-parent commits. Adjust the range or add <code>--query NAME</code> to follow a single declaration.</p>
+      <code>stratum rank-history HEAD~64 HEAD --out history.json</code>
+      <p>Open the JSON above to review the recorded rankings. The file includes paths, names and commit IDs. It stays in this tab.</p>
+      <p><a href="https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/rollout#trace-rank-history">See limits and CI exit codes</a></p>
+    </div>
     <div class="release-guide" hidden>
       <h2>What changed in search?</h2>
       <p>We searched two Stratum commits with SQLite FTS5. The base index has 144 Python files and the new one has 195. The original scorer weights every field equally. Its replacement boosts paths and declarations.</p>
