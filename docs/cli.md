@@ -2,6 +2,12 @@
 
 Common CodeAtlas CLI subcommands. Run `codeatlas <cmd> --help` for option details.
 
+## Trace rank history
+
+`stratum rank-history BASE HEAD --out history.json` tracks the file defining each eligible name over 2–65 first-parent commits. Use `--repo PATH` to inspect another checkout or repeat `--query NAME` for specific names. Add `--fail-on-drop` to return 1 for a confirmed loss, including a temporary loss, or 2 for gaps without a confirmed loss. Invalid input also exits 2.
+
+[Inspect a recorded loss](https://aryansaini.dev/stratum/rollout/?plan=history) · [Understand the evidence and limits](https://github.com/AryanSaini26/CodeAtlas/tree/main/examples/rollout#trace-rank-history)
+
 ## Verify a search release
 
 `stratum fingerprint BASE HEAD --out plan.json` searches two Git snapshots under two SQLite BM25 configurations. Supply `--queries terms.txt` for your own workload. `stratum select-probes pool.json --out plan.json` starts from recorded top results from another search engine.

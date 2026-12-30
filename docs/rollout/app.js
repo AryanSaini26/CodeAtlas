@@ -152,10 +152,18 @@ function render() {
   const local = mode === "local", full = mode === "full";
   const release = data.format === FINGERPRINT;
   get("route").hidden = !release;
-  get("shard-review").hidden = release;
+  const tracing = data.format === RANK_HISTORY;
+  get("history-tab").setAttribute("aria-pressed",String(tracing));
+  get("shard-review").hidden = release || tracing;
+  get("history-view").hidden = !tracing;
   get("release").setAttribute("aria-pressed",String(release));
   document.querySelector("h1").textContent = release ? "Did the index or scorer change?" : "Which shards kept the old ranking?";
-  for (const block of get("method").children) block.hidden = release !== block.classList.contains("release-guide");
+  const guide = tracing ? "history-guide" : release ? "release-guide" : "";
+  for (const block of get("method").children) block.hidden = block.className !== guide;
+  if (tracing) {
+    renderHistory(data, local);
+    return;
+  }
   if (release) {
     renderRelease(data, local);
     return;
@@ -199,6 +207,7 @@ function publicLink() {
   const link = new URL(location.href);
   link.search = "";
   link.hash = "";
+  if (mode === "history") return historyLink(link);
   if (mode === "full") {
     link.searchParams.set("plan","full");
     if (omit !== null) link.searchParams.set("omit",omit);
@@ -214,7 +223,8 @@ function publicLink() {
 
 function replay(step, user = true) {
   mode = step;
-  if (mode === "release") data = releaseRun();
+  if (mode === "history") data = validateHistory(searchHistories[get("project").value]);
+  else if (mode === "release") data = releaseRun();
   else if (mode === "full") data = simulate(references.full.plan,mask,omit);
   else if (mode === "guard" || mode === "203") data = simulate(references.guard.plan,7,mode === "guard" ? 203 : null);
   else {
@@ -238,11 +248,13 @@ for (let i=0;i<16;i++) {
   get("shards").append(b);
 }
 omission.onchange = () => {omit = omission.value ? Number(omission.value) : null; replay("full");};
+get("history-tab").onclick = get("project").onchange = () => replay("history");
 get("guided").onclick = () => replay("start");
 get("full").onclick = () => replay("full");
 get("release").onclick = () => replay("release");
 for (const id of ["depth","deployed","fault"]) get(id).onchange = () => replay("release");
 next.onclick = () => {
+  if (data.format === RANK_HISTORY) return toggleEdit();
   if (mode === "release") {
     get("fault").value = get("fault").value === "clean" ? "build" : "clean";
     replay("release");
@@ -253,7 +265,11 @@ next.onclick = () => {
     replay("full");
   } else replay({start:"739","739":"guard",guard:"203","203":"start"}[mode]);
 };
-get("reset").onclick = () => {replay("start");get("guided").focus();};
+get("reset").onclick = () => {
+  const tracing = data.format === RANK_HISTORY;
+  replay(tracing ? "history" : "start");
+  get(tracing ? "history-tab" : "guided").focus();
+};
 get("link").onclick = async () => {
   if (mode === "local") return;
   const link = publicLink();
@@ -280,7 +296,7 @@ file.onchange = async () => {
     requireValid(item.size <= 1048576);
     const raw = new TextDecoder("utf-8",{fatal:true}).decode(await item.arrayBuffer());
     const input = JSON.parse(raw);
-    const parsed = input?.format === FINGERPRINT ? validateRelease(input) : input?.format === PLAN ? validatePlan(input) : validate(input);
+    const parsed = input?.format === RANK_HISTORY ? validateHistory(input) : input?.format === FINGERPRINT ? validateRelease(input) : input?.format === PLAN ? validatePlan(input) : validate(input);
     const keys = s => (s.match(/"(?:[^"\\]|\\.)*"\s*:/g) || []).length;
     requireValid(keys(raw) === keys(JSON.stringify(parsed)));
     data = parsed;
@@ -294,7 +310,11 @@ file.onchange = async () => {
   } finally { get("open").disabled = false; }
 };
 const params = new URLSearchParams(location.search);
-if (params.get("plan") === "release") {
+if (params.get("plan") === "history") {
+  if (params.get("example") === "toolz") get("project").value = "toolz";
+  replay("history",false);
+  openHistoryLink(params);
+} else if (params.get("plan") === "release") {
   for (const id of ["depth","deployed","fault"]) {
     const select = get(id);
     if ([...select.options].some(item => item.value === params.get(id))) select.value=params.get(id);

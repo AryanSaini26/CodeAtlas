@@ -2,6 +2,66 @@
 
 [Inspect the example](https://aryansaini.dev/stratum/rollout/). You have two routed top-five responses and a deployment that should have disabled a title bonus. Which shards could still be running the old scorer?
 
+## Trace rank history
+
+A definition can vanish from first place and recover between releases. [Inspect a 28-commit loss in humanize](https://aryansaini.dev/stratum/rollout/?plan=history) or [a 42-commit loss in toolz](https://aryansaini.dev/stratum/rollout/?plan=history&example=toolz). Drag across the timeline or use the arrow keys. The edit buttons replay recorded trials at the first losing commit. The timeline always shows the original history.
+
+Install this checkout with `python -m pip install .` and point Stratum at a trusted local Python repository. Shorten the range for shallow clones.
+
+```sh
+stratum rank-history HEAD~64 HEAD --repo /path/to/repo --out history.json
+```
+
+Use **Open local file** in the demo to inspect the JSON. It stays in the browser tab. The report contains names, paths and commit IDs, so review it before sharing. There are no source bodies or commit messages. The browser checks the shape and consistency of the report. It cannot independently verify rankings without the Git objects.
+
+For CI, supply a declaration name from your own package. Pin both commits on the same first-parent chain and make sure the runner has the intervening history. For example, after cloning humanize, run this from its root.
+
+```sh
+stratum rank-history b3eec21282d0b6321e906e1a503ecbcbcba2dc00 \
+  5455ef847853c62582bcb03092e85b042ab45ad8 \
+  --query metric --out history.json --fail-on-drop
+```
+
+The example exits 1 even though the final ranking recovered. With the gate, exit 0 means continuous first place, 1 means any confirmed loss, and 2 means a gap without a confirmed loss or an input error. Without the gate, completed reports exit 0. Omit `--out` for JSON on stdout. Progress summaries go to stderr.
+
+### Read the evidence
+
+1. Stratum reads 2–65 adjacent first-parent commits with Git archive. It searches regular Python files in package directories, skipping root-level files, documentation and test trees, and files above 2,000,000 bytes. Each commit allows 8,192 eligible files and 16 MiB, with 256 MiB across the range.
+2. A line pattern finds apparent class and function declarations, including methods. It can match code in strings. Names must start with an ASCII letter and contain 5–64 ASCII letters, digits or underscores. Stratum keeps searchable names that occur once and whose file ranks first at the base. If discovery finds over 512 candidates before ranking, pass one or more `--query NAME` options. Each requested name must qualify.
+3. Each snapshot uses the same SQLite FTS5 BM25 model. Weights are 3 for the path, 1 for the body and 4 for declaration labels, with path order breaking ties. For a given name and path, `+` means first, `-` means below first and `?` interrupts tracking after a move, deletion or ambiguity. Only adjacent `+-` counts as a confirmed loss. A stable label and path cannot prove semantic identity.
+4. The report includes all traces and focuses on the first dropped name with continuous coverage that ends first, then any dropped name, then any eligible name. Rerun with a single query to focus on it. At its first loss, Stratum restores each changed package file separately using a SQLite savepoint. If exactly one file restores first place and exists on both sides, it also restores each individual line edit using Python’s `SequenceMatcher`. These are independent tests of sufficiency. Combinations might also work. No working-tree files change.
+5. File trials stop above 16 changed files. Edit trials stop above 64 edits, 4,000 lines or 256 KiB per version. A skipped diagnosis is recorded separately from the ranking gate. Output is limited to 1 MiB.
+
+### Reproduce the eight histories
+
+Clone the public repositories into a common directory and run [history.py](history.py) from the Stratum checkout. The script pins both endpoints and reads local Git objects. Add `--write` to regenerate the two demo captures.
+
+```sh
+mkdir -p clones
+for repo in pypa/packaging pytest-dev/pluggy python-semver/python-semver python-humanize/humanize \
+  more-itertools/more-itertools jquast/wcwidth pytoolz/toolz jmespath/jmespath.py
+do
+  git clone --no-checkout "https://github.com/$repo.git" "clones/${repo#*/}"
+done
+python examples/rollout/history.py clones
+```
+
+Each window covers 65 commits inclusive. Counts are names within each project. Hidden losses ended back in first place with no tracking gaps. Gaps can overlap losses elsewhere on a trace.
+
+| Project | Base names | Lost first | Hidden | With gaps |
+|---|---:|---:|---:|---:|
+| packaging | 181 | 11 | 0 | 7 |
+| pluggy | 78 | 1 | 0 | 12 |
+| python-semver | 12 | 0 | 0 | 2 |
+| humanize | 15 | 2 | 1 | 0 |
+| more-itertools | 183 | 1 | 0 | 0 |
+| wcwidth | 188 | 4 | 0 | 4 |
+| toolz | 55 | 1 | 1 | 2 |
+| jmespath.py | 68 | 0 | 0 | 2 |
+| Total | 780 | 20 | 2 | 29 |
+
+In [humanize’s change](https://github.com/python-humanize/humanize/commit/bada0f88b4d115b96d94db1fe73b20579e84fc14), reverting lines 40–65 of `src/humanize/number.py` alone restored first place. The edit did not mention `metric`. [BM25 length normalization](https://www.sqlite.org/fts5.html#the_bm25_function) lets unrelated text affect scores. In [toolz](https://github.com/pytoolz/toolz/commit/ea3ba0d60a33b256c8b2a7be43aff926992ffcdb), one of 11 edits restored `keywords`. These are observations about Stratum’s local search on eight selected histories. They do not establish upstream bugs, user impact or the frequency of losses in other repositories.
+
 ## Use with a local service
 
 Use the version endpoint first. This check helps when you want to compare the actual user route with an offline reference. Freeze the snapshot, routing, ranking configuration and document placement. Replay the same query IDs against each candidate state in an isolated reference environment. Use a shared mapping to nonnegative integer IDs below 2³¹ for queries and documents. Don’t include user queries, document text or credentials.
