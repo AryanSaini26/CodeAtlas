@@ -8,6 +8,9 @@ const skips = {
   "edit-limit": "The file has more than 64 edits. Edit trials were skipped."
 };
 
+// Recorded in a temporary Git repository. The regression test reconstructs this trace.
+searchHistories.paired = {"format":"stratum.rank-history.v1","commits":["aa7669d3bbfd08b84a5366682b4283f5a4d31c46","2823b81a39e099cb25062f017efed2d86db88592"],"focus":"metric","leaders":["pkg/main.py","pkg/other.py"],"replay":{"changed":3,"files":[{"path":"pkg/main.py","top":"pkg/other.py"},{"path":"pkg/new.py","top":"pkg/other.py"},{"path":"pkg/other.py","top":"pkg/other.py"}],"edits":[],"skip":"no-single-file","pairs":[{"left":0,"right":1,"top":"pkg/other.py"},{"left":0,"right":2,"top":"pkg/main.py"},{"left":1,"right":2,"top":"pkg/other.py"}]},"traces":[{"name":"metric","path":"pkg/main.py","states":"+-"}]};
+
 function validateHistory(report) {
   fields(report,"commits focus format leaders replay traces");
   const {format,commits,focus,traces,leaders,replay} = report;
@@ -69,7 +72,7 @@ function validateHistory(report) {
 
 function historyLink(url) {
   url.searchParams.set("plan","history");
-  if (get("project").value === "toolz") url.searchParams.set("example","toolz");
+  if (get("project").value !== "humanize") url.searchParams.set("example",get("project").value);
   const edit = get("edits").querySelector('[aria-pressed="true"]');
   if (edit) url.searchParams.set("edit",edit.value);
   const cursor = get("cursor");
@@ -225,7 +228,12 @@ function renderHistory(d, local) {
       "Tracking gaps interrupt the comparison. Check moves, deletions and duplicate names." :
       "The declaration in "+row.path+" ranked first throughout the selected range.";
   }
-  drawTrack(d,row,start,local);
+  const example = !local && get("project").value === "paired";
+  if (example) {
+    get("source").textContent = "Synthetic Git history · SQLite FTS5";
+    get("detail").textContent = "The definition grew longer and a competing file repeated the query. Compare the individual restores with the pairs below.";
+  }
+  drawTrack(d,row,start,local || example);
   const lost = d.traces.filter(r=>r.states.includes("+-")).length;
   const gaps = d.traces.filter(r=>r.states.includes("?")).length;
   get("names-title").textContent = d.traces.length+(d.traces.length===1?" name":" names")+" tracked · "+lost+" lost first place · "+gaps+" with gaps";

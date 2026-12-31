@@ -4,7 +4,7 @@
 
 **[Trace a ranking regression](examples/rollout/README.md#trace-rank-history)** · [Try a traceback](https://aryansaini.dev/demo/stratum/) · [Run the regression tests](tests/test_rank_history.py)
 
-When no single file restores a lost first result, Stratum now replays every pair for commits with up to eight changed package files. The index is disposable and the working tree stays untouched.
+**[See two files change the ranking together](https://aryansaini.dev/stratum/rollout/?plan=history&example=paired)**. In this synthetic Git history, restoring any one file leaves the wrong result on top. One of three pairs recovers the definition. Stratum checks every pair when no single restore works and up to eight package files changed.
 
 **[Which edit changed the first result?](https://aryansaini.dev/stratum/rollout/?plan=history)** The file defining `metric` fell out of first place for 28 commits in Stratum’s search of humanize. The first and last commits looked fine. Restore one edit in memory to see the ranking flip, then [trace a Python repository locally](examples/rollout/README.md#trace-rank-history).
 

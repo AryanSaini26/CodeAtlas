@@ -162,6 +162,17 @@ def test_joint_restore_matches_new_indexes():
     assert wins == [dict(left=0, right=2, top=TARGET)]
 
 
+def test_synthetic_history_matches_recorded_example(repo):
+    (repo / "pkg/new.py").write_bytes(b"# extra")
+    commit(repo, LONG, b"metric " * 7)
+    result = trace(repo, "HEAD~1", "HEAD")
+    source = (Path(__file__).parents[1] / "docs/rollout/history.js").read_text()
+    example = json.loads(source.split("searchHistories.paired = ", 1)[1].split(";", 1)[0])
+    # Fixture commit metadata depends on the local author date.
+    assert len(example.pop("commits")) == len(result.pop("commits")) == 2
+    assert example == result
+
+
 def test_pair_trials_are_bounded():
     base = {TARGET: SHORT}
     files = {**base, **{f"new/{i}.py": b"metric " * 20 for i in range(8)}}

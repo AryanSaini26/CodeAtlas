@@ -311,7 +311,7 @@ file.onchange = async () => {
 };
 const params = new URLSearchParams(location.search);
 if (params.get("plan") === "history") {
-  if (params.get("example") === "toolz") get("project").value = "toolz";
+  if (["toolz","paired"].includes(params.get("example"))) get("project").value = params.get("example");
   replay("history",false);
   openHistoryLink(params);
 } else if (params.get("plan") === "release") {
