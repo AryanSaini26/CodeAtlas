@@ -8,6 +8,9 @@ const skips = {
   "edit-limit": "The file has more than 64 edits. Edit trials were skipped."
 };
 
+// Recorded in a temporary Git repository. The regression test reconstructs this trace.
+searchHistories.paired = {"format":"stratum.rank-history.v1","commits":["aa7669d3bbfd08b84a5366682b4283f5a4d31c46","2823b81a39e099cb25062f017efed2d86db88592"],"focus":"metric","leaders":["pkg/main.py","pkg/other.py"],"replay":{"changed":3,"files":[{"path":"pkg/main.py","top":"pkg/other.py"},{"path":"pkg/new.py","top":"pkg/other.py"},{"path":"pkg/other.py","top":"pkg/other.py"}],"edits":[],"skip":"no-single-file","pairs":[{"left":0,"right":1,"top":"pkg/other.py"},{"left":0,"right":2,"top":"pkg/main.py"},{"left":1,"right":2,"top":"pkg/other.py"}]},"traces":[{"name":"metric","path":"pkg/main.py","states":"+-"}]};
+
 function validateHistory(report) {
   fields(report,"commits focus format leaders replay traces");
   const {format,commits,focus,traces,leaders,replay} = report;
@@ -29,7 +32,8 @@ function validateHistory(report) {
     (v === null ? "?" : v === target.path ? "+" : "-")));
   requireValid((replay !== null) === target.states.includes("+-"));
   if (!replay) return report;
-  fields(replay,"changed edits files skip");
+  const hasPairs = Object.hasOwn(replay,"pairs");
+  fields(replay,hasPairs ? "changed edits files pairs skip" : "changed edits files skip");
   const {changed,files,edits,skip} = replay;
   requireValid(id(changed) && changed > 0 && changed <= 16384 &&
     (skip === null || typeof skip === "string" && Object.hasOwn(skips,skip)));
@@ -42,6 +46,17 @@ function validateHistory(report) {
   requireValid(new Set(files.map(f=>f.path)).size === files.length);
   requireValid(Array.isArray(edits) && edits.length <= 64 && (skip === null) === (edits.length > 0));
   if (edits.length) requireValid(files.filter(f=>f.top === target.path).length === 1);
+  if (hasPairs) {
+    requireValid(skip === "no-single-file" && changed >= 2 && changed <= 8 &&
+      files.every(f=>f.top !== target.path));
+    vector(replay.pairs,changed*(changed-1)/2);
+    let k = 0;
+    for (let i=0;i<changed;i++) for (let j=i+1;j<changed;j++) {
+      const pair = replay.pairs[k++];
+      fields(pair,"left right top");
+      requireValid(pair.left === i && pair.right === j && hit(pair.top));
+    }
+  }
   let end = 1, oldEnd = 1;
   for (const op of edits) {
     fields(op,"count mentions oldCount oldStart start top");
@@ -57,7 +72,7 @@ function validateHistory(report) {
 
 function historyLink(url) {
   url.searchParams.set("plan","history");
-  if (get("project").value === "toolz") url.searchParams.set("example","toolz");
+  if (get("project").value !== "humanize") url.searchParams.set("example",get("project").value);
   const edit = get("edits").querySelector('[aria-pressed="true"]');
   if (edit) url.searchParams.set("edit",edit.value);
   const cursor = get("cursor");
@@ -135,6 +150,22 @@ function drawTrials(d, row, start) {
     line.append(node("samp",f.path),node("span",f.top === target ? "Restored" : f.top ? "Still below" : "Gap"));
     return line;
   }));
+  if (d.replay.pairs) {
+    const pairs = d.replay.pairs;
+    const wins = pairs.filter(p=>p.top===target);
+    get("trial-title").textContent = "Two-file replay";
+    get("file-note").textContent = "No single file restored first place. "+
+      wins.length+" of "+pairs.length+" pairs restored it when replayed together.";
+    get("files").append(node("strong","File pairs"));
+    for (const pair of pairs) {
+      const line = node("div",undefined,"trial");
+      line.append(node("samp",files[pair.left].path+" + "+files[pair.right].path),
+        node("span",pair.top === target ? "Restored" : pair.top ? "Still below" : "Gap"));
+      get("files").append(line);
+    }
+  } else if (!restored.length && files.length > 8) {
+    get("file-note").textContent = "No single file restored first place. Pair replay is limited to eight changed files.";
+  }
   const ranking = get("ranking");
   function show(selected) {
     const op = edits[selected];
@@ -197,7 +228,12 @@ function renderHistory(d, local) {
       "Tracking gaps interrupt the comparison. Check moves, deletions and duplicate names." :
       "The declaration in "+row.path+" ranked first throughout the selected range.";
   }
-  drawTrack(d,row,start,local);
+  const example = !local && get("project").value === "paired";
+  if (example) {
+    get("source").textContent = "Synthetic Git history · SQLite FTS5";
+    get("detail").textContent = "The definition grew longer and a competing file repeated the query. Compare the individual restores with the pairs below.";
+  }
+  drawTrack(d,row,start,local || example);
   const lost = d.traces.filter(r=>r.states.includes("+-")).length;
   const gaps = d.traces.filter(r=>r.states.includes("?")).length;
   get("names-title").textContent = d.traces.length+(d.traces.length===1?" name":" names")+" tracked · "+lost+" lost first place · "+gaps+" with gaps";

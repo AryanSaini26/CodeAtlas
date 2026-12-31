@@ -2,6 +2,10 @@
 
 **Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
+**[Trace a ranking regression](examples/rollout/README.md#trace-rank-history)** · [Try a traceback](https://aryansaini.dev/demo/stratum/) · [Run the regression tests](tests/test_rank_history.py)
+
+**[See two files change the ranking together](https://aryansaini.dev/stratum/rollout/?plan=history&example=paired)**. In this synthetic Git history, restoring any one file leaves the wrong result on top. One of three pairs recovers the definition. Stratum checks every pair when no single restore works and up to eight package files changed.
+
 **[Which edit changed the first result?](https://aryansaini.dev/stratum/rollout/?plan=history)** The file defining `metric` fell out of first place for 28 commits in Stratum’s search of humanize. The first and last commits looked fine. Restore one edit in memory to see the ranking flip, then [trace a Python repository locally](examples/rollout/README.md#trace-rank-history).
 
 **[Did the index or scorer change?](https://aryansaini.dev/stratum/rollout/?plan=release)** Replay a wrong result and an unexpected build. On two Git snapshots, three queries out of 312 separated four SQLite search configurations even with one wrong reply. On 14 intervening commits, 36 of 84 comparisons matched a planned configuration exactly. [Check your build ID and rankings together](examples/rollout/README.md#check-two-git-revisions) or [bring an existing search export](examples/rollout/README.md#use-a-different-search-engine).

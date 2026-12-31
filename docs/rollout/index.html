@@ -62,6 +62,7 @@
         <h3 id="track-title">Inspect a commit</h3>
         <label id="project-label">Repository <select id="project">
           <option value="humanize">humanize</option><option value="toolz">toolz</option>
+          <option value="paired">Two-file example (synthetic)</option>
         </select></label>
       </div>
       <div class="timeline">
@@ -134,7 +135,7 @@
     <div class="history-guide" hidden>
       <h2>Why does an unrelated edit matter?</h2>
       <p>Stratum searches Python source with SQLite FTS5. BM25 weighs words in paths, bodies and declaration labels. Document length also affects the score, so adding text can change which file comes first.</p>
-      <p>The example replays restore one file or one contiguous edit at a time in memory. A change that restores first place is sufficient in this index. Other combinations may work too.</p>
+      <p>Stratum restores each changed file in memory. If none restores first place and two to eight files changed, it tries every pair. For a single restoring file it can also replay individual edits. Other combinations may work too.</p>
       <p><a href="https://github.com/AryanSaini26/CodeAtlas/blob/main/examples/rollout/history.py">Reproduce the eight-repository study</a></p>
     </div>
     <div class="history-guide" hidden>
