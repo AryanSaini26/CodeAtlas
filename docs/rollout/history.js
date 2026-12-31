@@ -29,7 +29,8 @@ function validateHistory(report) {
     (v === null ? "?" : v === target.path ? "+" : "-")));
   requireValid((replay !== null) === target.states.includes("+-"));
   if (!replay) return report;
-  fields(replay,"changed edits files skip");
+  const hasPairs = Object.hasOwn(replay,"pairs");
+  fields(replay,hasPairs ? "changed edits files pairs skip" : "changed edits files skip");
   const {changed,files,edits,skip} = replay;
   requireValid(id(changed) && changed > 0 && changed <= 16384 &&
     (skip === null || typeof skip === "string" && Object.hasOwn(skips,skip)));
@@ -42,6 +43,17 @@ function validateHistory(report) {
   requireValid(new Set(files.map(f=>f.path)).size === files.length);
   requireValid(Array.isArray(edits) && edits.length <= 64 && (skip === null) === (edits.length > 0));
   if (edits.length) requireValid(files.filter(f=>f.top === target.path).length === 1);
+  if (hasPairs) {
+    requireValid(skip === "no-single-file" && changed >= 2 && changed <= 8 &&
+      files.every(f=>f.top !== target.path));
+    vector(replay.pairs,changed*(changed-1)/2);
+    let k = 0;
+    for (let i=0;i<changed;i++) for (let j=i+1;j<changed;j++) {
+      const pair = replay.pairs[k++];
+      fields(pair,"left right top");
+      requireValid(pair.left === i && pair.right === j && hit(pair.top));
+    }
+  }
   let end = 1, oldEnd = 1;
   for (const op of edits) {
     fields(op,"count mentions oldCount oldStart start top");
@@ -135,6 +147,22 @@ function drawTrials(d, row, start) {
     line.append(node("samp",f.path),node("span",f.top === target ? "Restored" : f.top ? "Still below" : "Gap"));
     return line;
   }));
+  if (d.replay.pairs) {
+    const pairs = d.replay.pairs;
+    const wins = pairs.filter(p=>p.top===target);
+    get("trial-title").textContent = "Two-file replay";
+    get("file-note").textContent = "No single file restored first place. "+
+      wins.length+" of "+pairs.length+" pairs restored it when replayed together.";
+    get("files").append(node("strong","File pairs"));
+    for (const pair of pairs) {
+      const line = node("div",undefined,"trial");
+      line.append(node("samp",files[pair.left].path+" + "+files[pair.right].path),
+        node("span",pair.top === target ? "Restored" : pair.top ? "Still below" : "Gap"));
+      get("files").append(line);
+    }
+  } else if (!restored.length && files.length > 8) {
+    get("file-note").textContent = "No single file restored first place. Pair replay is limited to eight changed files.";
+  }
   const ranking = get("ranking");
   function show(selected) {
     const op = edits[selected];

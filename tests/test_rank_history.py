@@ -142,6 +142,36 @@ def test_savepoint_trials_match_independent_rebuilds():
             assert _trial(db, "metric", TARGET, path, content) == leader
 
 
+def test_joint_restore_matches_new_indexes():
+    base = {TARGET: SHORT, OTHER: b"metric"}
+    current = {TARGET: LONG, OTHER: b"metric " * 7, "pkg/new.py": b"# extra"}
+    replay = _diagnose(base, current, "metric", TARGET)
+    assert all(row["top"] != TARGET for row in replay["files"])
+    assert len(replay["pairs"]) == 3
+    paths = sorted(current)
+    for pair in replay["pairs"]:
+        trial = current.copy()
+        for i in (pair["left"], pair["right"]):
+            path = paths[i]
+            if path in base:
+                trial[path] = base[path]
+            else:
+                del trial[path]
+        assert pair["top"] == rank_sources(trial.items(), ["metric"], limit=1)[0][0]
+    wins = [p for p in replay["pairs"] if p["top"] == TARGET]
+    assert wins == [dict(left=0, right=2, top=TARGET)]
+
+
+def test_pair_trials_are_bounded():
+    base = {TARGET: SHORT}
+    files = {**base, **{f"new/{i}.py": b"metric " * 20 for i in range(8)}}
+    replay = _diagnose(base, files, "metric", TARGET)
+    assert len(replay["pairs"]) == 28
+    assert not any(p["top"] == TARGET for p in replay["pairs"])
+    files["new/8.py"] = b"metric " * 20
+    assert "pairs" not in _diagnose(base, files, "metric", TARGET)
+
+
 def test_replay_limits_are_explicit():
     base = {TARGET: SHORT, OTHER: b"metric"}
 

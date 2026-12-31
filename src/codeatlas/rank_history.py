@@ -1,4 +1,4 @@
-"""Trace first-result losses, then replay one edit at a time in a disposable FTS index."""
+"""Trace first-result losses, then replay file and edit changes in a disposable FTS index."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import tarfile
 from collections import defaultdict
 from contextlib import closing
 from difflib import SequenceMatcher
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -67,15 +68,24 @@ def _index(db: sqlite3.Connection, files: Files) -> dict[str, list[str]]:
 
 
 def _trial(
-    db: sqlite3.Connection, query: str, target: str, path: str, previous: bytes | None
+    db: sqlite3.Connection,
+    query: str,
+    target: str,
+    path: str,
+    previous: bytes | None,
+    partner: tuple[str, bytes | None] | None = None,
 ) -> str | None:
     """A missing or duplicated target makes a comparison uninformative."""
     db.execute("SAVEPOINT trial")
     try:
-        db.execute("DELETE FROM docs WHERE path=?", (path,))
-        labels = [] if previous is None else _insert(db, path, previous)
-        if labels.count(query) != int(path == target):
-            return None
+        changes = [(path, previous)]
+        if partner is not None:
+            changes.append(partner)
+        for name, body in changes:
+            db.execute("DELETE FROM docs WHERE path=?", (name,))
+            labels = [] if body is None else _insert(db, name, body)
+            if labels.count(query) != int(name == target):
+                return None
         return next(iter(_rank(db, query, 1, True)), None)
     finally:
         db.execute("ROLLBACK TO trial")
@@ -97,6 +107,15 @@ def _diagnose(before: Files, after: Files, query: str, target: str) -> Report:
             report["files"].append(dict(path=path, top=top))
             if top == target:
                 restored.append(path)
+        # A pair can restore the target even when neither file does alone.
+        # Reuse the same index for at most 28 additional savepoint trials.
+        if not restored and 2 <= len(changed) <= 8:
+            report["pairs"] = []
+            for i, j in combinations(range(len(changed)), 2):
+                left, right = changed[i], changed[j]
+                partner = (right, before.get(right))
+                top = _trial(db, query, target, left, before.get(left), partner)
+                report["pairs"].append(dict(left=i, right=j, top=top))
         if len(restored) != 1 or restored[0] not in before or restored[0] not in after:
             return {**report, "skip": "no-single-file"}
         path = restored[0]

@@ -24,6 +24,12 @@ stratum rank-history b3eec21282d0b6321e906e1a503ecbcbcba2dc00 \
 
 The example exits 1 even though the final ranking recovered. With the gate, exit 0 means continuous first place, 1 means any confirmed loss, and 2 means a gap without a confirmed loss or an input error. Without the gate, completed reports exit 0. Omit `--out` for JSON on stdout. Progress summaries go to stderr.
 
+### When one file is not enough
+
+If no individual restore brings the declaration back to first place and 2–8 package files changed, Stratum tries every pair in a separate SQLite savepoint. Open the report in the viewer to see which pairs worked. The optional `replay.pairs` array records zero-based indices into `replay.files` and the new leader. A missing array means the trials did not run. A null leader means the declaration could not be compared. The `skip` field still describes the individual edit pass.
+
+These trials show which reversions are sufficient for the observed ranking. They cannot prove why a developer made the edits or whether reverting them is safe. More than two simultaneous edits may be needed.
+
 ### Read the evidence
 
 1. Stratum reads 2–65 adjacent first-parent commits with Git archive. It searches regular Python files in package directories, skipping root-level files, documentation and test trees, and files above 2,000,000 bytes. Each commit allows 8,192 eligible files and 16 MiB, with 256 MiB across the range.
