@@ -38,6 +38,11 @@ def main(
         action="store_true",
         help="Experimentally promote unique declarations for reports without paths",
     )
+    parser.add_argument(
+        "--no-test-calls",
+        action="store_true",
+        help="Rank a pytest selector without extracting calls",
+    )
     args = parser.parse_args(argv)
     try:
         text = args.issue
@@ -59,6 +64,7 @@ def main(
                 limit=args.limit,
                 budget=args.bytes,
                 definitions=args.definitions,
+                use_test_calls=not args.no_test_calls,
             )
             render = summary
         else:
@@ -69,6 +75,7 @@ def main(
                 limit=args.limit,
                 budget=args.bytes,
                 definitions=args.definitions,
+                use_test_calls=not args.no_test_calls,
             )
     except (OSError, ValueError, RuntimeError, tarfile.TarError, sqlite3.Error) as exc:
         parser.error(str(exc))

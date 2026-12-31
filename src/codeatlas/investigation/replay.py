@@ -18,6 +18,7 @@ def replay(
     budget: int = 8192,
     limit: int = 5,
     definitions: bool = False,
+    use_test_calls: bool = True,
 ) -> bytes:
     """Resolve one parent, freeze exactly the usual result, then read the change."""
 
@@ -33,7 +34,15 @@ def replay(
         raise ValueError("Choose a single-parent fix. Fetch more history for a shallow clone.")
     base = history[1]
     packet = json.loads(
-        investigate(root, issue, ref=base, budget=budget, limit=limit, definitions=definitions)
+        investigate(
+            root,
+            issue,
+            ref=base,
+            budget=budget,
+            limit=limit,
+            definitions=definitions,
+            use_test_calls=use_test_calls,
+        )
     )
     # Inspect the fix only after the ordinary packet is complete. No future
     # filenames, commit messages, patch text or test changes enter retrieval.

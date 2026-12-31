@@ -124,6 +124,7 @@ def investigate(
     limit: int = 5,
     budget: int = 8192,
     definitions: bool = False,
+    use_test_calls: bool = True,
 ) -> bytes:
     """Budget covers the entire compact UTF-8 JSON packet, including its newline."""
     issue = issue.strip().replace("\\", "/")
@@ -143,7 +144,7 @@ def investigate(
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE VIRTUAL TABLE test_files USING fts5(path UNINDEXED,body)")
         build(db, sha, _sources(db, root, sha))
-        calls = _pytest_calls(db, issue)
+        calls = _pytest_calls(db, issue) if use_test_calls else []
         if calls:
             issue = (" ".join(calls) + "\n" + issue)[:MAX_REPORT]
         hits = locate(db, sha, issue, limit=limit, signal="definitions" if definitions else None)

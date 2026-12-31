@@ -144,6 +144,7 @@ def test_shared_benchmark_core() -> None:
 
 def test_node_id(sample: Path) -> None:
     node = "tests/test_api.py::TestCart::test_total"
+    assert "test_calls" not in json.loads(investigate(sample, node, use_test_calls=False))
     for selector in [node, node + "[id-42]", "./" + node, node.replace("/", "\\")]:
         report = investigate(sample, selector)
         data = json.loads(report)
