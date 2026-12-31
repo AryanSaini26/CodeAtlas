@@ -38,7 +38,13 @@ def main(
         action="store_true",
         help="Experimentally promote unique declarations for reports without paths",
     )
-    parser.add_argument(
+    strategy = parser.add_mutually_exclusive_group()
+    strategy.add_argument(
+        "--keep-test-lead",
+        action="store_true",
+        help="Reserve result two for the test name's top file when it disagrees with calls",
+    )
+    strategy.add_argument(
         "--no-test-calls",
         action="store_true",
         help="Rank a pytest selector without extracting calls",
@@ -65,6 +71,7 @@ def main(
                 budget=args.bytes,
                 definitions=args.definitions,
                 use_test_calls=not args.no_test_calls,
+                keep_test_lead=args.keep_test_lead,
             )
             render = summary
         else:
@@ -76,6 +83,7 @@ def main(
                 budget=args.bytes,
                 definitions=args.definitions,
                 use_test_calls=not args.no_test_calls,
+                keep_test_lead=args.keep_test_lead,
             )
     except (OSError, ValueError, RuntimeError, tarfile.TarError, sqlite3.Error) as exc:
         parser.error(str(exc))

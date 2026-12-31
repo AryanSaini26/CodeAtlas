@@ -125,6 +125,7 @@ def investigate(
     budget: int = 8192,
     definitions: bool = False,
     use_test_calls: bool = True,
+    keep_test_lead: bool = False,
 ) -> bytes:
     """Budget covers the entire compact UTF-8 JSON packet, including its newline."""
     issue = issue.strip().replace("\\", "/")
@@ -144,10 +145,25 @@ def investigate(
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE VIRTUAL TABLE test_files USING fts5(path UNINDEXED,body)")
         build(db, sha, _sources(db, root, sha))
+        if keep_test_lead and not use_test_calls:
+            raise ValueError("Choose either --keep-test-lead or --no-test-calls.")
+        selector = issue
         calls = _pytest_calls(db, issue) if use_test_calls else []
         if calls:
             issue = (" ".join(calls) + "\n" + issue)[:MAX_REPORT]
         hits = locate(db, sha, issue, limit=limit, signal="definitions" if definitions else None)
+        # Keep the primary unchanged. An unrelated helper can otherwise push
+        # the best selector-only result out of the entire shortlist.
+        if keep_test_lead and calls and limit >= 2:
+            fallback = locate(
+                db, sha, selector, limit=1, signal="definitions" if definitions else None
+            )
+            if fallback and hits and fallback[0]["path"] != hits[0]["path"]:
+                alternative = fallback[0]
+                alternative["evidence"]["selector"] = 1
+                hits = [h for h in hits if h["path"] != alternative["path"]]
+                hits.insert(1, alternative)
+                hits = hits[:limit]
         last = next(
             (p for part in reversed(PATH.findall(issue)) for p in traceback_matches(db, [part])),
             None,

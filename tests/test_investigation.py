@@ -298,3 +298,29 @@ def test_split_primary_keeps_the_stated_line(sample: Path) -> None:
     primary = result["leads"][0]
     assert "café" in primary["lines"][primary["line"] - primary["start"]]
     assert result["omitted"]["other_windows"] >= 1
+
+
+def test_keep_test_lead(sample: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from codeatlas.investigation import report
+
+    query = "tests/test_api.py::TestCart::test_total"
+    paths = ["src/orders/api.py", "src/orders/cart.py", "src/orders/tax.py"]
+
+    def fake_locate(db, rev, issue, *, limit, signal):
+        order = paths if issue != query else paths[::-1]
+        return [{"path": p, "evidence": {"name": i + 1}} for i, p in enumerate(order[:limit])]
+
+    monkeypatch.setattr(report, "locate", fake_locate)
+    for n in (1, 2, 3):
+        raw = investigate(sample, query, keep_test_lead=True, limit=n, budget=2048)
+        leads = json.loads(raw)["leads"]
+        assert len(raw) <= 2048
+        assert [h["path"] for h in leads] == [paths[0], paths[2], paths[1]][:n]
+        if n > 1:
+            assert leads[1]["evidence"]["selector"] == 1
+    assert investigate(sample, ISSUE, keep_test_lead=True) == investigate(sample, ISSUE)
+    with pytest.raises(ValueError):
+        investigate(sample, query, keep_test_lead=True, use_test_calls=False)
+    args = ["investigate", "--repo", str(sample), "--keep-test-lead", query]
+    assert "selector #1" in CliRunner().invoke(cli, args).output
+    assert CliRunner().invoke(cli, [*args, "--no-test-calls"]).exit_code == 2

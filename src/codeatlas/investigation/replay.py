@@ -19,6 +19,7 @@ def replay(
     limit: int = 5,
     definitions: bool = False,
     use_test_calls: bool = True,
+    keep_test_lead: bool = False,
 ) -> bytes:
     """Resolve one parent, freeze exactly the usual result, then read the change."""
 
@@ -42,6 +43,7 @@ def replay(
             limit=limit,
             definitions=definitions,
             use_test_calls=use_test_calls,
+            keep_test_lead=keep_test_lead,
         )
     )
     # Inspect the fix only after the ordinary packet is complete. No future

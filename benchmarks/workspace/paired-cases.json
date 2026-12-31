@@ -1,0 +1,389 @@
+[
+  {
+    "repo": "pallets/jinja",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "b002d9c6c3acf5c88167894a4963757d5d56b278",
+    "test": "tests/test_async.py::TestAsyncForLoop::test_loop_errors",
+    "targets": [
+      "src/jinja2/async_utils.py",
+      "src/jinja2/compiler.py",
+      "src/jinja2/environment.py"
+    ]
+  },
+  {
+    "repo": "pallets/jinja",
+    "selector": 3,
+    "calls": 2,
+    "paired": 3,
+    "commit": "f20a9c9ccbbfae312581ca9e740dcbecc218fad0",
+    "test": "tests/test_imports.py::TestImports::test_from_import_with_globals",
+    "targets": [
+      "src/jinja2/compiler.py",
+      "src/jinja2/loaders.py"
+    ]
+  },
+  {
+    "repo": "pallets/jinja",
+    "selector": 4,
+    "calls": 2,
+    "paired": 3,
+    "commit": "f1c51b39f928c88427e3fb996768d0ff26c7d327",
+    "test": "tests/test_inheritance.py::TestInheritance::test_duplicate_required_or_scoped",
+    "targets": [
+      "examples/basic/test.py",
+      "src/jinja2/environment.py"
+    ]
+  },
+  {
+    "repo": "pallets/jinja",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "39846a887b105497bd5aabc02f40a1e89f422c1f",
+    "test": "tests/test_api.py::TestExtendedAPI::test_context_finalize",
+    "targets": [
+      "src/jinja2/__init__.py",
+      "src/jinja2/asyncfilters.py",
+      "src/jinja2/compiler.py",
+      "src/jinja2/environment.py",
+      "src/jinja2/ext.py",
+      "src/jinja2/filters.py",
+      "src/jinja2/nodes.py",
+      "src/jinja2/runtime.py",
+      "src/jinja2/tests.py",
+      "src/jinja2/utils.py"
+    ]
+  },
+  {
+    "repo": "pallets/jinja",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "beabf304b0f9baa51729d25a9792844ad16675b3",
+    "test": "tests/test_filters.py::TestFilter::test_filter_undefined",
+    "targets": [
+      "src/jinja2/compiler.py",
+      "src/jinja2/environment.py",
+      "src/jinja2/nodes.py",
+      "src/jinja2/tests.py"
+    ]
+  },
+  {
+    "repo": "pallets/jinja",
+    "selector": 1,
+    "calls": null,
+    "paired": 2,
+    "commit": "f1b1caf00375c7088ea03cee6ed46dd7fe2c4589",
+    "test": "tests/test_filters.py::TestFilter::test_urlize",
+    "targets": [
+      "src/jinja2/defaults.py",
+      "src/jinja2/filters.py",
+      "src/jinja2/utils.py"
+    ]
+  },
+  {
+    "repo": "pallets/jinja",
+    "selector": 1,
+    "calls": null,
+    "paired": 2,
+    "commit": "45a76a3794a91e6d7077ced88c814a96cc87d5c2",
+    "test": "tests/test_filters.py::TestFilter::test_wordcount",
+    "targets": [
+      "src/jinja2/filters.py"
+    ]
+  },
+  {
+    "repo": "pallets/jinja",
+    "selector": null,
+    "calls": 2,
+    "paired": 3,
+    "commit": "15337f794a889f5496c401493cf5d88e7f271197",
+    "test": "tests/test_api.py::TestExtendedAPI::test_item_and_attribute",
+    "targets": [
+      "examples/basic/cycle.py",
+      "examples/basic/debugger.py",
+      "examples/basic/inheritance.py",
+      "examples/basic/test.py",
+      "examples/basic/translate.py",
+      "scripts/generate_identifier_pattern.py"
+    ]
+  },
+  {
+    "repo": "pallets/jinja",
+    "selector": null,
+    "calls": 2,
+    "paired": 3,
+    "commit": "457b59b7198c84af451dae6b69dd2ff72df90b6a",
+    "test": "tests/test_api.py::TestExtendedAPI::test_item_and_attribute",
+    "targets": [
+      "examples/basic/cycle.py",
+      "examples/basic/debugger.py",
+      "examples/basic/inheritance.py",
+      "examples/basic/test.py",
+      "examples/basic/translate.py",
+      "scripts/generate_identifier_pattern.py"
+    ]
+  },
+  {
+    "repo": "pallets/flask",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "adf363679da2d9a5ddc564bb2da563c7ca083916",
+    "test": "tests/test_appctx.py::test_app_tearing_down_with_handled_exception_by_app_handler",
+    "targets": [
+      "src/flask/app.py",
+      "src/flask/cli.py",
+      "src/flask/ctx.py",
+      "src/flask/debughelpers.py",
+      "src/flask/globals.py",
+      "src/flask/helpers.py",
+      "src/flask/json/__init__.py",
+      "src/flask/sansio/app.py",
+      "src/flask/sansio/scaffold.py",
+      "src/flask/templating.py",
+      "src/flask/testing.py"
+    ]
+  },
+  {
+    "repo": "pallets/flask",
+    "selector": 1,
+    "calls": 5,
+    "paired": 2,
+    "commit": "e7e53807766ef1470bce546716a675ded4b08597",
+    "test": "tests/test_basic.py::test_session_secret_key_fallbacks",
+    "targets": [
+      "src/flask/sessions.py"
+    ]
+  },
+  {
+    "repo": "pallets/flask",
+    "selector": 4,
+    "calls": 2,
+    "paired": 3,
+    "commit": "7522c4bcdb10449dc919e0ffbdebb92fe66822b5",
+    "test": "tests/test_cli.py::test_help_echo_exception",
+    "targets": [
+      "src/flask/cli.py"
+    ]
+  },
+  {
+    "repo": "pallets/flask",
+    "selector": 3,
+    "calls": 2,
+    "paired": 3,
+    "commit": "9a12f34bbee68a14301bc234f50c4a9fea9003fd",
+    "test": "tests/test_appctx.py::test_clean_pop",
+    "targets": [
+      "examples/javascript/js_example/views.py",
+      "examples/tutorial/flaskr/__init__.py",
+      "examples/tutorial/flaskr/auth.py",
+      "examples/tutorial/flaskr/blog.py",
+      "src/flask/app.py",
+      "src/flask/helpers.py",
+      "src/flask/json/provider.py",
+      "src/flask/sansio/app.py",
+      "src/flask/sessions.py",
+      "src/flask/views.py"
+    ]
+  },
+  {
+    "repo": "pallets/flask",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "70f906c51ce49c485f1d355703e9cc3386b1cc2b",
+    "test": "tests/test_basic.py::test_session_vary_cookie",
+    "targets": [
+      "src/flask/sessions.py"
+    ]
+  },
+  {
+    "repo": "pallets/flask",
+    "selector": 1,
+    "calls": null,
+    "paired": 2,
+    "commit": "fa0ceb62f26579c3c7d9e18926af3e6f3e6e425c",
+    "test": "tests/test_basic.py::test_session_using_server_name",
+    "targets": [
+      "src/flask/testing.py"
+    ]
+  },
+  {
+    "repo": "pallets/flask",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "cfd5783a984c81828e79641b5d761a56633fa0e8",
+    "test": "tests/test_templating.py::test_templates_auto_reload_debug_run",
+    "targets": [
+      "src/flask/app.py",
+      "src/flask/helpers.py",
+      "src/flask/scaffold.py",
+      "src/flask/sessions.py"
+    ]
+  },
+  {
+    "repo": "encode/httpx",
+    "selector": 1,
+    "calls": 5,
+    "paired": 2,
+    "commit": "12be5c44caa7a34bfe19f82eace5150ddeba2612",
+    "test": "tests/client/test_proxies.py::test_socks_proxy",
+    "targets": [
+      "httpx/_config.py",
+      "httpx/_transports/default.py"
+    ]
+  },
+  {
+    "repo": "encode/httpx",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "26dc39213a2520f86b9b4e36bfa2eb2974116d5b",
+    "test": "tests/test_urlparse.py::test_urlparse_invalid_idna_host",
+    "targets": [
+      "httpx/_urlparse.py"
+    ]
+  },
+  {
+    "repo": "psf/requests",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "e36f34597ca96c40dbb81d63a8fe9ac0860b8dc3",
+    "test": "tests/test_requests.py::TestRequests::test_header_no_leading_space",
+    "targets": [
+      "requests/_internal_utils.py",
+      "requests/utils.py"
+    ]
+  },
+  {
+    "repo": "psf/requests",
+    "selector": null,
+    "calls": 2,
+    "paired": 3,
+    "commit": "95f456733656ed93645ff0250bfa54f6d256f6fe",
+    "test": "tests/test_requests.py::TestRequests::test_certificate_failure",
+    "targets": [
+      "requests/models.py"
+    ]
+  },
+  {
+    "repo": "psf/requests",
+    "selector": 4,
+    "calls": 2,
+    "paired": 3,
+    "commit": "d09659997cd1e3eca49a07c59ece5557071c0ab9",
+    "test": "tests/test_requests.py::TestRequests::test_invalid_url",
+    "targets": [
+      "requests/models.py"
+    ]
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "selector": 5,
+    "calls": 2,
+    "paired": 3,
+    "commit": "ef5335379ddafb8c40aa4427a77d8ff7b0e498ac",
+    "test": "test/contrib/emscripten/test_emscripten.py::test_index",
+    "targets": [
+      "dummyserver/testcase.py",
+      "src/urllib3/_base_connection.py",
+      "src/urllib3/_request_methods.py",
+      "src/urllib3/connection.py",
+      "src/urllib3/connectionpool.py",
+      "src/urllib3/contrib/emscripten/connection.py",
+      "src/urllib3/contrib/pyopenssl.py",
+      "src/urllib3/exceptions.py",
+      "src/urllib3/http2/__init__.py",
+      "src/urllib3/http2/connection.py",
+      "src/urllib3/poolmanager.py",
+      "src/urllib3/response.py",
+      "src/urllib3/util/ssl_.py"
+    ]
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "selector": 3,
+    "calls": 2,
+    "paired": 3,
+    "commit": "15802acdffcf16689573d858be9de6bd270351bf",
+    "test": "test/contrib/emscripten/test_emscripten.py::test_open_close",
+    "targets": [
+      "src/urllib3/_base_connection.py",
+      "src/urllib3/connectionpool.py",
+      "src/urllib3/contrib/emscripten/connection.py"
+    ]
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "selector": 4,
+    "calls": 2,
+    "paired": 3,
+    "commit": "0716e31534345dc1599ea95d903c79f276239bd8",
+    "test": "test/with_dummyserver/test_socketlevel.py::TestClientCerts::test_load_keyfile_with_invalid_password",
+    "targets": [
+      "src/urllib3/contrib/pyopenssl.py"
+    ]
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "selector": null,
+    "calls": 2,
+    "paired": 3,
+    "commit": "3ceeb84107946de22e9753fc1e6c075ab36d2c4c",
+    "test": "test/test_response.py::TestResponse::test_get_case_insensitive_headers",
+    "targets": [
+      "src/urllib3/response.py"
+    ]
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "selector": 4,
+    "calls": 2,
+    "paired": 3,
+    "commit": "7afcabb6489d9a8ea95a40e5afcb46463af17351",
+    "test": "test/with_dummyserver/test_https.py::BaseTestHTTPS::test_sslkeylogfile",
+    "targets": [
+      "src/urllib3/util/ssl_.py"
+    ]
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "selector": 4,
+    "calls": 2,
+    "paired": 3,
+    "commit": "69f6599d018d50fb4793ec625149fc46beca2573",
+    "test": "test/with_dummyserver/test_poolmanager.py::TestPoolManager::test_redirect",
+    "targets": [
+      "src/urllib3/poolmanager.py"
+    ]
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "selector": 4,
+    "calls": 2,
+    "paired": 3,
+    "commit": "6a0ecc6b16fe30f721021b44a81d19615098c71e",
+    "test": "test/test_ssl.py::TestSSL::test_create_urllib3_context_ssl_version_and_ssl_min_max_version_no_error",
+    "targets": [
+      "src/urllib3/response.py",
+      "src/urllib3/util/ssl_.py"
+    ]
+  },
+  {
+    "repo": "urllib3/urllib3",
+    "selector": 1,
+    "calls": 3,
+    "paired": 2,
+    "commit": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+    "test": "test/contrib/emscripten/test_emscripten.py::test_404",
+    "targets": [
+      "dummyserver/app.py",
+      "src/urllib3/contrib/emscripten/fetch.py"
+    ]
+  }
+]
