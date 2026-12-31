@@ -2,6 +2,8 @@
 
 **Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
+**[Does reading test calls help on your project?](https://aryansaini.dev/validation/#stratum)** Across 201 eligible changes from five Python projects, call extraction ranked a modified source file first 119 times, versus 96 using the selector alone. It gained 46 first hits and lost 23. Jinja did worse. [Reproduce the paired comparison](benchmarks/workspace/COCHANGE.md) or try `--no-test-calls` with `stratum investigate`.
+
 **[Trace a ranking regression](examples/rollout/README.md#trace-rank-history)** · [Try a traceback](https://aryansaini.dev/demo/stratum/) · [Run the regression tests](tests/test_rank_history.py)
 
 **[See two files change the ranking together](https://aryansaini.dev/stratum/rollout/?plan=history&example=paired)**. In this synthetic Git history, restoring any one file leaves the wrong result on top. One of three pairs recovers the definition. Stratum checks every pair when no single restore works and up to eight package files changed.
