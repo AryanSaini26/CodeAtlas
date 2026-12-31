@@ -44,7 +44,7 @@ def test_id(path, before, after):
     return next((key for key in sorted(old.keys() & new.keys()) if old[key] != new[key]), None)
 
 
-def measure(repo, head, count):
+def measure(repo, head, count, *, paired=False, public=False):
     if not 1 <= count <= 500:
         raise ValueError("Choose 1 to 500 first-parent commits")
     sha = (
@@ -103,6 +103,15 @@ def measure(repo, head, count):
             row[key] = next(
                 (i for i, lead in enumerate(data["leads"], 1) if lead["path"] in targets), None
             )
+        if paired:
+            alt = json.loads(investigate(repo, selector, ref=base, keep_test_lead=True))
+            row["paired"] = next(
+                (i for i, lead in enumerate(alt["leads"], 1) if lead["path"] in targets), None
+            )
+        if public:
+            row["commit"] = commit
+            row["test"] = selector
+            row["targets"] = sorted(targets)
         rows.append(row)
     return {
         "format": "stratum.cochange.v1",
@@ -117,8 +126,25 @@ if __name__ == "__main__":
     parser.add_argument("repo", type=Path)
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--count", type=int, default=100)
+    parser.add_argument("--paired", action="store_true", help="Also score --keep-test-lead")
+    parser.add_argument(
+        "--public",
+        action="store_true",
+        help="Include commit IDs, test names and paths for public projects only",
+    )
     options = parser.parse_args()
     try:
-        print(json.dumps(measure(options.repo, options.head, options.count), separators=(",", ":")))
+        print(
+            json.dumps(
+                measure(
+                    options.repo,
+                    options.head,
+                    options.count,
+                    paired=options.paired,
+                    public=options.public,
+                ),
+                separators=(",", ":"),
+            )
+        )
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
