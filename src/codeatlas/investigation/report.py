@@ -11,7 +11,7 @@ from typing import Any
 
 from ..search.source import package_source
 from .context_pack import encode
-from .issue_search import PATH, locate, traceback_matches
+from .issue_search import issue_paths, locate, traceback_matches
 from .syntax_windows import adaptive, anchors
 from .workspace_search import build, snapshot
 
@@ -165,7 +165,7 @@ def investigate(
                 hits.insert(1, alternative)
                 hits = hits[:limit]
         last = next(
-            (p for part in reversed(PATH.findall(issue)) for p in traceback_matches(db, [part])),
+            (p for part in reversed(issue_paths(issue)) for p in traceback_matches(db, [part])),
             None,
         )
         rows: list[dict[str, Any]] = []
