@@ -270,3 +270,19 @@ Check a saved graph with `codeatlas doctor --check db --db snapshots/today.db --
 ## Architecture decisions
 
 [SQLite reads](docs/adr/001-storage.md) · [Index publication](docs/adr/002-index-publication.md) · [Hosted access](docs/adr/003-hosted-boundary.md) · [Capacity limits](docs/adr/004-capacity.md)
+
+### Replaying cross-platform traceback frames
+
+A lone Python frame with a unique local path now leads the results. Windows separators, quoted paths with spaces and installed packages that omit the source tree's `src/` prefix work in both excerpt modes. Reports with additional text still use the combined ranking.
+
+The [frame replay](benchmarks/workspace/trace_frames.py) selects the middle eligible line in each committed Python package file with at least 20 nonblank lines shorter than 120 bytes. It generates one Windows frame and one POSIX frame for each file. Success requires the first result to contain the correct source line within a 256-byte JSON excerpt. This measures synthetic frame handling on public code. It does not measure bug localization on human reports.
+
+With Stratum installed from this checkout, run the following in a workspace with two fresh fixture directories.
+
+```sh
+git clone https://github.com/jseutter/ofxparse.git sample-ofxparse
+git -C sample-ofxparse checkout 25aa80072be71da9f4ea0924ae1d1aaea2d5820c
+git clone https://github.com/csingley/ofxtools.git sample-ofxtools
+git -C sample-ofxtools checkout 7bede081ed5dd3da0696b168b2b6568ea1777655
+python benchmarks/workspace/trace_frames.py sample-ofxparse sample-ofxtools
+```
