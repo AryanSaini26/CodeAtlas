@@ -324,3 +324,51 @@ def test_keep_test_lead(sample: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     args = ["investigate", "--repo", str(sample), "--keep-test-lead", query]
     assert "selector #1" in CliRunner().invoke(cli, args).output
     assert CliRunner().invoke(cli, [*args, "--no-test-calls"]).exit_code == 2
+
+
+@pytest.mark.parametrize(
+    "frame",
+    [
+        r'File "C:\CI Jobs\checkout\src\orders\api.py", line 3, in calculate_total',
+        r"D:\runner\orders\api.py:3: ValueError",
+        r'File "\\build\share\orders\api.py", line 3',
+        'File "/tmp/CI Jobs/src/orders/api.py", line 3',
+    ],
+)
+def test_cross_platform_traceback(sample: Path, frame: str) -> None:
+    packet = json.loads(investigate(sample, "failure\n" + frame))
+    assert packet["last_local_path"] == "src/orders/api.py"
+    lead = packet["leads"][0]
+    assert lead["evidence"]["path"]
+    assert (lead["path"], lead["line"]) == ("src/orders/api.py", 3)
+
+
+@pytest.mark.parametrize("adaptive", [False, True])
+def test_quoted_frame_preserves_directory_and_line(adaptive: bool) -> None:
+    db = sqlite3.connect(":memory:")
+    target = "src/payment service/api.py"
+    body = b"pass\n" * 74 + b"raise RuntimeError()\n" + b"pass\n" * 50
+    assert build(db, "a", [(target, body), ("src/service/api.py", body)])
+    issue = r'File "C:\build\payment service\api.py", line 75'
+    hits = locate(db, "a", issue)
+    assert hits[0]["path"] == target and hits[0]["evidence"]["path"]
+    assert all("path" not in hit["evidence"] for hit in hits[1:])
+    windows = retrieve(db, "a", issue, hits[:1], 256, adaptive_mode=adaptive)
+    assert len(encode(windows)) <= 256
+    row = windows[0]
+    assert row["start"] <= 75 and row["lines"][75 - row["start"]] == "raise RuntimeError()"
+    db.close()
+
+
+def test_lone_frame_prioritizes_source_over_runner_terms() -> None:
+    db = sqlite3.connect(":memory:")
+    files = [
+        ("pkg/target.py", b"pass\n" * 80),
+        ("pkg/other.py", b"# File checkout runner pkg target py line 75\n"),
+    ]
+    assert build(db, "a", files)
+    frame = r'File "C:\checkout\runner\pkg\target.py", line 75'
+    assert locate(db, "a", frame)[0]["path"] == "pkg/target.py"
+    assert locate(db, "a", frame, signal="auto")[0]["path"] == "pkg/target.py"
+    assert locate(db, "a", frame, signal="bm25")[0]["path"] == "pkg/other.py"
+    db.close()
