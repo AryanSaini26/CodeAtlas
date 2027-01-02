@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from typing import Any
 
-from .context_pack import TRACE, WORD, encode, pack, terms
+from .context_pack import WORD, encode, pack, terms, trace_locations
 
 
 def anchors(issue: str, path: str, body: str) -> tuple[list[str], int, int | None]:
@@ -32,7 +32,7 @@ def anchors(issue: str, path: str, body: str) -> tuple[list[str], int, int | Non
                             if pos < len(scores):
                                 scores[pos] += 2 * weights[node.name]
     rel = path.split(":", 1)[-1].removeprefix("src/")
-    for name, n in TRACE.findall(issue[:16384]):
+    for name, n in trace_locations(issue):
         if (name == rel or name.endswith("/" + rel)) and len(n) < 10 and 0 < int(n) <= len(lines):
             scores[int(n) - 1] += 10000
     for i, line in enumerate(lines):

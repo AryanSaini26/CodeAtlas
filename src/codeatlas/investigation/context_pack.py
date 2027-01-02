@@ -11,7 +11,16 @@ WORD = re.compile(r"[A-Za-z_]\w{2,63}")
 STOP = set(
     "the for with and from not have this that would when you all but get error file line python are into has can how will was does return self none true false class def".split()
 )
-TRACE = re.compile(r"""([\w./-]+\.\w+)(?::|["'], line )(\d+)""")
+# Keep quoted paths intact, including spaces. Do not match across log lines.
+TRACE = re.compile(
+    r"""((?<=["'])[^"'\r\n]+\.\w+|(?<![\w./-])[\w./-]+\.\w+)(?::|["'], line )(\d+)"""
+)
+
+
+def trace_locations(issue: str) -> list[tuple[str, str]]:
+    return TRACE.findall(issue[:16384].replace("\\", "/"))
+
+
 EXTENSIONS = (".py", ".go", ".ts", ".tsx", ".js", ".jsx", ".java", ".rs")
 
 
@@ -36,11 +45,11 @@ def pack(issue: str, candidates: list[tuple[str, str]], budget: int) -> list[dic
     if not 256 <= budget <= 1_048_576:
         raise ValueError("context budget must be 256..1048576 bytes")
     tokens = terms(issue)
-    refs = TRACE.findall(issue[:16384])
+    refs = trace_locations(issue)
     windows = []
     for path, body in candidates:
         lines = body.split("\n")
-        rel = path.split(":", 1)[-1]
+        rel = path.split(":", 1)[-1].removeprefix("src/")
         if not Path(rel).suffix or not body:
             continue
         scores = [sum(tokens.get(w, 0) for w in set(WORD.findall(line))) for line in lines]
