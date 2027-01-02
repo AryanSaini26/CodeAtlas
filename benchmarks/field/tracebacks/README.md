@@ -28,7 +28,7 @@ git worktree add --detach "$base/parent" 70849a4c4610aafabeccb1655bb266fe9787aad
 
 ## Root-cause retrieval
 
-We used [Agent Retrieval Bench](https://github.com/eyuansu62/agent-retrieval-bench) by Bowen Qin and Yi Xie, [paper](https://arxiv.org/abs/2607.24882), and its independently labeled [v2_trace2code release](https://huggingface.co/datasets/eyuansu71/agent_retrieval_bench/tree/5901e1ee3aff048290db72edf9c63bc498b79ea3/releases/v2_trace2code). This is a self-run file ranking experiment on all 101 cases across 98 base snapshots. It is not an official leaderboard result or independent execution.
+We used [Agent Retrieval Bench](https://github.com/eyuansu62/agent-retrieval-bench) by Bowen Qin and Yi Xie, [paper](https://arxiv.org/abs/2607.24882), and its independently labeled [v2_trace2code release](https://huggingface.co/datasets/eyuansu71/agent_retrieval_bench/tree/5901e1ee3aff048290db72edf9c63bc498b79ea3/releases/v2_trace2code). This is a self-run file ranking experiment on all 101 cases across 98 base snapshots. The [benchmark maintainer independently rescored all 101 samples and reproduced the original rankings byte for byte](https://github.com/eyuansu62/agent-retrieval-bench/issues/22#issuecomment-8307885385). This task-specific result is separate from the main leaderboard.
 
 | Ranking | Mean recall at 5 | Mean recall at 20 | MRR truncated at 20 |
 | --- | ---: | ---: | ---: |
@@ -36,6 +36,10 @@ We used [Agent Retrieval Bench](https://github.com/eyuansu62/agent-retrieval-ben
 | Stratum body search alone | 0.1832 | 0.4488 | 0.1495 |
 
 Recall is the mean fraction of each case's labeled root-cause files retrieved. This comparison uses Stratum's own body search, not the benchmark's BM25 reference. The [adapter](arb.py) groups every chunk for a path in corpus order, uses all files and sends the benchmark's serialized query to Stratum. It reads the internal ranking before the CLI limit, then scores paths with ARB helpers. No labels enter ranking. No corpus code or issue text is republished. [Saved top 20 paths and scores](arb.jsonl) retain repository names for attribution. Gin accounts for 56 of 101 cases. Only 27 concern Python repositories. These results should not be generalized across languages.
+
+### What do symbol chunks add?
+
+The maintainer suggested keeping only file chunks as a control. We reran the same ranking on the same candidate paths with that one change. Combined retrieval with file chunks alone scored 0.1931 Recall@5, 0.4620 Recall@20 and 0.1470 MRR@20. Adding the released symbol chunks raised Recall@20 by 12.88 percentage points. File chunks can be truncated, so this comparison mixes extra coverage with repeated text. No ranking parameters were tuned on ARB. [File-only rankings and scores](arb.file.jsonl) include the body search control as well.
 
 With the current worktree and scripts variable above, run from a fresh directory with curl, tar and zstd. For the benchmark license and source attribution, see [ARB's data notes](https://github.com/eyuansu62/agent-retrieval-bench/blob/5e79bc34cb9cf94da10f2894cd8f4e364ad8c911/DATA_LICENSE.md).
 
@@ -48,6 +52,8 @@ mkdir arb-data
 tar --zstd -xf trace.tar.zst -C arb-data
 PYTHONPATH="$base/current/src:$PWD/arb-source/src" python "$scripts/arb.py" arb-data replay.jsonl
 cmp replay.jsonl "$scripts/arb.jsonl"
+PYTHONPATH="$base/current/src:$PWD/arb-source/src" python "$scripts/arb.py" arb-data file.jsonl --file-only
+cmp file.jsonl "$scripts/arb.file.jsonl"
 ```
 
 If you reproduce the numbers, please share your OS, Python version, revisions and any mismatch via the report link. Please omit logs and private code.

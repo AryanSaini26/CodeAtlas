@@ -1,9 +1,9 @@
 """Run on ARB v2_trace2code. Only query JSON and corpus text reach retrieval."""
 
+import argparse
 import json
 import sqlite3
 import statistics
-import sys
 from collections import defaultdict
 from contextlib import closing
 from pathlib import Path
@@ -19,7 +19,7 @@ def read(path):
         return [json.loads(line) for line in file]
 
 
-def evaluate(root):
+def evaluate(root, *, file_only=False):
     manifest = read(root / "corpus/v2_trace2code/corpus_manifest.jsonl")
     samples = read(root / "benchmark/v2_trace2code/samples.jsonl")
     if len(samples) != 101 or len(manifest) != 98:
@@ -31,8 +31,10 @@ def evaluate(root):
         path = root / Path(record["chunks_path"]).relative_to("data")
         corpus = defaultdict(list)
         for chunk in read(path):
-            corpus[chunk["path"]].append(chunk["text"])
-        assert len(corpus) == record["file_count"]
+            if not file_only or chunk["kind"] == "file":
+                corpus[chunk["path"]].append(chunk["text"])
+        if len(corpus) != record["file_count"]:
+            raise ValueError(f"Missing files in {repo} at {sha}")
         with closing(sqlite3.connect(":memory:")) as db:
             build(db, sha, ((p, "\n".join(parts).encode()) for p, parts in corpus.items()))
             for s in samples:
@@ -62,8 +64,13 @@ def evaluate(root):
 
 
 if __name__ == "__main__":
-    results = evaluate(Path(sys.argv[1]))
-    Path(sys.argv[2]).write_text(
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--file-only", action="store_true", help="Index only kind=file chunks")
+    args = parser.parse_args()
+    results = evaluate(args.root, file_only=args.file_only)
+    args.output.write_text(
         "".join(
             json.dumps(r, sort_keys=True) + "\n"
             for r in sorted(results, key=lambda row: (row["id"], row["method"]))

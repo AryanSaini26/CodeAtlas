@@ -31,14 +31,18 @@ jobs:
           echo "19b252e8cfff42107fedc74005dbb6972f2970af33651ce0c1571546819e41c4  trace.tar.zst" | sha256sum -c -
           mkdir arb-data
           tar --zstd -xf trace.tar.zst -C arb-data
-      - name: Compare all 202 rankings across 101 failures
+      - name: Compare both indexes across all 101 failures
         shell: bash
         run: |
           scripts="$PWD/benchmarks/field/tracebacks"
-          PYTHONPATH="$PWD/src:$PWD/arb-source/src" python -S "$scripts/arb.py" arb-data replay.jsonl | tee scores.txt
+          export PYTHONPATH="$PWD/src:$PWD/arb-source/src"
+          python -S "$scripts/arb.py" arb-data replay.jsonl | tee scores.txt
           cmp replay.jsonl "$scripts/arb.jsonl"
+          echo "File chunks only" | tee -a scores.txt
+          python -S "$scripts/arb.py" arb-data file.jsonl --file-only | tee -a scores.txt
+          cmp file.jsonl "$scripts/arb.file.jsonl"
           {
-            echo '### All 101 paired rankings matched the saved results'
+            echo '### All 404 rankings across both indexes matched the saved results'
             echo
             echo 'Project-run reproduction using external ARB labels. Body search is the internal baseline.'
             echo

@@ -2,6 +2,8 @@
 
 **Where should you look when a Python test fails inside a dependency?** Give Stratum a pytest node ID, traceback or bug report. It shows the last local path alongside ranked alternatives, relevant source lines and suggested tests. Git supplies the committed snapshot. The local CLI needs no account, API key or running service.
 
+**[Reproduce the traceback benchmark](benchmarks/field/tracebacks/#root-cause-retrieval)**. The [Agent Retrieval Bench maintainer](https://github.com/eyuansu62/agent-retrieval-bench/issues/22#issuecomment-8307885385) independently reproduced all 101 rankings. Mean Recall@20 was 59.08% using file and symbol chunks, compared with 46.20% using file chunks alone. [Report a result or mismatch](https://github.com/AryanSaini26/CodeAtlas/issues/new?template=reproduction.md) without sharing private code.
+
 **[Which files would you open first?](https://aryansaini.dev/validation/#stratum)** On 483 historical test and source changes across 12 Python repositories, adding calls ranked a modified source file first 279 times, up from 219 using only the test name. The optional `--keep-test-lead` recovered nine top-two hits but displaced eleven on four new repositories. [Check the gains and losses on your own history](benchmarks/workspace/COCHANGE.md#if-you-have-time-to-open-two-files).
 
 **[Trace a ranking regression](examples/rollout/README.md#trace-rank-history)** · [Try a traceback](https://aryansaini.dev/demo/stratum/) · [Run the regression tests](tests/test_rank_history.py)
