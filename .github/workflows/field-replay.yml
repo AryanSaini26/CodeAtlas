@@ -1,0 +1,48 @@
+name: Reproduce Stratum on ARB trace2code
+on:
+  workflow_dispatch:
+  push:
+    branches: [studies/real-traceback-replay]
+    paths:
+      - .github/workflows/field-replay.yml
+      - benchmarks/field/tracebacks/arb.*
+      - src/codeatlas/investigation/**
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Check the benchmark source and archive
+        shell: bash
+        run: |
+          ref=5e79bc34cb9cf94da10f2894cd8f4e364ad8c911
+          git init -q arb-source
+          git -C arb-source fetch --no-tags --depth 1 https://github.com/eyuansu62/agent-retrieval-bench.git "$ref"
+          git -C arb-source checkout --detach "$ref"
+          curl -fLsS --retry 3 https://huggingface.co/datasets/eyuansu71/agent_retrieval_bench/resolve/5901e1ee3aff048290db72edf9c63bc498b79ea3/releases/v2_trace2code/agent_retrieval_bench_v2_trace2code.tar.zst -o trace.tar.zst
+          echo "19b252e8cfff42107fedc74005dbb6972f2970af33651ce0c1571546819e41c4  trace.tar.zst" | sha256sum -c -
+          mkdir arb-data
+          tar --zstd -xf trace.tar.zst -C arb-data
+      - name: Compare all 202 rankings across 101 failures
+        shell: bash
+        run: |
+          scripts="$PWD/benchmarks/field/tracebacks"
+          PYTHONPATH="$PWD/src:$PWD/arb-source/src" python -S "$scripts/arb.py" arb-data replay.jsonl | tee scores.txt
+          cmp replay.jsonl "$scripts/arb.jsonl"
+          {
+            echo '### All 101 paired rankings matched the saved results'
+            echo
+            echo 'Project-run reproduction using external ARB labels. Body search is the internal baseline.'
+            echo
+            echo '```text'
+            cat scores.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
