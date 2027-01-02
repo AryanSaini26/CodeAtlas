@@ -8,10 +8,20 @@ from typing import Any
 
 from ..search.source import _query
 
-PATH = re.compile(r"(?:[\w.-]+/)+[\w-]+\.py\b")
+PATH = re.compile(
+    r"""(?<=["'])[^"'\r\n]*/[^"'\r\n/]+\.py(?=["'])|(?<![\w.-])(?:[\w.-]+/)+[\w-]+\.py\b"""
+)
+SINGLE_FRAME = re.compile(
+    r"""File (["'])[^"'\r\n]+\.py\1, line [1-9][0-9]{0,8}(?:, in [^\r\n]+)?"""
+)
 NAME = re.compile(r"\b([a-zA-Z_]\w{2,63})(?=\(|\b)")
 SQL = """SELECT path FROM docs WHERE docs MATCH ?
          ORDER BY bm25(docs,3,1,4),path LIMIT 30"""
+
+
+def issue_paths(issue: str) -> list[str]:
+    """Interpret separators from the reporting machine, independent of the host OS."""
+    return PATH.findall(issue.replace("\\", "/"))
 
 
 def traceback_matches(db: sqlite3.Connection, paths: list[str]) -> Iterator[str]:
@@ -106,11 +116,16 @@ def _ranks(
                         body.append(path)
                     ranking[path] += weight / (5 + rank)
                     reasons.setdefault(path, {})[name] = rank
-        paths = PATH.findall(text)[:30]
+        paths = issue_paths(text)[:30]
         if paths:
-            for path in traceback_matches(db, paths):
+            matched = list(traceback_matches(db, paths))
+            for path in matched:
                 ranking[path] += 0.27
                 reasons.setdefault(path, {})["path"] = True
+            # For a lone frame there is no independent title or body. A text
+            # hit on the runner directory should not outrank the named file.
+            if len(matched) == 1 and SINGLE_FRAME.fullmatch(text):
+                ranking[matched[0]] = max(ranking.values()) + 1.0
         if signal == "definitions":
             if not paths:
                 _definitions(db, text, ranking, reasons)
@@ -142,7 +157,7 @@ def locate(
     if type(limit) is not int or not 1 <= limit <= 10 or (second_look and limit != 5):
         raise ValueError("Set a limit from 1 to 10, or use second-look at the default limit")
     if signal == "auto":
-        signal = "symbols" if PATH.search(issue[:16384]) else "bm25"
+        signal = "symbols" if issue_paths(issue[:16384]) else "bm25"
     ranked, body, reasons = _ranks(db, revision, issue, None if signal == "bm25" else signal)
     if signal == "bm25":
         ranked = body
