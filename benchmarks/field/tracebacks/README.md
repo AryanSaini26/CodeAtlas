@@ -51,3 +51,32 @@ cmp replay.jsonl "$scripts/arb.jsonl"
 ```
 
 If you reproduce the numbers, please share your OS, Python version, revisions and any mismatch via the report link. Please omit logs and private code.
+
+## Windows paths and actual changes
+
+[Replay the 101-case ARB results in Actions](https://github.com/AryanSaini26/CodeAtlas/actions/runs/53250813619) or examine a separate question here. How often would the first five suggestions have led to a file in a merged fix?
+
+Eight of the 36 reports had a backslash in the last matched package frame. We investigated this subset after reviewing the broader results. Seven had a merged PR explicitly closing the issue. [Streamlink #5984](https://github.com/streamlink/streamlink/issues/5984) was resolved by clearing a local cache and stays unscored. Each row links to a PR identifying the issue.
+
+| Issue | Merged change | First changed file rank before | After |
+| --- | --- | ---: | ---: |
+| Textual 5797 | [5799](https://github.com/Textualize/textual/pull/5799) | Outside top five | 1 |
+| Streamlink 6879 | [6891](https://github.com/streamlink/streamlink/pull/6891) | Outside top five | 3 |
+| Streamlink 6863 | [7142](https://github.com/streamlink/streamlink/pull/7142) | 1 | 2 |
+| Streamlink 6434 | [6435](https://github.com/streamlink/streamlink/pull/6435) | Outside top five | 2 |
+| Streamlink 6209 | [6211](https://github.com/streamlink/streamlink/pull/6211) | Outside top five | 3 |
+| Streamlink 5702 | [5854](https://github.com/streamlink/streamlink/pull/5854) | 4 | 1 |
+| Streamlink 5590 | [5591](https://github.com/streamlink/streamlink/pull/5591) | 1 | 1 |
+
+On historical source including tests, a changed Python file appeared in the top five for 3/7 reports before and 7/7 after. Top-one hits went from 2/7 to 3/7. The HLS test case fell from first to second. When only 256 bytes were returned, the first and last package frames each had 2/7 exact line hits after the change, up from zero. [Parent rows](windows-parent.csv) and [current rows](windows-current.csv) distinguish the two frame paths, line coverage and changed-file ranks. An empty frame path means no matching file at the chosen revision.
+
+For each [pinned pair](windows.csv), search the pre-merge snapshot before using the diff. Include tests because the HLS fix changed only tests. Textual uses the first parent of the merge. Streamlink uses each PR's base before the rebased changes, including both commits of 7142. Changed files can include incidental edits, tests or removals. The 6209 change alone touched 15 Python files. The sample is small, retrospective and concentrated in one repository. It cannot establish general accuracy or time saved.
+
+To replay, prepare the two Stratum worktrees above. From a separate empty directory clone Textualize/textual into textual and streamlink/streamlink into streamlink with history, then run the following using the same scripts and base variables. The [workflow](../../../.github/workflows/windows-replay.yml) does this with Git objects only.
+
+```sh
+for version in parent current; do
+  PYTHONPATH="$base/$version/src" python -S "$scripts/windows.py" > "$version.csv"
+  cmp "$version.csv" "$scripts/windows-$version.csv"
+done
+```

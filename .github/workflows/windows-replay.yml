@@ -1,0 +1,39 @@
+name: Check pre-fix Windows reports
+on:
+  push:
+    branches: [studies/real-traceback-replay]
+    paths:
+      - .github/workflows/windows-replay.yml
+      - benchmarks/field/tracebacks/windows*
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 8
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Load the published revisions and public Git histories
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/current" e198c15c1020700680174f0e420e37454fa5c145
+          git worktree add --detach "$RUNNER_TEMP/parent" 70849a4c4610aafabeccb1655bb266fe9787aad1
+          cd "$RUNNER_TEMP"
+          git clone --quiet --no-checkout --shallow-since=2023-01-01 https://github.com/Textualize/textual.git textual
+          git clone --quiet --no-checkout --shallow-since=2023-01-01 https://github.com/streamlink/streamlink.git streamlink
+      - name: Compare both top-five lists against the merged changes
+        shell: bash
+        run: |
+          scripts="$PWD/benchmarks/field/tracebacks"
+          cd "$RUNNER_TEMP"
+          for version in parent current; do
+            PYTHONPATH="$PWD/$version/src" python -S "$scripts/windows.py" > "$version.csv"
+            cmp "$version.csv" "$scripts/windows-$version.csv"
+          done
+          echo 'A changed Python file was in the first five results for 3/7 reports before and 7/7 after. One cache-only case excluded.' >> "$GITHUB_STEP_SUMMARY"

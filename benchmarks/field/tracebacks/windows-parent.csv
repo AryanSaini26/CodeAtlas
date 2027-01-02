@@ -1,0 +1,9 @@
+project,issue,pr,first_frame,last_frame,top_file,first_line,last_line,changed_py,existing_py,first_changed_rank_at_5
+textual,5797,5799,src/textual/__main__.py,src/textual/app.py,tests/snapshot_tests/language_snippets.py,0,0,6,5,
+streamlink,6879,6891,src/streamlink/plugin/plugin.py,src/streamlink/plugins/telefe.py,src/streamlink/stream/stream.py,0,0,2,2,
+streamlink,6863,7142,,,tests/mixins/stream_hls.py,0,0,5,4,1
+streamlink,6434,6435,src/streamlink/plugin/plugin.py,src/streamlink/plugins/streamable.py,src/streamlink/stream/stream.py,0,0,2,2,
+streamlink,6209,6211,src/streamlink/plugins/twitch.py,src/streamlink/webbrowser/cdp/devtools/page.py,src/streamlink/plugins/twitch.py,0,0,15,15,
+streamlink,5984,,,,,,,,,
+streamlink,5702,5854,src/streamlink/plugin/plugin.py,src/streamlink/plugins/vimeo.py,src/streamlink/plugin/api/validate/_validate.py,0,0,1,1,4
+streamlink,5590,5591,src/streamlink/plugins/twitch.py,src/streamlink/plugins/twitch.py,src/streamlink/plugins/twitch.py,0,0,2,2,1
